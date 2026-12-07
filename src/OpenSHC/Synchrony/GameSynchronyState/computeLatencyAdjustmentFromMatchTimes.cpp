@@ -10,54 +10,56 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E5B0
     void GameSynchronyState::computeLatencyAdjustmentFromMatchTimes(int param_1)
     {
-        int _player;
-        int (*paiVar1)[3];
-        int iVar2;
-        int iVar3;
         this->minPlayerMapTime = -1;
         this->mapTimeInTicksSinglePlayer = -1;
-        for (_player = 1; _player < 9; _player = _player + 1) {
-            if (this->currentPlayerFullIDArray[_player] != -1) {
-                if (this->matchTimes[_player] == -1) {
-                    this->matchTimes[_player] = DAT_GameCore::instance.mapTimeInTicks;
-                }
-                if ((int)this->minPlayerMapTime == -1) {
-                    iVar2 = this->matchTimes[_player];
-                    this->minPlayerMapTime = iVar2;
-                } else {
-                    if (this->matchTimes[_player] < (int)this->minPlayerMapTime) {
-                        this->minPlayerMapTime = this->matchTimes[_player];
-                    }
-                    iVar2 = this->matchTimes[_player];
-                    if (iVar2 <= (int)this->mapTimeInTicksSinglePlayer)
-                        continue;
-                }
-                this->mapTimeInTicksSinglePlayer = iVar2;
+        for (int player = 1; player < 9; player++) {
+            if (this->currentPlayerFullIDArray[player] == -1) {
+                continue;
             }
+            if (this->matchTimes[player] == -1) {
+                this->matchTimes[player] = DAT_GameCore::instance.mapTimeInTicks;
+            }
+            int matchTime;
+            if ((int)this->minPlayerMapTime == -1) {
+                matchTime = this->matchTimes[player];
+                this->minPlayerMapTime = matchTime;
+            } else {
+                if (this->matchTimes[player] < (int)this->minPlayerMapTime) {
+                    this->minPlayerMapTime = this->matchTimes[player];
+                }
+                matchTime = this->matchTimes[player];
+                if (matchTime <= this->mapTimeInTicksSinglePlayer) {
+                    continue;
+                }
+            }
+            this->mapTimeInTicksSinglePlayer = matchTime;
         }
         this->playerMapTimeSpread = this->mapTimeInTicksSinglePlayer - this->minPlayerMapTime;
         this->localPlayerMapTime = this->matchTimes[param_1];
         this->ticksAheadOfSlowestPlayer = 0;
         this->ticksBehindFastestPlayer = 0;
         if (this->localPlayerMapTime == this->minPlayerMapTime) {
-            this->ticksBehindFastestPlayer = this->localPlayerMapTime - this->mapTimeInTicksSinglePlayer;
+            // read through a reference: the original loads the fastest time again instead of reusing the register
+            int const& fastestPlayerMapTime = this->mapTimeInTicksSinglePlayer;
+            this->ticksBehindFastestPlayer = this->localPlayerMapTime - fastestPlayerMapTime;
         } else {
             this->ticksAheadOfSlowestPlayer = this->localPlayerMapTime - this->minPlayerMapTime;
         }
         if ((int)this->ticksBehindFastestPlayer < 0) {
             this->field_0x109eb8 = 1;
-            for (iVar3 = 0; iVar3 < 0xc; iVar3 = iVar3 + 1) {
-                if ((int)this->ticksBehindFastestPlayer > DAT_ProtocolDefinedData::instance.field_0x4[iVar3][0]) {
-                    this->field_0x109eb8 = DAT_ProtocolDefinedData::instance.field_0x4[iVar3][1];
+            for (int i = 0; i < 12; i++) {
+                if ((int)this->ticksBehindFastestPlayer > DAT_ProtocolDefinedData::instance.field_0x4[i][0]) {
+                    this->field_0x109eb8 = DAT_ProtocolDefinedData::instance.field_0x4[i][1];
                     return;
                 }
             }
             return;
         }
-        for (iVar3 = 0; iVar3 < 40; iVar3 = iVar3 + 1) {
-            if ((int)this->ticksAheadOfSlowestPlayer <= DAT_ProtocolDefinedData::instance.field_0x64[iVar3][0]) {
-                this->field_0x109eb0 = DAT_ProtocolDefinedData::instance.field_0x64[iVar3][1];
-                this->field_0x109eb4 = DAT_ProtocolDefinedData::instance.field_0x64[iVar3][2];
+        // fixme: the original walks 40 rows of the 39-row table (its end pointer is 0x00B38DC0)
+        for (int i = 0; i < 40; i++) {
+            if ((int)this->ticksAheadOfSlowestPlayer <= DAT_ProtocolDefinedData::instance.field_0x64[i][0]) {
+                this->field_0x109eb0 = DAT_ProtocolDefinedData::instance.field_0x64[i][1];
+                this->field_0x109eb4 = DAT_ProtocolDefinedData::instance.field_0x64[i][2];
                 return;
             }
         }
