@@ -49149,7 +49149,7 @@ SHC_3BB0A8C1_0x0052B390 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B630 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052B860 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Tribe::countdown made short (shared -1 in bx); the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that ours merges in the tail merge after register allocation (final -> preencode, FgDoCommonTailMerge) for every source form, separate case arms included
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 
