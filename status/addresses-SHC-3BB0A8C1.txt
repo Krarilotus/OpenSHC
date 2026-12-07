@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B2AE0 | 86.9% | register allocation across the whole message switch (ebp/edi constants hoisted differently); no single structural cause found
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
