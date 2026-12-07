@@ -24353,7 +24353,7 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00496F90 | 82.5% | Register allocation differs: index/distance swap ebx/ebp in the loop and the generation load takes edx instead of eax; the pointer/index form of the walk is byte-identical
 
 SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
 
