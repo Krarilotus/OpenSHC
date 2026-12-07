@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 54.5% | The original keeps tile in ebx and spills y (four scalar slots, frame 0x1f50); ours keeps y in ebx with three; a two-compare range check and the reached >= brushTileIndex order measure worse in reccmp
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
