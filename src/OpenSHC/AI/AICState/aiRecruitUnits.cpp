@@ -33,6 +33,8 @@ namespace AI {
         if (aiType == OpenSHC::AI::AIT_NULL)
             return;
         int aicIndex = aiType - 1;
+        // declared this early (not at the loop) because its live range decides the allocation: +1.0 in quick_diff
+        int behaviourType = 0;
         BOOLEnum recruitDiggingUnit = FALSE;
         bool isExtremeTrail = false;
         if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER
@@ -93,7 +95,6 @@ namespace AI {
         }
 
         UnitType unitType = OpenSHC::Map::Units::UT_NONE;
-        int behaviourType = 0;
         for (int i = 0; i < recruitCount; i++) {
             if (recruitDiggingUnit && (SEC_RNG::instance.currentNumber2 & 1) != 0)
                 recruitDiggingUnit = FALSE;

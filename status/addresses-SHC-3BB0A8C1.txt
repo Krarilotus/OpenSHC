@@ -35527,7 +35527,7 @@ SHC_3BB0A8C1_0x004D39B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D39F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004D3AE0 | 50.0% | recruitCount recomputed
+SHC_3BB0A8C1_0x004D3AE0 | 50.8% | behaviourType declared before the recruit interval (50.0 -> 50.8); left is allocation: the original keeps 0 in ebx until unitType takes it, splits playerID into ebp and this into edi for the loop only and puts i in the dead playerID slot; recruitCount stays a ternary (the ++ form is structurally exact but measured 2.7 lower, msvc-backend.md)
 
 SHC_3BB0A8C1_0x004D3F20 | 100.0% | Reimplemented
 
