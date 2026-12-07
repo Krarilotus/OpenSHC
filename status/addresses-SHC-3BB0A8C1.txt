@@ -18707,7 +18707,7 @@ SHC_3BB0A8C1_0x0045EF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045EF84 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045EF90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045EF90 | 82.4% | the original computes y - 22 only after the first drawLine and keeps y/bottom in ebp, right - 1 in edi, top in ebx; declaring top there fixes the order (structural delta 0) but rotates those three registers in ChoosePhysReg (76.5)
 
 SHC_3BB0A8C1_0x0045F080 | 100.0% | Reimplemented
 
