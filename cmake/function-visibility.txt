@@ -486,3 +486,24 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Map::Units::UpdateMonk
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateChicken
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateCow
+    OpenSHC::Map::Units::UnitsState::sitDownIfStanding
+    OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateSiegeTower
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::deselectUnit
+OpenSHC::Map::Units::UpdateLord
+    OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
+    OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
