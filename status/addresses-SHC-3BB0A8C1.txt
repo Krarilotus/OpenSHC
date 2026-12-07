@@ -36401,7 +36401,7 @@ SHC_3BB0A8C1_0x004E25A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E2600 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2630 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2630 | 53.5% | Allocator-bound, not alloc-only (the facingDirection load also sits earlier): every ChoosePhysReg cost is 0, so the serve order (key +0x0c) alone decides; ours serves the unit base, facingDirection (ten compares), height, imageID, the original serves imageID, height, facingDirection last (ecx, edx, esi); reading facingDirection after the imageID check gives the original load order but scores lower; switch, helper, flag, shared-tail, nested, ternary, reference and local-or-field-read forms (all 2^3 local choices, CSE folds them) are byte-identical or worse
 
 SHC_3BB0A8C1_0x004E26D0 | 100.0% | Reimplemented
 
