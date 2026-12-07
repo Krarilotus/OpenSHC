@@ -22335,7 +22335,7 @@ SHC_3BB0A8C1_0x0047D4A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047D500 | 100.0% | Reimplemented, Security Cookie mismatches
 
-SHC_3BB0A8C1_0x0047D5B0 | 81.8% | register allocation: the original keeps the provider count and the slot in two registers
+SHC_3BB0A8C1_0x0047D5B0 | 81.8% | the original keeps the provider count in edi across the isEqualGUID calls and stores count + 1 from it, i.e. it knew the callee does not write the global (same unit); isEqualGUID is an OS resolver (REIMPLEMENTED_CRT=0), so no visibility unit can reach it
 
 SHC_3BB0A8C1_0x0047D6A0 | 75.1% | frame 4 bytes larger: MSVC keeps a slot for the strlen test of the modem name
 
