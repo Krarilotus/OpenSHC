@@ -24,8 +24,6 @@ namespace Map {
         BOOLEnum TroopValueState::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(
             int tribeID, MappersEnum commandBuildingType, uint strategicDistance, UnitInstructionType instruction)
         {
-            uint x;
-            uint y;
             int const targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
             dword targetTile = MACRO_CALL_MEMBER(
                 Map::Navigation::PathFindingState_Func::findAppropriateLocationForSiegeTent, DAT_PathFindingState::ptr)(
@@ -41,9 +39,9 @@ namespace Map {
                     return FALSE;
                 }
             }
-            int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[targetTile];
-            x = (targetTile - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile) - 1;
-            y = tileY - 1;
+            uint y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[targetTile];
+            uint const x = (targetTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) - 1;
+            y -= 1;
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
