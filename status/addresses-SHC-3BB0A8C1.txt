@@ -51233,7 +51233,7 @@ SHC_3BB0A8C1_0x005371A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005371E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005371F0 | 57.6% | Style pass, asm differs
+SHC_3BB0A8C1_0x005371F0 | 75.3% | Asm differs: frame matches; the original keeps unitID*0x490 in ebp across the four navigability calls and reloads owner, ours spills it and gives ebp to the north tile (GlobalRegAlloc); the four direction loops share tails differently
 
 SHC_3BB0A8C1_0x00537700 | 100.0% | Reimplemented
 
