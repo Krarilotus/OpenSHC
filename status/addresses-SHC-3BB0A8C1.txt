@@ -17021,7 +17021,7 @@ SHC_3BB0A8C1_0x00455390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004554A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00455540 | 0.0% | Pending
+SHC_3BB0A8C1_0x00455540 | 99.5% | Reimplemented, code identical: the only diff is reccmp naming the displacement 0xB98780 (imh[-1].width) after an unrelated symbol of our DLL
 
 SHC_3BB0A8C1_0x004557B0 | 100.0% | Reimplemented
 
