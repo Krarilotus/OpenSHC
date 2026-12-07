@@ -187,7 +187,8 @@ namespace Map {
             uint local_8;
             dword _param_4_unitUID_Y_copy;
             int _tile1_528565;
-            short _y_528565;
+            // `int`, not `short`: it is single-purpose (one arm) and indexes translationMatrix, 60.8% -> 61.0%
+            int _y_528565;
             /*
               An `int`: the original reads the size with `movsx esi, word ptr [ebp + 0x5c]`
               at 0x527c99 and compares it 32 bits wide (`cmp esi, edx`), where a `short`
