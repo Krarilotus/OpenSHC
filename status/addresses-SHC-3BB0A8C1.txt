@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8CF0 | 45.8% | siege-overlay block rewritten as the original's switch on field_0x6c (any other value skips the reset), image-header reads use the already computed index locals; frame 0x68 vs 0x64 (one local too many); the original keeps a zero in edi for the whole function and compares against it, ours uses test/immediates; body is still decompiler-shaped (gotos, merged temporaries)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
