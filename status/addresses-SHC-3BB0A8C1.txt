@@ -36981,7 +36981,7 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E66F0 | 95.5% | built with /GL beside resetupViewport (cmake/compiler-flags-gl.txt); the per-resolution stores are written in the order that lets the late tail merge (final -> preencode) pair the arms like the original (permutation search, 900 variants, best quick_gl 0.9926); a few arms still pair differently and one register-held store is scheduled one slot early
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
