@@ -198,12 +198,16 @@ namespace UI {
                 } else if (textIndex == 15) {
                     textIndex = 8;
                 } else if (textIndex == 3 && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
-                    if (DAT_GameCore::instance.missionNumber1to20 == 13) {
+                    switch (DAT_GameCore::instance.missionNumber1to20) {
+                    case 13:
                         textIndex = 12;
-                    } else if (DAT_GameCore::instance.missionNumber1to20 == 18) {
+                        break;
+                    case 18:
                         textIndex = 13;
-                    } else if (DAT_GameCore::instance.missionNumber1to20 == 21) {
+                        break;
+                    case 21:
                         textIndex = 14;
+                        break;
                     }
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
