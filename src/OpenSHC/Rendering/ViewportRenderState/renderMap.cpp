@@ -105,7 +105,7 @@ namespace Rendering {
         short sVar6;
         UnitTypeShort UVar7;
         BuildingTypeShort BVar8;
-        ushort uVar9;
+        int uVar9;
         ushort uVar10;
         GmID GVar11;
         int bVar12;
@@ -115,8 +115,8 @@ namespace Rendering {
         int layerTileIndex;
         short* psVar17;
         int iVar18;
-        byte bVar19;
-        short sVar20;
+        int bVar19;
+        int sVar20;
         int _visualTileOffset;
         int* piVar21;
         uint uVar22;
@@ -148,11 +148,11 @@ namespace Rendering {
         short graphicSizeB;
         short field88B;
         short drawYOffsetD;
-        short healthRating;
+        int healthRating;
         short field6e;
         short blendA;
         short blendB;
-        short overlayPicture;
+        int overlayPicture;
         short activeIndicator;
         int iVar31;
         uint uVar32;
@@ -235,7 +235,6 @@ namespace Rendering {
         }
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::updateWaterAnimationFrames, this)();
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::assignRandomTiles, this)();
-        viewportWidth = this->viewportState.viewportWidth;
         _viewportHeight = this->viewportState.viewportHeight;
         if ((DAT_TileMapState::instance.flatViewToggleValue1 != 0)
             && (DAT_TileMapState::instance.flatViewToggleValue2 != 0)) {
@@ -271,9 +270,7 @@ namespace Rendering {
             }
             DAT_RenderMap_DrawSomeY::instance = iVar31 + 8;
         }
-        _yOffset_01
-            = (int)(this->viewportState.viewportY + iVar31 + (this->viewportState.viewportY + iVar31 >> 0x1f & 0xfU))
-            >> 4;
+        _yOffset_01 = (this->viewportState.viewportY + iVar31) / 16;
         layerTileIndex = (this->viewportState.viewportX / 32) + _visualTileOffset;
         /*
           ***
@@ -346,7 +343,7 @@ namespace Rendering {
         }
         while (local_1c < iVar28
             && (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::renderUnits, this)(),
-                local_1c < viewportWidth
+                local_1c < iVar28 - 42
                     || ((DAT_TileMapState::instance.LogicLayer[this->screenPointToTileNumber[_zoomOffset + iVar2 + 8]]
                             & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
                         == 0))) {
@@ -424,8 +421,8 @@ namespace Rendering {
                             DAT_RenderMap_RowsLeft::instance = 8;
                             if ((DAT_TileMapState::instance.Logic2Layer[layerTileIndex] & 8) != 0) {
                                 INT_00ed3154::instance
-                                    = -(uint)((DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x20) != 0)
-                                    & 0x5a;
+                                    = (DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x20) != 0 ? 90
+                                                                                                                : 0;
                                 INT_00ed314c::instance = this->animationFrame16 + INT_00ed314c::instance;
                                 if (15 < INT_00ed314c::instance) {
                                     INT_00ed314c::instance = INT_00ed314c::instance - 16;
@@ -702,8 +699,10 @@ namespace Rendering {
                                 BVar8 = DAT_BuildingsState::instance.buildings[local_54].buildingType;
                                 iVar26 = DAT_MapRenderDefinedData::instance.BuildingRenderSomeTypeArray[(short)BVar8];
                                 if (iVar26 == 3) {
-                                    uVar32 = (uint)((DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 4)
-                                        != 0);
+                                    uVar32 = 0;
+                                    if ((DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 4) != 0) {
+                                        uVar32 = 1;
+                                    }
                                     if (BVar8 == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT) {
                                         DAT_GmImageAddressToBeRendered::instance = _yOffset_01 + 24 + uVar32;
                                     } else if (BVar8 == OpenSHC::Map::Buildings::BT_HUNTERSHUT) {
@@ -921,8 +920,9 @@ namespace Rendering {
                                         (undefined4)((int)(this->floatersArray[uVar32].gmID)), 0);
                                 } else {
                                     if ((uVar29 & 4) != 0) {
-                                        DAT_RenderedUnitOwner::instance = ~-(uint)((uVar29 & 0x10) != 0)
-                                            & DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                                        DAT_RenderedUnitOwner::instance = (uVar29 & 0x10) != 0
+                                            ? 0
+                                            : DAT_GameSynchronyState::instance.currentPlayerSlotID;
                                         DAT_CurrentlyRenderedSpriteID::instance = this->floatersArray[uVar32].gmID;
                                         uVar29 = this->floatersArray[uVar32].variation;
                                     }
@@ -946,7 +946,7 @@ namespace Rendering {
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                                 (int)((this->floatersArray[uVar32].originY - _yOffset_01)
                                                     + DAT_RenderMap_DrawSomeY::instance),
-                                                (int)(uVar29 >> 0x10));
+                                                (int)uVar29 >> 0x10);
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,
@@ -1393,16 +1393,14 @@ namespace Rendering {
                                                         = (uint)DAT_UnitsState::instance.units[unitID].owner;
                                                     DAT_CurrentlyRenderedSpriteID::instance
                                                         = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
-                                                    uVar32 = DAT_UnitsState::instance.units[unitID].fixedRng
-                                                            + DAT_GameState::instance.mapAndTime.totalGameTicksUnk
-                                                        & 0x8000003f;
-                                                    if ((int)uVar32 < 0) {
-                                                        uVar32 = (uVar32 - 1 | 0xffffffc0) + 1;
-                                                    }
+                                                    int const animationTick
+                                                        = (DAT_UnitsState::instance.units[unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                                        % 64;
                                                     MACRO_CALL_MEMBER(
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
-                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
+                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagX, flagY);
                                                 }
                                             }
@@ -1635,16 +1633,14 @@ namespace Rendering {
                                                         = (uint)DAT_UnitsState::instance.units[unitID].owner;
                                                     DAT_CurrentlyRenderedSpriteID::instance
                                                         = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
-                                                    uVar32 = DAT_UnitsState::instance.units[unitID].fixedRng
-                                                            + DAT_GameState::instance.mapAndTime.totalGameTicksUnk
-                                                        & 0x8000003f;
-                                                    if ((int)uVar32 < 0) {
-                                                        uVar32 = (uVar32 - 1 | 0xffffffc0) + 1;
-                                                    }
+                                                    int const animationTick
+                                                        = (DAT_UnitsState::instance.units[unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                                        % 64;
                                                     MACRO_CALL_MEMBER(
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
-                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
+                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagXB, flagYB);
                                                 }
                                             }
@@ -2287,13 +2283,13 @@ namespace Rendering {
                               .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[_yOffset_01]];
                     puVar1 = DAT_TileMapState::instance.MiscDisplayLayer + _yOffset_01;
                     uVar29 = (uint)DAT_TileMapState::instance.BuildingLayer[_yOffset_01];
-                    INT_00ed3154::instance = -(uint)((*puVar1 & 0x20) != 0) & 0x5a;
+                    INT_00ed3154::instance = (*puVar1 & 0x20) != 0 ? 90 : 0;
                     if (_flatView != 0) {
                         if (uVar29 != 0) {
                             BVar8 = DAT_BuildingsState::instance.buildings[uVar29].buildingType;
                             iVar23 = DAT_MapRenderDefinedData::instance.BuildingRenderSomeTypeArray[(short)BVar8];
                             if (iVar23 == 3) {
-                                uVar22 = (uint)((*puVar1 & 4) != 0);
+                                uVar22 = (*puVar1 & 4) != 0 ? 1 : 0;
                                 if (BVar8 == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT) {
                                     DAT_GmImageAddressToBeRendered::instance
                                         = uVar22 + 24 + GMFirstPictureIndex::instance[157];
@@ -2353,7 +2349,7 @@ namespace Rendering {
                         DAT_RenderMap_YOffset::instance = 8;
                     }
                     if (uVar29 != 0) {
-                        if (local_1c < viewportWidth && bVar13 != 0 && 4 < iVar31) {
+                        if (local_1c < iVar28 - 42 && bVar13 != 0 && 4 < iVar31) {
                             DAT_BuildingsState::instance.buildings[uVar29].surfaceAreaUnk
                                 = DAT_BuildingsState::instance.buildings[uVar29].surfaceAreaUnk + 1;
                         }
@@ -2504,8 +2500,9 @@ namespace Rendering {
                                 } else {
                                     uVar29 = this->floatersArray[uVar32].variation;
                                     if ((uVar29 & 4) != 0) {
-                                        DAT_RenderedUnitOwner::instance = ~-(uint)((uVar29 & 0x10) != 0)
-                                            & DAT_GameSynchronyState::instance.currentPlayerSlotID;
+                                        DAT_RenderedUnitOwner::instance = (uVar29 & 0x10) != 0
+                                            ? 0
+                                            : DAT_GameSynchronyState::instance.currentPlayerSlotID;
                                         DAT_CurrentlyRenderedSpriteID::instance = this->floatersArray[uVar32].gmID;
                                         uVar29 = this->floatersArray[uVar32].variation;
                                     }
@@ -2529,7 +2526,7 @@ namespace Rendering {
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                                 (int)((this->floatersArray[uVar32].originY - iVar26)
                                                     + DAT_RenderMap_DrawSomeY::instance),
-                                                (int)(uVar29 >> 0x10));
+                                                (int)uVar29 >> 0x10);
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,
