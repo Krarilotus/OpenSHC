@@ -1,3 +1,6 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../../Synchrony.func.hpp"
 #include "../Commands.func.hpp"
 
@@ -32,13 +35,10 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00483850
     void Commands::SharePlayerName()
     {
-        char cVar1;
-        char (*pacVar2)[250];
-        int iVar3;
-        int _receivedPlayerSlotID;
-        int local_c;
-        int _selectedLordType;
-        int _somePlayerInformation;
+        int receivedPlayerSlotID;
+        int lordIcon;
+        int selectedLordType;
+        int sourceSlotID;
         DAT_GameSynchronyState::instance.DAT_CommandSize = 16;
         DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
             .time = 0;
@@ -60,40 +60,34 @@ namespace Synchrony {
         }
         if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Commands::GCS_EXECUTE) {
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&_receivedPlayerSlotID, 4,
+                DAT_GameSynchronyState::ptr)(&receivedPlayerSlotID, 4,
                 OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&_somePlayerInformation, 4,
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&local_c, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                DAT_GameSynchronyState::ptr)(&sourceSlotID, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&_selectedLordType, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                DAT_GameSynchronyState::ptr)(&lordIcon, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
-            DAT_GameCore::instance.lordIcons[_receivedPlayerSlotID] = local_c;
-            DAT_GameCore::instance.selectedLordTypes[_receivedPlayerSlotID] = _selectedLordType;
-            if (DAT_GameSynchronyState::instance.isHost != FALSE) {
-                if (_receivedPlayerSlotID != _somePlayerInformation) {
-                    DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_receivedPlayerSlotID]
-                        = DAT_GameSynchronyState::instance.DAT_CurrentPlayerFullIDArray2[_somePlayerInformation];
-                    pacVar2 = DAT_GameSynchronyState::instance.playerNames2 + _somePlayerInformation;
-                    iVar3 = (int)DAT_GameSynchronyState::instance.DAT_PlayerNames[_receivedPlayerSlotID] - (int)pacVar2;
-                    do {
-                        cVar1 = (*pacVar2)[0];
-                        *(char*)((int)pacVar2 + iVar3) = cVar1;
-                        pacVar2 = (char (*)[250])(*pacVar2 + 1);
-                    } while (cVar1 != '\0');
+            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
+                DAT_GameSynchronyState::ptr)(&selectedLordType, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_GameCore::instance.lordIcons[receivedPlayerSlotID] = lordIcon;
+            DAT_GameCore::instance.selectedLordTypes[receivedPlayerSlotID] = selectedLordType;
+            if (DAT_GameSynchronyState::instance.isHost) {
+                if (receivedPlayerSlotID != sourceSlotID) {
+                    DAT_GameSynchronyState::instance.currentPlayerFullIDArray[receivedPlayerSlotID]
+                        = DAT_GameSynchronyState::instance.DAT_CurrentPlayerFullIDArray2[sourceSlotID];
+                    strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[receivedPlayerSlotID],
+                        DAT_GameSynchronyState::instance.playerNames2[sourceSlotID]);
                 }
-                DAT_GameSynchronyState::instance.somePlayerRelatedArray[_receivedPlayerSlotID] = 1;
-                DAT_GameSynchronyState::instance.unknownPlayerInfo_01[_somePlayerInformation] = 1;
+                DAT_GameSynchronyState::instance.somePlayerRelatedArray[receivedPlayerSlotID] = 1;
+                DAT_GameSynchronyState::instance.unknownPlayerInfo_01[sourceSlotID] = 1;
             }
-            MACRO_CALL(OpenSHC::OS_Func::_memcpy)((void*)((_receivedPlayerSlotID + 0x13) * 0x2100
+            MACRO_CALL(OpenSHC::OS_Func::_memcpy)((void*)((receivedPlayerSlotID + 0x13) * 0x2100
                                                       + (int)DAT_TextureRenderCoreObject::instance.bitmapsFaces_0x94),
-                (void*)((_somePlayerInformation + 0x1b) * 0x2100
-                    + (int)DAT_TextureRenderCoreObject::instance.bitmapsFaces_0x94),
+                (void*)((sourceSlotID + 0x1b) * 0x2100 + (int)DAT_TextureRenderCoreObject::instance.bitmapsFaces_0x94),
                 0x2100);
-            DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[_receivedPlayerSlotID + 0x13] = 8448;
+            DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[receivedPlayerSlotID + 0x13] = 8448;
         }
     }
 

@@ -22581,7 +22581,7 @@ SHC_3BB0A8C1_0x004834B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00483570 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00483850 | 68.8% | Reimplemented, diffs remain
+SHC_3BB0A8C1_0x00483850 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00483A00 | 100.0% | Reimplemented
 
