@@ -486,3 +486,12 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
+    OpenSHC::Map::Buildings::BuildingsState::hasHumanPlayerUnitsOnBuilding
+    OpenSHC::Game::GameStateStructures::getTeamsDifferent
+    OpenSHC::IO::LowLevelMemory::fillMemory_ByteValue
+    OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
+    OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
