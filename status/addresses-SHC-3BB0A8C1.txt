@@ -36279,7 +36279,7 @@ SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DFB90 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E0A50 | 83.3% | only case 4 differs (the original reloads esi before the test and jumps into case 2's jne/jmp pair) and the case 22 restore block sits at the end; the byte shifts move most jump-table entries
 
 SHC_3BB0A8C1_0x004E0A90 | 0.0% | Pending
 
