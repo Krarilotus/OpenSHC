@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 67.2% | Style pass, asm differs
+SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Asm differs: frame matches; after the enemy loop ours keeps a zero in ecx and compares lookForEnemy through it, the original compares immediates, jumps from the hunt path straight to the clamp (reusing esi) and computes the approach x*8/y*8 together; writing those shapes (early return, hoisted *8) is structurally closer but flips the global allocation (64-77%)
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
