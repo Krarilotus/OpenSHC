@@ -45853,7 +45853,7 @@ SHC_3BB0A8C1_0x0051AE90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051AF20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051AF70 | 80.5% | Known-zero push lost in loop
+SHC_3BB0A8C1_0x0051AF70 | 80.5% | Asm differs: the local allocator's round-robin cursor (RegAssign, CmdGetNextPos in CodegenUpdate) gives the tribeUID temp edx where the original has ecx, so the fill's address temp takes eax and the known-zero push eax becomes push 0; inverting the stale test fixes that block but moves the fill after the loop body; the original has one more cursor step before the tribe check
 
 SHC_3BB0A8C1_0x0051AF80 | 0.0% | Pending
 
