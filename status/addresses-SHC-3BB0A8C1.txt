@@ -24401,7 +24401,7 @@ SHC_3BB0A8C1_0x0049A2E0 | 96.3% | or-assign, store order alloc
 
 SHC_3BB0A8C1_0x0049A370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049A5E0 | 96.4% | Loop entry jump and two nibble shifts (shl dl vs shl edx) differ
+SHC_3BB0A8C1_0x0049A5E0 | 98.8% | Only the swap-count set-up differs: the original subtracts 2 with add eax, -2 (the trip count of an index/endIndex loop the compiler counted), ours with sub; every spelling of the count and a two-index for loop measured; plus the loop-entry alignment jmp
 
 SHC_3BB0A8C1_0x0049A610 | 0.0% | Pending
 
