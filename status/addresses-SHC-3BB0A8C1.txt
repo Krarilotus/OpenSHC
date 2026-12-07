@@ -46971,7 +46971,7 @@ SHC_3BB0A8C1_0x00526F00 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005270F0 | 58.6% | 58.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; this held in a register where the original spills it and keeps the loop index in ebp
 
-SHC_3BB0A8C1_0x00527330 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
 SHC_3BB0A8C1_0x00527440 | 61.5% | the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order (round-5 search: 150 variants, best quick_diff 0.7299)
 
