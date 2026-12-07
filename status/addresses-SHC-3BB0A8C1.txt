@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 71.3% | Register allocation: the merged arm tail lands
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 58.7% | the original shares the argument pushes of the two non-horse path calls and keeps the sort index in ecx; ours pushes per call
+SHC_3BB0A8C1_0x00524930 | 70.1% | x2/y2 of findLinkageBasedPathOrWalkRadius made uint so the six shared argument pushes hoist above the call branch, tile read without a local so tile*2 is shared (58.7 -> 70.1); left is allocation: allAssassins in ecx and the sort index in ecx/its slot where ours uses eax and ebp (substitution cycles, instruction mix equal apart from loop padding)
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
