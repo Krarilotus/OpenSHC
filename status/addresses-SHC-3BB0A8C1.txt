@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E3980 | 66.3% | image-header lookups index through a local (the original computes GMFirstPictureIndex + frame - 1 once with lea and reuses it for width and height), granary slot loop bounded < 16 (jl like the original); remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original instead keeps the dispatch zero in edx for each case's first frame test (36 cmp-vs-test sites, 189 still an immediate at postlower); passing the stored sprite id instead of the literal compiles identically; body is still decompiler-shaped
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
