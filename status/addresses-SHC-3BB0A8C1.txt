@@ -49299,7 +49299,7 @@ SHC_3BB0A8C1_0x0052DF60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052E020 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052E120 | 86.6% | Binary-map base folded into the y*400 induction variable; this kept in esi across the flood-fill call
+SHC_3BB0A8C1_0x0052E120 | 85.3% | Binary-map base folded into the y*400 induction variable (the original keeps y*400 and adds the base in the address; every index spelling folds the same); needs /GL with floodFillCasDisFromSignpost (ecx reused after the call)
 
 SHC_3BB0A8C1_0x0052E1A0 | 0.0% | Pending
 
