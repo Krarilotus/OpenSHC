@@ -118,9 +118,10 @@ namespace Synchrony {
             DAT_UnitsState::instance.units[_unitIndex].field_0x41c = 0;
             uVar19 = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(1028, (int*)&DAT_UnitsState::instance.units[_unitIndex].logicalState);
-            iVar20 = uVar19 + DAT_UnitsState::instance.units[_unitIndex].animationLeapTicksTotal
-                + DAT_UnitsState::instance.units[_unitIndex].animationSpeed
-                + DAT_UnitsState::instance.units[_unitIndex].animationTicker;
+            iVar20 = uVar19
+                + (DAT_UnitsState::instance.units[_unitIndex].animationLeapTicksTotal
+                    + DAT_UnitsState::instance.units[_unitIndex].animationSpeed
+                    + DAT_UnitsState::instance.units[_unitIndex].animationTicker);
             _hashSubTotal = _hashSubTotal + iVar20;
             this->HASH_Units[this->currentPlayerSlotID][_unitIndex] = iVar20;
             DAT_UnitsState::instance.units[_unitIndex].field_0x41c = iVar45;
@@ -393,11 +394,12 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID]
             = this->HASH_HashTotal[this->currentPlayerSlotID] + _hashSubTotal;
         _hashSubTotal = 0;
-        for (_moatIndex = 0; _moatIndex < 160; _moatIndex = _moatIndex + 1) {
+        // the moats are hashed in blocks of 100
+        for (uint moat = 0; moat < countof(DAT_TileMapState::instance.moats); moat += 100) {
             uVar21 = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(1600, (int*)(DAT_TileMapState::instance.moats + _moatIndex * 100));
+                DAT_DirectionAlgorithmState::ptr)(1600, (int*)&DAT_TileMapState::instance.moats[moat]);
             _hashSubTotal = _hashSubTotal + uVar21;
-            this->HASH_Moats[this->currentPlayerSlotID][_moatIndex] = uVar21;
+            this->HASH_Moats[this->currentPlayerSlotID][moat / 100] = uVar21;
         }
         this->DAT_PlayerMatchTimes[this->currentPlayerSlotID * 0xc + 0x11] = _hashSubTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID]
@@ -414,12 +416,13 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID]
             = this->HASH_HashTotal[this->currentPlayerSlotID] + _hashSubTotal;
         _hashSubTotal = 0;
-        for (_pitchDitchIndex = 0; _pitchDitchIndex < 40; _pitchDitchIndex = _pitchDitchIndex + 1) {
+        // the pitch ditches are hashed in blocks of 100
+        for (uint pitchDitch = 0; pitchDitch < countof(DAT_TileMapState::instance.pitchDitches); pitchDitch += 100) {
             uVar19 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2000, (int*)&DAT_TileMapState::instance.pitchDitches[_pitchDitchIndex * 100].tile);
+                2000, (int*)&DAT_TileMapState::instance.pitchDitches[pitchDitch].tile);
             _hashSubTotal = _hashSubTotal + uVar19;
-            this->HASH_PitchDitches[this->currentPlayerSlotID][_pitchDitchIndex] = uVar19;
+            this->HASH_PitchDitches[this->currentPlayerSlotID][pitchDitch / 100] = uVar19;
         }
         this->DAT_PlayerMatchTimes[this->currentPlayerSlotID * 0xc + 0x13] = _hashSubTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID]
