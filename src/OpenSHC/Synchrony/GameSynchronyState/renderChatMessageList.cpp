@@ -38,20 +38,18 @@ namespace Synchrony {
          */
         do {
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                int iVar1 = (DAT_ButtonBackgroundBlendStrength::instance + -0x20) * 0x20;
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                     this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
                     Text::TTA_LEFT,
                     (uint)(DAT_RenderingDefinedData::instance
                             .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
                                     [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
-                    0, 0x13, FALSE, (iVar1 / 32) + 0x20);
-                iVar1 = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
+                    0, 0x13, FALSE, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                int const height = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
                     &DAT_TextManagerObject::instance.fontSizeClassArray[0x13])(
                     this->DAT_ChatMessageArray[this->chatMessageRenderIndex], 0, 0,
                     0x1ee - DAT_TextManagerObject::instance.currentXOffset_0x0, 0, 0, 1);
-                if (0x18 < iVar1) {
-                    iVar1 = (DAT_ButtonBackgroundBlendStrength::instance + -0x20) * 0x20;
+                if (height > 24) {
                     yPos = yPos + -0x12;
                     iVar2 = iVar2 + 1;
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
@@ -60,14 +58,13 @@ namespace Synchrony {
                         (uint)(DAT_RenderingDefinedData::instance
                                 .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
                                         [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
-                        0, 0x13, FALSE, (iVar1 / 32) + 0x20);
+                        0, 0x13, FALSE, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 }
-                iVar1 = (DAT_ButtonBackgroundBlendStrength::instance + -0x20) * 0x20;
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                     this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + 6 + xPos, yPos,
                     0x1ee - DAT_TextManagerObject::instance.currentXOffset_0x0, 0xa2ff, 0x3e66, 0x13,
-                    (iVar1 / 32) + 0x20);
+                    (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
             }
             this->chatMessageRenderIndex = this->chatMessageRenderIndex + -1;
             if (this->chatMessageRenderIndex < 0) {
