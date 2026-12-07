@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2050 | 42.4% | round-3 search (275 permutations, best quick_diff 0.5574); the first two loops match except allocation (this in ebx, original ebp); the original materialises row 400 (mov edx, 0x190; lea) for the final translationMatrix entry where ours folds it, a separate row counter beside a rowOffset loop compiles identically; r > 0 on the orientation-0 outer loop matches its test/jg exit (kind 0.896 -> 0.904) but measured 42.1, so not kept; the rest is spill choice of the orientation loops' walking pointers
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 
