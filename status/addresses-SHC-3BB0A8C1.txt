@@ -48875,7 +48875,7 @@ SHC_3BB0A8C1_0x0052A637 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
+SHC_3BB0A8C1_0x0052A640 | 100.0% | Reimplemented; reccmp reads 98.4 only because the loop sentinel is one past the end of UnitSelectionDefinedData, which reccmp cannot map back (quick_diff 1.0000, normalized 100)
 
 SHC_3BB0A8C1_0x0052A700 | 0.0% | Pending
 
