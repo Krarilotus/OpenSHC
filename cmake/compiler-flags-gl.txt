@@ -4,7 +4,6 @@ src/OpenSHC/IO/LowLevelMemory/putFileNameAndAppendFileExtension.cpp
 src/OpenSHC/IO/DecoderState/encodeData.cpp
 src/OpenSHC/IO/DecoderState/decodeData.cpp
 src/OpenSHC/IO/ResourceManager/swapMapDataWithNextMap.cpp
-src/OpenSHC/UI/Rendering/WindowAndDirectDraw/takeScreenshot.cpp
 src/OpenSHC/IO/ResourceManager/readFirstPartOfCurrentResourceIntoMemory.cpp
 src/OpenSHC/IO/ResourceManager/readNextPartOfCurrentResourceIntoMemory.cpp
 src/OpenSHC/Map/TileMapState/updateMoatCountdownTimers.cpp
@@ -500,3 +499,7 @@ src/OpenSHC/Map/Units/UpdateTanner.cpp
 src/OpenSHC/Map/Units/UpdateQuarryWorker.cpp
 src/OpenSHC/Map/Units/UpdateBaker.cpp
 src/OpenSHC/Map/Units/UpdateBrewer.cpp
+src/OpenSHC/Rendering/ProcessCreditsScriptCommands.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoAnArrayAt_ec0348.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_3.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_2.cpp
