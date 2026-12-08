@@ -23391,7 +23391,7 @@ SHC_3BB0A8C1_0x00490D90 | 100.0% | Reimplemented (counted: only the security coo
 
 SHC_3BB0A8C1_0x0049102D | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00491040 | 0.0% | Pending
+SHC_3BB0A8C1_0x00491040 | 53.2% | block layout: the original keeps the option handling once, inside the quote branch, and the other word ends jump into it; a goto into that branch and a force-inlined helper both measured no better (same layout / no tail merge)
 
 SHC_3BB0A8C1_0x004910A0 | 0.0% | Pending
 
