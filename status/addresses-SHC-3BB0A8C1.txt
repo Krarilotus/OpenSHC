@@ -40569,7 +40569,7 @@ SHC_3BB0A8C1_0x004FB360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB3F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FB4D0 | 93.5% | Asm differs: an extra movzx and one register choice; kind is read through volatile
+SHC_3BB0A8C1_0x004FB4D0 | 93.5% | Asm differs: kind is a 16-bit parameter in the original (mov ax, word ptr, its caller pushes a movzx), which costs us a movzx; as ushort the two memory operands on lowest are lost unless one read is volatile, at one extra load
 
 SHC_3BB0A8C1_0x004FB770 | 100.0% | Reimplemented
 
