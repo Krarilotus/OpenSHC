@@ -8,6 +8,8 @@
 #include "OpenSHC/Globals/DAT_SFXDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
 
+#include "core/Fixes.hpp"
+
 // not using copied helper
 #undef AIL_startup
 
@@ -77,8 +79,19 @@ namespace Audio {
             unsigned int const uPeriod = min(max(_timeCaps.wPeriodMin, 10), _timeCaps.wPeriodMax);
             DAT_SoundEffectsHelperData1::instance.SND_SomeTimerResolution = uPeriod;
             timeBeginPeriod(uPeriod);
-            DAT_SFXDefinedData::instance.SomeTimerIdentifier
-                = timeSetEvent(50, uPeriod, MSS_Func::SndSystemTimeCallback::get(), 0, 0x1);
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(REMOVE_MUSIC_THREAD)) {
+                // Fix (framework/fixes.threading.removeMusicThread): the music buffer is refilled every 50 ms by a
+                // multimedia timer on a winmm thread, racing the game thread (and its random numbers) -> start no
+                // timer; soundRelatedMethod1 and drawLoadingBarUnk call SndSystemTimeCallback on the game thread
+                // instead. 0 rather than -1, so shutdownSoundSystem still ends the timer period begun above.
+                DAT_SFXDefinedData::instance.SomeTimerIdentifier = 0;
+            } else
+#endif
+            {
+                DAT_SFXDefinedData::instance.SomeTimerIdentifier
+                    = timeSetEvent(50, uPeriod, MSS_Func::SndSystemTimeCallback::get(), 0, 0x1);
+            }
         }
 
     }

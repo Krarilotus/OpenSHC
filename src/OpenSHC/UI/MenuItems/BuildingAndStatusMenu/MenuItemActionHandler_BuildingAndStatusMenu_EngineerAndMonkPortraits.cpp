@@ -19,10 +19,20 @@
 #include "OpenSHC/Globals/DWORD_00df3364.hpp"
 #include "OpenSHC/Globals/INT_00df3368.hpp"
 
+#include "core/Fixes.hpp"
+#if OPENSHC_FIXES
+#include "OpenSHC/Globals/DAT_GameCore.hpp"
+#endif
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
+
+#if OPENSHC_FIXES
+            // ucp2-legacy/o_restore_arabian_engineer_speech: selectedLordTypeUnk of the Arabian lord
+            static int const ARABIAN_LORD_TYPE = 1;
+#endif
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00466E20
             void MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits(int unitType, ...)
@@ -61,9 +71,20 @@ namespace UI {
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_ladder_s1_wav_005a4bb4);
                         } else {
-                            // "engineer_s2.wav": "Your grace"
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                s_engineer_s2_wav_005a4a94);
+#if OPENSHC_FIXES
+                            if (OPENSHC_FIX_ACTIVE(ARABIAN_ENGINEER_SPEECH)
+                                && DAT_GameCore::instance.selectedLordTypeUnk == ARABIAN_LORD_TYPE) {
+                                // Fix (ucp2-legacy/o_restore_arabian_engineer_speech): the recruit always answers
+                                // with the European engineer's voice -> the Arabian engineer's under the Arabian lord.
+                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
+                                    "aengineer_s1.wav");
+                            } else
+#endif
+                            {
+                                // "engineer_s2.wav": "Your grace"
+                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
+                                    s_engineer_s2_wav_005a4a94);
+                            }
                         }
                         INT_00df3368::instance = unitType;
                         DWORD_00df3364::instance = timeGetTime();

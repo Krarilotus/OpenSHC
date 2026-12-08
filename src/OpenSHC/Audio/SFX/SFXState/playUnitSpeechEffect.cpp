@@ -12,9 +12,16 @@
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/DAT_SpeechDefinedData.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Audio {
     namespace SFX {
+
+#if OPENSHC_FIXES
+        // ucp2-legacy/o_restore_arabian_engineer_speech: selectedLordTypeUnk of the Arabian lord
+        static int const ARABIAN_LORD_TYPE = 1;
+#endif
 
         // TODO: Confirm: Seems to be for engineers speech, triggers on them and has switch for second campaign
 
@@ -39,7 +46,17 @@ namespace Audio {
             }
 
             char fullSoundPath[64];
+#if OPENSHC_FIXES
+            // Fix (ucp2-legacy/o_restore_arabian_engineer_speech): the Arabian lines of the siege engines are only
+            // used in the second historic campaign -> use them whenever the player's lord is the Arabian one,
+            // and the European lines otherwise.
+            bool const useArabianSound = OPENSHC_FIX_ACTIVE(ARABIAN_ENGINEER_SPEECH)
+                ? DAT_GameCore::instance.selectedLordTypeUnk == ARABIAN_LORD_TYPE
+                : DAT_GameCore::instance.historicCampaignNumber == 2;
+            if (useArabianSound) {
+#else
             if (DAT_GameCore::instance.historicCampaignNumber == 2) {
+#endif
                 MACRO_CALL(OS_Func::_sprintf)(fullSoundPath, s_fx_speech_s_005a4d68,
                     DAT_SpeechDefinedData::instance.SpeechEffectPathArray[soundVariantIndex + speechEffectID]
                         .arabianSound);

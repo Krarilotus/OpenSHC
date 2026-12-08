@@ -13,6 +13,8 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
@@ -84,6 +86,15 @@ namespace Map {
                   (cmp byte ptr [eax*2 + ..], 0), so an area ID that is a multiple of 256
                   reads as unassigned here. Kept as the original has it.
                  */
+#if OPENSHC_FIXES
+                if (OPENSHC_FIX_ACTIVE(REGION_VISITED_16BIT)
+                    && DAT_TileMapState::instance.PathConnectionLayer[_first] != 0) {
+                    // Fix (map-layer-fixes/region_visited): the low-byte test above reads area 256, 512, ... as
+                    // unassigned, so the scan starts a new area on a tile that already has one and splits connected
+                    // ground into several areas -> test the whole 16-bit area ID.
+                    continue;
+                }
+#endif
                 if ((char)DAT_TileMapState::instance.PathConnectionLayer[_first] != 0
                     || (DAT_TileMapState::instance.LogicLayer[_first]
                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE

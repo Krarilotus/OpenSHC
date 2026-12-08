@@ -6,6 +6,7 @@
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Rendering/Bink/UnsortedBinkFlag.hpp"
+#include "OpenSHC/Rendering/Bink/VideoFxVolumeFix.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
@@ -46,11 +47,30 @@ namespace Rendering {
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
             }
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(VIDEO_FX_VOLUME)) {
+                // Fix (audio-fixes/video_fx_volume): see below; a video opened with the sound off has no gain.
+                VideoFxVolumeFix::openGain[binkObjIndex] = 0;
+            }
+#endif
             if ((DAT_SoundSystemState::instance.waveOutOpenUnk_0x8 != FALSE)
                 && (DAT_SoundSystemState::instance.soundActiveUnk_0x0 != 0)) {
                 int const fileSoundVolume = MACRO_CALL_MEMBER(
                     OpenSHC::Audio::SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(binkFileName);
-                BinkSetVolume(this->binkObjPtrArray[binkObjIndex], 0, (long)((int)(fileSoundVolume * 250)));
+#if OPENSHC_FIXES
+                if (OPENSHC_FIX_ACTIVE(VIDEO_FX_VOLUME)) {
+                    // Fix (audio-fixes/video_fx_volume): a video plays at its file's full gain whatever the FX
+                    // slider says -> scale the gain by the FX volume, and keep it for setVolumeUnk to rescale
+                    // when the slider moves.
+                    VideoFxVolumeFix::openGain[binkObjIndex] = fileSoundVolume * 250;
+                    BinkSetVolume(this->binkObjPtrArray[binkObjIndex], 0,
+                        VideoFxVolumeFix::scaledGain(fileSoundVolume * 250,
+                            DAT_SoundSystemState::instance.streamVolume[OpenSHC::Audio::MSS::enums::SND_STR_SFX_1Unk]));
+                } else
+#endif
+                {
+                    BinkSetVolume(this->binkObjPtrArray[binkObjIndex], 0, (long)((int)(fileSoundVolume * 250)));
+                }
             }
             this->xPos[binkObjIndex] = xPos;
             this->yPos[binkObjIndex] = yPos;

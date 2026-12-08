@@ -11,6 +11,8 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
 
@@ -88,8 +90,20 @@ namespace Map {
             }
         }
 
-        if (bestMoatID != 0) {
-            this->moats[bestMoatID].someCountDown += 20;
+#if OPENSHC_FIXES
+        if (OPENSHC_FIX_ACTIVE(MOAT_SELECTION_BOUNDS)) {
+            // Fix (map-layer-fixes/moat_selection): moat indices start at 0 and -1 means no candidate, but the
+            // original skips only index 0, so with no candidate it reserves moats[-1] (a write in front of the array)
+            // and never reserves moat 0 -> reserve every found moat and skip only the -1 result.
+            if (bestMoatID >= 0) {
+                this->moats[bestMoatID].someCountDown += 20;
+            }
+        } else
+#endif
+        {
+            if (bestMoatID != 0) {
+                this->moats[bestMoatID].someCountDown += 20;
+            }
         }
         return bestMoatID;
     }
