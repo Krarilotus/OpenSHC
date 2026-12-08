@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8430 | 78.9% | not allocation-only: 563 instructions against 562, structural_diff delta 13 (kind 0.948). The original reads windowY and windowX into locals at the top (stack slots it reuses for the hover locals before the probe loop) and copies isZoomedOutUnk to the stack beside zoomDivisor; it keeps mouseY in ebp and a zero in ecx across the minimap branch. Window locals for the part before the loop and a zoom local measure 0.8099 against 0.8107 in quick_diff, whole-function window locals 0.7650 with a frame of 0x30 against 0x28, so none is kept
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 
