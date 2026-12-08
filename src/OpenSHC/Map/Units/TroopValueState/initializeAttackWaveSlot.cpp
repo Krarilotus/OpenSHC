@@ -18,7 +18,10 @@ namespace Map {
         {
             DAT_TroopValueState::instance.attackInfo.value3Array01[param_1] = Map::Enums::AWS_GATHERING;
             DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] = 0;
-            DAT_TroopValueState::instance.attackInfo.someIntArray2[param_1 - 1] = 0;
+            // Stored through a reference so the scheduler keeps it in source order ahead of the call set-up; written
+            // on the array directly it moves past `push 0xa`.
+            int& _int2 = DAT_TroopValueState::instance.attackInfo.someIntArray2[param_1 - 1];
+            _int2 = 0;
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                 sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1]), '\0',
                 &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1]);
