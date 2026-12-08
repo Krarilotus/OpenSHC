@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527C80 | 61.4% | Asm differs: 2276 instructions against 2157 (kind 0.86, delta 219), so not register allocation only; UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue where the original has it inline, and caching the tribe base (Tribe& or a shifted pointer) costs about 5 points, see the notes in the source
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
