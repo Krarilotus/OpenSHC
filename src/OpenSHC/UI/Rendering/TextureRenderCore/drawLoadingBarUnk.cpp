@@ -3,6 +3,11 @@
 #include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
 
+#include "core/Fixes.hpp"
+#if OPENSHC_FIXES
+#include "OpenSHC/Audio/mss.func.hpp"
+#endif
+
 #include "OpenSHC/Globals/COL_DARK_RED.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
@@ -16,6 +21,14 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C850
         void TextureRenderCore::drawLoadingBarUnk(GmID currentGmId, int barLengthUnk)
         {
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(REMOVE_MUSIC_THREAD)) {
+                // Fix (framework/fixes.threading.removeMusicThread): without the music timer thread the buffer is
+                // refilled by the sound update, which does not run while loading -> refill it here as well, so the
+                // music keeps playing behind the loading bar.
+                MACRO_CALL(Audio::MSS_Func::SndSystemTimeCallback)(0, 0, 0, 0, 0);
+            }
+#endif
             DWORD const now = timeGetTime();
             if ((int)(now - TIME_LastVisualLoadingBarUpdate::instance) <= 30) {
                 return;
