@@ -123,14 +123,14 @@ namespace Rendering {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance, _imageID,
                         _drawX, _drawY, (GmID)(DAT_CurrentlyRenderedSpriteID::instance), _gmID, -1 - _blendStrength);
-                } else if (_blendStrength == 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        (eGM)DAT_CurrentlyRenderedSpriteID::instance, _imageID, _drawX, _drawY);
-                } else {
+                } else if (_blendStrength != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
                         (GmID)DAT_CurrentlyRenderedSpriteID::instance, _imageID, _drawX, _drawY, _blendStrength);
+                } else {
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        (eGM)DAT_CurrentlyRenderedSpriteID::instance, _imageID, _drawX, _drawY);
                 }
             } else if (_unitID != 0) {
                 ushort savedPixelColor = *this->viewportState.ptrColor;
@@ -185,60 +185,49 @@ namespace Rendering {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Rendering::ViewportRenderState_Func::renderAssassinClimbingOverlay, this)(_unitID);
                     }
-                    graphicSize = DAT_UnitsState::instance.units[_unitID].field_0x86;
-                    if (graphicSize < 0) {
-                        overlayX = 0;
-                    } else {
-                        overlayX = graphicSize;
-                    }
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
-                        DAT_TextureRenderCoreObject::ptr)(
-                        _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayX, (byte*)_gmID);
+                        DAT_TextureRenderCoreObject::ptr)(_drawX,
+                        DAT_UnitsState::instance.units[_unitID].field_0x86 + _drawY, _imageID,
+                        _blendStrength
+                            - (DAT_UnitsState::instance.units[_unitID].field_0x86 < 0
+                                    ? 0
+                                    : DAT_UnitsState::instance.units[_unitID].field_0x86),
+                        (byte*)_gmID);
                     graphicSize = DAT_UnitsState::instance.units[_unitID].graphicSize;
                     if (graphicSize != 4 && graphicSize >= 2) {
                         DAT_RenderedUnitOwner::instance
                             = (uint)DAT_UnitsState::instance.units[_unitID].displayColorPlayerID;
                         DAT_CurrentlyRenderedSpriteID::instance = DAT_UnitsState::instance.units[_unitID].gmIDUnk;
-                        overlayX = DAT_UnitsState::instance.units[_unitID].imageIDUnk;
-                        if (0 < overlayX) {
-                            graphicSize = DAT_UnitsState::instance.units[_unitID].field_0x88;
-                            if (graphicSize < 0) {
-                                overlayY = 0;
-                            } else {
-                                overlayY = graphicSize;
-                            }
+                        int const imageIDUnk = DAT_UnitsState::instance.units[_unitID].imageIDUnk;
+                        if (0 < imageIDUnk) {
+                            byte* const image = DAT_TextureRenderCoreObject::instance.gmProcessedImageData
+                                + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
+                                                                   int)DAT_CurrentlyRenderedSpriteID::instance]
+                                    + imageIDUnk - 1];
+                            short const offsetY = DAT_UnitsState::instance.units[_unitID].field_0x88;
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
-                                DAT_TextureRenderCoreObject::ptr)(_drawX, graphicSize + _drawY, _imageID,
-                                _blendStrength - overlayY,
-                                DAT_TextureRenderCoreObject::instance.gmProcessedImageData
-                                    + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
-                                                                       int)DAT_CurrentlyRenderedSpriteID::instance]
-                                        + overlayX - 1]);
+                                DAT_TextureRenderCoreObject::ptr)(_drawX, offsetY + _drawY, _imageID,
+                                _blendStrength - (offsetY < 0 ? 0 : offsetY), image);
                         }
                     }
                     if (DAT_UnitsState::instance.units[_unitID].graphicSize >= 3) {
-                        overlayX = DAT_UnitsState::instance.units[_unitID].imageID2;
-                        if (0 < overlayX) {
-                            graphicSize = DAT_UnitsState::instance.units[_unitID].drawYOffset;
-                            if (graphicSize < 0) {
-                                overlayY = 0;
-                            } else {
-                                overlayY = graphicSize;
-                            }
+                        int const imageID2 = DAT_UnitsState::instance.units[_unitID].imageID2;
+                        if (0 < imageID2) {
+                            byte* const image = DAT_TextureRenderCoreObject::instance.gmProcessedImageData
+                                + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
+                                                                   int)DAT_CurrentlyRenderedSpriteID::instance]
+                                    + imageID2 - 1];
+                            short const offsetY = DAT_UnitsState::instance.units[_unitID].drawYOffset;
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
-                                DAT_TextureRenderCoreObject::ptr)(_drawX, graphicSize + _drawY, _imageID,
-                                _blendStrength - overlayY,
-                                DAT_TextureRenderCoreObject::instance.gmProcessedImageData
-                                    + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
-                                                                       int)DAT_CurrentlyRenderedSpriteID::instance]
-                                        + overlayX - 1]);
+                                DAT_TextureRenderCoreObject::ptr)(_drawX, offsetY + _drawY, _imageID,
+                                _blendStrength - (offsetY < 0 ? 0 : offsetY), image);
                         }
                         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                             unitType = DAT_UnitsState::instance.units[_unitID].unitType;
-                            overlayX = _drawX;
-                            overlayY = _drawY;
                             if ((unitType == OpenSHC::Map::Units::UT_S_TOWER)
                                 && (DAT_UnitsState::instance.units[_unitID].dying == 0)) {
+                                overlayX = _drawX;
+                                overlayY = _drawY;
                                 switch (
                                     DAT_UnitsState::instance.units[_unitID].facingDirectionMapOrientationCorrected) {
                                 case 0:
@@ -272,8 +261,18 @@ namespace Rendering {
                                     overlayX = _drawX + 44;
                                     overlayY = _drawY + 23;
                                 }
+                                DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
+                                DAT_CurrentlyRenderedSpriteID::instance = 189;
+                                int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                    % 64;
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                    DAT_TextureRenderCoreObject::ptr)(
+                                    OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             } else if ((unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM)
                                 && (DAT_UnitsState::instance.units[_unitID].dying == 0)) {
+                                overlayX = _drawX;
+                                overlayY = _drawY;
                                 switch (
                                     DAT_UnitsState::instance.units[_unitID].facingDirectionMapOrientationCorrected) {
                                 case 0:
@@ -302,15 +301,15 @@ namespace Rendering {
                                     overlayX = _drawX + 40;
                                     overlayY = _drawY - 23;
                                 }
+                                DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
+                                DAT_CurrentlyRenderedSpriteID::instance = 189;
+                                int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                    % 64;
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                    DAT_TextureRenderCoreObject::ptr)(
+                                    OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             }
-                            DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
-                            DAT_CurrentlyRenderedSpriteID::instance = 189;
-                            int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
-                                                          + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
-                                % 64;
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(
-                                OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                         }
                     }
                     if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
@@ -341,18 +340,20 @@ namespace Rendering {
             if (0 < _unitID) {
                 if (DAT_UnitsState::instance.units[_unitID].isSelected != 0
                     && DAT_UnitsState::instance.units[_unitID].usingTeleport == 0) {
-                    int const barX = (_imageID - 22) / 2 + _drawX;
-                    int barY;
-                    int barImage;
+                    int const halfWidth = (_imageID - 22) / 2;
                     if (DAT_UnitsState::instance.units[_unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
                         short const lordRating = DAT_UnitsState::instance.units[_unitID].maxHealthRatingLord;
-                        barY = DAT_UnitsState::instance.units[_unitID].someDrawYOffset;
                         if (lordRating == 0) {
-                            barY = barY - 6 + _drawY;
-                            barImage = DAT_UnitsState::instance.units[_unitID].healthbar + 17;
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                DAT_UnitsState::instance.units[_unitID].healthbar + 17, halfWidth + _drawX,
+                                DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 6 + _drawY);
                         } else {
-                            barImage = DAT_UnitsState::instance.units[_unitID].healthbar + 228 + lordRating * 11;
-                            barY = barY - 8 + _drawY;
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                DAT_UnitsState::instance.units[_unitID].healthbar + 228 + lordRating * 11,
+                                halfWidth + _drawX,
+                                DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 8 + _drawY);
                         }
                     } else {
                         int const fearFactor
@@ -365,16 +366,17 @@ namespace Rendering {
                             } else {
                                 fearImage = 173 - fearFactor * 11;
                             }
-                            barY = DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 8;
-                            barImage = DAT_UnitsState::instance.units[_unitID].healthbar + fearImage;
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                DAT_UnitsState::instance.units[_unitID].healthbar + fearImage, halfWidth + _drawX,
+                                DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 8 + _drawY);
                         } else {
-                            barY = DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 6;
-                            barImage = DAT_UnitsState::instance.units[_unitID].healthbar + 17;
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                DAT_UnitsState::instance.units[_unitID].healthbar + 17, halfWidth + _drawX,
+                                DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 6 + _drawY);
                         }
-                        barY = barY + _drawY;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS, barImage, barX, barY);
                     if (DAT_UnitsState::instance.units[_unitID].unitType == OpenSHC::Map::Units::UT_A_ASSASSIN
                         && DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
                             == DAT_GameState::instance.mapAndTime
@@ -386,7 +388,8 @@ namespace Rendering {
                                 == OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL)) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 447,
-                            barX + 2, DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 27 + _drawY, 16);
+                            halfWidth + _drawX + 2,
+                            DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 27 + _drawY, 16);
                     }
                 }
                 short const floaterImage = DAT_UnitsState::instance.units[_unitID].field_0x6e;
