@@ -30257,7 +30257,7 @@ SHC_3BB0A8C1_0x004BD980 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BDA80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004BDE40 | 88.7% | Asm differs: goods-score switches share a different arm's store
+SHC_3BB0A8C1_0x004BDE40 | 88.7% | Asm differs: in each goods-score switch the *20 and *10 arms take each other's temp register, so the *50 arm shares the last store instead of the *5 arm and the eax/ecx/edx rotation stays one off behind it
 
 SHC_3BB0A8C1_0x004BDE80 | 0.0% | Pending
 
