@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -33,6 +34,47 @@ namespace Map {
 #if OPENSHC_FIXES
         // The troop value of a ladderman, the smallest one (gatehouse-capture-fix LORD_VALUE).
         int const GATEHOUSE_LORD_TROOP_VALUE = 1;
+
+        // smarter-gatehouses: a gatehouse with this variation has its entrances west and east of it (x - 1 and
+        // x + size), any other one north and south (y - 1 and y + size).
+        short const GATEHOUSE_VARIATION_ENTRANCES_ON_X = 0x50;
+
+        // The walking area of a tile, 0 for ground nobody can walk on and outside the map.
+        static int walkingAreaAt(int x, int y)
+        {
+            if ((uint)x >= MC_MAP_XY_LIMIT || (uint)y >= MC_MAP_XY_LIMIT) {
+                return 0;
+            }
+            return (ushort)DAT_TileMapState::instance
+                .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
+        }
+
+        // detection.reachable_only: whether the unit stands in the walking area of the gatehouse itself (shared with
+        // the walls joined to it) or of the tile outside one of its entrances. The area map is built with every gate
+        // shut, so an open gate does not join the two sides. Buildings other than gatehouses always count.
+        static bool isGatehouseReachableFrom(int buildingID, int unitID)
+        {
+            Building const& gate = DAT_BuildingsState::instance.buildings[buildingID];
+            if (gate.buildingType != BT_GATEHOUSELARGE && gate.buildingType != BT_GATEHOUSESMALL) {
+                return true;
+            }
+            int const unitArea
+                = walkingAreaAt(DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
+            if (unitArea == 0) {
+                return false;
+            }
+            int const size = gate.widthOrHeight;
+            int const centreX = gate.x + size / 2;
+            int const centreY = gate.y + size / 2;
+            if (walkingAreaAt(centreX, centreY) == unitArea) {
+                return true;
+            }
+            if (gate.buildingVariation == GATEHOUSE_VARIATION_ENTRANCES_ON_X) {
+                return walkingAreaAt(gate.x - 1, centreY) == unitArea
+                    || walkingAreaAt(gate.x + size, centreY) == unitArea;
+            }
+            return walkingAreaAt(centreX, gate.y - 1) == unitArea || walkingAreaAt(centreX, gate.y + size) == unitArea;
+        }
 #endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004224F0
@@ -263,13 +305,17 @@ namespace Map {
                     continue;
                 }
 #if OPENSHC_FIXES
-                if (OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_CENTRED)) {
-                    // Fix (smarter-gatehouses/detection.centred): the distance was measured from the gatehouse's
-                    // corner tile, so a gate closed early for enemies on two of its sides and late on the other two
-                    // -> it is measured from the middle of the footprint, with the same range.
-                    // half the footprint in micro units (8 to a tile)
-                    int const centre
-                        = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].widthOrHeight * 4;
+                if (OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_CENTRED)
+                    || OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_REACHABLE)) {
+                    int centre = 0;
+                    if (OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_CENTRED)) {
+                        // Fix (smarter-gatehouses/detection.centred): the distance was measured from the gatehouse's
+                        // corner tile, so a gate closed early for enemies on two of its sides and late on the other
+                        // two -> it is measured from the middle of the footprint, with the same range.
+                        // half the footprint in micro units (8 to a tile)
+                        centre
+                            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].widthOrHeight * 4;
+                    }
                     int distanceX = DAT_UnitsState::instance.units[enemyID].microXPosition - gateMicroX - centre;
                     if (distanceX < 0) {
                         distanceX = -distanceX;
@@ -279,8 +325,14 @@ namespace Map {
                         distanceY = -distanceY;
                     }
                     if (distanceX < 200 && distanceY < 200) {
-                        enemyNear = true;
-                        break;
+                        // Fix (smarter-gatehouses/detection.reachable_only): enemies on ground that does not connect
+                        // to the gatehouse (across water, on cliffs) kept its gate shut -> only an enemy that can
+                        // walk up to the gatehouse closes it.
+                        if (!OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_REACHABLE)
+                            || isGatehouseReachableFrom(DAT_CurrentBuildingID::instance, enemyID)) {
+                            enemyNear = true;
+                            break;
+                        }
                     }
                     continue;
                 }
