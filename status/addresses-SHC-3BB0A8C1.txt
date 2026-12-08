@@ -25221,7 +25221,7 @@ SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A4140 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4470 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4470 | 68.8% | First pass: the original sign-extends the neighbour's area into a register and tests that (movsx, test), ours compares the layer word with 0 in every spelling of the test, and the direction counter sits in ecx instead of edx; second pass: the original keeps the three zone stores separate, ours merges two of them (tail merge); arm order, continue and nested forms measured
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
