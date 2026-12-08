@@ -11,9 +11,67 @@
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"
 #include "OpenSHC/Globals/DAT_SpeechDefinedData.hpp"
 
+#include "core/Fixes.hpp"
+#if OPENSHC_FIXES
+#include "OpenSHC/Globals/DAT_GameCore.hpp"
+#endif
+
 namespace OpenSHC {
 namespace Audio {
     namespace SFX {
+
+#if OPENSHC_FIXES
+        // ucp2-legacy/o_restore_arabian_engineer_speech: the sound set of engineers and siege engines, the Arabian
+        // lord's selectedLordTypeUnk, and per speech line (the index into UnitSpeech) the Arabian engineer's
+        // recording. An empty entry has none and keeps the original file: UCP plays nothing there, which silences
+        // the attack orders (17 - 24).
+        static int const ENGINEER_SOUND_SET = 10;
+        static int const ARABIAN_LORD_TYPE = 1;
+        static char const* const ARABIAN_ENGINEER_SPEECH_FILES[42] = {
+            "aengineer_s1.wav",
+            "aengineer_s2.wav",
+            "aengineer_s1.wav",
+            "aengineer_s2.wav",
+            "aengineer_s1.wav",
+            "aengineer_s2.wav",
+            "aengineer_m1.wav",
+            "aengineer_m1.wav",
+            "aengineer_m1.wav",
+            "aengineer_m2.wav",
+            "aengineer_m3.wav",
+            "aengineer_moat1.wav",
+            "aengineer_moat1.wav",
+            "aengineer_moat1.wav",
+            "aengineer_moat1.wav",
+            "aengineer_moat1.wav",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "aengineer_disband1.wav",
+        };
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044B210
         void SFXState::playUnitSpeech(UnitType unitType, int actionID)
@@ -191,8 +249,22 @@ namespace Audio {
                 }
             }
             char _filename[64];
-            MACRO_CALL(OS_Func::_sprintf)(_filename, s_fx_speech_s_005a4d68,
-                DAT_SpeechDefinedData::instance.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(ARABIAN_ENGINEER_SPEECH) && _soundSet == ENGINEER_SOUND_SET
+                && DAT_GameCore::instance.selectedLordTypeUnk == ARABIAN_LORD_TYPE
+                && variationIndex + actionID < countof(ARABIAN_ENGINEER_SPEECH_FILES)
+                && ARABIAN_ENGINEER_SPEECH_FILES[variationIndex + actionID][0] != '\0') {
+                // Fix (ucp2-legacy/o_restore_arabian_engineer_speech): engineers and siege engines always speak with
+                // the European engineer's voice, although Arabian recordings ship with the game -> use them while
+                // the player's lord is the Arabian one.
+                MACRO_CALL(OS_Func::_sprintf)(
+                    _filename, s_fx_speech_s_005a4d68, ARABIAN_ENGINEER_SPEECH_FILES[variationIndex + actionID]);
+            } else
+#endif
+            {
+                MACRO_CALL(OS_Func::_sprintf)(_filename, s_fx_speech_s_005a4d68,
+                    DAT_SpeechDefinedData::instance.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
+            }
             if (MACRO_CALL(OS_Func::__stricmp)(_filename, DAT_LastSpeechSFXFilename::instance)
                 || (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
                         MSS::enums::SND_STR_SPEECH_1)
