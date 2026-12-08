@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 96.1% | Register allocation differs: frame 0x18 and all six slots match, structural_diff delta 0 / kind 1.000, only the direction and row temporaries of the neighbour index trade eax/ecx (two-cycle, named after GlobalRegAlloc by the scratch assignment; SpillObvious inserts the direction load after the row load, the original loads it first)
+SHC_3BB0A8C1_0x004E5ED0 | 96.1% | Register allocation differs: frame 0x18 and all six slots match, structural_diff delta 0 / kind 1.000, only the direction and row temporaries of the neighbour index trade eax/ecx (two-cycle; tuple_dump: at regalloc the direction is a single-use candidate with no load of its own, at update its reload sits behind the row load where the original has it in front, so the choice is made inside GlobalRegAlloc); 2 bytes shorter for the eax short forms, which shifts the jump table
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
