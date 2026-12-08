@@ -12,8 +12,16 @@
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Synchrony {
+
+#if OPENSHC_FIXES
+    // ucp2-legacy/o_fix_map_sending: bytes of the wide map name sent in the map header (496 characters), instead of
+    // the original's 2000
+    static int const MAP_SENDING_NAME_BYTES = 992;
+#endif
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00489C80
     void Commands::CommandLoadMapHeader()
@@ -31,9 +39,22 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
                     DAT_ResourceManager::ptr)(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
                 1000);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(MAP_SENDING)) {
+                // Fix (ucp2-legacy/o_fix_map_sending): the command is declared 1008 bytes long above, but the name
+                // alone is written with 2000 bytes, then checksum and index, so the map header does not reach the
+                // other players intact -> write 992 bytes of name, so name, checksum and index fit the command.
+                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
+                    DAT_GameSynchronyState::ptr)(wideMapName, MAP_SENDING_NAME_BYTES,
+                    OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+            } else
+#endif
+            {
+                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
+                    DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+            }
             mapChecksum = MACRO_CALL_MEMBER(
                 OpenSHC::IO::ResourceManager_Func::getChecksumOfMapByName, DAT_ResourceManager::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
@@ -50,9 +71,19 @@ namespace Synchrony {
         if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Commands::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+#if OPENSHC_FIXES
+        if (OPENSHC_FIX_ACTIVE(MAP_SENDING)) {
+            // Fix (ucp2-legacy/o_fix_map_sending): read the shortened name the sender wrote.
+            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
+                DAT_GameSynchronyState::ptr)(wideMapName, MAP_SENDING_NAME_BYTES,
+                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+        } else
+#endif
+        {
+            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
+                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+        }
         char mapName[2008];
         MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
             DAT_WideCharMultiByteState::ptr)(mapName, wideMapName, 1000);
