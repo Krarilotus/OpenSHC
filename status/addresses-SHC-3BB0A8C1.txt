@@ -25453,7 +25453,7 @@ SHC_3BB0A8C1_0x004A91F6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A91F7 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9200 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A9200 | 99.4% | Matches modulo TU symbol count: only the order of the two reloads of x and y after the search loop differs, and shift_sweep.py gives 1.0000 at symbol shifts 24 and 37 of 64 (the pass that emits them walks candidates in number order, see msvc-backend.md)
 
 SHC_3BB0A8C1_0x004A94E0 | 100.0% | Reimplemented
 
