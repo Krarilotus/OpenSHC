@@ -36279,7 +36279,7 @@ SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DFB90 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E0A50 | 83.3% | only case 4 differs (the original reloads esi before the test and jumps into case 2's jne/jmp pair, ours keeps its own, 9 bytes longer) and the case 22 'mov ebp, 2' restore block sits at the end instead of after the case; those byte shifts move most jump-table entries. Moving case 4 before/after case 2 or 3, moving case 22, and goto/for forms of the case 22 search all score lower. Needs the InsertElement* callees in the /GL list
+SHC_3BB0A8C1_0x004E0A50 | 83.3% | only case 4 differs (the original reloads esi before the test and jumps into case 2's jne/jmp pair, ours keeps its own, 9 bytes longer) and the case 22 'mov ebp, 2' restore block sits at the end instead of after the case's ret; those byte shifts move most jump-table entries (quick_gl 0.9938, 566 instructions against 565). Measured without gain: case 4 as inverted test, == 0, a BOOL or int local, an index read after the call (all byte-identical); case 22 as for/goto found (561 instructions), for/break plus k == 24 test, do-while, endless for with return; earlier: moving case 4 or case 22. Needs the InsertElement* callees in the /GL list
 
 SHC_3BB0A8C1_0x004E0A90 | 0.0% | Pending
 
