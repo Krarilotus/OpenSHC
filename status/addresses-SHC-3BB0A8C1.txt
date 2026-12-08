@@ -13481,7 +13481,7 @@ SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end c
 
 SHC_3BB0A8C1_0x0043C700 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0043C840 | 98.4% | the image index lea takes the first-picture index as base and the icon as index (base/index swapped against the original); structural delta 0
+SHC_3BB0A8C1_0x0043C840 | 98.4% | frame equal, structural delta 0; one lea takes its two operands as base and index the other way round (icon as base in the original). The order is fixed when the lea is formed, before allocation: eight spellings of the sum, casts, locals, inline and pointer forms and all 64 TU symbol-count shifts leave it or score lower
 
 SHC_3BB0A8C1_0x0043C9F0 | 100.0% | Reimplemented
 
