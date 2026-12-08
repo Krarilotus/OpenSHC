@@ -484,3 +484,8 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Map::Buildings::UpdateTower4
+    OpenSHC::Map::Buildings::BuildingsState::computeBuildingEntranceFlagsForOrientations
+    OpenSHC::Map::Buildings::BuildingsState::hasBuildingEntranceFlagForOrientation
+    OpenSHC::Map::Buildings::BuildingsState::hasBuildingExitFlagForOrientation
+    OpenSHC::Map::Buildings::BuildingsState::setupBuildingEntrancesOffset
