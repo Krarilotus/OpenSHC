@@ -38005,7 +38005,7 @@ SHC_3BB0A8C1_0x004F13F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F14F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F15C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F15C0 | 99.0% | stepIncrement store schedule: initialised before the aivID guard the stores come out in the original's order, but aivID then outranks playerID 66 to 65 in OrderGlobregs and edi/ebx swap (quick_diff 0.816)
 
 SHC_3BB0A8C1_0x004F1860 | 100.0% | Reimplemented
 
