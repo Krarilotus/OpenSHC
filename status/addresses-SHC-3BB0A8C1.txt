@@ -24355,7 +24355,7 @@ SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs: frame 0xc and 3 slots equal, kind/skel 1.000, delta 0; an eax/edx two-cycle that starts at the temporary defining the spilled WalkLayer generation (c2 RegAssign round robin, after global allocation); shift_sweep 0-63 flat
 
 SHC_3BB0A8C1_0x00497180 | 97.1% | Register allocation differs: frame 0xc and 3 slots equal, kind/skel 1.000, delta 0; only the temporary defining the spilled WalkLayer generation is edx instead of eax, picked by c2 RegAssign's eax/ecx/edx round robin (_NextIntPos) after global allocation; shift_sweep 0-63 flat
 
