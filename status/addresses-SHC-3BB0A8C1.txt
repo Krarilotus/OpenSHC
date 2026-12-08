@@ -37923,7 +37923,7 @@ SHC_3BB0A8C1_0x004ED0A4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004ED0A8 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004ED0B0 | 97.2% | Register allocation differs
+SHC_3BB0A8C1_0x004ED0B0 | 97.2% | Instruction order, not register naming: same 105 instructions, but the lea that set up the four copy pointers of the WEST and SOUTH loops come out in another order (structural_diff kind 0.990, delta 0); swapping the two copies, a destination index local and a row view of constructions are no better
 
 SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented (counted: only the address label of the aics[aiType - 1] operand differs)
 
@@ -37955,7 +37955,7 @@ SHC_3BB0A8C1_0x004EEBD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EECC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004EEE10 | 99.3% | Register allocation differs
+SHC_3BB0A8C1_0x004EEE10 | 99.3% | Loop-head reload order, not register naming: same instructions, but the head of the direction loop reloads the cell pointer and y as eax, ebp where ours has ebp, eax (reloads of split candidates); four declaration orders and a named cell pointer leave it or make it worse
 
 SHC_3BB0A8C1_0x004EEEC0 | 0.0% | Pending
 
