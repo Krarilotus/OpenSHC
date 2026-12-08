@@ -59,7 +59,7 @@ namespace UI {
                 if (!DAT_BottomLeftTextDisplayState::instance.currentlyDisplayedTextIsDisplayedUnk) {
                     // "Use the pre-built map and fixed amounts of stone and gold to build the strongest castle ..."
                     DAT_TextManagerObject::instance.field_0x24 = 1;
-                    // its position named, y first (inline: quick_diff 0.8802 -> 0.5928)
+                    // every position in front of a text lookup is named, y first (inline rotates eax/ecx/edx)
                     int const textY = DAT_MenuHandlerState::instance.y + 118;
                     int const textX = DAT_MenuHandlerState::instance.x + 18;
                     MACRO_CALL_MEMBER(
@@ -69,36 +69,39 @@ namespace UI {
                         textX, textY, 456, 0xccfaff, OpenSHC::Rendering::Colors::COL_000000, 17, 0);
                 }
                 // "'Siege That' Builder - " and the map's name
+                int const titleY = DAT_MenuHandlerState::instance.y + 35;
+                int const titleX = DAT_MenuHandlerState::instance.x + 140;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 34),
-                    DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 35,
-                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
+                    titleX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
                 // " - "
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     s___005a2304, DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 35,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
                 if (INT_00b960e4::instance == 0) {
                     // "Untitled"
+                    int const untitledY = DAT_MenuHandlerState::instance.y + 35;
+                    int const untitledX = DAT_MenuHandlerState::instance.x + 140;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 24),
-                        DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 35,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
+                        untitledX, untitledY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE,
+                        0);
                 } else {
+                    int const nameY = DAT_MenuHandlerState::instance.y + 35;
+                    int const nameX = DAT_MenuHandlerState::instance.x + 140;
+                    char* const name = MACRO_CALL_MEMBER(
+                        OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(2);
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(2),
-                        DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 35,
-                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
+                        name, nameX, nameY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE,
+                        0);
                 }
 
                 if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
                     // the minimap preview, centred on (x, y)
                     int x = DAT_MenuHandlerState::instance.x + 600;
                     int y = DAT_MenuHandlerState::instance.y + 240;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     int mapSize = DAT_TileMapState::instance.mapSize;
                     if (mapSize == 0) {
                         mapSize = OpenSHC::Map::MC_MAP_SIZE_400;
