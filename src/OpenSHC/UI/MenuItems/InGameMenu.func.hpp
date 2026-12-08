@@ -55,7 +55,7 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons)
             MenuItemActionHandler_InGameMenu_MainButtons;
 
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004451C0,
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004451C0,
                 &OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand)
             MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand;
 

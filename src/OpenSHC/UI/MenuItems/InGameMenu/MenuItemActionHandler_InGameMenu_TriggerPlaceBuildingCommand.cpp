@@ -54,7 +54,7 @@ namespace UI {
         using namespace OpenSHC::Commands;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand()
         {
             if (DAT_GameSynchronyState::instance.syncStatus != 0) {
                 return;
