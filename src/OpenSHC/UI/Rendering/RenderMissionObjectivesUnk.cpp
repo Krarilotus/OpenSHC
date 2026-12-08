@@ -195,9 +195,11 @@ namespace UI {
                 }
                 if (textIndex == 17 || textIndex == 5 || textIndex == 6) {
                     textIndex = 7;
-                } else if (textIndex == 15) {
+                }
+                if (textIndex == 15) {
                     textIndex = 8;
-                } else if (textIndex == 3 && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
+                }
+                if (textIndex == 3 && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     switch (DAT_GameCore::instance.missionNumber1to20) {
                     case 13:
                         textIndex = 12;
@@ -210,11 +212,11 @@ namespace UI {
                         break;
                     }
                 }
+                int const labelX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, textIndex),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    labelX, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 switch (objective) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
                 case OpenSHC::Game::ScenarioEvents::Enums::SECI_GOLD_ACQUIRED:
@@ -282,13 +284,13 @@ namespace UI {
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     if (INT_ARRAY_00eb1238::instance[objective] > 0) {
+                        int const goodsX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(
                                 OpenSHC::DE::SHCDE::TEXT_GOODS, INT_ARRAY_00eb1238::instance[objective]),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
-                            OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
+                            goodsX, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     }
                     if (DAT_GameCore::instance.gameSuspended != 1) {
                         break;
@@ -338,11 +340,13 @@ namespace UI {
                 int const total = DAT_MapPropertiesState::instance.SEC_Section1090;
                 int done = DAT_MapPropertiesState::instance.SEC_Section1090
                     - DAT_MapPropertiesState::instance.SEC_Section1080;
+                // the bar's top: the text sits 9 below it
+                y -= 9;
+                int const labelX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, 25),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    labelX, y + 9, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 int barX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 301;
                 if (DAT_TextManagerObject::instance.currentXOffset_0x0
                         + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40
@@ -353,7 +357,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 1, 24);
+                    OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 10, 24);
                 if (done > total) {
                     done = total;
                 }
@@ -363,15 +367,15 @@ namespace UI {
                         0, 0, done * 250 / total + barX + 2, DAT_WindowAndDirectDraw::instance.resolutionY);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
                         DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 1);
+                        OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 10);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
                         DAT_TextureRenderCoreObject::ptr)();
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 1, barX, y - 1,
+                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 1, barX, y + 8,
                     OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 3, 0);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                y += 21;
+                y += 30;
             }
 
             // time until the next one-off invasion or the deadline of the mission, as a progress bar
@@ -405,14 +409,16 @@ namespace UI {
                         + DAT_MapPropertiesState::instance.scenarioEvents[eventIndex].header.year * 12 - start;
                     int elapsed = DAT_GameState::instance.mapAndTime.year * 12 - start
                         + DAT_GameState::instance.mapAndTime.month;
+                    // the bar's top, as above
+                    y -= 9;
                     if (!DAT_GameCore::instance.gameSuspended) {
                         elapsed = 0;
                     }
+                    int const labelX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, timerText),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                        labelX, y + 9, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     int barX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 301;
                     if (DAT_TextManagerObject::instance.currentXOffset_0x0
                             + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40
@@ -424,7 +430,7 @@ namespace UI {
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 1, 24);
+                        OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 10, 24);
                     if (elapsed > total) {
                         elapsed = total;
                     }
@@ -434,17 +440,17 @@ namespace UI {
                             0, 0, elapsed * 250 / total + barX + 2, DAT_WindowAndDirectDraw::instance.resolutionY);
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
                             DAT_TextureRenderCoreObject::ptr)(
-                            OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 1);
+                            OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 10);
                         MACRO_CALL_MEMBER(
                             OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
                             DAT_TextureRenderCoreObject::ptr)();
                     }
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 1, barX,
-                        y - 1, OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 3, 0);
+                        y + 8, OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 3, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                    y += 21;
+                    y += 30;
                 }
             }
         }
@@ -462,9 +468,8 @@ namespace UI {
             DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 10, OpenSHC::Text::TTA_CENTER,
             OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
         // the visible height, rounded up to whole lines of 23 pixels
-        // the visible height in a value of its own (rounded in place, the registers rotate and lose the match)
-        int const visible = 377 - offset;
-        int const pageHeight = visible + 22 - (visible + 22) % 23;
+        int pageHeight = 377 - offset;
+        pageHeight += 22 - (pageHeight + 22) % 23;
         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
             DAT_TextureRenderCoreObject::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + offset + 45,
             DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + pageHeight + offset + 45);
@@ -492,14 +497,14 @@ namespace UI {
                       - 1)
                     / pageHeight
                 + 1;
+            int const descriptionY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                - INT_00eb0b24::instance * pageHeight + offset + 50;
+            int const descriptionX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40;
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(
                     OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     OpenSHC::DE::SHCDE::TEXT_MAP_NAMES, DAT_GameCore::instance.descriptionStringTableIndex),
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - INT_00eb0b24::instance * pageHeight + offset
-                    + 50,
-                720, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, 0);
+                descriptionX, descriptionY, 720, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, 0);
         }
         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
             DAT_TextureRenderCoreObject::ptr)();
