@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 86.9% | not allocation-only: 2218 instructions against 2179, structural_diff delta 47 (kind 0.978, skel 0.961); on top of that ebp/edi hold other constants across the message switch; quick_diff and orig_body cut the function at 0x4B4D13, so its mouse cases cannot be checked with them
+SHC_3BB0A8C1_0x004B2AE0 | 86.9% | not allocation-only: 2218 instructions against 2179, structural_diff delta 47 (kind 0.978, skel 0.961); ebp/edi hold other constants across the message switch. Mouse cases (after 0x4B4D13, invisible to quick_diff): the original tail-merges the three button-up calls into WM_RBUTTONUP's copy and keeps own copies for move and the button-down calls, ours merges the button-down calls into WM_MOUSEMOVE's; which pair merges follows the eax/edx rotation of the lParam >> 16 temporary. A _clickType variable on the other set of cases is byte-identical; WM_MOUSEMOVE after the button cases gives the original's merge pairs but edx for the unmerged copies and the sub-switch dispatch moves (86.6, not kept)
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
