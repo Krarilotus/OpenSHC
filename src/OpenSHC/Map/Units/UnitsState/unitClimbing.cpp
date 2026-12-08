@@ -2,11 +2,14 @@
 
 #include "OpenSHC/Map/Enums/ClimbDataType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -95,6 +98,15 @@ namespace Map {
                     }
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::exitLadder, this)(unitID);
                     this->units[unitID].state.generic = this->units[unitID].unknownStateCopyClimbRelated;
+#if OPENSHC_FIXES
+                    if (OPENSHC_FIX_ACTIVE(LADDER_CLIMB)) {
+                        // Fix (ucp2-legacy/o_fix_ladderclimb): the order's destination was overwritten on the way to
+                        // the ladder, so the unit is sent to where it already is -> send it to the destination its
+                        // order over the ladder had.
+                        this->units[unitID].destinationX_2Unk = LadderClimbFix::destinations()[unitID].x;
+                        this->units[unitID].destinationY_2Unk = LadderClimbFix::destinations()[unitID].y;
+                    }
+#endif
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
                         unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);

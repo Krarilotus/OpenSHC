@@ -1,6 +1,10 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
+
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -9,6 +13,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D900
         void UnitsState::exitLadder(int unitID)
         {
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(LADDER_CLIMB)) {
+                // Fix (ucp2-legacy/o_fix_ladderclimb): the first end of a path after the climb replaced the order's
+                // destination with the unit's position -> keep the destination through it.
+                LadderClimbFix::destinations()[unitID].keepDestination = true;
+            }
+#endif
             int _previousTile = this->units[unitID].field_0x60;
             this->units[unitID].vanish = 0;
             this->units[unitID].usingTeleport = 0;

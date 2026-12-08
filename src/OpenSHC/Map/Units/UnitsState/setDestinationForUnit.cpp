@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -11,6 +12,8 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -125,6 +128,18 @@ namespace Map {
                         }
                     }
                 } else if (DAT_PathFindingState::instance.allAssassinsUnk == 0 && reusePathingInfo == 0) {
+#if OPENSHC_FIXES
+                    if (OPENSHC_FIX_ACTIVE(LADDER_CLIMB)) {
+                        // Fix (ucp2-legacy/o_fix_ladderclimb): the order's destination is overwritten on the way
+                        // (by the end of the path at the ladder, by a new search to the ladder), so after the
+                        // climb the unit is sent to the ladder instead of on -> remember it for exitLadder and
+                        // unitClimbing, and keep it through the next end of a path (processUnitMove).
+                        LadderClimbFix::Destination& _saved = LadderClimbFix::destinations()[unitID];
+                        _saved.x = x;
+                        _saved.y = y;
+                        _saved.keepDestination = true;
+                    }
+#endif
                     this->units[unitID].field_0x2a8 = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
                         DAT_PathFindingState::ptr)(

@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,6 +19,8 @@
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -95,6 +98,16 @@ namespace Map {
                         this->units[unitID].movementCooldown = 0;
                         this->units[unitID].tunnelerFinishedDigging = 0;
                         this->units[unitID].movementRelated = 8;
+#if OPENSHC_FIXES
+                        if (OPENSHC_FIX_ACTIVE(LADDER_CLIMB)
+                            && LadderClimbFix::destinations()[unitID].keepDestination) {
+                            // Fix (ucp2-legacy/o_fix_ladderclimb): the end of the path at the ladder replaced the
+                            // order's destination with the unit's position, so the unit stopped on top of the
+                            // ladder -> keep the destination once after an order over a ladder or a climb.
+                            LadderClimbFix::destinations()[unitID].keepDestination = false;
+                            return FALSE;
+                        }
+#endif
                         this->units[unitID].destinationX_2Unk = this->units[unitID].x;
                         this->units[unitID].destinationY_2Unk = this->units[unitID].y;
                         return FALSE;
