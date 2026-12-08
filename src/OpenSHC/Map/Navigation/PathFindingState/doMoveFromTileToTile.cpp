@@ -44,8 +44,8 @@ namespace Map {
                 | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
             if (param_5 == 0) {
                 // no path linkage in that direction: only assassins climb and moat tiles are entered
-                if ((DAT_TileMapState::instance.PathLinkageLayer[tileUnk]
-                        & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[direction])
+                if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[direction]
+                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                     == 0) {
                     int const _targetTile
                         = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk;
@@ -55,27 +55,30 @@ namespace Map {
                             if ((_targetLogic & _blocked) != 0) {
                                 return FALSE;
                             }
-                            // climb onto or down from a wall, never along it
-                            uint const _fromWall = DAT_TileMapState::instance.LogicLayer[tileUnk] & L_WALL_OR_GATEHOUSE;
-                            if (_fromWall != 0 && (_targetLogic & L_WALL_OR_GATEHOUSE) != 0) {
+                            // climb onto or down from a wall, never along it; the first test reads the layer itself,
+                            // with _fromWall in both the compiler folds the second test into the first
+                            if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & L_WALL_OR_GATEHOUSE) != 0
+                                && (_targetLogic & L_WALL_OR_GATEHOUSE) != 0) {
                                 return FALSE;
                             }
+                            uint const _fromWall = DAT_TileMapState::instance.LogicLayer[tileUnk] & L_WALL_OR_GATEHOUSE;
                             if (_fromWall == 0 && (_targetLogic & L_WALL_OR_GATEHOUSE) == 0) {
                                 return FALSE;
                             }
-                            ushort const _height = DAT_TileMapState::instance.HeightLayer[tileUnk];
                             DAT_UnitsState::instance.units[unitID].animationCycleNumber = 0;
                             DAT_UnitsState::instance.units[unitID].field_0x418 = 0;
                             if (_fromWall != 0) {
                                 DAT_UnitsState::instance.units[unitID].state.generic = US_ASSASSIN_START_CLIMBING_DOWN;
                                 DAT_UnitsState::instance.units[unitID].assassinHeightDifference
-                                    = _height - DAT_TileMapState::instance.HeightLayer[_targetTile];
+                                    = DAT_TileMapState::instance.HeightLayer[tileUnk]
+                                    - DAT_TileMapState::instance.HeightLayer[_targetTile];
                                 DAT_UnitsState::instance.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection
                                     = 0;
                             } else {
                                 DAT_UnitsState::instance.units[unitID].state.generic = US_ASSASSIN_THROWING_HOOK;
                                 DAT_UnitsState::instance.units[unitID].assassinHeightDifference
-                                    = DAT_TileMapState::instance.HeightLayer[_targetTile] - _height;
+                                    = DAT_TileMapState::instance.HeightLayer[_targetTile]
+                                    - DAT_TileMapState::instance.HeightLayer[tileUnk];
                                 DAT_UnitsState::instance.units[unitID].assassinClimbingUpUnk_OR_previousFacingDirection
                                     = 1;
                                 DAT_UnitsState::instance.units[unitID].ownerOfAssassinScaledObject
@@ -96,40 +99,32 @@ namespace Map {
                             return (_targetLogic & L_WALL_OR_GATEHOUSE) == 0;
                         }
                     }
+                    return FALSE;
+                }
+                // a unit does not walk into a fire from a tile that is not burning, unless it already waited
+                if (DAT_EntityState::instance.fireCount == 0
+                    || DAT_UnitsState::instance.units[unitID].field_0x40a != 0) {
+                    DAT_UnitsState::instance.units[unitID].counter = 0;
                 } else {
-                    // a unit does not walk into a fire from a tile that is not burning, unless it already waited
-                    if (DAT_EntityState::instance.fireCount == 0
-                        || DAT_UnitsState::instance.units[unitID].field_0x40a != 0) {
-                        DAT_UnitsState::instance.units[unitID].counter = 0;
-                        return TRUE;
-                    }
                     int _entity = DAT_TileMapState::instance
                                       .EntityLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction]
                                           + tileUnk];
-                    if (_entity == 0) {
-                        return TRUE;
-                    }
-                    if (DAT_EntityState::instance.entityArray[_entity].entityType != ET_FIRE) {
-                        return TRUE;
-                    }
-                    _entity = DAT_TileMapState::instance.EntityLayer[tileUnk];
                     if (_entity != 0 && DAT_EntityState::instance.entityArray[_entity].entityType == ET_FIRE) {
-                        return TRUE;
+                        _entity = DAT_TileMapState::instance.EntityLayer[tileUnk];
+                        if (_entity == 0 || DAT_EntityState::instance.entityArray[_entity].entityType != ET_FIRE) {
+                            DAT_UnitsState::instance.units[unitID].counter++;
+                            DAT_UnitsState::instance.units[unitID].field_0x3f4 = 5;
+                            DAT_UnitsState::instance.units[unitID].field_0x40a = 1;
+                            return FALSE;
+                        }
                     }
-                    DAT_UnitsState::instance.units[unitID].counter++;
-                    DAT_UnitsState::instance.units[unitID].field_0x3f4 = 5;
-                    DAT_UnitsState::instance.units[unitID].field_0x40a = 1;
                 }
-                return FALSE;
-            }
-            if (param_5 == 1) {
-                uint const _targetLogic
-                    = DAT_TileMapState::instance
-                          .LogicLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk];
-                if ((_targetLogic & (L_BORDER | L_BORDER_EDGE)) != 0) {
+            } else if (param_5 == 1) {
+                int const _targetTile = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk;
+                if ((DAT_TileMapState::instance.LogicLayer[_targetTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     return FALSE;
                 }
-                if ((_targetLogic & L_SEA) != 0) {
+                if ((DAT_TileMapState::instance.LogicLayer[_targetTile] & L_SEA) != 0) {
                     return FALSE;
                 }
             }
