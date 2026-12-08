@@ -1,0 +1,2 @@
+# Files runtime_profile.py leaves out of the runtime DLL although every function in them is
+# at 100%. One per line, `path  # reason`. Remove a line once its reason no longer holds.
