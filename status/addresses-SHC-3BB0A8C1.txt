@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 59.8% | Not register allocation only: the frame is 4 bytes larger and 6 instructions are missing (1261 against 1267); 0 kept in esi across the kill loop, the icons' y and x swap ebx and memory
+SHC_3BB0A8C1_0x004D5810 | 59.8% | Not register allocation only: frame 4 bytes larger and 1 instruction short (1266 against 1267 with y/x named). In the row loop the original keeps the icons' y in ebx and y in memory, its row offset (index * 4) shares the index slot; ours keeps y in a register and spills a strength-reduced icon y, and the uninitialised player is read from a slot of its own. A stepped icon y (frame 0x3d8), one player variable for the star loop and the table (removes the player slot), and y/x named ahead of the text calls all measure lower (58.1/58.8)
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 
