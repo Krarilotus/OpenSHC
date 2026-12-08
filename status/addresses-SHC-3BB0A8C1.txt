@@ -5501,7 +5501,7 @@ SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00414B60 | 78.1% | the original keeps 5 in ebx from the first test on, visuallyActive in a stack slot and 0 in edi once owner is dead; ours keeps 0 in ebx, visuallyActive in edi and compares against the immediate 5 (which constant gets the callee-saved register). Instruction mix delta 15 (cmp +7, test -7)
 
-SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs
+SHC_3BB0A8C1_0x00415110 | 60.9% | start-food blocks: the original spills owner at once and from the second block on keeps 1 in ebx, reading the start resource again after the call; ours keeps owner in ebx and the start resource across the call in every block. Instruction mix delta 26, not register naming only
 
 SHC_3BB0A8C1_0x004156F0 | 100.0% | Reimplemented
 
