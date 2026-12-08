@@ -22,6 +22,8 @@
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/DAT_WallAndPitchState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
 
@@ -32,6 +34,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_PEBBLES;
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
     using OpenSHC::Map::LogicHelpers::L_STAIRS;
+    using OpenSHC::Map::LogicHelpers::L_STOCKPILEUnk;
     using OpenSHC::Map::LogicHelpers::L_TREE;
     using OpenSHC::Map::LogicHelpers::L_UNKNOWN_WALL_RELATED;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
@@ -44,6 +47,31 @@ namespace Map {
     using OpenSHC::Map::Walls::WALL_LOW_CRENAL_HEIGHT;
     using OpenSHC::Map::Walls::WALL_LOW_HEIGHT;
 
+#if OPENSHC_FIXES
+    enum CrenellationRepair { CR_NONE, CR_REPAIRED, CR_REPAIRED_BEFORE };
+
+    // smarter-walls crenellations: what a stone wall drawn over a crenellation tile does to it. A damaged one (or one
+    // below its height) gets its height back, an intact one is left to the game, which turns it into wall - unless
+    // this wall repaired it a moment ago.
+    static CrenellationRepair repairCrenellation(TileMapState& map, int tile, int& lastRepaired)
+    {
+        uint const logic = map.LogicLayer[tile];
+        if ((logic & L_WALL_OR_GATEHOUSE) == 0 || (logic & L_STOCKPILEUnk) != 0) {
+            return CR_NONE;
+        }
+        // the game's own crenellation heights: low beside low walls, tall otherwise
+        int height = map.DefaultHeightLayer[tile]
+            + ((logic & L_UNKNOWN_WALL_RELATED) != 0 ? WALL_LOW_CRENAL_HEIGHT : WALL_HIGH_CRENAL_HEIGHT);
+        if (map.DamageLayer[tile] == 0 && map.HeightLayer[tile] >= height) {
+            return lastRepaired == tile ? CR_REPAIRED_BEFORE : CR_NONE;
+        }
+        map.HeightLayer[tile] = height > 255 ? 255 : height;
+        map.DamageLayer[tile] = 0;
+        lastRepaired = tile;
+        return CR_REPAIRED;
+    }
+#endif
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00502F30
     void TileMapState::placeWalls(
         int playerID, int x1, int y1, int x2, int y2, MappersEnumShort wallType, int tileCountUnk)
@@ -51,6 +79,9 @@ namespace Map {
         int budget = 0;
         int wallCount = 0;
         int placed = 0;
+#if OPENSHC_FIXES
+        int lastRepairedCrenel = -1;
+#endif
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::validateWallBuildPath, this)(
             playerID, x1, y1, x2, y2, wallType);
         if (this->illegalBuild != FALSE) {
@@ -101,94 +132,115 @@ namespace Map {
                 if (!overCrenel) {
                     applyWall = TRUE;
                 }
-                if (this->DamageLayer[tile] != 0 || overCrenel) {
-                    this->DamageLayer[tile] = 0;
-                    this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
-                    if (overCrenel) {
-                        this->LogicLayer[tile]
-                            = this->LogicLayer[tile] & ~(L_CRENEL | L_CRENEL_VARIATIONUnk) | L_WALL_OR_GATEHOUSE;
-                    }
+#if OPENSHC_FIXES
+                CrenellationRepair crenelRepair = CR_NONE;
+                if (OPENSHC_FIX_ACTIVE(WALL_CRENELLATIONS) && overCrenel) {
+                    // Fix (smarter-walls/crenellations): a stone wall drawn over a damaged crenellation replaced it
+                    // with plain wall -> a damaged crenellation is repaired as a crenellation; an intact one is
+                    // still turned into wall, unless it was repaired a moment ago by this same wall.
+                    crenelRepair = repairCrenellation(*this, tile, lastRepairedCrenel);
                 }
-
-                if (wallType == OpenSHC::Commands::M_MAPPER_WALL) {
-                    this->HeightLayer[tile] += WALL_HIGH_HEIGHT;
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL) {
-                    this->HeightLayer[tile] += WALL_LOW_HEIGHT;
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_CRENAL) {
-                    this->LogicLayer[tile] |= L_CRENEL;
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::hasOnlyTowerNeighborsNoWalls, this)(
-                            tile, y)) {
-                        this->HeightLayer[tile] += WALL_LOW_CRENAL_HEIGHT;
-                        towerNeighbours = TRUE;
-                    } else {
-                        this->HeightLayer[tile] += WALL_HIGH_CRENAL_HEIGHT;
-                    }
-                    if ((x & 1) != 0 && (y & 1) == 0) {
-                        this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
-                    } else if ((x & 1) == 0 && (y & 1) != 0) {
-                        this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
-                    }
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_STAIR) {
-                    int const steps = budget - this->HeightLayer[tile] - 16;
-                    if (steps > 0) {
-                        this->LogicLayer[tile] |= L_STAIRS;
-                        this->HeightLayer[tile] += steps;
-                    } else {
-                        applyWall = FALSE;
-                    }
-                }
-
-                if (applyWall || overCrenel) {
-                    if (applyWall && !overCrenel) {
-                        wallCount++;
-                        this->LogicLayer[tile]
-                            = this->LogicLayer[tile] & ~(L_UNKNOWN_WALL_RELATED | L_BOULDERS | L_PEBBLES | L_IRON)
-                            | L_WALL_OR_GATEHOUSE;
-                        short const unit = this->UnitLayer[tile];
-                        if (unit != 0
-                            && DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_CHICKEN) {
-                            DAT_UnitsState::instance.units[unit].state.generic
-                                = OpenSHC::Map::Units::States::US_DISAPPEAR;
-                            DAT_UnitsState::instance.units[unit].updateTickTracker = 0;
-                            DAT_UnitsState::instance.units[unit].disappearFadeAlphaCountdown = 0;
-                        }
-                        if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) != 0) {
-                            this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
-                            this->HeightLayer[tile] += 4;
-                        }
-                        if ((this->LogicLayer[tile] & L_TREE) != 0) {
-                            int const organism = this->OrganismLayer[tile];
-                            if (organism < 2000) {
-                                switch (DAT_LandscapeState::instance.trees[organism].treeType) {
-                                case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
-                                case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
-                                case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
-                                case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_D:
-                                case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_E:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_A:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_B:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_C:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_D:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_E:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PIPE_CACTUS:
-                                case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
-                                case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
-                                case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
-                                    DAT_LandscapeState::instance.trees[organism].state = 3;
-                                }
-                            }
-                        }
-                        if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL || towerNeighbours) {
-                            this->LogicLayer[tile] |= L_UNKNOWN_WALL_RELATED;
-                        }
-                        this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
-                    }
+                if (crenelRepair == CR_REPAIRED) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
                         DAT_PathFindingState::ptr)(y, tile);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tile);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
                         DAT_PathFindingState::ptr)(7, x, y);
+                } else if (crenelRepair == CR_REPAIRED_BEFORE) {
+                    // repaired earlier in this wall (the end tile is visited twice): left as it is
+                } else
+#endif
+                {
+                    if (this->DamageLayer[tile] != 0 || overCrenel) {
+                        this->DamageLayer[tile] = 0;
+                        this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
+                        if (overCrenel) {
+                            this->LogicLayer[tile]
+                                = this->LogicLayer[tile] & ~(L_CRENEL | L_CRENEL_VARIATIONUnk) | L_WALL_OR_GATEHOUSE;
+                        }
+                    }
+
+                    if (wallType == OpenSHC::Commands::M_MAPPER_WALL) {
+                        this->HeightLayer[tile] += WALL_HIGH_HEIGHT;
+                    } else if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+                        this->HeightLayer[tile] += WALL_LOW_HEIGHT;
+                    } else if (wallType == OpenSHC::Commands::M_MAPPER_CRENAL) {
+                        this->LogicLayer[tile] |= L_CRENEL;
+                        if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::hasOnlyTowerNeighborsNoWalls, this)(
+                                tile, y)) {
+                            this->HeightLayer[tile] += WALL_LOW_CRENAL_HEIGHT;
+                            towerNeighbours = TRUE;
+                        } else {
+                            this->HeightLayer[tile] += WALL_HIGH_CRENAL_HEIGHT;
+                        }
+                        if ((x & 1) != 0 && (y & 1) == 0) {
+                            this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                        } else if ((x & 1) == 0 && (y & 1) != 0) {
+                            this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
+                        }
+                    } else if (wallType == OpenSHC::Commands::M_MAPPER_STAIR) {
+                        int const steps = budget - this->HeightLayer[tile] - 16;
+                        if (steps > 0) {
+                            this->LogicLayer[tile] |= L_STAIRS;
+                            this->HeightLayer[tile] += steps;
+                        } else {
+                            applyWall = FALSE;
+                        }
+                    }
+
+                    if (applyWall || overCrenel) {
+                        if (applyWall && !overCrenel) {
+                            wallCount++;
+                            this->LogicLayer[tile]
+                                = this->LogicLayer[tile] & ~(L_UNKNOWN_WALL_RELATED | L_BOULDERS | L_PEBBLES | L_IRON)
+                                | L_WALL_OR_GATEHOUSE;
+                            short const unit = this->UnitLayer[tile];
+                            if (unit != 0
+                                && DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_CHICKEN) {
+                                DAT_UnitsState::instance.units[unit].state.generic
+                                    = OpenSHC::Map::Units::States::US_DISAPPEAR;
+                                DAT_UnitsState::instance.units[unit].updateTickTracker = 0;
+                                DAT_UnitsState::instance.units[unit].disappearFadeAlphaCountdown = 0;
+                            }
+                            if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) != 0) {
+                                this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
+                                this->HeightLayer[tile] += 4;
+                            }
+                            if ((this->LogicLayer[tile] & L_TREE) != 0) {
+                                int const organism = this->OrganismLayer[tile];
+                                if (organism < 2000) {
+                                    switch (DAT_LandscapeState::instance.trees[organism].treeType) {
+                                    case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_D:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_E:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_A:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_B:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_C:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_D:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PYGMY_E:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PIPE_CACTUS:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
+                                    case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
+                                        DAT_LandscapeState::instance.trees[organism].state = 3;
+                                    }
+                                }
+                            }
+                            if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL || towerNeighbours) {
+                                this->LogicLayer[tile] |= L_UNKNOWN_WALL_RELATED;
+                            }
+                            this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
+                        }
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
+                            DAT_PathFindingState::ptr)(y, tile);
+                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tile);
+                        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
+                            DAT_PathFindingState::ptr)(7, x, y);
+                    }
                 }
             }
 
