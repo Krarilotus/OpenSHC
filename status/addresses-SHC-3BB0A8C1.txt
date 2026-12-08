@@ -24353,7 +24353,7 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00496F90 | 82.5% | Register allocation differs: frame 0x10 and 4 slots equal, 63 = 63 instructions, delta 0; index/distance are an ebx/ebp two-cycle (ChoosePhysReg serve order) and the generation temporary is edx instead of eax (RegAssign round robin); kind 0.984 only because the index load follows its own push
 
 SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs: frame 0xc and 3 slots equal, kind/skel 1.000, delta 0; an eax/edx two-cycle that starts at the temporary defining the spilled WalkLayer generation (c2 RegAssign round robin, after global allocation); shift_sweep 0-63 flat
 
