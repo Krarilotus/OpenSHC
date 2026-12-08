@@ -79,6 +79,8 @@ namespace UI {
                 for (int i = 0; i < 10; ++i) {
                     entries[i].player = 0;
                 }
+                // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
+                // entry pointer in memory and lose ~6 points)
                 int count;
                 if (DAT_GreatestLordDefinedData::instance.tableSortBy == 1) {
                     count = 0;
@@ -86,24 +88,25 @@ namespace UI {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        entries[count].player = player;
+                        RankEntry& entry = entries[count];
+                        ++count;
+                        entry.player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
                                 > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entries[count].value = 0;
-                            entries[count].tieBreaker = 0;
+                            entry.value = 0;
+                            entry.tieBreaker = 0;
                         } else {
-                            entries[count].value = DAT_GameState::instance.playerDataArray[player]
-                                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                            if (entries[count].value < 0) {
-                                entries[count].value = 0;
+                            entry.value = DAT_GameState::instance.playerDataArray[player]
+                                              .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                            if (entry.value < 0) {
+                                entry.value = 0;
                             }
-                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player].armySize;
+                            entry.tieBreaker = DAT_GameState::instance.playerDataArray[player].armySize;
                         }
-                        ++count;
                     }
                 }
                 if (DAT_GreatestLordDefinedData::instance.tableSortBy == 0) {
@@ -112,24 +115,25 @@ namespace UI {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        entries[count].player = player;
+                        RankEntry& entry = entries[count];
+                        ++count;
+                        entry.player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
                                 > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entries[count].value = 0;
-                            entries[count].tieBreaker = 0;
+                            entry.value = 0;
+                            entry.tieBreaker = 0;
                         } else {
-                            entries[count].value = DAT_GameState::instance.playerDataArray[player].armySize;
-                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player]
-                                                            .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                            if (entries[count].tieBreaker < 0) {
-                                entries[count].tieBreaker = 0;
+                            entry.value = DAT_GameState::instance.playerDataArray[player].armySize;
+                            entry.tieBreaker = DAT_GameState::instance.playerDataArray[player]
+                                                   .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                            if (entry.tieBreaker < 0) {
+                                entry.tieBreaker = 0;
                             }
                         }
-                        ++count;
                     }
                 }
                 if (DAT_GreatestLordDefinedData::instance.tableSortBy == -1) {
@@ -138,19 +142,20 @@ namespace UI {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        entries[count].player = player;
+                        RankEntry& entry = entries[count];
+                        ++count;
+                        entry.player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
                                 > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entries[count].value = 0;
+                            entry.value = 0;
                         } else {
-                            entries[count].value = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerPoints1)(player);
+                            entry.value = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerPoints1)(player);
                         }
-                        entries[count].tieBreaker = 0;
-                        ++count;
+                        entry.tieBreaker = 0;
                     }
                 }
                 int bestValue;
