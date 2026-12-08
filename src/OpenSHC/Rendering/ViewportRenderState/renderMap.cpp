@@ -668,26 +668,22 @@ namespace Rendering {
                                 } else {
                                     if ((DAT_00ed3148::instance & 0x80) != 0) {
                                         _yOffset_01 = DAT_TileMapState::instance.OrganismLayer[layerTileIndex];
-                                        if (_yOffset_01 < 2000) {
+                                        if (_yOffset_01 >= 2000) {
+                                            _yOffset_01 = _yOffset_01 - 2000;
+                                            if (DAT_LandscapeState::instance.rocks[_yOffset_01].size > 1) {
+                                                iVar26 = MACRO_CALL_MEMBER(
+                                                    OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
+                                                    DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
+                                                DAT_GmImageAddressToBeRendered::instance = iVar26 - 1
+                                                    + GMFirstPictureIndex::instance
+                                                        [DAT_LandscapeState::instance.rocks[_yOffset_01].unknownGMID];
+                                            }
+                                        } else {
                                             _yOffset_01 = MACRO_CALL_MEMBER(
                                                 OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
                                                 DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
                                             DAT_GmImageAddressToBeRendered::instance
                                                 = _yOffset_01 - 1 + GMFirstPictureIndex::instance[56];
-                                        } else {
-                                            _yOffset_01 = _yOffset_01 * 32;
-                                            if (1 < *(short*)((int)&DAT_LandscapeState::instance.trees[1590]
-                                                                  .appleTreeColorVariation
-                                                    + _yOffset_01 + 2)) {
-                                                iVar26 = MACRO_CALL_MEMBER(
-                                                    OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
-                                                    DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
-                                                DAT_GmImageAddressToBeRendered::instance = iVar26 - 1
-                                                    + GMFirstPictureIndex::instance[*(
-                                                        short*)((int)&DAT_LandscapeState::instance.trees[1590]
-                                                                    .animationFrameUnk
-                                                        + _yOffset_01 + 2)];
-                                            }
                                         }
                                     }
                                 }
@@ -810,11 +806,11 @@ namespace Rendering {
                                 + 7);
                     }
                     if (local_54 != 0) {
-                        if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
-                            this->viewportState.mouseRayUnitID = 0;
+                        if (*this->viewportState.ptrColor != COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayBuildingID = local_54;
+                            this->viewportState.mouseRayUnitID = 0;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 0x201) == 0 && local_54 == 0) {
@@ -2428,11 +2424,11 @@ namespace Rendering {
                                 }
                             }
                         }
-                        if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
-                            this->viewportState.mouseRayUnitID = 0;
+                        if (*this->viewportState.ptrColor != COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayBuildingID = uVar29;
+                            this->viewportState.mouseRayUnitID = 0;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 8) != 0 && (*puVar1 & 0x4000) != 0) {
