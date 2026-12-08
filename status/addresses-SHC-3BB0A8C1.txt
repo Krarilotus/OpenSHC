@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 69.9% | healthbar drawn by one renderGM per arm (lord 0/rated, fear set/unset) with (imageID - 22) / 2 shared before the branch, as the original's four push runs show; fixed: the small flag (GM 189) is drawn only for a siege tower or battering ram that is not dying (the original skips it for every other unit, ours drew it for all); image pointer computed before the clip conditional; unitID == -1 tests blend != 0 for the blending arm; remaining: the original keeps the two ptrColor checks after the alpha arms apart (eax/ecx swapped) where ours tail-merges them into one block, and it keeps blend in ebx across the alpha == 0 calls where ours holds imageID (loop-wide imageID register from the batch switch)
+SHC_3BB0A8C1_0x004E7810 | 70.9% | healthbar drawn by one renderGM per arm (lord 0/rated, fear set/unset) with (imageID - 22) / 2 shared before the branch, as the original's four push runs show; fixed: the small flag (GM 189) is drawn only for a siege tower or battering ram that is not dying (the original skips it for every other unit, ours drew it for all); image pointer computed before the clip conditional; unitID == -1 tests blend != 0 for the blending arm; batch locals declared in the order that gives each zero its own register like the original; remaining: the original keeps the two ptrColor checks after the alpha arms apart (eax/ecx swapped) where ours tail-merges them into one block, keeps blend in ebx across the alpha == 0 calls where ours holds imageID, and holds the batch size in ecx from its own zero
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
