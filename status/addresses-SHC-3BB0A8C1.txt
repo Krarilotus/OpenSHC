@@ -25251,7 +25251,7 @@ SHC_3BB0A8C1_0x004A5230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A52D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A5320 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A5320 | 80.8% | In the two seeding passes the original keeps the area arm and the wallGroupAreaID arm as two copies of the append block (ours are merged into one, FgDoCommonTailMerge) and places the return blocks after the body; for, do-while, continue and nested-if forms of all four loops, field re-reads and combined return tests measured, the committed form is the best
 
 SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 
