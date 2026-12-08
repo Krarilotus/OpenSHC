@@ -22337,7 +22337,7 @@ SHC_3BB0A8C1_0x0047D500 | 100.0% | Reimplemented, Security Cookie mismatches
 
 SHC_3BB0A8C1_0x0047D5B0 | 81.8% | 100 when isEqualGUID is compiled in the same unit (measured with a local copy of it: all 80 instructions equal), 81.8 default: the original holds the provider count in edi across the three calls because it knew the callee does not write it; isEqualGUID is behind REIMPLEMENTED_CRT=0, so no visibility entry can reach it; a count local does not do it (count and slot are merged, quick_diff 0.717)
 
-SHC_3BB0A8C1_0x0047D6A0 | 75.1% | frame 4 bytes larger: MSVC keeps a slot for the strlen test of the modem name
+SHC_3BB0A8C1_0x0047D6A0 | 75.1% | Same 262 instructions, frame 4 bytes larger (0x2c4): the strlen test of the modem name leaves a dead copy of its result that keeps a stack element (AddStackElement, weight 1; the store is removed after ColorStackElements). Every spelling of the test has it (12 forms, also without the second strlen); it packs into the port slot only when port is declared inside the TCP/IP block, and then MSVC drops the store of the port (rejected)
 
 SHC_3BB0A8C1_0x0047DA70 | 100.0% | Reimplemented
 
