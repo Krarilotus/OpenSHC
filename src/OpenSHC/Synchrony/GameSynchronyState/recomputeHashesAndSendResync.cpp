@@ -145,14 +145,15 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        // every tile layer is hashed in 128 blocks of 0x9d0 bytes
+        // Every tile layer is hashed in blocks of 0x9d0 bytes: 128 blocks for the int layer, 64 for the 16-bit
+        // layers and 32 for the byte layers.
         for (int row = 0; row < 128; row = row + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(2512, DAT_TileMapState::instance.LogicLayer + row * 0x274);
             subTotal = subTotal + hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[row] = hash;
         }
-        for (int row = 0; row < 128; row = row + 1) {
+        for (int row = 0; row < 64; row = row + 1) {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[row] = 0;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[row] = 0;
             hash = MACRO_CALL_MEMBER(
@@ -181,7 +182,7 @@ namespace Synchrony {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[8].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[row] = 0;
         }
-        for (int row = 0; row < 128; row = row + 1) {
+        for (int row = 0; row < 32; row = row + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.DamageLayer + row * 0x9d0));
             subTotal = subTotal + hash;
@@ -274,21 +275,23 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
         for (int entity = 25; entity < 3000; entity = entity + 1) {
-            // The display state of an entity is left out of the hash. The first six are kept in an int because the
-            // original sign-extends them (movsx); the short ones are loaded with movzx.
+            // The display state of an entity is left out of the hash. The 16-bit fields in front of overlayGmID are
+            // kept in an int because the original sign-extends them (movsx); the others are loaded with movzx.
+            // The order of the saves and of the restores is the original's: it decides which of eax/ecx/edx
+            // carries each value and which stack slot it gets.
             int const screenDirection = DAT_EntityState::instance.entityArray[entity].screenDirection;
             int const x1 = DAT_EntityState::instance.entityArray[entity].x1;
             int const y1 = DAT_EntityState::instance.entityArray[entity].y1;
             int const originX = DAT_EntityState::instance.entityArray[entity].originX;
             int const originY = DAT_EntityState::instance.entityArray[entity].originY;
+            int const graphicType2 = DAT_EntityState::instance.entityArray[entity].graphicType2;
             int const imageID = DAT_EntityState::instance.entityArray[entity].imageID;
             short const overlayGmID = DAT_EntityState::instance.entityArray[entity].overlayGmID;
-            int const graphicType2 = DAT_EntityState::instance.entityArray[entity].graphicType2;
-            int const displayValue = DAT_EntityState::instance.entityArray[entity].displayValue;
             short const overlayGmPictureIndex = DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex;
+            int const displayValue = DAT_EntityState::instance.entityArray[entity].displayValue;
             short const overlayOffsetX = DAT_EntityState::instance.entityArray[entity].overlayOffsetX;
-            short const overlayOffsetY = DAT_EntityState::instance.entityArray[entity].overlayOffsetY;
             short const displayValueOffsetX = DAT_EntityState::instance.entityArray[entity].displayValueOffsetX;
+            short const overlayOffsetY = DAT_EntityState::instance.entityArray[entity].overlayOffsetY;
             short const displayValueOffsetY = DAT_EntityState::instance.entityArray[entity].displayValueOffsetY;
             DAT_EntityState::instance.entityArray[entity].screenDirection = 0;
             DAT_EntityState::instance.entityArray[entity].x1 = 0;
@@ -315,12 +318,12 @@ namespace Synchrony {
             DAT_EntityState::instance.entityArray[entity].imageID = imageID;
             DAT_EntityState::instance.entityArray[entity].overlayGmID = overlayGmID;
             subTotal = subTotal + hash;
-            DAT_EntityState::instance.entityArray[entity].displayValue = displayValue;
             DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex = overlayGmPictureIndex;
-            DAT_EntityState::instance.entityArray[entity].displayValueOffsetX = displayValueOffsetX;
+            DAT_EntityState::instance.entityArray[entity].displayValue = displayValue;
             DAT_EntityState::instance.entityArray[entity].overlayOffsetX = overlayOffsetX;
-            DAT_EntityState::instance.entityArray[entity].displayValueOffsetY = displayValueOffsetY;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetX = displayValueOffsetX;
             DAT_EntityState::instance.entityArray[entity].overlayOffsetY = overlayOffsetY;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetY = displayValueOffsetY;
             this->HASH_Entities[this->currentPlayerSlotID][entity] = hash;
         }
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[7] = subTotal;
