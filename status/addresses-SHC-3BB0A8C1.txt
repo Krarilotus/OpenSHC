@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AE0F0 | 38.5% | Not register allocation only: draft, 27 instructions short (421 against 448), frame 4 bytes larger. In the three collection loops the original keeps the entry count in ebx and one stepped pointer per entry field (player, value, tie breaker); ours folds them into one pointer and keeps the count in memory. Explicit field pointers and a 2D int array compile to the same single pointer
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
