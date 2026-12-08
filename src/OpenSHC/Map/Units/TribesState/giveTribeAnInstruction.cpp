@@ -2105,11 +2105,20 @@ namespace Map {
                     return TRUE;
                 }
                 break;
-            case Map::Units::UIT_DISBAND:
+            case Map::Units::UIT_DISBAND: {
                 /*
                   disband?
                  */
-                this->tribes[tribeID].isRallyingUnk = 0;
+                /*
+                  The siege-engine price below is written into tribeID's own home
+                  (`lea eax, [esp + 0x30]` at 0x529fd8), as in the original. The loop
+                  bound and the final owner still read the tribe the function was called
+                  for, through the base the original took at entry ([ebp + 0x5c], [ebp + 0x2c]),
+                  so they use a copy of the index taken before the loop. Only the
+                  getUnitIDForIndexInTribe argument sees the overwritten value.
+                 */
+                int const disbandTribeID = tribeID;
+                this->tribes[disbandTribeID].isRallyingUnk = 0;
                 _unitTribeIndex = 0;
                 if (0 < _tribeSize) {
                     do {
@@ -2167,12 +2176,13 @@ namespace Map {
                                 }
                             }
                         }
-                    } while (_unitTribeIndex < this->tribes[tribeID].size);
+                    } while (_unitTribeIndex < this->tribes[disbandTribeID].size);
                 }
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection, DAT_UnitsState::ptr)(
-                    this->tribes[tribeID].owner, 0, 0);
+                    this->tribes[disbandTribeID].owner, 0, 0);
                 return TRUE;
+            }
             case ((UnitInstructionType)0x15):
                 this->tribes[tribeID].isRallyingUnk = 0;
                 uVar13 = (uint)DAT_BuildingsState::instance.buildings[id].buildingEntryY;
