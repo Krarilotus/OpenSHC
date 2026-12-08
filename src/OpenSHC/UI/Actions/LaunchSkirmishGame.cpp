@@ -78,19 +78,20 @@ namespace UI {
             int y;
         };
 
-        char mapFileName[1000];
+        char mapFileName[1008];
+        int playerID = 1;
 
         MACRO_CALL_MEMBER(Game::Skirmish::SkirmishLobbySetupStructure_Func::commitSkirmishSettings,
             SEC_SkirmishLobbySetupStructure::ptr)();
-        Game::GameModeInt const gameMode = DAT_GameSynchronyState::instance.currentGameMode;
         Game::Skirmish::SkirmishLobbySetupStructure lobbySetup;
         memcpy(&lobbySetup, &SEC_SkirmishLobbySetupStructure::instance, sizeof(lobbySetup));
-        int const fogOfWar = DAT_GameState::instance.mapAndTime.skirmishFogOfWar;
         int const autoSaveMinutes = DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes;
+        int const skirmishPoints = DAT_GameSynchronyState::instance.skirmishPoints;
+        int const fogOfWar = DAT_GameState::instance.mapAndTime.skirmishFogOfWar;
         for (int i = 0; i < countof(DAT_AIVPlacementFit::instance); ++i) {
             DAT_AIVPlacementFit::instance[i] = -10;
         }
-        int const skirmishPoints = DAT_GameSynchronyState::instance.skirmishPoints;
+        Game::GameModeInt const gameMode = DAT_GameSynchronyState::instance.currentGameMode;
         DAT_GameCore::instance.missionNumber1to20 = 1;
         strcpy(mapFileName, DAT_GameSynchronyState::instance.mapName);
         strcat(mapFileName, s__map_005a2294);
@@ -279,7 +280,7 @@ namespace UI {
         }
         MACRO_CALL_MEMBER(AI::AIVState_Func::setAIVFilePresenceByFileHashArray, DAT_AIVState::ptr)();
 
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (; playerID < 9; ++playerID) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = MACRO_CALL(Synchrony_Func::GetPlayerPosition)(playerID);
                 int const x = keepPositions[position].x;
@@ -329,10 +330,7 @@ namespace UI {
                             DAT_GameState::instance.playerDataArray[playerID].aivID, whichCastle[playerID - 1]);
                 }
                 int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
-                if (DAT_AIVState::instance.aivs[aivID].aivSubType == 0) {
-                    MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                        playerID, x, y, Commands::M_MAPPER_KEEP2, 7, 15);
-                } else {
+                if (DAT_AIVState::instance.aivs[aivID].aivSubType != 0) {
                     MACRO_CALL_MEMBER(AI::AIVState_Func::applyAIV, DAT_AIVState::ptr)(aivID, playerID);
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
                         DAT_AIVState::instance.keepX, DAT_AIVState::instance.keepY, Commands::M_MAPPER_KEEP2, 7,
@@ -349,6 +347,9 @@ namespace UI {
                             0, playerID, playerID, keepX * 8 + 55, keepY * 8, height, keepX * 8 + 55, keepY * 8, height,
                             Map::Entities::ET_FLAG_4, 0);
                     }
+                } else {
+                    MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
+                        playerID, x, y, Commands::M_MAPPER_KEEP2, 7, 15);
                 }
             }
         }
@@ -454,7 +455,7 @@ namespace UI {
             DAT_GameState::instance.mapAndTime.unknownResouceFlagArray1[resource] = 0;
             DAT_GameState::instance.mapAndTime.unknownResourceFlagArray2[resource] = 0;
         }
-        if (DAT_GameSynchronyState::instance.skirmishTechLevel < 3) {
+        if (DAT_GameSynchronyState::instance.skirmishTechLevel <= 2) {
             DAT_GameState::instance.mapAndTime.isResourceTradeable[Game::Resources::RT_FLOUR] = 0;
         }
         DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_0 = TRUE;
@@ -536,11 +537,13 @@ namespace UI {
         DAT_GameSynchronyState::instance.timeSkirmishGameStart = timeGetTime();
         DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = UI::Enums::BASMTT_HUNTERSHUT;
         DAT_MissionDefinedData::instance.field_0xaf8 = false;
-        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(UI::Enums::MVT_BUILD_MENU,
-            DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_SELECT_CRUSADE
-                    || DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_CRUSADE_MISSION_INTRO
-                ? 0
-                : 10000);
+        if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_SELECT_CRUSADE
+            || DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_CRUSADE_MISSION_INTRO) {
+            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(UI::Enums::MVT_BUILD_MENU, 0);
+        } else {
+            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                UI::Enums::MVT_BUILD_MENU, 10000);
+        }
         DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
         DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
         DWORD_00b95b1c::instance = timeGetTime();
