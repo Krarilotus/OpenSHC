@@ -61229,7 +61229,7 @@ SHC_3BB0A8C1_0x00542D04 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00542D05 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00542D10 | 57.0% | 57.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs
+SHC_3BB0A8C1_0x00542D10 | 57.0% | 57.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs: the slot-ID global load is served last in ChoosePhysReg (ecx, key below the zero and -1 temps) while the original holds it in ebp, and the original splits the zero temp per region (ebx, then edx after the building block); then/else swaps and inverted conditions compile identically
 
 SHC_3BB0A8C1_0x00543340 | 100.0% | Reimplemented
 
