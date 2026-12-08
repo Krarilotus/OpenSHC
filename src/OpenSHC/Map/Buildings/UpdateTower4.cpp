@@ -18,76 +18,71 @@ namespace Map {
     {
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
             DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[buildingID].renderAnimation = 1;
-        DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag = 1;
-        DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite1 = 2;
-        DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite3 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite4 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage1 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage2 = 122;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage3 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage5 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage6 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage7 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage8 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage9 = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].overlayImageID = 0;
-        // assignment via a local stack pointer is required for a closer match
-        int* extraOverlayImage10Ptr = &DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage10;
-        *extraOverlayImage10Ptr = 0;
-        short* someXPtr = &DAT_BuildingsState::instance.buildings[buildingID].someX;
-        *someXPtr = DAT_BuildingsState::instance.buildings[buildingID].x + 2;
-        DAT_BuildingsState::instance.buildings[buildingID].someY
-            = DAT_BuildingsState::instance.buildings[buildingID].y + 2;
-        // assignment via a local stack pointer is required for a closer match
-        int* buildingProgressPtr = &DAT_BuildingsState::instance.buildings[buildingID].buildingProgress;
-        *buildingProgressPtr += 1;
-        if (*buildingProgressPtr >= 40) {
-            DAT_BuildingsState::instance.buildings[buildingID].buildingProgress = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 2;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage1 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage2 = 122;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage3 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage5 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage6 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage7 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage8 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage9 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage10 = 0;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someX
+            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x + 2;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someY
+            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y + 2;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress += 1;
+        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress >= 40) {
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingProgress = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeBuildingEntranceFlagsForOrientations,
-                DAT_BuildingsState::ptr)(buildingID);
+                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
         }
         if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasBuildingExitFlagForOrientation,
-                DAT_BuildingsState::ptr)(buildingID)
+                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance)
             != 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2 = 81;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 81;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 1;
         }
         if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasBuildingEntranceFlagForOrientation,
-                DAT_BuildingsState::ptr)(buildingID)
+                DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance)
             != 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite4 = 90;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 90;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 1;
         }
         int damage[8] = { 0 };
         int cracks = 9
-            - DAT_BuildingsState::instance.buildings[buildingID].currentHealth * 9
-                / DAT_BuildingsState::instance.buildings[buildingID].maxHealth;
+            - DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentHealth * 9
+                / DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].maxHealth;
         if (cracks > 8) {
             cracks = 8;
         }
         if (cracks != 0) {
-            int seed = DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1;
-            if (cracks > 0) {
-                int slot = seed >> 8;
-                for (int i = cracks; i != 0; --i) {
-                    damage[slot & 7] = (seed & 0xf) + 1;
-                    ++seed;
-                    ++slot;
-                }
+            // The compiler turns this into a countdown with two running values (seed and seed >> 8)
+            for (int i = 0; i < cracks; ++i) {
+                damage[((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 >> 8)
+                           + i)
+                    & 7]
+                    = ((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 + i)
+                          & 0xf)
+                    + 1;
             }
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage5 = damage[0];
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage6 = damage[1];
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage7 = damage[2];
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage8 = damage[3];
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage9 = damage[4];
-            DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage = damage[5];
-            DAT_BuildingsState::instance.buildings[buildingID].overlayImageID = damage[6];
-            DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage10 = damage[7];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage5 = damage[0];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage6 = damage[1];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage7 = damage[2];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage8 = damage[3];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage9 = damage[4];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage = damage[5];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID = damage[6];
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage10 = damage[7];
         }
         int i = 0;
         if (DAT_BuildingsState::instance.field_0x18e074 != 0) {
