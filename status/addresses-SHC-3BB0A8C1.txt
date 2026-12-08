@@ -59295,7 +59295,7 @@ SHC_3BB0A8C1_0x00539DEB | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00539DEC | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00539DF0 | 74.0% | Asm differs
+SHC_3BB0A8C1_0x00539DF0 | 90.4% | Asm differs: the original loads the last husband's ID (0x00EE102C) into ebx before the unit loop and reads unitType from memory again for the switch; ours keeps unitType in ecx across the two ID compares and compares both IDs from memory (6 instructions; no spelling of the tests, of the two reads or of a local for the ID changes it)
 
 SHC_3BB0A8C1_0x00539FD0 | 0.0% | Pending
 

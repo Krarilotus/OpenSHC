@@ -87,14 +87,14 @@ namespace Map {
             }
             *husbandID = _husband;
             *wifeID = _wife;
+            DAT_00ee102c::instance = _husband;
+            DAT_00ee1028::instance = _wife;
             for (int i = 7; i > 0; --i) {
                 DAT_00ee0fe8::instance[i][0] = DAT_00ee0fe8::instance[i - 1][0];
                 DAT_00ee0fe8::instance[i][1] = DAT_00ee0fe8::instance[i - 1][1];
             }
             DAT_00ee0fe8::instance[0][0] = _husband;
             DAT_00ee0fe8::instance[0][1] = _wife;
-            DAT_00ee102c::instance = _husband;
-            DAT_00ee1028::instance = _wife;
             return TRUE;
         }
 
