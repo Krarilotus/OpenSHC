@@ -18897,7 +18897,7 @@ SHC_3BB0A8C1_0x00462150 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00462190 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00462340 | 0.0% | Pending
+SHC_3BB0A8C1_0x00462340 | 84.1% | no gotos; instruction mix differs by 101 (ours is 81 instructions longer)
 
 SHC_3BB0A8C1_0x00462550 | 0.0% | Pending
 
