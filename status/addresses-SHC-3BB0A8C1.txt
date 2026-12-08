@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E3980 | 71.7% | the farmer animation chooses blended/plain on renderBlendStrength itself (0xBE) like the original; stable blend values int except the three the original tests as 16-bit; image-header lookups index through a local; granary slot loop bounded < 16; remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original keeps the dispatch zero in edx for each case's first frame test (cmp vs test); body still decompiler-shaped
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
