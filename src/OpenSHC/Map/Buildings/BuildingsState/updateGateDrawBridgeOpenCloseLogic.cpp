@@ -20,6 +20,8 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
@@ -27,6 +29,11 @@ namespace Map {
         using OpenSHC::Map::Entities::EntityType;
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+#if OPENSHC_FIXES
+        // The troop value of a ladderman, the smallest one (gatehouse-capture-fix LORD_VALUE).
+        int const GATEHOUSE_LORD_TROOP_VALUE = 1;
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004224F0
         void BuildingsState::updateGateDrawBridgeOpenCloseLogic()
@@ -62,10 +69,29 @@ namespace Map {
                         if (DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime == 0) {
                             continue;
                         }
+#if OPENSHC_FIXES
+                        // Fix (gatehouse-capture-fix/living_gatehouse_occupants): a unit that has started dying
+                        // still held or captured the gatehouse -> it no longer counts as an occupant.
+                        if (OPENSHC_FIX_ACTIVE(GATEHOUSE_LIVING_OCCUPANTS)
+                            && DAT_UnitsState::instance.units[unitID].dying != 0) {
+                            continue;
+                        }
+#endif
                         int const unitOwner = DAT_UnitsState::instance.units[unitID].owner;
-                        strength[unitOwner]
-                            += MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::getValueOfTroopType,
+#if OPENSHC_FIXES
+                        // Fix (gatehouse-capture-fix/living_gatehouse_occupants): a lord has troop value 0, so a
+                        // gatehouse held only by an enemy lord went back to its builder -> a lord counts with the
+                        // smallest troop value for his own player.
+                        if (OPENSHC_FIX_ACTIVE(GATEHOUSE_LIVING_OCCUPANTS)
+                            && DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
+                            strength[unitOwner] += GATEHOUSE_LORD_TROOP_VALUE;
+                        } else
+#endif
+                        {
+                            strength[unitOwner] += MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Units::TroopValueState_Func::getValueOfTroopType,
                                 DAT_TroopValueState::ptr)((UnitType)DAT_UnitsState::instance.units[unitID].unitType);
+                        }
                         if (DAT_GameState::instance.mapAndTime.playerTeams
                                 [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner]
                             == DAT_GameState::instance.mapAndTime.playerTeams[unitOwner]) {
