@@ -46891,7 +46891,7 @@ SHC_3BB0A8C1_0x005242B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524340 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005244D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005244D0 | 71.3% | Asm differs: the merged arm tail lands after 0x3f7, not after 0x3f2 (tail merge after allocation), and 4 instructions more than the original (227 against 223); not register allocation only (round-4 search: 71 variants, best quick_diff 0.8400)
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
