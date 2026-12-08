@@ -53,6 +53,9 @@ namespace Map {
                 return false;
             }
 
+            // DOORS_STORAGE: the storage buildings whose door is checked too
+            bool isStorageDoorType(int buildingType) { return buildingType == BT_ARMORY || buildingType == BT_GRANARY; }
+
         }
 #endif
 
@@ -145,14 +148,18 @@ namespace Map {
                     continue;
                 }
 #if OPENSHC_FIXES
-                if (OPENSHC_FIX_ACTIVE(DOORS_DYNAMIC)
-                    && ((DAT_GameState::instance.mapAndTime.totalGameTicksUnk + DAT_CurrentBuildingID::instance)
-                           & DOOR_CHECK_TICK_MASK)
+                if (((DAT_GameState::instance.mapAndTime.totalGameTicksUnk + DAT_CurrentBuildingID::instance)
+                        & DOOR_CHECK_TICK_MASK)
                         == 0
-                    && isDynamicDoorType(this->buildings[DAT_CurrentBuildingID::instance].buildingType)) {
+                    && ((OPENSHC_FIX_ACTIVE(DOORS_DYNAMIC)
+                            && isDynamicDoorType(this->buildings[DAT_CurrentBuildingID::instance].buildingType))
+                        || (OPENSHC_FIX_ACTIVE(DOORS_STORAGE)
+                            && isStorageDoorType(this->buildings[DAT_CurrentBuildingID::instance].buildingType)))) {
                     // Fix (smarter-buildings/doors.dynamic): the game moves a blocked or cut-off door only when the
                     // building's workers ask for it, which houses, chapels, the market etc. never do, so their door
                     // stayed blocked -> run the game's door check for them every 64 ticks.
+                    // Fix (smarter-buildings/doors.storage): the same for the granary and the armoury, whose blocked
+                    // door cut off the deliveries.
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingIsAccessible, this)(
                         DAT_CurrentBuildingID::instance, 0);
                 }

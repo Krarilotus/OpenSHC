@@ -182,7 +182,9 @@ namespace Map {
         BOOLEnum UnitsState::setDestinationForUnit(int unitID, uint x, uint y, int reusePathingInfo)
         {
 #if OPENSHC_FIXES
-            if (OPENSHC_FIX_ACTIVE(DOORS_UNSTUCK) && !doorWalkRunning) {
+            // DOORS_STORAGE turns this on too: a worker who cannot reach the granary or armoury from his workshop
+            // gets his workshop door moved
+            if ((OPENSHC_FIX_ACTIVE(DOORS_UNSTUCK) || OPENSHC_FIX_ACTIVE(DOORS_STORAGE)) && !doorWalkRunning) {
                 if (doorWrapperSearch) {
                     doorWrapperSearch = false; // this call is the plain search of the wrapper below
                 } else {
