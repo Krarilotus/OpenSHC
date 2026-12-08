@@ -74,17 +74,18 @@ namespace Map {
                 this->candidateIndex = 0;
             }
         }
-        cellY = y;
-        cellX = x;
-        uint const rng = (byte)SEC_RNG::instance.currentNumber2;
+        uint const rng = (byte)SEC_RNG::instance.currentNumber2 & 7;
+        int threshold = param_2;
         DAT_TribesState::instance.tribes[param_1].currentRallyPointIndex = 0;
         DAT_TribesState::instance.tribes[param_1].rallyPointCount = 0;
-        this->grid[cellX][cellY].field_0x3c = 1;
-        this->grid[cellX][cellY].casDisRelated2 = 0;
+        cellY = y;
+        cellX = x;
+        this->grid[x][y].field_0x3c = 1;
+        this->grid[x][y].casDisRelated2 = 0;
         while (true) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
-                int direction = (rng & 7) + k;
+                int direction = rng + k;
                 if (direction >= 8) {
                     direction = direction - 8;
                 }
@@ -96,10 +97,10 @@ namespace Map {
                     + cellY;
                 if (neighbourX <= 39 && neighbourY <= 39 && this->grid[neighbourX][neighbourY].firstMember > 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
-                    && this->grid[neighbourX][neighbourY].casDisRelated2 > param_2) {
+                    && this->grid[neighbourX][neighbourY].casDisRelated2 > threshold) {
                     int const distance = this->grid[neighbourX][neighbourY].casDisRelated2;
                     this->grid[neighbourX][neighbourY].casDisRelated2 = 0;
-                    param_2 = distance;
+                    threshold = distance;
                     bestDirection = direction;
                 }
             }
