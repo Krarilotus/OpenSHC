@@ -26,6 +26,8 @@
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
@@ -92,6 +94,14 @@ namespace UI {
                         DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
                             .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
                                 + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected]);
+#if OPENSHC_FIXES
+                if (OPENSHC_FIX_ACTIVE(LOBBY_MAP_DESCRIPTIONS)) {
+                    // Fix (interface-visual-fixes/lobby_map_descriptions): the lookup below sets this flag for a
+                    // shipped map but leaves it alone for a custom one, so a value left over from another map hides
+                    // the selected custom map's own description -> clear it before every lookup.
+                    DAT_GameCore::instance.mapDescUseStringTable = 0;
+                }
+#endif
                 char* const title
                     = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(fileName, &descriptionGroup);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -100,6 +110,12 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
             } else {
                 int descriptionGroup;
+#if OPENSHC_FIXES
+                if (OPENSHC_FIX_ACTIVE(LOBBY_MAP_DESCRIPTIONS)) {
+                    // Fix (interface-visual-fixes/lobby_map_descriptions): as in the host's arm.
+                    DAT_GameCore::instance.mapDescUseStringTable = 0;
+                }
+#endif
                 char* const title = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
                     DAT_GameSynchronyState::instance.mapName, &descriptionGroup);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
