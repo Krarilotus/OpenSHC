@@ -63723,7 +63723,7 @@ SHC_3BB0A8C1_0x005606FC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005606FD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00560700 | 0.0% | Pending
+SHC_3BB0A8C1_0x00560700 | 95.4% | 98.8 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs: same frame, the register-anonymised stream is identical apart from one epilogue pop scheduled around a store, only the constants 1 and 0 of the walking state swap eax and ecx (ChoosePhysReg serves our 0 piece before the 1 piece, the original the other way round)
 
 SHC_3BB0A8C1_0x00561B3C | 0.0% | Pending
 
