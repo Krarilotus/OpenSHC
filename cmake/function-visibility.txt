@@ -495,3 +495,6 @@ OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
     OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
     OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
     OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
+OpenSHC::Map::Units::TribesState::commandUnitsToLocation
+    OpenSHC::Map::Units::TribesState::getUnitIDForIndexInTribe
+    OpenSHC::Map::Navigation::DirectionAlgorithmState::setAxisBasedDistanceResult
