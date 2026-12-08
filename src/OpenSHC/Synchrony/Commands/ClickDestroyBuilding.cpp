@@ -7,12 +7,15 @@
 #include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Commands/GameCommandScheduling.hpp"
+#include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Synchrony {
@@ -57,6 +60,15 @@ namespace Synchrony {
                 != DAT_GameSynchronyState::instance.DAT_GameCommandParam2) {
                 return;
             }
+#if OPENSHC_FIXES
+            // Fix (ucp2-legacy/o_fix_rapid_deletion_bug): destroyBuilding only marks the building for removal, so a
+            // second delete command for it in the same moment (auto clicker) passed the uid test again and refunded
+            // its resources again -> a building already marked for removal is not destroyed a second time.
+            if (OPENSHC_FIX_ACTIVE(RAPID_DELETION)
+                && DAT_BuildingsState::instance.buildings[buildingID].logicalState == BLS_REMOVE) {
+                return;
+            }
+#endif
             int drawbridgeID = MACRO_CALL_MEMBER(BuildingsState_Func::findParticularBuilding, DAT_BuildingsState::ptr)(
                 DAT_BuildingsState::instance.buildings[buildingID].owner,
                 DAT_BuildingsState::instance.buildings[buildingID].x,

@@ -15,6 +15,8 @@
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
 
@@ -23,6 +25,29 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
+
+#if OPENSHC_FIXES
+    // ai_rebuild: the building types the AI may also clear. UCP2 names them: 0x15 quarry platform; 0x56-0x59 and
+    // 0x4F tower ruins; 0x35, 0x3B and 0x33 engineer, tunnel and oil places (gathering grounds). The OpenSHC enum
+    // names of 0x4F and 0x56-0x59 are not settled yet.
+    static bool isRebuildObstacle(short buildingType)
+    {
+        switch (buildingType) {
+        case OpenSHC::Map::Buildings::BT_QUARRYSTOCKPILE:
+        case OpenSHC::Map::Buildings::BT_MANGONEL:
+        case OpenSHC::Map::Buildings::BT_BALLISTA:
+        case OpenSHC::Map::Buildings::BT_UNKNOWN5:
+        case OpenSHC::Map::Buildings::BT_UNKNOWN6:
+        case OpenSHC::Map::Buildings::BT_UNKNOWN3:
+        case OpenSHC::Map::Buildings::BT_PARADEGROUND:
+        case OpenSHC::Map::Buildings::BT_PARADEGROUND5:
+        case OpenSHC::Map::Buildings::BT_CAMPFIRE:
+            return true;
+        default:
+            return false;
+        }
+    }
+#endif
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005160C0
     BOOLEnum TileMapState::prepareAreaForBuildingPlacement(
@@ -83,7 +108,15 @@ namespace Map {
                     || DAT_BuildingsState::instance.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_APPLEFARM
                     || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
+                        == OpenSHC::Map::Buildings::BT_DAIRYFARM
+#if OPENSHC_FIXES
+                    // Fix (ucp2-legacy/ai_rebuild): the AI could not clear tower ruins, quarry platforms or the
+                    // gathering grounds left behind by a lost recruitment building, so it could never rebuild there
+                    // -> those are cleared like the resource buildings above.
+                    || (OPENSHC_FIX_ACTIVE(AI_REBUILD)
+                        && isRebuildObstacle(DAT_BuildingsState::instance.buildings[buildingID].buildingType))
+#endif
+                ) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
                         DAT_BuildingsState::ptr)(buildingID, playerID, 50);
