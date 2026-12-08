@@ -38,7 +38,7 @@ namespace OpenSHC {
 namespace Fixes {
 
     enum FixId {
-#define OPENSHC_FIX_ENTRY(ID, KEY, KIND) ID,
+#define OPENSHC_FIX_ENTRY(ID, KEY, KIND, DEFAULT) ID,
 #include "core/FixList.hpp"
 #undef OPENSHC_FIX_ENTRY
         FIX_COUNT
@@ -49,9 +49,10 @@ namespace Fixes {
     struct FixInfo {
         char const* key;
         FixKind kind;
+        bool defaultEnabled;
     };
 
-    // Indexed by FixId. All fixes start enabled.
+    // Indexed by FixId. Each fix starts at its DEFAULT from FixList.hpp.
     extern bool enabled[FIX_COUNT];
     extern FixInfo const info[FIX_COUNT];
 

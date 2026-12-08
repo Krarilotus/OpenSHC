@@ -8,13 +8,13 @@ namespace OpenSHC {
 namespace Fixes {
 
     bool enabled[FIX_COUNT] = {
-#define OPENSHC_FIX_ENTRY(ID, KEY, KIND) true,
+#define OPENSHC_FIX_ENTRY(ID, KEY, KIND, DEFAULT) DEFAULT,
 #include "core/FixList.hpp"
 #undef OPENSHC_FIX_ENTRY
     };
 
     FixInfo const info[FIX_COUNT] = {
-#define OPENSHC_FIX_ENTRY(ID, KEY, KIND) { KEY, KIND },
+#define OPENSHC_FIX_ENTRY(ID, KEY, KIND, DEFAULT) { KEY, KIND, DEFAULT },
 #include "core/FixList.hpp"
 #undef OPENSHC_FIX_ENTRY
     };

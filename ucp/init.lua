@@ -3,8 +3,9 @@ local exports = {}
 exports.enable = function(self, moduleConfig, globalConfig)
   local requireTable = require("OpenSHC.dll") -- loads the dll in memory and runs luaopen_OpenSHC
 
-  -- Builds with OPENSHC_FIXES=ON return setFix/listFixes. Every fix starts enabled; moduleConfig.fixes can switch
-  -- single fixes off by their key from src/core/FixList.hpp, e.g. fixes = { ["ucp2-legacy/ai_tethers"] = false }.
+  -- Builds with OPENSHC_FIXES=ON return setFix/listFixes. Every fix starts at its default from src/core/FixList.hpp
+  -- (bugs on, behaviour changes off); moduleConfig.fixes switches single fixes by key,
+  -- e.g. fixes = { ["ucp2-legacy/ai_tethers"] = false, ["ucp2-legacy/ai_nosleep"] = true }.
   if type(requireTable) == "table" and requireTable.setFix ~= nil and type(moduleConfig) == "table"
       and type(moduleConfig.fixes) == "table" then
     for key, value in pairs(moduleConfig.fixes) do
