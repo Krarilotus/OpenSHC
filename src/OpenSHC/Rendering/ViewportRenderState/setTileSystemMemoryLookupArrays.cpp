@@ -21,8 +21,10 @@ namespace Rendering {
             this->translationMatrix[row].distanceToCenter = rowSpan / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
             this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
+            int x = rowFirstColumn;
             for (int column = 0; column < rowWidth; column++) {
-                tileGrid[rowFirstColumn + row * 400 + column] = tileNumber;
+                tileGrid[row * 400 + x] = tileNumber;
+                x++;
                 tileNumber++;
             }
             rowSpan -= 2;
@@ -37,8 +39,10 @@ namespace Rendering {
             this->translationMatrix[row].distanceToCenter = rowSpan / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
             this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
+            int x = rowFirstColumn;
             for (int column = 0; column < rowWidth; column++) {
-                tileGrid[row * 400 + rowFirstColumn + column] = tileNumber;
+                tileGrid[row * 400 + x] = tileNumber;
+                x++;
                 tileNumber++;
             }
         }
@@ -53,29 +57,32 @@ namespace Rendering {
 
         // orientation 0
         int startX = 0;
-        int startY = 199 * 400;
-        for (int r = 200; r >= 1; r--) {
+        int startY = 199;
+        for (int r = 200; r > 0; r--) {
             int x = startX;
             int y = startY;
             for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
-                y -= 400;
+                y--;
             }
-            startY += 400;
             x = startX;
-            y = startY;
+            y = startY + 1;
             for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
-                y -= 400;
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
+                y--;
             }
             startX++;
+            startY++;
         }
-        for (int y = 399 * 400, n = 200; n > 0; n--) {
-            this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startX];
-            startX++;
-            y -= 400;
+        {
+            int y = startY;
+            for (int n = 200; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
+                startX++;
+                y--;
+            }
         }
 
         // orientation 6
@@ -83,83 +90,83 @@ namespace Rendering {
         startY = 399;
         for (int r = 0; r < 200; r++) {
             int x = startX;
-            int y = startY * 400;
+            int y = startY;
             for (int n = 0; n < 200; n++) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x--;
-                y -= 400;
+                y--;
             }
-            int const nextStartX = startX + 1;
-            y = (nextStartX - startX + startY) * 400;
-            x = nextStartX;
-            int n = nextStartX - startX + 199;
-            do {
-                y -= 400;
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+            startX++;
+            x = startX;
+            y = startY;
+            for (int n = 200; n >= 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x--;
-                n--;
-            } while (n >= 0);
-            startX = nextStartX;
+                y--;
+            }
             startY--;
         }
         {
-            int y = startY * 400;
+            int y = startY;
             for (int n = 0; n < 200; n++) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startX];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
                 startX--;
-                y -= 400;
+                y--;
             }
         }
 
         // orientation 4
-        int column = 199;
-        for (int rowBase = 80000; rowBase > 0;) {
-            int y = rowBase;
-            for (int dx = 200; dx > 0; dx--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
-                y += 400;
+        startX = 199;
+        startY = 200;
+        while (startY > 0) {
+            int y = startY;
+            for (int i = 200; i > 0; i--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
+                y++;
             }
-            rowBase -= 400;
-            y = rowBase;
-            for (int dx = 200; dx >= 0; dx--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
-                y += 400;
+            y = startY - 1;
+            for (int i = 200; i >= 0; i--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
+                y++;
             }
-            column--;
+            startX--;
+            startY--;
         }
-        for (int y = 0, dx = 200; dx > 0; dx--) {
-            this->screenPointToTileNumber[screenIndex++] = tileGrid[y + dx - 1];
-            y += 400;
+        {
+            int y = startY;
+            for (int i = 200; i > 0; i--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
+                y++;
+            }
         }
 
         // orientation 2
-        int startColumn = 200;
-        int rowY = 0;
+        startX = 200;
+        startY = 0;
         do {
-            int x = startColumn;
-            int y = rowY * 400;
+            int x = startX;
+            int y = startY;
             for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
-                y += 400;
+                y++;
             }
-            int const nextStartColumn = startColumn - 1;
-            x = nextStartColumn;
-            y = (nextStartColumn - startColumn + 1 + rowY) * 400;
+            x = startX - 1;
+            y = startY;
             for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
-                y += 400;
+                y++;
             }
-            rowY++;
-            startColumn = nextStartColumn;
-        } while (startColumn > 0);
+            startX--;
+            startY++;
+        } while (startX > 0);
         {
-            int y = rowY * 400;
+            int y = startY;
             for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startColumn];
-                startColumn++;
-                y += 400;
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
+                startX++;
+                y++;
             }
         }
 
