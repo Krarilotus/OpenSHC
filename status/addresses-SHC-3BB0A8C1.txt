@@ -23935,7 +23935,7 @@ SHC_3BB0A8C1_0x004940A9 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004940AA | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004940B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004940B0 | 86.6% | the sound toggle compares and stores a zero kept in eax in the original, ours uses immediates; ten source forms of the toggle (flag local, ternary, if/else either way round) score the same or lower
 
 SHC_3BB0A8C1_0x004941A0 | 0.0% | Pending
 
