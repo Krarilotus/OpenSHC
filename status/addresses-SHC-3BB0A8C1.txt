@@ -6213,7 +6213,7 @@ SHC_3BB0A8C1_0x0041F290 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041F3B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0041F7C0 | 67.9% | Register allocation differs
+SHC_3BB0A8C1_0x0041F7C0 | 67.9% | owner: the original spills it at once (edx, then a stack slot) and keeps the building ID in esi, ours keeps owner in ebp; crew loop as in UpdateSiegeTowerBuilding (the original keeps 0 in ebx and the counter i in a stack slot, ours gives ebx to i). Instruction mix delta 8
 
 SHC_3BB0A8C1_0x0041F9A0 | 0.0% | Pending
 
