@@ -21,6 +21,8 @@
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace IO {
 
@@ -170,7 +172,16 @@ namespace IO {
             MACRO_CALL(OS_Func::_fread)(&DAT_SoundSystemState::instance.streamVolume[3],
                 sizeof(DAT_SoundSystemState::instance.streamVolume[3]), 1, _File);
             DAT_SoundSystemState::instance.streamVolume[4] = DAT_SoundSystemState::instance.streamVolume[3];
-            DAT_SoundSystemState::instance.sampleVolume = DAT_SoundSystemState::instance.streamVolume[3];
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(STARTUP_SFX_VOLUME)) {
+                // Fix (audio-fixes/startup_sfx_volume): the sound effects start at the saved speech volume (3)
+                // and only follow the FX slider (1) once it is moved -> start them at the saved FX volume.
+                DAT_SoundSystemState::instance.sampleVolume = DAT_SoundSystemState::instance.streamVolume[1];
+            } else
+#endif
+            {
+                DAT_SoundSystemState::instance.sampleVolume = DAT_SoundSystemState::instance.streamVolume[3];
+            }
 
             MACRO_CALL(OS_Func::_fread)(
                 &DAT_GameCore::instance.scenarioProgress, sizeof(DAT_GameCore::instance.scenarioProgress), 1, _File);
@@ -292,7 +303,16 @@ namespace IO {
             DAT_SoundSystemState::instance.streamVolume[0] = 90;
             DAT_SoundSystemState::instance.streamVolume[3] = 85;
             DAT_SoundSystemState::instance.streamVolume[4] = 85;
-            DAT_SoundSystemState::instance.sampleVolume = 100;
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(STARTUP_SFX_VOLUME)) {
+                // Fix (audio-fixes/startup_sfx_volume): without a settings file the sound effects start at 100
+                // while the FX slider shows 80 -> start them at the FX volume.
+                DAT_SoundSystemState::instance.sampleVolume = DAT_SoundSystemState::instance.streamVolume[1];
+            } else
+#endif
+            {
+                DAT_SoundSystemState::instance.sampleVolume = 100;
+            }
 
             DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes = 10;
             DAT_MouseState::instance.cursorType = 0;
