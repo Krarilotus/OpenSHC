@@ -17155,7 +17155,7 @@ SHC_3BB0A8C1_0x00456C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00456EF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00456FD0 | 84.8% | this/entry ptr ebx-ebp swap
+SHC_3BB0A8C1_0x00456FD0 | 84.8% | this is in ebx and the keep arm's player pointer in ebp where the original has them the other way round, and the stores of the entry are scheduled differently; store orders without the tile local, one written-out arm per category and a named player pointer all measure worse (quick_diff 0.58-0.83 against 0.83)
 
 SHC_3BB0A8C1_0x004572A0 | 100.0% | Reimplemented
 
@@ -17685,7 +17685,7 @@ SHC_3BB0A8C1_0x004580C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004580F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458280 | 54.6% | the original keeps spawnBudget in ebx and the player-row pointer in edx; ours spills spawnBudget (frame 0x1c against 0x18) and the row pointer takes ebx
+SHC_3BB0A8C1_0x00458280 | 54.6% | Register allocation differs: the original keeps spawnBudget in ebx and the player-row pointer in edx (stored, reloaded at the latches); in ours both key negative in the first round (-22, -159) while two byte-class constants with only ebx legal charge +600 on it, and in the re-split round spawnBudget's piece has spill benefit 0 (its test and decrements fold into memory) so it is spilled (frame 0x1c against 0x18) and the row pointer takes ebx; the zero then lives in edi from the player-loop head; decrement, compare, loop and declaration forms are byte-identical or worse; shift_sweep flat over 0-63
 
 SHC_3BB0A8C1_0x00458360 | 0.0% | Pending
 
@@ -23181,7 +23181,7 @@ SHC_3BB0A8C1_0x0048C660 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048C750 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048C7B0 | 91.8% | Restructured, zero constant held in eax instead of ebp
+SHC_3BB0A8C1_0x0048C7B0 | 91.8% | Restructured; the original keeps a second zero in ebp for the team sizes and the loop tests, ours reuses eax and promotes -1 into ebp, so the AI array becomes the loop anchor; six forms of the team-size zeroing are byte-identical or worse
 
 SHC_3BB0A8C1_0x0048CB00 | 100.0% | Reimplemented
 
@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C6880 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C68D0 | 83.2% | the original picks the mission in one register per arm (default first); written that way, mission and the constant 1 swap esi/edi; idiv divisor in esi
+SHC_3BB0A8C1_0x004C68D0 | 83.2% | the original picks the mission in one register per arm (default first); written that way, mission and the constant 1 swap esi/edi; the original also keeps the start date in ecx and divides by esi where ours divides eax by ecx (seventeen spellings of the date local and the divisor are byte-identical)
 
 SHC_3BB0A8C1_0x004C6B20 | 0.0% | Pending
 
@@ -34887,7 +34887,7 @@ SHC_3BB0A8C1_0x004CC8D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004CC910 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004CC990 | 96.2% | Init store before guard
+SHC_3BB0A8C1_0x004CC990 | 96.2% | smallestTribeID is zeroed in front of the aiType guard where the original stores both zeros behind it; with the index zero declared first and the initialiser behind the guard the frame and the registers change (six declaration orders, quick_diff 0.45-0.47 against 0.96)
 
 SHC_3BB0A8C1_0x004CCAF0 | 100.0% | Reimplemented
 
