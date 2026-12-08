@@ -35841,7 +35841,7 @@ SHC_3BB0A8C1_0x004D6F60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004D7200 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D76A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D76A0 | 71.2% | y and the text width swap esi and edi; the 'textIndex = 7' arm is laid out after its else-if chain; the original rebases y by -9 at the win timer (sub esi, 9 ... add esi, 30)
 
 SHC_3BB0A8C1_0x004D7730 | 0.0% | Pending
 
