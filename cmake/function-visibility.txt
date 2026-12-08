@@ -133,6 +133,8 @@ OpenSHC::Map::TileMapState::useLevelBrush
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::Map::TileMapState::useTerrainHeightBrush
     OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::checkBuildingCanBePlacedHere
+    OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::UI::HoveredState::Constructor_HoveredState
     OpenSHC::UI::HoveredState::clearHoveredState
 OpenSHC::Map::Units::UpdateBurningMan
