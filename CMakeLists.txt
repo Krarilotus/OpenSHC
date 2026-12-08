@@ -172,6 +172,13 @@ endif()
 
 set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
 
+# Optional, off by default: compile the native bugfixes listed in src/core/FixList.hpp (see src/core/Fixes.hpp).
+# A function with a fix no longer matches the original while this is on; with it off the code is unchanged.
+option(OPENSHC_FIXES "Compile the native bugfixes of the best-version branch" OFF)
+if(OPENSHC_FIXES)
+    add_compile_definitions(OPENSHC_FIXES=1)
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game
