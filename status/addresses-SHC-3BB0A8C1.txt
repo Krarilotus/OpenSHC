@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B2AE0 | 86.9% | not allocation-only: 2218 instructions against 2179, structural_diff delta 47 (kind 0.978, skel 0.961); on top of that ebp/edi hold other constants across the message switch; quick_diff and orig_body cut the function at 0x4B4D13, so its mouse cases cannot be checked with them
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
