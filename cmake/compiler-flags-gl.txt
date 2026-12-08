@@ -505,3 +505,6 @@ src/OpenSHC/Map/Units/UpdateBrewer.cpp
 src/OpenSHC/Map/Entities/IgniteFireAtMiniTile.cpp
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
 src/OpenSHC/Text/TextEditorState/helpToken.cpp
+src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_Buttons.cpp
+src/OpenSHC/Text/TextEditorState/getNextHelpColorEntryIndex.cpp
+src/OpenSHC/Text/TextEditorState/getPrevHelpColorEntryIndex.cpp
