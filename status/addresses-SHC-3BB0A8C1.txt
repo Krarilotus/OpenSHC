@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 71.3% | Asm differs: the merged arm tail lands after 0
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 70.1% | Asm differs: allAssassins is in ecx and the sort index in ecx/its slot where ours uses eax and ebp (substitution cycles, instruction mix equal apart from loop padding)
+SHC_3BB0A8C1_0x00524930 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
