@@ -21251,7 +21251,7 @@ SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004706A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004706E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004706E0 | 82.1% | The destination's right and bottom are stored in each branch; the original stores them once after both. With the two values in locals the stores are shared as in the original, but the two origin temporaries then take eax and ecx the other way round (colouring keys 100 against 80) and the match drops (quick_diff 0.75 at best against 0.83)
 
 SHC_3BB0A8C1_0x004707F0 | 100.0% | Reimplemented
 
