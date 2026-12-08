@@ -1,0 +1,213 @@
+caller	caller_name	callee	callee_name	kept_sites	callee_tree	in_visibility_txt	both_on_gl_list	caller_pct_main	caller_on_main	callee_on_main
+004081e0	updateProjectileHeightAndCollision	00402bd0	angleToRotationFrameIndex	1			yes	100.0	yes	yes
+00409ff0	getSpriteID2	00409370	convertCommandBuildingTypeToBuildingType	1		yes	yes	100.0	yes	yes
+0040bfe0	getStorageBuildingForResourceTypeAndAmount	0040bfd0	getBuildingStorageTypeForResourceType	1		yes	yes	100.0	yes	yes
+0040c1f0	getResourceSpace	0040bfa0	getResourceCountThatCanBeDeposited	1		yes	yes	100.0	yes	yes
+0040c1f0	getResourceSpace	0040bfd0	getBuildingStorageTypeForResourceType	1		yes	yes	100.0	yes	yes
+0040c5f0	getBuildingCost	00409370	convertCommandBuildingTypeToBuildingType	1		yes	yes	100.0	yes	yes
+0040f620	updateNeededEmployeeCount	0040f540	hasWorker	1		yes	yes	100.0	yes	yes
+00410440	canUnitReachBuildingPerimeter	00409db0	getBuildingHeightForBuildingID	1		yes	yes	100.0	yes	yes
+00419eb0	aiFindBuildingToAttack	00410920	getBuildingFlammabilityFactor	1			yes	100.0	yes	yes
+0041ade0	determineBuildingEntranceFromKeepArea	00409db0	getBuildingHeightForBuildingID	3			yes	100.0	yes	yes
+0041b2b0	determineBuildingEntranceFromCustomArea	00409db0	getBuildingHeightForBuildingID	3				0.0		yes
+0041b7c0	computeBuildingEntranceFlagsForOrientations	0040ba10	setupBuildingEntrancesOffset	1			yes	100.0	yes	yes
+0041b940	hasBuildingAsNeighbour	0040ba10	setupBuildingEntrancesOffset	1		yes	yes	100.0	yes	yes
+0041ba00	findParticularBuilding	0040ba10	setupBuildingEntrancesOffset	1		yes	yes	100.0	yes	yes
+0041bab0	findAccessibleAreaNearBuildingLocation	0040ba10	setupBuildingEntrancesOffset	1		yes	yes	100.0	yes	yes
+0041bb30	addResourceToStockpile	0040bee0	extendResourceCountdownForPlayerBuildingsOfType	1		yes	yes	100.0	yes	yes
+0041bc10	addResourceToGranary	0040bfa0	getResourceCountThatCanBeDeposited	1		yes	yes	100.0	yes	yes
+0041bd70	processResourceLoss	0040bfd0	getBuildingStorageTypeForResourceType	1		yes	yes	100.0	yes	yes
+0041c310	processResourceGain	0040bfd0	getBuildingStorageTypeForResourceType	1			yes	100.0	yes	yes
+0041c810	lightUpBuilding	00410920	getBuildingFlammabilityFactor	1			yes	100.0	yes	yes
+00421990	destroyBuildingAndLinkedDuplicates	0040f240	destroySignpostData	1		yes	yes	100.0	yes	yes
+00421a40	buildingIsAccessible	00409db0	getBuildingHeightForBuildingID	1		yes	yes	100.0	yes	yes
+00421be0	resolveBuildingEntryAccessibility	00409db0	getBuildingHeightForBuildingID	1			yes	100.0	yes	yes
+00422c60	spreadFireRandomlyToBuildings	00410920	getBuildingFlammabilityFactor	3			yes	100.0	yes	yes
+004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00434340	SetTribesPatrolButtonPressed	1				0.0		yes
+00446920	MenuItemActionHandler_BuildMenu_UnitActionButtons	00434340	SetTribesPatrolButtonPressed	1		yes	yes	100.0	yes	yes
+00447dc0	RenderStatusMenu_Overview	0043e5a0	SomeFearFactorComputation	1				0.0		
+0044ab70	Constructor_SFXState	0044a050	Constructor_SFXState_resetAmbientEventCounters	1				100.0	yes	yes
+00455290	transformTilesetToRGB565	0044cae0	transformTileObjectToRGB565	1		yes	yes	100.0	yes	yes
+00458ad0	processFoodConsumption	00458a70	updateFoodTypesInStockForAllPlayers	1				0.0		yes
+0045b1c0	clearEnemyRelatedStructures	00458990	setVariousGameStateToInitialValues	1		yes	yes	100.0	yes	yes
+0045b7f0	getSalesPrice	00458940	getSellResourceAmount	1		yes	yes	100.0	yes	yes
+0045f0d0	helpToken_insertSpaceForHelpTextToken	0045f080	helpToken_getHelpTokenAdvanceLength	1				100.0	yes	yes
+00461570	MenuItemActionHandler_TextEditor_TextInputRelatedUnk	0045f080	helpToken_getHelpTokenAdvanceLength	4				0.0		yes
+00462340	MenuItemActionHandler_TextEditor_Buttons	0045da20	getNextHelpColorEntryIndex	1				0.0		yes
+00462340	MenuItemActionHandler_TextEditor_Buttons	0045da40	getPrevHelpColorEntryIndex	1				0.0		yes
+00462340	MenuItemActionHandler_TextEditor_Buttons	0045f080	helpToken_getHelpTokenAdvanceLength	1				0.0		yes
+00463ff0		004630b0	getPictureNumberInGm	2			yes	100.0	yes	yes
+004640d0	RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk	004630b0	getPictureNumberInGm	1		yes	yes	100.0	yes	yes
+004641a0	RenderButtonImageWithBlending	004630b0	getPictureNumberInGm	2		yes	yes	100.0	yes	yes
+00464260		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+00464300	RenderCurrentButtonOnScreenMenu	004630b0	getPictureNumberInGm	1		yes	yes	100.0	yes	yes
+00464370	RenderCurrentButtonToScreenMenuWithBlendingUnk	004630b0	getPictureNumberInGm	1		yes	yes	100.0	yes	yes
+004643f0	MenuItemRenderFunction_InGameMenu_MainButtons	004630b0	getPictureNumberInGm	1		yes	yes	100.0	yes	yes
+00464860		004630b0	getPictureNumberInGm	2			yes	100.0	yes	yes
+004649d0		004630b0	getPictureNumberInGm	6			yes	100.0	yes	yes
+00465110		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+004652d0		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+004653f0		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+004658b0		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+00465950		004630b0	getPictureNumberInGm	1			yes	100.0	yes	yes
+00466950		004630b0	getPictureNumberInGm	3			yes	100.0	yes	yes
+00466ab0		004630b0	getPictureNumberInGm	2			yes	100.0	yes	yes
+00466c20		004630b0	getPictureNumberInGm	2			yes	100.0	yes	yes
+00466d10		004630b0	getPictureNumberInGm	2			yes	100.0	yes	yes
+00470bc0	updateRightDragCameraControl	0046ccd0	getMouseVectorLengthBasedOnDirection	3		yes	yes	100.0	yes	yes
+00471830	copyData	0046ab30	copyData_0x010	1			yes	100.0	yes	yes
+00471830	copyData	0046aba0	copyData_0x100	1			yes	100.0	yes	yes
+00471860	fillMemory_IntegerValue	0046a910	fillMemory_setMemoryToValue_0x010	1			yes	100.0	yes	yes
+00471860	fillMemory_IntegerValue	0046a970	fillMemory_setMemoryToValue_0x100	1			yes	100.0	yes	yes
+00471890	fillMemory_ShortValue	0046a910	fillMemory_setMemoryToValue_0x010	1			yes	100.0	yes	yes
+00471890	fillMemory_ShortValue	0046a970	fillMemory_setMemoryToValue_0x100	1			yes	100.0	yes	yes
+004718c0	fillMemory_ByteValue	0046a910	fillMemory_setMemoryToValue_0x010	1			yes	100.0	yes	yes
+004718c0	fillMemory_ByteValue	0046a970	fillMemory_setMemoryToValue_0x100	1			yes	100.0	yes	yes
+00471c10	mapNames_syncLoadedMapNames	0046c2e0	mapNames_getLoadedMapNameForIndex	1				100.0	yes	yes
+00471c50	swapMapDataWithNextMap	00471830	copyData	1	0046aaf0 0046ab30 0046aba0	yes	yes	100.0	yes	yes
+00473c10	encodeData	00471830	copyData	2	0046aaf0 0046ab30 0046aba0	yes	yes	100.0	yes	yes
+00473c70	decodeData	00471830	copyData	1	0046aaf0 0046ab30 0046aba0	yes	yes	100.0	yes	yes
+00479540	takeScreenshot	004718c0	fillMemory_ByteValue	1	0046a850 0046a910 0046a970			0.0		yes
+004870b0	Base64Encode	00487090	Base64Encode_CharacterLookup	4				100.0	yes	yes
+00487a30	determineGameTicksToPerform	0047e5b0	computeLatencyAdjustmentFromMatchTimes	1				0.0		
+00488010	processSyncPacket	0047eaf0	translateMultiplayerIDsIntoPlayerIDs	1		yes	yes	100.0	yes	yes
+0048acb0	CommandSwitchTeams	0047ea40	countPlayersInSameTeam	1		yes	yes	100.0	yes	yes
+00490690	receiveAllTransmittedCommands	0047eaf0	translateMultiplayerIDsIntoPlayerIDs	1		yes	yes	100.0	yes	yes
+004b2280	RenderTimeUntilDefeatDisplayElement	004af6e0	GetIfDisplayElementStateNotZero	2	004af630		yes	100.0	yes	yes
+004d3ae0	aiRecruitUnits	004d12a0	getCurrentDesiredAttackRaidUnitCount	1				0.0		yes
+004e7770	resetupViewport	004e66f0	setupViewport	1	004e5c00			100.0	yes	
+004e8cf0	renderMap	004e2600	resetBatchedRender	1				0.0		yes
+004f0060	executeDefaultCastleAIV	004eee10	findAppropriateGridLocationForBuilding	1				0.0		yes
+004f3960	updateTreeStage	004f1be0	getValueFrom0UpTo3ForTreeTypeAndTreeStage	1			yes	100.0	yes	yes
+004f9980	storeMinAndMaxHeightOfArea	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fa9d0	markBuildingFootprintFlag	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fad20	unmarkBuildingFootprintFlag	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fae50	clearFixedSizeTwoBuildingFootprint	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004faee0	isUnitBlockingSizeFiveFootprint	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fb0c0	setMiscDisplayLayer	004f9880	getBuildingSizeIndexMappingData	2			yes	100.0	yes	yes
+004fb8e0	clearTreeFootprintFlags	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fb970	clearRockFootprintFlags	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+004fb9e0	renderWallPlacementPreview	004f9880	getBuildingSizeIndexMappingData	2			yes	100.0	yes	yes
+004fc650	computeWallCornerRenderRotation	004f8840	isWallConnectionHeightValid	2			yes	100.0	yes	yes
+004fc650	computeWallCornerRenderRotation	004f89c0	getWallFlagForOrientedDirection	1			yes	100.0	yes	yes
+00500640	updateMoatCountdownTimers	005000a0	recountTotalOwnedMoats	1		yes	yes	100.0	yes	yes
+005029d0	validateWallBuildPath	004f85b0	isTileEnclosedByWallsOrGates	1			yes	100.0	yes	yes
+005029d0	validateWallBuildPath	004f8640	isTileEnclosedByWalls	2			yes	100.0	yes	yes
+00504ee0	updateBuildingPlacementRotationPreview	004fa000	determineBuildingPlacementRotation	1			yes	100.0	yes	yes
+00504f10	setConstructionGFXLayerBasedOnPlacementChecks	004f9880	getBuildingSizeIndexMappingData	1			yes	78.0	yes	yes
+00504f10	setConstructionGFXLayerBasedOnPlacementChecks	004fa460	getRubbleGraphicStageForDamageLevel	1			yes	78.0	yes	yes
+00506bd0	placeWorkshopOrHovel	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00506d40	placeSiegetowerPlaced	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00506e10	placeSiegeTent	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00506f40	placePositiveFearfactor	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00507060	stampBuildingOntoTileMap	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00507130	placeTower	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00507280	upgradeTowerLogicLayer	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+00507420	placeGatehouseSmall	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00507560	placeGatehouseLarge	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+005076a0	placeBarracks	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+005076a0	placeBarracks	004fb0c0	setMiscDisplayLayer	4	004f9880		yes	100.0	yes	yes
+00507bd0	placeEngineersguild	004fb0c0	setMiscDisplayLayer	2	004f9880		yes	100.0	yes	yes
+00507e00	placeTunnelersguild	004fb0c0	setMiscDisplayLayer	2	004f9880		yes	100.0	yes	yes
+00508030	placeOilsmelter	004f9880	getBuildingSizeIndexMappingData	1			yes	98.0	yes	yes
+00508030	placeOilsmelter	004fb0c0	setMiscDisplayLayer	2	004f9880		yes	98.0	yes	yes
+00508250	placeQuarry	004fb0c0	setMiscDisplayLayer	2	004f9880		yes	100.0	yes	yes
+00508760	clearSizeFiveBuildingFootprintAndMoats	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+00508870	clearDrawBridgeWater	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+00508910	floodMoatUnderRemovedBuilding	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+00511850	updateGameRelatedValue	00500bb0	setSignpostDistanceForCampaignMission	1			yes	100.0	yes	yes
+005119c0	Constructor_HoveredState	005010c0	clearHoveredState	1		yes	yes	100.0	yes	yes
+00512100	setupAllMapSections	004f6c60	setupLogicalMapBorders	1			yes	100.0	yes	yes
+00512450	prepareMap	004f70b0	toggleFlatView	1			yes	100.0	yes	yes
+00514520	placeKillingPit	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+005146d0	placeKeep	004f9880	getBuildingSizeIndexMappingData	1			yes	100.0	yes	yes
+005146d0	placeKeep	004fb0c0	setMiscDisplayLayer	2	004f9880		yes	100.0	yes	yes
+00514de0	placeDrawbridge	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00514f30	placeWheatfarm	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+005151c0	placeHopfarm	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+005154d0	placeDairyfarm	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00515740	placeApplefarm	004fb0c0	setMiscDisplayLayer	1	004f9880		yes	100.0	yes	yes
+00515a20	clearBuildingFromTerrain	004fad20	unmarkBuildingFootprintFlag	3	004f9880		yes	100.0	yes	yes
+00515a20	clearBuildingFromTerrain	004fae50	clearFixedSizeTwoBuildingFootprint	1	004f9880		yes	100.0	yes	yes
+0051bf70	giveLightPitchInstructionToUnitClosestToPitch	0051bde0	getPlayerNot1AndHasKeep	1				0.0		yes
+0051c570	ifNecessaryThrowOilAutomatically	0051c360	getValueOfTroopType	2				0.0		yes
+0051ca50	collectArcherUnitsByLocation	0051bde0	getPlayerNot1AndHasKeep	1		yes		100.0	yes	yes
+0051ccb0	assignMacemenAndKnightsNotFromPlayer1ToTribes	0051bde0	getPlayerNot1AndHasKeep	1				0.0		yes
+0051f9c0	recountTotalTroopValue	0051c360	getValueOfTroopType	1		yes		100.0	yes	yes
+0052df30	updateWildlife	0052c570	floodFillField13FromCell	1			yes	100.0	yes	yes
+0052df30	updateWildlife	0052c810	floodFillField20FromCell	1			yes	100.0	yes	yes
+0052e020	updateSection1034Info	0052d620	hasAdjacentCellWithField24Or25	1				0.0		yes
+0052e020	updateSection1034Info	0052d690	isAttackStagingCandidateCell	1				0.0		yes
+0052e020	updateSection1034Info	0052d720	floodFillZoneProximityFromCell	1				0.0		yes
+0052e120	updateNofFpoints	0052d9d0	floodFillCasDisFromSignpost	1				0.0		yes
+0052f5b0	ifAnyUnitOnSameTileIsLadderInRightDirection	0052f550	ifAnyUnitOnSameTileIsLadder	3			yes	100.0	yes	yes
+00535680	getSelectedEngineerCarryingResource	00535520	selectionContainsEngineersOnly	1			yes	100.0	yes	yes
+00537f60	getUnitStateTextParameterAndResourceType	00530d50	CheckUnitProductionPaused	1			yes	100.0	yes	yes
+0053bc20	UpdateBurningMan	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0053be00	UpdateCamel	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0053c300	UpdateShield	00535190	deselectUnit	2		yes	yes	100.0	yes	yes
+0053d9c0	getUnitInHitBox	00535910	selectionHasNoRangedUnits	1			yes	100.0	yes	yes
+0053ddd0	selectWorkerSpeechOrMoraleStateID	0053a070	isWorkerAtProductionIdleState	1			yes	100.0	yes	yes
+0053e790	deleteUnit	00535190	deselectUnit	1			yes	100.0	yes	yes
+0053eaa0	UpdatePeasant	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0053f940	UpdateOx	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+005401d0	UpdateMiner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00540440	UpdateHealer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00540ec0	UpdateInnkeeper	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+005416b0	UpdateMerchant	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00541a30	UpdateMerchantHorse	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00542d10	UpdateCow	0052f070	makeUnitStopWalkingByClearingPathProgressState	1				0.0		yes
+00542d10	UpdateCow	0052fbf0	sitDownIfStanding	1				0.0		yes
+00543340	UpdateFireWatch	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00543dc0	UpdateLady	0052f070	makeUnitStopWalkingByClearingPathProgressState	1		yes	yes	100.0	yes	yes
+00543dc0	UpdateLady	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00544750	UpdateSiegeTower	00535190	deselectUnit	3				0.0		yes
+005459b0	UpdateBatteringRam	00535190	deselectUnit	1		yes	yes	100.0	yes	yes
+005464f0	UpdateChicken	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1				0.0		yes
+00546bc0	UpdateMother	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+005477c0	UpdateChild	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00549090	UpdateJuggler	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes		0.0		yes
+00549650	UpdateFireEater	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00549c70	processMeleeInitiation	00533f90	saveUnitStateBeforeInterruption	1			yes	100.0	yes	yes
+0054b0d0	acquireShootTarget	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1			yes	71.7	yes	yes
+0054c4f0	handleUnitMovementWhenTargetingBuildings	0052f550	ifAnyUnitOnSameTileIsLadder	1			yes	100.0	yes	yes
+0054c710	UpdateWoodcutter	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	95.6	yes	yes
+0054d8f0	UpdateFletcher	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	73.6	yes	yes
+0054e6c0	UpdateTunneler	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0054f860	UpdateHunter	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	96.3	yes	yes
+00550a50	UpdateQuarryMason	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00550d70	UpdateQuarryWorker	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00551980	UpdatePitchman	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	94.1	yes	yes
+005521d0	UpdateWheatFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00552f80	UpdateHopsFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	99.7	yes	yes
+00553ae0	UpdateAppleFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	94.6	yes	yes
+00554500	UpdateDairyFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	93.9	yes	yes
+00554cc0	UpdateMiller	0052fbb0	standUpIfSeated	1		yes	yes	100.0	yes	yes
+00554cc0	UpdateMiller	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00555880	UpdateBaker	0052fbb0	standUpIfSeated	1		yes	yes	93.2	yes	yes
+00555880	UpdateBaker	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	93.2	yes	yes
+005565d0	UpdateBrewer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	93.0	yes	yes
+00557230	UpdatePoleTurner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	81.0	yes	yes
+00557f70	UpdateBlacksmith	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	93.1	yes	yes
+00558cb0	UpdateArmorer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	90.3	yes	yes
+005598d0	UpdateTanner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	92.9	yes	yes
+0055da50	UpdateSpearman	00533090	returnFalseStub	1		yes	yes	100.0	yes	yes
+00564250	UpdateEngineer	0052f070	makeUnitStopWalkingByClearingPathProgressState	1		yes	yes	85.0	yes	yes
+00564250	UpdateEngineer	0052fbf0	sitDownIfStanding	1		yes	yes	85.0	yes	yes
+00564250	UpdateEngineer	00535190	deselectUnit	1		yes	yes	85.0	yes	yes
+00566010	UpdateMinerIronFetcher	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00566750	UpdatePriest	0052f070	makeUnitStopWalkingByClearingPathProgressState	1		yes	yes	100.0	yes	yes
+00566750	UpdatePriest	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00567320	UpdateDrunkard	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00568320	UpdateCatapult	00535190	deselectUnit	1		yes	yes	100.0	yes	yes
+00569410	UpdateTrebuchet	00535190	deselectUnit	1		yes	yes	100.0	yes	yes
+0056a3f0	UpdateMangonel	00535190	deselectUnit	1		yes	yes	100.0	yes	yes
+0056b0e0	UpdateLion	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0056b970	UpdateHunterDog	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0056c560	UpdateLord	0052f070	makeUnitStopWalkingByClearingPathProgressState	1				0.0		yes
+0056c560	UpdateLord	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1				0.0		yes
+0056e190	UpdateJester	0052f070	makeUnitStopWalkingByClearingPathProgressState	1		yes	yes	100.0	yes	yes
+0056e190	UpdateJester	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+0056ecd0	UpdateBallista	00535190	deselectUnit	1		yes	yes	100.0	yes	yes
+0056f9b0	UpdateCageDog	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	1		yes	yes	100.0	yes	yes
+00577cc0	UpdateFireBallista	00535190	deselectUnit	1		yes	yes	100.0	yes	yes

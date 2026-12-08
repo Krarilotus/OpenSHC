@@ -1,0 +1,80 @@
+caller	caller_name	callee	callee_name	evidence	in_visibility_txt	both_on_gl_list
+0040dc70	createEntityForAssemblyPointsForActiveTabType	004e63a0	createFloatingLayerElement	RELOAD (callee above caller)		
+00427320	MenuView_LobbyMenu_Prepare	00469790	resetToTextIndex	RELOAD (callee above caller)		
+00429a40	MenuItemActionHandler_General_AdvancedGameOptions	004aa480	setSliderParameters	RELOAD (callee above caller)		
+0042f940	MenuItemActionHandler_NewMapMapsize_Buttons	0052df30	updateWildlife	RELOAD (callee above caller)		
+004314e0		004f6f90	setMapSize	RELOAD (callee above caller)		
+004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00468590	resetMouseCursorState	RELOAD (callee above caller)		
+004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00534ee0	selectFirstUnitInDragBoxAnyPlayer	RELOAD (callee above caller)		
+004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	005350b0	selectAllUnitsOfTypeForPlayer	RELOAD (callee above caller)		
+004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+004393c0	MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops	005351c0	filterUnitSelectionExcludeUnitType	RELOAD (callee above caller)		
+004393c0	MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops	00535200	filterUnitSelectionForUnitType	RELOAD (callee above caller)		
+0043b3b0	RenderBuildingMenu_Granary	00454990	setRenderingRect	RELOAD (callee above caller)		
+00443070	MenuItemActionHandler_MapEditorProperties_MainButtons	00456750	setMonthAndYear	RELOAD (callee above caller)		
+00443070	MenuItemActionHandler_MapEditorProperties_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+004437e0	MenuItemActionHandler_UnusedCreateSiege_SiegeThat	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+00444b80	MenuItemActionHandler_InGameMenu_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+0044cc30	clearSomeMemory	004718c0	fillMemory_ByteValue	RELOAD (callee above caller)		
+004559b0	loadGMFile	004718c0	fillMemory_ByteValue	RELOAD (callee above caller)		
+004567a0	clearSignpostData	004718c0	fillMemory_ByteValue	RELOAD (callee above caller)		
+00456c50	clearDataAndSignpostDataIfNecessary	004718c0	fillMemory_ByteValue	RELOAD (callee above caller)		
+0045cd10	processGameTick	0046a7d0	nextRandomNumber2	RELOAD (callee above caller)		
+00462340	MenuItemActionHandler_TextEditor_Buttons	0045d080	setHelpWindowBounds	RELOAD		
+0046f880	setupPreferredScreenResolution	0044ccc0	setMapSurfaceHeightRangeUnk	RELOAD		
+0046f880	setupPreferredScreenResolution	00454960	setRenderingRectToGameResolution	RELOAD		
+0047f7e0	clearChatEvents	004718c0	fillMemory_ByteValue	RELOAD		
+00486600	checkSkirmishGameDefeat	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+00489c80	CommandLoadMapHeader	0046c2e0	mapNames_getLoadedMapNameForIndex	RELOAD		
+0048fcb0	ResyncResumeCS	0052df30	updateWildlife	RELOAD (callee above caller)		
+00491040	handleCommandLineArguments	00469790	resetToTextIndex	RELOAD		
+00493900	popModalDialog	00469790	resetToTextIndex	RELOAD		
+00493980	activateLoadOrSaveMapUI	00469790	resetToTextIndex	RELOAD		
+00493ac0	loadOrSaveMap	00469790	resetToTextIndex	RELOAD		
+00493bd0	MenuItemActionHandler_OptionsMenu_SubOptionsButtons	00469790	resetToTextIndex	RELOAD		
+004950b0		00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD		
+004968a0	loadOrSaveGame	00469790	resetToTextIndex	RELOAD		
+00496e40	clearPathFindingTileMaps	004718c0	fillMemory_ByteValue	RELOAD		
+004abeb0	MenuItemActionHandler_EditorMapTypeQuickChange_Main	0052df30	updateWildlife	RELOAD (callee above caller)		
+004b2ae0	WindowMsgProcessingFunc	004689d0	resetMouseState2	RELOAD		
+004b2ae0	WindowMsgProcessingFunc	00469790	resetToTextIndex	RELOAD		
+004b2ae0	WindowMsgProcessingFunc	00469870	handleReturnKey	RELOAD		
+004b2ae0	WindowMsgProcessingFunc	004698c0	resetCursorToStart	RELOAD		
+004b2ae0	WindowMsgProcessingFunc	004698d0	moveCursorToEnd	RELOAD		
+004b8220	MenuItemActionHandler_EditScenario_BaseMenuButtons	00469790	resetToTextIndex	RELOAD		
+004b9620	MenuItemActionHandler_NewEventCondition_Main	004aa540	setSliderParameters2	RELOAD		
+004c2280	updateMilitaryCampaignMissionState	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+004c31a0	processSingleplayerEvents	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+004c62c0	loadMap	00535150	deselectAllUnitsOneByOne	RELOAD (callee above caller)		
+004d76a0	RenderMissionObjectivesUnk	00454990	setRenderingRect	RELOAD		
+004e8cf0	renderMap	0044a0d0	notifyAmbientSoundEvent	RELOAD		
+004ed0b0	rotateAIV	00471830	copyData	RELOAD		
+004ed410	aiPlaceAIVBuilding	004fa550	getBuildingSizeForCommandBuildingType	RELOAD (callee above caller)		
+004ef8c0	computeAIVPlacementFit	004f9980	storeMinAndMaxHeightOfArea	RELOAD (callee above caller)		
+005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD		yes
+005037b0	checkBuildingCanBePlacedHere	00409f50	getSpriteID	RELOAD		
+005037b0	checkBuildingCanBePlacedHere	00409ff0	getSpriteID2	RELOAD		yes
+00504f10	setConstructionGFXLayerBasedOnPlacementChecks	00409370	convertCommandBuildingTypeToBuildingType	RELOAD		yes
+00504f10	setConstructionGFXLayerBasedOnPlacementChecks	00409f50	getSpriteID	RELOAD		
+00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD		
+00512100	setupAllMapSections	00469f10	DoNothing	RELOAD		
+00512100	setupAllMapSections	00471890	fillMemory_ShortValue	RELOAD		yes
+00512100	setupAllMapSections	004718c0	fillMemory_ByteValue	RELOAD		yes
+00512450	prepareMap	004e5c00	setViewportBasedOnMapSize	RELOAD		
+00512450	prepareMap	0052df30	updateWildlife	RELOAD (callee above caller)		yes
+00515da0	placeTree	004f1a60	mapUITreeTypeToLogicalTreeType	RELOAD		
+0051ca50	collectArcherUnitsByLocation	004718c0	fillMemory_ByteValue	RELOAD		
+0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD		
+005200a0	aiRecomputeAttacks2	004718c0	fillMemory_ByteValue	RELOAD		
+005202b0	aiRecomputeAttacks	004718c0	fillMemory_ByteValue	RELOAD		
+005217e0	playUnitSelectionSound	00449f10	playSFXAtLocationFullVolume	RELOAD		
+00521a90	playUnitCombatSpeechForTarget	00449f10	playSFXAtLocationFullVolume	RELOAD		
+0052e120	updateNofFpoints	00471830	copyData	RELOAD		
+00533a10	computeLadderClimbPath	00471830	copyData	RELOAD		
+00539df0	chooseHusbandAndWife	0046a800	nextRandomNumber1	RELOAD		
+0053d3d0	setDestinationForUnit	00471830	copyData	RELOAD		
+0054c710	UpdateWoodcutter	00409330	getBuildingResourceAmountByUid	RELOAD	yes	yes
+005565d0	UpdateBrewer	00409330	getBuildingResourceAmountByUid	RELOAD	yes	yes
+00558cb0	UpdateArmorer	00409330	getBuildingResourceAmountByUid	RELOAD	yes	yes
+0057be10	WinMain	004f4c60	setupBuildMenuState	RELOAD		
