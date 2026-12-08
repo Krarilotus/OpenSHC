@@ -13407,7 +13407,7 @@ SHC_3BB0A8C1_0x0043A8E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043A960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043A9F0 | 95.5% | one fewer round-robin temp before the non-quarry text block (RegAssign cursor), lea ecx scheduled after push edx; structural delta 0
+SHC_3BB0A8C1_0x0043A9F0 | 95.5% | Register allocation differs: frame equal, structural delta 0; RegAssign's round-robin cursor (P2/regasg.c) for block temporaries is off from the non-quarry text arm to the end - that arm starts at eax in the original and at edx in ours, after the quarry arm's four picks. Argument locals, reassigned variables, the arms the other way round and a switch all leave it or score lower
 
 SHC_3BB0A8C1_0x0043AF40 | 100.0% | Reimplemented
 
