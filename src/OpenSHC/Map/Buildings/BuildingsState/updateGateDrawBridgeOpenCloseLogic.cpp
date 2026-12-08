@@ -262,6 +262,29 @@ namespace Map {
                     || DAT_UnitsState::instance.units[enemyID].isSelectable_OR_matchTime == 0) {
                     continue;
                 }
+#if OPENSHC_FIXES
+                if (OPENSHC_FIX_ACTIVE(GATEHOUSE_DETECTION_CENTRED)) {
+                    // Fix (smarter-gatehouses/detection.centred): the distance was measured from the gatehouse's
+                    // corner tile, so a gate closed early for enemies on two of its sides and late on the other two
+                    // -> it is measured from the middle of the footprint, with the same range.
+                    // half the footprint in micro units (8 to a tile)
+                    int const centre
+                        = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].widthOrHeight * 4;
+                    int distanceX = DAT_UnitsState::instance.units[enemyID].microXPosition - gateMicroX - centre;
+                    if (distanceX < 0) {
+                        distanceX = -distanceX;
+                    }
+                    int distanceY = DAT_UnitsState::instance.units[enemyID].microYPosition - gateMicroY - centre;
+                    if (distanceY < 0) {
+                        distanceY = -distanceY;
+                    }
+                    if (distanceX < 200 && distanceY < 200) {
+                        enemyNear = true;
+                        break;
+                    }
+                    continue;
+                }
+#endif
                 int distanceX;
                 if (gateMicroX > DAT_UnitsState::instance.units[enemyID].microXPosition) {
                     distanceX = gateMicroX - DAT_UnitsState::instance.units[enemyID].microXPosition;
