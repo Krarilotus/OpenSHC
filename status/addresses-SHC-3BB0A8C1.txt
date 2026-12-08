@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Asm differs: frame matches; after the enemy loop ours keeps a zero in ecx and compares lookForEnemy through it, the original compares immediates, jumps from the hunt path straight to the clamp (reusing esi) and computes the approach x*8/y*8 together; writing those shapes (early return, hoisted *8) is structurally closer but flips the global allocation (64-77%)
+SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Asm differs: frame matches; the original has no restore flag: it shares one restore of the saved destination and jumps over it (gotos in the decompilation); writing that shape cuts the mix to 503 instructions for 502 but turns the allocation into an edi/ebp/ebx three-cycle (quick_gl 0.83 -> 0.64), and writing the restore once per path is not tail-merged (524/550 instructions). The (short) cast on the area argument adds a movsx the original does not have, and the original raises huntedBy through this, not the global; each fix alone measures lower (76.7 for the cast)
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
