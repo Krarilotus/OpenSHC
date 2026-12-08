@@ -15,39 +15,41 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00498FD0
         uint PathFindingState::commitUnitPathPlanUsingWalkLayer(uint param_1, int param_2, int param_3)
         {
-            if ((uint)this->unitX > 399) {
-            } else if ((uint)this->unitY > 399) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[this->unitY * 400 + this->unitX]
-                == 0) {
+            int const x = this->unitX;
+            int const unitY = this->unitY;
+            // each bounds test in its own empty arm: that keeps the one inline return 0 behind the map test
+            if ((uint)x > 399) {
+            } else if ((uint)unitY > 399) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitY * 400 + x] == 0) {
             } else {
-                int tile = DAT_ViewportRenderState::instance.translationMatrix[this->unitY].addXgetTile + this->unitX;
-                int y = this->unitY;
+                int tile = DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + x;
+                int y = unitY;
                 if (DAT_TileMapState::instance.PathConnectionLayer[tile] == 0) {
                     return 0;
                 }
                 if (param_1 == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(this->unitX, this->unitY, -1, -1, 80, 0);
+                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 80, 0);
                 } else if (param_1 == 1) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(this->unitX, this->unitY, -1, -1, 200, 0);
+                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 200, 0);
                 } else if (param_1 == 2) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(this->unitX, this->unitY, -1, -1, 500, 0);
+                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 500, 0);
                 } else if (param_1 == 3) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(this->unitX, this->unitY, -1, -1, 1000, 0);
+                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 1000, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(this->unitX, this->unitY, -1, -1, 2000, 0);
+                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 2000, 0);
                 }
                 int const walk = DAT_TileMapState::instance.WalkLayer[tile];
                 int rng = SEC_RNG::instance.currentNumber2;
                 this->searchQueue.pathPlanIndex = 0;
                 int current = 1;
-                int lastDirection = 10;
                 // phase 0 climbs the distances away from the spawn search, phase 1 descends them again
                 int phase = 0;
+                int lastDirection = 10;
                 while (phase == 0 || current > 1) {
                     int bestDirection = 8;
                     int const threshold = current;
@@ -72,15 +74,16 @@ namespace Map {
                             if (param_3 != 0 && distance == threshold) {
                                 continue;
                             }
-                            int const score
-                                = ((DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7) + distance;
-                            int biasedScore = score;
+                            // the sum is written out for the biased copy and again for the stored score: with a score
+                            // local the compiler derives the biased value from it (lea) instead of adding in place
+                            int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
+                            int biasedScore = random + distance;
                             if (direction == lastDirection) {
                                 biasedScore++;
                             }
                             if (biasedScore > bestScore) {
                                 current = distance;
-                                bestScore = score;
+                                bestScore = random + distance;
                                 bestDirection = direction;
                             }
                             rng = (rng >> 1 & 0x7fff) | (rng & 1) << 15;
@@ -95,15 +98,14 @@ namespace Map {
                             if (param_3 != 0 && distance == threshold) {
                                 continue;
                             }
-                            int const score
-                                = distance - ((DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7);
-                            int biasedScore = score;
+                            int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
+                            int biasedScore = distance - random;
                             if (direction == lastDirection) {
                                 biasedScore--;
                             }
                             if (biasedScore < bestScore) {
                                 current = distance;
-                                bestScore = score;
+                                bestScore = distance - random;
                                 bestDirection = direction;
                             }
                             rng = (rng >> 1 & 0x7fff) | (rng & 1) << 15;
