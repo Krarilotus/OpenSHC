@@ -4,7 +4,8 @@
 `cmake/function-visibility.txt` on main (1291076e8) and the image evidence from branch `research/unit-map`
 (`unit_image.py`, `unit_evidence.py`, `unit_map.py`). Data: `cmake/translation-units-proposed.tsv` (one row per unit)
 and `cmake/translation-units-functions.tsv` (every game function with its unit, `H` = header function). Scripts:
-`tools/compiler-internals/unit_design.py`, `inline_scan.py`, and the compiler probes in `inline_probe/`.*
+`tools/compiler-internals/unit_design.py`, `inline_scan.py`, the compiler probes in `inline_probe/`, the evidence
+files in `unit-data/` and the drop test in `droptest/`. `REPRODUCE.md` has the commands.*
 
 Every statement is marked **[measured]** (computed from the image, the manifest or a compile), **[read]** (taken from
 an earlier measurement in the repo), **[inferred]** (follows from measured facts under a stated assumption) or
@@ -93,7 +94,40 @@ middle or the bottom row for every one of them.
 What it does not settle [open]: why one call site is expanded and the next is not (`UpdateFletcher` has the getter's
 test in place at 0x54DADF and a call of it at 0x54DF08; three functions both call `xyAreValid` and hold a copy), and
 which units included which header. `xyAreValid.cpp` and `isAIPlayer.cpp` are plain definitions on main; by the
-table they should be `inline` like the getter - to be measured per caller.
+table they should be `inline` like the getter, and build C of the drop test below shows that this costs nothing.
+
+## The drop test: are the entries that name header functions needed?
+
+`droptest/droptest.sh`, in a worktree with visibility units ON, 135 functions in the build (30 `Map::Units::Update*`
+functions, `MenuItemActionHandler_Roundtable_Main` and their finished callees), built twice [measured]:
+
+- **A**: `function-visibility.txt` as committed;
+- **B**: the same without the 23 entries of `Map::Units::Update*` and `Roundtable_Main` whose callee is `xyAreValid`,
+  `isAIPlayer` or `getBuildingResourceAmountByUid`. (The worktree is `improve-r2/units-update`, which has one such
+  entry more than main, `UpdateLord` -> `isAIPlayer`.)
+
+20 functions are worse in B, none is better, the other 115 are equal
+(`droptest/without-entries-vs-committed.txt`):
+
+| the caller lists | functions worse without the entry | A → B |
+|---|---:|---|
+| `getBuildingResourceAmountByUid` | 11 | PoleTurner 100 → 83.9, Fletcher 100 → 88.5, Brewer 100 → 93.5, Miller 100 → 95.8, Baker 100 → 96.7, QuarryWorker 97.7 → 96.8, Innkeeper 100 → 97.3, Tanner 100 → 97.6, Armorer 100 → 98.0, Blacksmith 100 → 98.2, Woodcutter 100 → 98.3 |
+| `xyAreValid` | 5 | Maceman 98.8 → 90.0, Slave 100 → 91.1, Pikeman 100 → 91.9, Spearman 94.6 → 91.8, CrusaderArcher 100 → 96.9 |
+| `isAIPlayer` | 3 | Trebuchet 100 → 89.3, Catapult 100 → 94.2, Lord 78.2 → 75.6 |
+| all three | 1 | Engineer 100 → 88.1 |
+
+That is every `Update*` caller in the build. `Roundtable_Main` is equal in both. The entry of
+`Map::Buildings::UpdateIronMine` was kept: it is a Buildings function, and it was not in the build.
+
+So the callers produce the original's code only when they see these bodies - and a function in the Units file can
+only see a body of another file if that body is in a header.
+
+**C**: the manifest as committed, with `xyAreValid` and `isAIPlayer` defined `inline` like the getter
+(`droptest/droptest2.sh`): all 135 functions read the same as in A, except `UpdateLord` 78.2 -> 78.3
+(`droptest/inline-vs-committed.txt`). So an `inline` body is enough for every caller in this build, which is what a
+unit list needs: a plain body can only be compiled into one unit - the reason these entries pull their callers
+into one group today - while an `inline` one can be included by every unit that saw the header.
+
 
 ## What `function-visibility.txt` says, checked against the image
 
