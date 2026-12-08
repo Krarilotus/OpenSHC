@@ -25921,7 +25921,7 @@ SHC_3BB0A8C1_0x004AF820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AF840 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AF860 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AF860 | 80.6% | The sum loop's registers (original: sums in ecx and edx, the duration in edi). A plain index loop for the maximum reproduces the original's loop, but durationSum then takes ebp instead of a stack slot (quick_diff 0.79 against 0.84), so the pointer walk stays
 
 SHC_3BB0A8C1_0x004AFA50 | 100.0% | Reimplemented
 
