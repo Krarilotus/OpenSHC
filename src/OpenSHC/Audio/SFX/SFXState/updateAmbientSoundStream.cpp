@@ -241,7 +241,8 @@ namespace Audio {
                         && (_prioritySortedList[0].ambientEventCounterRescaled
                                - DAT_SFXAmbientEventCountersRescaled::instance[forcedAmbientEventUnk])
                             < 40) {
-                        _pick = forcedAmbientEventUnk;
+                        // the original reads the forced event back from its stack slot here
+                        _pick = *(int volatile*)&forcedAmbientEventUnk;
                     }
                 } else {
                     for (int i = 1; i < sortedCount; ++i) {
