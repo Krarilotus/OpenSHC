@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 54.5% | Zero register and tile swap ebp/ebx and the row gets a register where the original spills it (frame 0x1f4c against 0x1f50); a clean do-while rewrite with separate range tests measures 43.7
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
