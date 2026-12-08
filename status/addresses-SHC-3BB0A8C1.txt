@@ -44771,7 +44771,7 @@ SHC_3BB0A8C1_0x00515A20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00515C80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00515DA0 | 98.1% | Instruction scheduling differs: one stack store comes before a test instead of after
+SHC_3BB0A8C1_0x00515DA0 | 98.1% | Instruction scheduling differs: the store to the address-taken tile comes before the first LogicLayer test, the original tests first; reading the flags before the store gives that order but swaps ebx/ebp (base tile and index) and scores lower
 
 SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 
