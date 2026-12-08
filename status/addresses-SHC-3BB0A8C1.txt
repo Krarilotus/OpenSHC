@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 87.5% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 90.6% | Reimplemented, logic should be sound; the instructions line up and the gap is the stack layout: the original orders _missionMaps, _originalMaps, _handle where ours puts _originalMaps, _handle, _missionMaps (ColorStackElements, frame > 0x80 so QSortColors by weight per byte); declaration and assignment order of the three do not move them; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
