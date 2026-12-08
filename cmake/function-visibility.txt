@@ -486,3 +486,5 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Synchrony::GameSynchronyState::determineGameTicksToPerform
+    OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
