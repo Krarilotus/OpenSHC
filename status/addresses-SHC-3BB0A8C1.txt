@@ -25315,7 +25315,7 @@ SHC_3BB0A8C1_0x004A83B0 | 99.0% | One register differs: dIndex*3 of the third pa
 
 SHC_3BB0A8C1_0x004A8780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A8860 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8860 | 61.1% | Registers rotated from the prologue on (building offset in ebx in the original, ebp in ours; the y offset ebp/edi; the tile height edi/ebx) and the tile counter is decremented in a register instead of in its stack slot; a count-up loop gives the original's sub/jne counter but then spills the building offset (55.9), and field re-reads, alias reads of DAT_TempXOffset and dropping the offset local measured worse
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
