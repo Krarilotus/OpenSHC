@@ -25811,7 +25811,7 @@ SHC_3BB0A8C1_0x004AD780 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AD7C0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x004AD920 | 92.5% | rewritten from the listing; behind the amount test three scratch registers differ (the amount in eax, Y in ecx, X + 36 in edx in the original); structural delta 0
+SHC_3BB0A8C1_0x004AD920 | 92.5% | rewritten from the listing; structural delta 0. Behind the amount test three scratch registers differ (the amount in eax, Y in ecx, X + 36 in edx in the original) and RegAssign's round-robin cursor is one step off from the black box call on. Locals for the box corners, the six declaration orders of the three shared values and hoisting each call argument leave it or score lower
 
 SHC_3BB0A8C1_0x004ADD90 | 100.0% | Reimplemented
 
