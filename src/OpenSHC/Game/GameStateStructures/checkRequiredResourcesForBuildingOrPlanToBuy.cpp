@@ -15,6 +15,8 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MissingResourceState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Game {
 
@@ -123,6 +125,15 @@ namespace Game {
             }
             if (isAI) {
                 int woodShortage = requiredWood - this->playerDataArray[playerID].currentResources[Resources::RT_WOOD];
+#if OPENSHC_FIXES
+                // Fix (ucp2-legacy/ai_buywood): the AI buys exactly the wood the building costs, so wood the
+                // fletchers and poleturners use up before the building is placed leaves it short again -> buy a
+                // few extra pieces of wood as a buffer.
+                int const extraWoodToBuy = 2;
+                if (OPENSHC_FIX_ACTIVE(AI_BUYWOOD) && woodShortage > 0) {
+                    woodShortage += extraWoodToBuy;
+                }
+#endif
                 if (woodShortage > 0
                     && woodShortage > this->playerDataArray[playerID].resourcesToAcquireArray[Resources::RT_WOOD]) {
                     this->playerDataArray[playerID].resourcesToAcquireArray[Resources::RT_WOOD] = woodShortage;
