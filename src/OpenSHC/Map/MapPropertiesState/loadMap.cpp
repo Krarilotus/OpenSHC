@@ -58,11 +58,11 @@ namespace Map {
         int const difficulty = DAT_GameState::instance.mapAndTime.difficulty;
         int const playerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
         int const xbowProducible = DAT_GameCore::instance.xbowProducible_logic;
-        int const swordProducible = DAT_GameCore::instance.swordProducible_logic;
         int const pikeProducible = DAT_GameCore::instance.pikeProducible_logic;
+        int const swordProducible = DAT_GameCore::instance.swordProducible_logic;
         int const bowProducible = DAT_GameCore::instance.bowProducible_logic;
-        int const maceProducible = DAT_GameCore::instance.maceProducible_logic;
         int const spearProducible = DAT_GameCore::instance.spearProducible_logic;
+        int const maceProducible = DAT_GameCore::instance.maceProducible_logic;
         int const jester = DAT_GameState::instance.mapAndTime.unitJesterRelated;
         int const lady = DAT_GameState::instance.mapAndTime.unitLadyRelated;
         // a byte buffer: the original has a security cookie, and these two sit right under it
@@ -75,17 +75,17 @@ namespace Map {
         MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
             DAT_MapDefinedData::instance.MapSectionAddressArray);
         MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::mapLoadingAndLaunchGameRelated1, DAT_SoundSystemState::ptr)();
-        DAT_GameState::instance.mapAndTime.difficulty = difficulty;
-        DAT_GameCore::instance.xbowProducible_logic = xbowProducible;
-        DAT_GameCore::instance.swordProducible_logic = swordProducible;
-        DAT_GameCore::instance.pikeProducible_logic = pikeProducible;
-        DAT_GameCore::instance.bowProducible_logic = bowProducible;
+        DAT_GameCore::instance.gameMode_2 = gameMode;
         DAT_GameCore::instance.mapTimeInTicks = 1;
         DAT_GameCore::instance.section1127 = 1;
+        DAT_GameCore::instance.missionNumber1to20 = missionNumber;
+        DAT_GameState::instance.mapAndTime.difficulty = difficulty;
+        DAT_GameCore::instance.xbowProducible_logic = xbowProducible;
+        DAT_GameCore::instance.pikeProducible_logic = pikeProducible;
+        DAT_GameCore::instance.swordProducible_logic = swordProducible;
+        DAT_GameCore::instance.bowProducible_logic = bowProducible;
         DAT_GameCore::instance.spearProducible_logic = spearProducible;
         DAT_GameCore::instance.maceProducible_logic = maceProducible;
-        DAT_GameCore::instance.missionNumber1to20 = missionNumber;
-        DAT_GameCore::instance.gameMode_2 = gameMode;
         if (missionNumber == 1) {
             // the first mission hands up to eight of the player's archers to player 3
             int left = 8;
@@ -101,14 +101,16 @@ namespace Map {
                 }
             }
         }
+        DAT_GameState::instance.mapAndTime.unitJesterRelated = (short)jester;
         DAT_GameState::instance.mapAndTime.unitLadyRelated = (short)lady;
         for (int i = 0; i < 9; i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
         }
-        DAT_GameState::instance.mapAndTime.unitJesterRelated = (short)jester;
         DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
-        memcpy(DAT_GameState::instance.mapAndTime.field_0xf0, savedFields, sizeof(savedFields));
+        // restored one dword at a time, around the slot write, as the original orders the stores
+        DAT_GameState::instance.mapAndTime.field_0xf0[0] = *(int*)&savedFields[0];
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerSlotID] = 1;
+        DAT_GameState::instance.mapAndTime.field_0xf0[1] = *(int*)&savedFields[4];
         for (int i = 1; i < 9; i++) {
             DAT_GameState::instance.playerDataArray[i].tacticalPowersBarLevel = 0;
         }
@@ -154,13 +156,6 @@ namespace Map {
         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, DAT_UnitsState::ptr)();
         // the original reads the global instance here rather than this
-        DAT_GameState::instance.mapAndTime.euroRecruitable[4]
-            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.macemen;
-        DAT_GameState::instance.mapAndTime.euroRecruitable[5]
-            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.swordsmen;
-        DAT_GameState::instance.mapAndTime.euroRecruitable[6]
-            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.knights;
-        DAT_GameState::instance.mapAndTime.mercRecruitable[0] = DAT_MapPropertiesState::instance.SEC_MercRecruitable[0];
         DAT_GameState::instance.mapAndTime.euroRecruitable[0]
             = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.archers;
         DAT_GameState::instance.mapAndTime.euroRecruitable[1]
@@ -169,7 +164,13 @@ namespace Map {
             = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.spearmen;
         DAT_GameState::instance.mapAndTime.euroRecruitable[3]
             = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.pikemen;
-        for (int i = 1; i < 7; i++) {
+        DAT_GameState::instance.mapAndTime.euroRecruitable[4]
+            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.macemen;
+        DAT_GameState::instance.mapAndTime.euroRecruitable[5]
+            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.swordsmen;
+        DAT_GameState::instance.mapAndTime.euroRecruitable[6]
+            = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.knights;
+        for (int i = 0; i < 7; i++) {
             DAT_GameState::instance.mapAndTime.mercRecruitable[i]
                 = DAT_MapPropertiesState::instance.SEC_MercRecruitable[i];
         }
