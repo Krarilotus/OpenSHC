@@ -59,10 +59,12 @@ namespace Rendering {
             }
             int textHeight;
             int textWidth;
+            // both arms measure the message with the same arguments; the original loads the text once for that
+            // shared first call and re-reads the member for the later ones
+            char* const message = this->currentMessageText_0x8;
             if (!this->currentMessageUnknownValue_0x4) {
                 textHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineWideTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
-                    (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 1);
+                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])((WCHAR*)message, 0, 0, 580, 0, 0, 1);
                 textWidth = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineWideTextUnk,
                     &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
                     (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
@@ -71,8 +73,7 @@ namespace Rendering {
                     0);
             } else {
                 textHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
-                    this->currentMessageText_0x8, 0, 0, 580, 0, 0, 1);
+                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(message, 0, 0, 580, 0, 0, 1);
                 textWidth = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
                     &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
                     this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
