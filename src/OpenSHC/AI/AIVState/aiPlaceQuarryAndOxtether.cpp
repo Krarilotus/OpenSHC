@@ -44,6 +44,14 @@ namespace AI {
             // rotation 15 is a magic value: the building ends up with rotation 0
             // unless DAT_TileMapState::skipPlacementCheck is set
             15);
+#if OPENSHC_FIXES
+        if (OPENSHC_FIX_ACTIVE(AI_NO_INITIAL_OX_TETHER) && playerID != 0) {
+            // Fix (ai-ox-tethers/disableInitialOxTether): the AI places an ox tether with every quarry it
+            // (re)builds, whatever caps apply, which can fill its housing so no new peasants arrive -> skip that
+            // automatic tether. The module reads a per-AI flag from the AIC; here it holds for every AI lord.
+            return;
+        }
+#endif
         if (DAT_TileMapState::instance.buildingPlacementFail) {
             return;
         }
