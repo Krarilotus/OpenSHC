@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 80.4% | 80.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs
+SHC_3BB0A8C1_0x00544750 | 80.9% | 80.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs: the original keeps the slot ID in edx and the owner in ebp, ours the slot ID in ebp (ChoosePhysReg order), the rest follows
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 

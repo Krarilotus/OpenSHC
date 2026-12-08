@@ -273,14 +273,15 @@ namespace Map {
             int crewOwner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
             if (crewCount[crewOwner] != 4) {
                 // the tower is captured by the engineers of another player
+                // goto measured: with break and a following `crewOwner >= 9` test the original's loop exit
+                // straight into the return is lost (quick_diff 0.8509 against 0.8501)
                 for (crewOwner = 1; crewOwner < 9; ++crewOwner) {
                     if (crewCount[crewOwner] == 4) {
-                        break;
+                        goto captured;
                     }
                 }
-                if (crewOwner >= 9) {
-                    return;
-                }
+                return;
+            captured:
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(
                     DAT_CurrentUnitSlotID::instance);
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection,
@@ -588,15 +589,15 @@ namespace Map {
                     int x;
                     int y;
                     while (tile == 0) {
+                        // the next offset is taken before the call, as in the original
+                        int const searchX = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
+                            + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x;
+                        int const searchY = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]
+                            + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y;
+                        offsetIndex = (offsetIndex + 1) % 16;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
-                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
-                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
-                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
-                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]
-                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y,
-                            1);
-                        offsetIndex = (offsetIndex + 1) % 16;
+                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance, searchX, searchY, 1);
                         tile = DAT_PathFindingState::instance.ALG_ResultTile;
                         y = DAT_PathFindingState::instance.ALG_ResultY;
                         x = DAT_PathFindingState::instance.ALG_ResultX;
