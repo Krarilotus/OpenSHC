@@ -44777,7 +44777,7 @@ SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005160C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005162D0 | 97.3% | Style pass, asm differs
+SHC_3BB0A8C1_0x005162D0 | 97.3% | Asm differs: the original zeroes pitchDitchID before the placement check; declared there the zero takes ebx across the call ahead of command, which scores lower
 
 SHC_3BB0A8C1_0x00516A64 | 0.0% | Pending
 
