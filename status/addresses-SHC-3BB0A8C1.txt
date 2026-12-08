@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 50.5% | frame 0x64 like the original; healthRating/bVar19/overlayPicture widened; decompiler bit tricks restored as conditionals; siege overlay as the original's switch on field_0x6c; remaining: the original keeps a zero in edi for the whole function and compares against it, the 1/0 flag at the dairy/hunter images and the centre-tile order differ; body still decompiler-shaped (gotos, merged temporaries)
+SHC_3BB0A8C1_0x004E8CF0 | 52.0% | fixed: the animated wall tile resets its frame counter at 511 for variant 0 as well (ours reset only above 511, so frame 511 was shown), and the flag cursor frame is a signed frameCounter % divisor (ours divided unsigned); the wall-animation block is the original's variant 0 / 1 / not 4-5 / 4-5 chain; the two blended overlay clips keep field_0x86 as a short and branch like the original instead of the setl form; remaining: the original cross-jumps the four scheduleUnitForBatchedRendering calls of the unit block into one call site (ours keeps three) and keeps the tile index in ebp where ours walks layer pointers; body still decompiler-shaped (gotos, merged temporaries)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

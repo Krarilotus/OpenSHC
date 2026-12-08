@@ -552,48 +552,44 @@ namespace Rendering {
                                       .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[layerTileIndex]];
                             DAT_RenderMap_RowsLeft::instance
                                 = (uint)DAT_TileMapState::instance.ShowHiLayer[layerTileIndex];
-                            bVar15 = (byte)DAT_TileMapState::instance.RandomLayer[layerTileIndex];
-                            bVar19 = bVar15 & 7;
+                            int const wallVariant = (byte)DAT_TileMapState::instance.RandomLayer[layerTileIndex] & 7;
                             if (this->slowAnimationTicked != 0) {
                                 DAT_TileMapState::instance.WallGFXLayer[layerTileIndex]
                                     = DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] + 1;
                             }
                             INT_00ed314c::instance = (uint)DAT_TileMapState::instance.WallGFXLayer[layerTileIndex];
-                            if ((bVar15 & 7) != 0) {
-                                if (bVar19 == 1) {
-                                    if (510 < INT_00ed314c::instance) {
-                                        DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
-                                        INT_00ed314c::instance = 0;
-                                    }
-                                    bVar15 = DAT_MapRenderDefinedData::instance.field_0x924[INT_00ed314c::instance];
-                                } else {
-                                    if ((bVar19 != 4) && (bVar19 != 5)) {
-                                        if (126 < INT_00ed314c::instance) {
-                                            DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
-                                            INT_00ed314c::instance = 0;
-                                        }
-                                        DAT_GmImageAddressToBeRendered::instance
-                                            = (int)(char)
-                                                  DAT_MapRenderDefinedData::instance.field_0xb24[INT_00ed314c::instance]
-                                            + (uint)DAT_TileMapState::instance.GfxLayer[layerTileIndex];
-                                        goto LAB_004e9845;
-                                    }
-                                    if (254 < INT_00ed314c::instance) {
-                                        DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
-                                        INT_00ed314c::instance = 0;
-                                    }
-                                    bVar15 = DAT_MapRenderDefinedData::instance.field_0xb24[INT_00ed314c::instance];
-                                }
-                                DAT_GmImageAddressToBeRendered::instance
-                                    = (int)(char)bVar15 + (uint)DAT_TileMapState::instance.GfxLayer[layerTileIndex];
-                            } else {
-                                if (511 < INT_00ed314c::instance) {
+                            if (wallVariant == 0) {
+                                if (INT_00ed314c::instance >= 511) {
                                     DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
                                     INT_00ed314c::instance = 0;
                                 }
                                 DAT_GmImageAddressToBeRendered::instance
-                                    = (int)(char)DAT_MapRenderDefinedData::instance.field_0x724[INT_00ed314c::instance]
-                                    + (uint)DAT_TileMapState::instance.GfxLayer[layerTileIndex];
+                                    = (char)DAT_MapRenderDefinedData::instance.field_0x724[INT_00ed314c::instance]
+                                    + DAT_TileMapState::instance.GfxLayer[layerTileIndex];
+                            } else if (wallVariant == 1) {
+                                if (INT_00ed314c::instance >= 511) {
+                                    DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
+                                    INT_00ed314c::instance = 0;
+                                }
+                                DAT_GmImageAddressToBeRendered::instance
+                                    = (char)DAT_MapRenderDefinedData::instance.field_0x924[INT_00ed314c::instance]
+                                    + DAT_TileMapState::instance.GfxLayer[layerTileIndex];
+                            } else if (wallVariant != 4 && wallVariant != 5) {
+                                if (INT_00ed314c::instance >= 127) {
+                                    DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
+                                    INT_00ed314c::instance = 0;
+                                }
+                                DAT_GmImageAddressToBeRendered::instance
+                                    = (char)DAT_MapRenderDefinedData::instance.field_0xb24[INT_00ed314c::instance]
+                                    + DAT_TileMapState::instance.GfxLayer[layerTileIndex];
+                            } else {
+                                if (INT_00ed314c::instance >= 255) {
+                                    DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
+                                    INT_00ed314c::instance = 0;
+                                }
+                                DAT_GmImageAddressToBeRendered::instance
+                                    = (char)DAT_MapRenderDefinedData::instance.field_0xb24[INT_00ed314c::instance]
+                                    + DAT_TileMapState::instance.GfxLayer[layerTileIndex];
                             }
                         } else {
                             uVar32 = (uint)DAT_TileMapState::instance.HeightLayer[layerTileIndex];
@@ -1200,17 +1196,18 @@ namespace Rendering {
                                                     (16 - iVar27) * 2);
                                                 drawYOffsetA = DAT_UnitsState::instance.units[unitID].drawYOffset;
                                                 if (drawYOffsetA != 0) {
-                                                    sVar20 = DAT_UnitsState::instance.units[unitID].field_0x86;
-                                                    if (sVar20 < 0) {
+                                                    short const clipY
+                                                        = DAT_UnitsState::instance.units[unitID].field_0x86;
+                                                    if (clipY < 0) {
                                                         offA = 0;
                                                     } else {
-                                                        offA = sVar20;
+                                                        offA = clipY;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationWithBlendingUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
-                                                        sVar20 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                        clipY + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
                                                         DAT_UnitsState::instance.units[unitID].drawHeight1 - offA,
                                                         (byte*)((
@@ -1435,17 +1432,17 @@ namespace Rendering {
                                                 (16 - iVar27) * 2);
                                             drawYOffsetC = DAT_UnitsState::instance.units[unitID].drawYOffset;
                                             if (drawYOffsetC != 0) {
-                                                sVar20 = DAT_UnitsState::instance.units[unitID].field_0x86;
-                                                if (sVar20 < 0) {
+                                                short const clipY = DAT_UnitsState::instance.units[unitID].field_0x86;
+                                                if (clipY < 0) {
                                                     offD = 0;
                                                 } else {
-                                                    offD = sVar20;
+                                                    offD = clipY;
                                                 }
                                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
-                                                    sVar20 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                    clipY + DAT_UnitsState::instance.units[unitID].drawY,
                                                     DAT_UnitsState::instance.units[unitID].drawWidth,
                                                     DAT_UnitsState::instance.units[unitID].drawHeight1 - offD,
                                                     (byte*)((int)((DAT_GMImageOffsets::instance
@@ -2701,8 +2698,8 @@ namespace Rendering {
                             _viewportHeight - 8);
                         break;
                     case 5:
-                        iVar28 = DAT_TileMapState::instance.flagAnimationFrame
-                                % DAT_TileMapState::instance.flagAnimationDivisor
+                        iVar28 = (int)DAT_TileMapState::instance.flagAnimationFrame
+                                % (int)DAT_TileMapState::instance.flagAnimationDivisor
                             + DAT_TileMapState::instance.cursorOverlayImageBase;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)((GmID)DAT_TileMapState::instance.cursorOverlayGmID,
