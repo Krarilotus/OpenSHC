@@ -33,22 +33,25 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
     int height = DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance].height - 7;
     int skip = 0;
     int nextSkip = 160 - DAT_RenderMap_YOffset::instance;
-    if (DAT_RenderMap_RowsLeft::instance <= 0) {
+    int rowsLeft = DAT_RenderMap_RowsLeft::instance;
+    if (rowsLeft <= 0) {
         return;
     }
     if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
-        skip = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start - drawY;
-        DAT_RenderMap_RowsLeft::instance -= skip;
+        int const clippedRows = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start - drawY;
+        rowsLeft -= clippedRows;
         drawY = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start;
-        nextSkip += skip;
-        height -= skip;
+        nextSkip += clippedRows;
+        DAT_RenderMap_RowsLeft::instance = rowsLeft;
+        height -= clippedRows;
+        skip = clippedRows;
     }
     if (DAT_RenderMap_RowsLeft::instance + drawY
         >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
         DAT_RenderMap_RowsLeft::instance = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - drawY;
         // fixme: always adds 0, the original subtracts the already shortened row count
-        height += (DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end
-            - DAT_RenderMap_RowsLeft::instance - drawY);
+        height += DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - DAT_RenderMap_RowsLeft::instance
+            - drawY;
     }
     // rows to bytes: tile objects are 15 dwords per row
     skip *= 60;
