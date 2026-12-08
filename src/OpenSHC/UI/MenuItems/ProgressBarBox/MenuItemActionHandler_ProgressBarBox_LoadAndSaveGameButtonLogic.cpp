@@ -164,21 +164,17 @@ namespace UI {
                                 DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
-                            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
-                                DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_UNKNOWN, fileName);
                         } else {
                             strcpy(fileName, DAT_GameSynchronyState::instance.shortMapName);
                             MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                                 DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                             // ".msv"
                             strcat(fileName, S__MSV_005A7498);
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
-                            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
-                                DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_UNKNOWN, fileName);
                         }
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
+                        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
+                            DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_UNKNOWN, fileName);
                     } else {
                         strcpy(fileName,
                             MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
