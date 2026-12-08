@@ -26,8 +26,14 @@ namespace Synchrony {
         this->chatMessageRenderIndex = this->DAT_ChatMessageArrayIndex;
         int const x = xPos;
         for (int message = 4; message != 0; --message) {
+            // xPos is the text cursor of one line and is put back at the start of every line. That keeps the saved x in
+            // a stack slot of its own, as in the original; a cursor local that is set from x where it is first used
+            // reads the parameter instead (83.7%).
+            xPos = x;
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                int const index = this->chatMessageRenderIndex;
+                // read through a reference: the original loads the index again after the flag test
+                int const& renderIndex = this->chatMessageRenderIndex;
+                int const index = renderIndex;
                 if ((int)(timeGetTime() - this->DAT_ChatEventArray[index].time) > 10000) {
                     this->DAT_ChatEventArray[index].flag = 0;
                 } else {
@@ -62,9 +68,8 @@ namespace Synchrony {
                     MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
                         DAT_PencilRenderCore::ptr)(x - 5, yPos - 4, width + x, yPos + 9, 16);
                     DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-                    int textX = x;
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], textX, yPos,
+                        this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
                         Text::TTA_LEFT,
                         DAT_RenderingDefinedData::instance
                             .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
@@ -75,21 +80,21 @@ namespace Synchrony {
                                 != DAT_GameState::instance.playerDataArray[sender].lordUID
                             || DAT_UnitsState::instance.units[lordID].logicalState != Map::Units::ULS_NORMAL)
                         && (int)(DAT_GameCore::instance.mapTimeInTicks - DAT_GameCore::instance.section1127) > 200) {
-                        textX += 6;
+                        xPos += 6;
                         MACRO_CALL_MEMBER(
                             Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 44),
-                            textX, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                            xPos, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
                     }
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        this->DAT_ChatMessageArray[this->chatMessageRenderIndex], textX + 6, yPos, Text::TTA_LEFT,
+                        this->DAT_ChatMessageArray[this->chatMessageRenderIndex], xPos + 6, yPos, Text::TTA_LEFT,
                         Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
                     int const recipient = this->DAT_ChatEventArray[this->chatMessageRenderIndex].objectPlayer;
                     if (recipient != 0) {
                         MACRO_CALL_MEMBER(
                             Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                            this->DAT_ChatMessageObjectPlayerNameArray[this->chatMessageRenderIndex], textX + 12, yPos,
+                            this->DAT_ChatMessageObjectPlayerNameArray[this->chatMessageRenderIndex], xPos + 12, yPos,
                             Text::TTA_LEFT,
                             DAT_RenderingDefinedData::instance
                                 .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[recipient]],
