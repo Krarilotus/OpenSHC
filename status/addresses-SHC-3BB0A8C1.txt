@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 97.7% | Asm differs: this now lives in a stack slot an
 
 SHC_3BB0A8C1_0x00527330 | 88.0% | Asm differs: `< 1` gives `cmp edx, 1; jl` for the original's `test edx, edx; jle`. Written `<= 0` the instructions are the original's one for one (82 of 82) but _tribeUnitIndex (key 94) is then served before _tribeID (86) and they swap edi/ebx (InsertInList, ChoosePhysReg; the keys tie at 78 with `< 1`), which scores lower; the time check's int copy is coloured eax where the original uses ecx
 
-SHC_3BB0A8C1_0x00527440 | 67.9% | Asm differs: the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order (round-5 search: 150 variants, best quick_diff 0.7299)
+SHC_3BB0A8C1_0x00527440 | 79.2% | Asm differs: the original lays the skirmish wave's head (interval test, player loop and slot search) out before the siege branch and its found arm after it, with the game-mode test falling into the skirmish code; ours keeps the siege branch first and the whole skirmish block behind it (block placement after FinalFlowOpts; else-if, switch, nested and early-return forms all tried). Depends on the createTribeWithSpawnedUnit someIndex header commit
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
