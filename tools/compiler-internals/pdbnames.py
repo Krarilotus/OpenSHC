@@ -19,8 +19,13 @@ import re
 import struct
 import sys
 
-PDB = r'C:\Users\Gynt\Projects\sourcehold\ghidra\symbol-servers\c2.pdb\8E3C6AD714BE4E55B528B0DBEB3BABD81\c2.pdb'
-DLL = r'C:\Users\Gynt\Projects\sourcehold\rea\OpenSHC-2\MSVC1400-SP1\VC\bin\c2.dll'
+# C2_PDB / C2_DLL override the locations (the PDB is not in the repository; msvc-backend.md, "Getting symbols")
+import os  # noqa: E402
+
+PDB = os.environ.get(
+    'C2_PDB', r'C:\Users\Gynt\Projects\sourcehold\ghidra\symbol-servers\c2.pdb\8E3C6AD714BE4E55B528B0DBEB3BABD81\c2.pdb')
+DLL = os.environ.get('C2_DLL', os.path.normpath(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), '..', '..', 'MSVC1400-SP1', 'VC', 'bin', 'c2.dll')))
 S_PUB32 = 0x110e
 
 
