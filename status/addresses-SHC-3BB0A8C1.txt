@@ -5485,7 +5485,7 @@ SHC_3BB0A8C1_0x00412356 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00412360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00412730 | 54.9% | Register allocation differs
+SHC_3BB0A8C1_0x00412730 | 54.6% | start-weapon blocks: as in UpdateGranary, the original spills owner at once and from the second block on keeps 1 in ebx (push ebx for the amount argument), reading the start resource again after the call; ours keeps owner in ebx and pushes the immediate. Instruction mix delta 30, not register naming only
 
 SHC_3BB0A8C1_0x00412D50 | 100.0% | Reimplemented
 
