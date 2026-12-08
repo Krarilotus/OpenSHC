@@ -32105,7 +32105,7 @@ SHC_3BB0A8C1_0x004BFE12 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BFE20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFE20 | 84.0% | identical to the original up to FinalFlowOpts (89 tuples); FgDoCommonTailMerge then folds the 0x13 arm's tail into the identical 0x25 tail, which the original keeps as its own call sequence; break/if forms and case order score lower
 
 SHC_3BB0A8C1_0x004BFFA0 | 87.6% | the original pushes 0, 0, 0x12 before the branch and the colour as an immediate in each arm; ours keeps the colour in edx. Duplicating the call per arm (with the month inline, as a local in each arm or assigned to an outer local), a ternary colour and month locals all score lower
 
