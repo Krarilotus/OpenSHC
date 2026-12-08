@@ -24413,7 +24413,7 @@ SHC_3BB0A8C1_0x0049AAD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049AC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049AF50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049AF50 | 78.3% | Unrolled 10-column loop: in the first of the five copies ours folds x - 1 into the address displacements and keeps the induction value in eax, the original holds x - 1 in a register (edx/eax swapped through all copies); the rest is equal; shift_sweep 0-63 flat
 
 SHC_3BB0A8C1_0x0049B000 | 0.0% | Pending
 
