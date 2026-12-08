@@ -7459,7 +7459,7 @@ SHC_3BB0A8C1_0x0042C090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0042C190 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0042C1E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0042C1E0 | 89.6% | Order of the first two products in the last unit loop; the remaining points are loaded into eax ahead of the last budget where the original waits for ecx
 
 SHC_3BB0A8C1_0x0042C2F0 | 0.0% | Pending
 
