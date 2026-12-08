@@ -18707,7 +18707,7 @@ SHC_3BB0A8C1_0x0045EF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045EF84 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045EF90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045EF90 | 82.4% | y and right - 1 swap ebp and edi; declaring top at its first use gives the original's order (structural delta 0) but rotates y, right - 1 and top through edi/ebx/ebp (76.5): the original serves y/bottom last, ours second (keys 160/100 in ChoosePhysReg)
 
 SHC_3BB0A8C1_0x0045F080 | 100.0% | Reimplemented
 
