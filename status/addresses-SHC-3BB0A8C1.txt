@@ -35475,7 +35475,7 @@ SHC_3BB0A8C1_0x004D1950 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D1A00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D1D60 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D1D60 | 66.9% | Register allocation differs: frame 0x18 and all six slots exact, kind/shape/skel 1.000, delta 0 (same operations, constants, compares and calls); the 60 differing operands are two closed cycles ebp<->ebx and esi<->edi, i.e. names handed out in another order by GlobalRegAlloc
 
 SHC_3BB0A8C1_0x004D1F00 | 100.0% | Reimplemented
 
