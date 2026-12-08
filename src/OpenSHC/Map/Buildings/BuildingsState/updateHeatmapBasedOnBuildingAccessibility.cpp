@@ -7,6 +7,8 @@
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
@@ -23,7 +25,14 @@ namespace Map {
                         == 0) {
                     int const accessible = MACRO_CALL_MEMBER(
                         BuildingsState_Func::buildingIsAccessible, DAT_BuildingsState::ptr)(buildingID, 0);
-                    if (accessible == 0) {
+                    if (accessible == 0
+#if OPENSHC_FIXES
+                        // Fix (ucp2-legacy/ai_access): a building whose entrance no worker can reach from the keep
+                        // is demolished here, and the AI rebuilds it at once in the same unreachable spot, over and
+                        // over -> keep it standing; only the result 2 still marks it for removal.
+                        && !OPENSHC_FIX_ACTIVE(AI_ACCESS)
+#endif
+                    ) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;
                     } else if (accessible == 2) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;
