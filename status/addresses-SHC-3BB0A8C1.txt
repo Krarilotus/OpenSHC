@@ -24877,7 +24877,7 @@ SHC_3BB0A8C1_0x004A0E4B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A1230 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1230 | 90.1% | The zero held in ebx is rematerialised at the loop head on every pass in ours; the original keeps the pre-loop zero live into the head and re-zeroes it on an extra block on the back edge (GrgAirlockEnterloads/FgInsertAirlockBlock in c2.dll), which also leaves it a single epilogue; while, for, do-while, break and bottom-exit loop shapes measured, shift_sweep flat over 0-63
 
 SHC_3BB0A8C1_0x004A1568 | 0.0% | Pending
 
