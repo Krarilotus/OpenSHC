@@ -22,11 +22,11 @@ namespace Audio {
                 return;
             }
 
-            // NOTE: Current state has a mismatch with the bytes of this condition: The following early return is
-            //   directly placed under it. So resolve this, one can move the first early return inside this if as or,
-            //   which will produce the proper code for this position, but messes with the rest of the function in such
-            //   a way that is produces a lower match. Due to the amount of time already spend, the function is kept in
-            //   this state and maybe one day tackled again when the last once are cleaned up.
+            // NOTE: The original lays this reset block out last, after the body; here it sits right under the
+            //   condition. It only moves when it follows the body in the source (body in the if with the reset as its
+            //   else, a second if behind the body, a flag), and every such form makes the late tail merge keep
+            //   another copy of case 5's openSound call (0.968 against 0.978 in quick_diff). Swapping case 5's arms
+            //   as well gives the original's layout, but then its two file pointers trade eax and ecx (0.974).
             if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
                 && (DAT_GameCore::instance.currentMenuViewType != UI::Enums::MVT_SCENARIO_DESCRIPTION
                     || !DAT_GameCore::instance.gameSuspended)) {

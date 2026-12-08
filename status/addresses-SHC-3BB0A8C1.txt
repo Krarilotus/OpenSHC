@@ -22245,7 +22245,7 @@ SHC_3BB0A8C1_0x0047B870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047B890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047BF20 | 97.5% | Reimplemented, but structural issue due to wrong hot path selection, which causes an early return body to not be placed at the end
+SHC_3BB0A8C1_0x0047BF20 | 97.5% | the not-in-game reset block sits under its condition where the original lays it out last (FgDFOReorderLoopRecog explores the later successor first, so it has to follow the body in the source); every form that moves it (if/else, second if, goto, flag) makes the late tail merge (FgDoCommonTailMerge / FgCodeMotion) keep another copy of case 5's openSound tail (quick_diff 0.968 against 0.978); with case 5's arms swapped as well the layout is the original's but RegAssign hands its two file-pointer temporaries eax/ecx the other way round and case 1 keeps the shared call (0.974)
 
 SHC_3BB0A8C1_0x0047C400 | 100.0% | Reimplemented
 
