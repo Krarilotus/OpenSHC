@@ -14,6 +14,8 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
@@ -21,6 +23,41 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingLogicalState;
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+#if OPENSHC_FIXES
+        namespace {
+
+            // DOORS_DYNAMIC: a building's door is checked once every this many ticks (spread by building ID)
+            int const DOOR_CHECK_TICK_MASK = 63;
+
+            // DOORS_DYNAMIC: the building types whose workers never ask for a door check
+            bool isDynamicDoorType(int buildingType)
+            {
+                switch (buildingType) {
+                case BT_HOVEL:
+                case BT_HOUSE:
+                case BT_INN:
+                case BT_APOTHECARY:
+                case BT_ENGINEERSGUILD:
+                case BT_TUNNELERSGUILD:
+                case BT_MARKETPLACE:
+                case BT_WELL:
+                case BT_STABLES:
+                case BT_CHAPEL:
+                case BT_CHURCH:
+                case BT_CATHEDRAL:
+                case BT_WATERPOT:
+                case BT_DOGCAGE:
+                    return true;
+                }
+                return false;
+            }
+
+            // DOORS_STORAGE: the storage buildings whose door is checked too
+            bool isStorageDoorType(int buildingType) { return buildingType == BT_ARMORY || buildingType == BT_GRANARY; }
+
+        }
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00422E20
         void BuildingsState::updateBuildings()
@@ -110,6 +147,23 @@ namespace Map {
                 if (this->buildings[DAT_CurrentBuildingID::instance].logicalState == 0) {
                     continue;
                 }
+#if OPENSHC_FIXES
+                if (((DAT_GameState::instance.mapAndTime.totalGameTicksUnk + DAT_CurrentBuildingID::instance)
+                        & DOOR_CHECK_TICK_MASK)
+                        == 0
+                    && ((OPENSHC_FIX_ACTIVE(DOORS_DYNAMIC)
+                            && isDynamicDoorType(this->buildings[DAT_CurrentBuildingID::instance].buildingType))
+                        || (OPENSHC_FIX_ACTIVE(DOORS_STORAGE)
+                            && isStorageDoorType(this->buildings[DAT_CurrentBuildingID::instance].buildingType)))) {
+                    // Fix (smarter-buildings/doors.dynamic): the game moves a blocked or cut-off door only when the
+                    // building's workers ask for it, which houses, chapels, the market etc. never do, so their door
+                    // stayed blocked -> run the game's door check for them every 64 ticks.
+                    // Fix (smarter-buildings/doors.storage): the same for the granary and the armoury, whose blocked
+                    // door cut off the deliveries.
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingIsAccessible, this)(
+                        DAT_CurrentBuildingID::instance, 0);
+                }
+#endif
 
                 if (DAT_TileMapState::instance.refreshRelatedTwo != 0
                     && this->buildings[DAT_CurrentBuildingID::instance].gfxOffset != 0) {

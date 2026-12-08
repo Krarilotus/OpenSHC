@@ -4,6 +4,8 @@
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
 
@@ -33,7 +35,17 @@ namespace Map {
         this->x = this->trees[closestTreeID].xPosition;
         this->y = this->trees[closestTreeID].yPosition;
         if (param_3 == 0) {
-            this->x -= 2;
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(APPLE_FARM_BLOCKING)) {
+                // Fix (ucp2-legacy/u_fix_applefarm_blocking): this side's picking spot lies outside the farm, where
+                // a building can be placed and block the farmer -> pick from the opposite corner, inside the farm.
+                this->x += 2;
+                this->y += 2;
+            } else
+#endif
+            {
+                this->x -= 2;
+            }
         } else if (param_3 == 1) {
             this->y += 2;
         } else if (param_3 == 2) {

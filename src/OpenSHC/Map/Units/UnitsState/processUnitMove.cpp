@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -19,11 +20,58 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Units {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+#if OPENSHC_FIXES
+        namespace {
+
+            // WORKERS_JOBS_UNSTUCK: failed route searches in a row before a job worker gives up
+            int const JOB_ROUTE_GIVE_UP = 5;
+
+            // WORKERS_JOBS_UNSTUCK: per unit, the destination tile of the failed searches and their count
+            int jobRouteFailedTile[2500]; // the length of UnitsState::units
+            int jobRouteFailedCount[2500];
+
+            // WORKERS_JOBS_UNSTUCK: the unit types with a job that walk between buildings
+            bool isJobWorker(int unitType)
+            {
+                switch (unitType) {
+                case UT_WOODCUTTER:
+                case UT_FLETCHER:
+                case UT_HUNTER:
+                case UT_QUARRYMASON:
+                case UT_QUARRYWORKER:
+                case UT_QUARRYOX:
+                case UT_PITCHMAN:
+                case UT_WHEATFARMER:
+                case UT_HOPSFARMER:
+                case UT_APPLEFARMER:
+                case UT_DAIRYFARMER:
+                case UT_MILLER:
+                case UT_BAKER:
+                case UT_BREWER:
+                case UT_POLETURNER:
+                case UT_SMITH:
+                case UT_ARMORER:
+                case UT_TANNER:
+                case UT_MINER:
+                case UT_TRANSPORTMINER:
+                case UT_PRIEST:
+                case UT_HEALER:
+                case UT_INNKEEPER:
+                    return true;
+                }
+                return false;
+            }
+
+        }
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00578C40
         BOOLEnum UnitsState::processUnitMove(int unitID, int speedCategory)
@@ -95,6 +143,16 @@ namespace Map {
                         this->units[unitID].movementCooldown = 0;
                         this->units[unitID].tunnelerFinishedDigging = 0;
                         this->units[unitID].movementRelated = 8;
+#if OPENSHC_FIXES
+                        if (OPENSHC_FIX_ACTIVE(LADDER_CLIMB)
+                            && LadderClimbFix::destinations()[unitID].keepDestination) {
+                            // Fix (ucp2-legacy/o_fix_ladderclimb): the end of the path at the ladder replaced the
+                            // order's destination with the unit's position, so the unit stopped on top of the
+                            // ladder -> keep the destination once after an order over a ladder or a climb.
+                            LadderClimbFix::destinations()[unitID].keepDestination = false;
+                            return FALSE;
+                        }
+#endif
                         this->units[unitID].destinationX_2Unk = this->units[unitID].x;
                         this->units[unitID].destinationY_2Unk = this->units[unitID].y;
                         return FALSE;
@@ -196,6 +254,29 @@ namespace Map {
                                     DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
                                     this->units[unitID].destinationXPosition, this->units[unitID].destinationYPosition,
                                     0)) {
+#if OPENSHC_FIXES
+                                if (OPENSHC_FIX_ACTIVE(WORKERS_JOBS_UNSTUCK)
+                                    && isJobWorker((unsigned short)this->units[unitID].unitType)
+                                    && this->units[unitID].state.generic != States::US_UNKNOWN_121) {
+                                    // Fix (smarter-pathing/workersJobsUnstuck): the area test above can say
+                                    // "reachable" while the route search keeps failing, and the worker retries every
+                                    // 40 ticks for ever -> after JOB_ROUTE_GIVE_UP failures in a row to the same
+                                    // destination it fades out like a worker that cannot reach its work, and the
+                                    // building takes on a new one. Workers on a break (state 121) are left to
+                                    // WORKERS_UNSTUCK.
+                                    if (this->units[unitID].destinationTilePosition != jobRouteFailedTile[unitID]) {
+                                        jobRouteFailedTile[unitID] = this->units[unitID].destinationTilePosition;
+                                        jobRouteFailedCount[unitID] = 0;
+                                    }
+                                    ++jobRouteFailedCount[unitID];
+                                    if (jobRouteFailedCount[unitID] >= JOB_ROUTE_GIVE_UP) {
+                                        jobRouteFailedCount[unitID] = 0;
+                                        jobRouteFailedTile[unitID] = 0;
+                                        this->units[unitID].state.generic = States::US_DISAPPEAR;
+                                        this->units[unitID].updateTickTracker = 0;
+                                    }
+                                }
+#endif
                                 this->units[unitID].field_0x3f4 = 40;
                                 return FALSE;
                             }
