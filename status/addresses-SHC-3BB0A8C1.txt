@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 99.0% | Reimplemented, two cases where an "edx + ecx" is flipped to "ecx + edx"
 
-SHC_3BB0A8C1_0x0045FDC0 | 70.4% | 72.2 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (cmake/function-visibility.txt entry with getWideCharOrWideCharPointer); heavy structural mismatch: the arms of the token switch are laid out in another order, so the shared 'textToRender.text = wideTextBuffer' tail is reached by jumps from other arms
+SHC_3BB0A8C1_0x0045FDC0 | 70.4% | 72.2 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (cmake/function-visibility.txt entry with getWideCharOrWideCharPointer); not allocation-only: 1347 instructions against 1280 (kind 0.835); first structural difference in the PIC debug sub-switch: the original keeps textMemIndex in ebx there and gives two of the position arms their own inline wcscat copy (end search plus dword copy) where ours tail-merges them; the arms of the token switch are laid out in another order, so the shared 'textToRender.text = wideTextBuffer' tail is reached by jumps from other arms (structural_diff's 0x14c/0x80 wcscpy duplication is a slot-normalisation artefact of the indexed buffer)
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
