@@ -46633,7 +46633,7 @@ SHC_3BB0A8C1_0x00521EA5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521EA6 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521EB0 | 82.4% | pop esi scheduling
+SHC_3BB0A8C1_0x00521EB0 | 94.1% | Asm differs: the original pops esi before pushing the last call's arguments, ours after the call (epilogue placement); identical with /GL, nesting the two calls or passing a local for the count is worse, and seeing getMajoritySelectedUnitType in the same unit is worse (0.88)
 
 SHC_3BB0A8C1_0x00521EF0 | 0.0% | Pending
 
