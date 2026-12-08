@@ -36,15 +36,6 @@ namespace UI {
     using OpenSHC::Text::TextAlignment;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    /*
-      WARNING: Enum "DPSEND_EnumInt": Some values do not have unique names
-     */
-    /*
-      WARNING: Enum "DPERRInt": Some values do not have unique names
-     */
-    /*
-      decompilerscript: committed: 2025-01-30 21:57:43.216000
-     */
     // FUNCTION: STRONGHOLDCRUSADER 0x0043A9F0
     void BuildingMenus::RenderBuildingMenu_Keep()
     {
@@ -60,11 +51,8 @@ namespace UI {
         int _xPos;
         iVar4 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
         _displayNumber = DAT_BuildingsState::instance.menuSelectedBuildingID;
-        int iVar1 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .currentResources[0xf];
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .timeTaxesOrRationsChange
-            != 0) {
+        int iVar1 = DAT_GameState::instance.playerDataArray[iVar4].currentResources[0xf];
+        if (DAT_GameState::instance.playerDataArray[iVar4].timeTaxesOrRationsChange != 0) {
             DWORD DVar2 = timeGetTime();
             if (2000 < DVar2 - DAT_GameState::instance.playerDataArray[iVar4].timeTaxesOrRationsChange) {
                 iVar3 = DAT_GameState::instance.playerDataArray[iVar4].taxesSliderUI;
@@ -159,6 +147,9 @@ namespace UI {
                 _displayNumber, iVar3, _xPos, OpenSHC::Text::TTA_LEFT, 0, 0x12, TRUE, 0);
             _displayNumber
                 = DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x154 + DAT_MenuHandlerState::instance.x;
+            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c, _displayNumber,
+                DAT_MenuHandlerState::instance.y + 0x1e1);
         } else {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -186,9 +177,10 @@ namespace UI {
                 -_displayNumber, iVar3, _xPos, OpenSHC::Text::TTA_LEFT, 0, 0x12, TRUE, 0);
             _displayNumber
                 = DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x154 + DAT_MenuHandlerState::instance.x;
+            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c, _displayNumber,
+                DAT_MenuHandlerState::instance.y + 0x1e1);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-            OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c, _displayNumber, DAT_MenuHandlerState::instance.y + 0x1e1);
         iVar4 = 0x12;
         _displayNumber = 0;
         iVar4 = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(

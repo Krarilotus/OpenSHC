@@ -13407,7 +13407,7 @@ SHC_3BB0A8C1_0x0043A8E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043A960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043A9F0 | 66.7% | Register allocation
+SHC_3BB0A8C1_0x0043A9F0 | 74.1% | the coin icon call is in each tax arm, as the original tail-merges it; left: scratch registers rotate inside both tax arms (edx/eax/ecx against our eax/ecx/edx) and the building-name index register
 
 SHC_3BB0A8C1_0x0043AF40 | 100.0% | Reimplemented
 
