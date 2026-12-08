@@ -49149,7 +49149,7 @@ SHC_3BB0A8C1_0x0052B390 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B630 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052B860 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Asm differs: the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that ours merges after register allocation (FgDoCommonTailMerge). They stay apart only when the two calls have different targets, so the original most likely called two functions that the linker folded (/OPT:ICF): among the 3705 declared functions of the image no two bodies are byte-identical
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 
