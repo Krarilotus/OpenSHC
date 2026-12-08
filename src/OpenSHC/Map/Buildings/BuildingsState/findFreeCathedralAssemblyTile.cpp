@@ -9,6 +9,8 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
@@ -23,8 +25,16 @@ namespace Map {
                     = DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[3].y;
                 for (int i = (short)DAT_GameState::instance.playerDataArray[playerID].someCount30; i < 49; ++i) {
                     // The original reads the fixed offset [3] on every iteration instead of offset [i].
-                    int const x = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[3].x + assemblyX;
-                    int const y = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[3].y + assemblyY;
+                    int offset = 3;
+#if OPENSHC_FIXES
+                    if (OPENSHC_FIX_ACTIVE(MONKS_RALLY)) {
+                        // Fix (smarter-recruits/rally-monks-fix): the same tile is tried 49 times, and when it is
+                        // taken the monk walks to the cathedral's door -> try the tiles around the rally point.
+                        offset = i;
+                    }
+#endif
+                    int const x = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[offset].x + assemblyX;
+                    int const y = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[offset].y + assemblyY;
                     int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
                     int const occupantID = DAT_TileMapState::instance.UnitLayer[tile];
                     if (occupantID != 0 && occupantID != unitID
