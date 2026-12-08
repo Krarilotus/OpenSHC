@@ -46971,7 +46971,7 @@ SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x005270F0 | 97.7% | Asm differs: this now lives in a stack slot and is reloaded for both calls as in the original (it was the global pointer at removeUnitFromTribe); left is the order of two loads at the loop head, the original loads this before the tribe ID (scheduler, SchSelectInstrs), and loop padding
 
-SHC_3BB0A8C1_0x00527330 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527330 | 88.0% | Asm differs: `< 1` gives `cmp edx, 1; jl` for the original's `test edx, edx; jle`. Written `<= 0` the instructions are the original's one for one (82 of 82) but _tribeUnitIndex (key 94) is then served before _tribeID (86) and they swap edi/ebx (InsertInList, ChoosePhysReg; the keys tie at 78 with `< 1`), which scores lower; the time check's int copy is coloured eax where the original uses ecx
 
 SHC_3BB0A8C1_0x00527440 | 0.0% | Pending
 
