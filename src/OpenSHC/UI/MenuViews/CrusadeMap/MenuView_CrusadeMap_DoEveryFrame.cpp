@@ -207,13 +207,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x10, TRUE, 0);
+                int const nameY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const nameX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10;
+                int const nameIndex = DAT_GameCore::instance.skirmishTrailProgress + 1;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.skirmishTrailProgress + 1),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, nameIndex),
+                    nameX, nameY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x10, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.skirmishTrailStartDateInMonths[DAT_GameCore::instance.skirmishTrailProgress]
@@ -238,13 +238,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x11, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                int const month = (int)DAT_GameCore::instance.skirmishTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MONTHS, (int)DAT_GameCore::instance.skirmishTrailYearReached % 12),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_RIGHT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
@@ -258,12 +258,12 @@ namespace UI {
                 }
                 if (DAT_GameCore::instance.furthestSkirmishTrailMission == 0x32) {
                     // "Crusader Trail Completed!"
+                    int const completedY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e;
+                    int const completedX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        completedX, completedY, OpenSHC::Text::TTA_CENTER, 0xccfaff, 0x12, FALSE, 0);
                 }
             } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                 for (int i = 0; i < DAT_GameCore::instance.furthestWarchestTrailMission; i++) {
@@ -352,13 +352,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x10, TRUE, 0);
+                int const nameY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const nameX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10;
+                int const nameIndex = DAT_GameCore::instance.warchestTrailProgress + 0x33;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.warchestTrailProgress + 0x33),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, nameIndex),
+                    nameX, nameY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x10, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.warchestTrailStartDatesInMonths[DAT_GameCore::instance.warchestTrailProgress]
@@ -383,13 +383,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x11, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                int const month = (int)DAT_GameCore::instance.warchestTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MONTHS, (int)DAT_GameCore::instance.warchestTrailYearReached % 12),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_RIGHT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
@@ -403,12 +403,12 @@ namespace UI {
                 }
                 if (DAT_GameCore::instance.furthestWarchestTrailMission == 0x1e) {
                     // "Crusader Trail Completed!"
+                    int const completedY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e;
+                    int const completedX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        completedX, completedY, OpenSHC::Text::TTA_CENTER, 0xccfaff, 0x12, FALSE, 0);
                 }
             } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                 for (int i = 0; i < DAT_GameCore::instance.furthestExtremeTrailMission; i++) {
@@ -497,13 +497,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x10, TRUE, 0);
+                int const nameY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const nameX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10;
+                int const nameIndex = DAT_GameCore::instance.extremeTrailProgress + 0x51;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.extremeTrailProgress + 0x51),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, nameIndex),
+                    nameX, nameY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x10, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.extremeTrailStartDatesInMonths[DAT_GameCore::instance.extremeTrailProgress]
@@ -528,13 +528,13 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
                     0x11, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                int const month = (int)DAT_GameCore::instance.extremeTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_MONTHS, (int)DAT_GameCore::instance.extremeTrailYearReached % 12),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_RIGHT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
@@ -548,12 +548,12 @@ namespace UI {
                 }
                 if (DAT_GameCore::instance.furthestExtremeTrailMission == 0x1e) {
                     // "Crusader Trail Completed!"
+                    int const completedY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e;
+                    int const completedX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        completedX, completedY, OpenSHC::Text::TTA_CENTER, 0xccfaff, 0x12, FALSE, 0);
                 }
             }
         }
