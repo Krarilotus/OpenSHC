@@ -36277,7 +36277,7 @@ SHC_3BB0A8C1_0x004DE300 | 75.3% | Register and slot allocation across the whole 
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 80.4% | Stack-slot order of the row loop's spilled locals (about 20 dword slots permuted; the three hardcodedMapGroup ints and both text buffers sit where the original has them, slot_map.py's 20-byte and 8-byte blocks are a depth-tracking artefact) and 9 instructions more (1060 against 1051)
+SHC_3BB0A8C1_0x004DFB90 | 98.4% | The custom games filter block (DAT_00ed27a0 == 0x1f): the original keeps x in ecx and reads the height into eax between the pushes, shares the last call from push 0x11 on and hoists only the width load and two pushes; ours hoists the whole argument run and has x in eax for the last call (1052 against 1051 instructions)
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 

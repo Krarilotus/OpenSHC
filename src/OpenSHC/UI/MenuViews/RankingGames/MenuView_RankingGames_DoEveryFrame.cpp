@@ -158,9 +158,10 @@ namespace UI {
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     entry.localTimeDay, x, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, FALSE, 0);
+                int const month = entry.localTimeMonth - 1;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, (int)(entry.localTimeMonth - 1)),
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
                     x + 4, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, TRUE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     entry.localTimeYear, x + 8, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, TRUE, 0);
@@ -203,6 +204,8 @@ namespace UI {
                 if (lordTeam == 0) {
                     lordTeam = -1;
                 }
+                // one counter for the three player loops (one stack slot, the heaviest)
+                int player;
                 int i;
                 for (i = 2; i <= entry.activePlayerCount; i++) {
                     if (entry.array1[i] == lordTeam) {
@@ -210,7 +213,7 @@ namespace UI {
                     }
                 }
                 if (i <= entry.activePlayerCount) {
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == lordTeam) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
@@ -252,7 +255,7 @@ namespace UI {
                     if (j > entry.activePlayerCount) {
                         continue;
                     }
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == team) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
@@ -278,7 +281,7 @@ namespace UI {
                     x = x + separatorStep;
                 }
                 if (drawn < entry.activePlayerCount) {
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == 0) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
@@ -328,11 +331,12 @@ namespace UI {
                 /*
                   added by script: "Left Click a game for more information or Right Click to   Delete"
                  */
+                int const hintY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x20a;
+                int const hintX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1c2;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_MASTERS, 5),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1c2,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x20a, 300, 0xccfaff, 0x12, 0);
+                    hintX, hintY, 300, 0xccfaff, 0x12, 0);
                 SkMasterDataEntry& hovered
                     = DAT_SkMasters2Data::instance
                           .entries[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + hoveredRow]];
@@ -388,12 +392,12 @@ namespace UI {
                 /*
                   added by script: "Games"
                  */
+                int const gamesY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x226;
+                int const gamesX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xaf;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xb),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xaf,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x226, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    gamesX, gamesY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(":",
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb0,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x226, OpenSHC::Text::TTA_LEFT, 0xccfaff,
@@ -407,12 +411,12 @@ namespace UI {
                 /*
                   added by script: "No Games Found"
                  */
+                int const noGamesY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x226;
+                int const noGamesX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xaf;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 10),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xaf,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x226, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    noGamesX, noGamesY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
             }
             if (DAT_00ed27a0::instance != 0) {
                 if (DAT_00ed27a0::instance == 0x1e) {
@@ -430,13 +434,13 @@ namespace UI {
                         /*
                           added by script: "Crusader Trail Only"
                          */
+                        int const trailOnlyY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                        int const trailOnlyX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 8),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, TRUE, 0);
+                            trailOnlyX, trailOnlyY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
                     } else {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -446,59 +450,51 @@ namespace UI {
                     }
                 }
                 if (DAT_00ed27a0::instance == 0x1f) {
+                    // y is named ahead of x for every call here as well; x is one variable for all of them
+                    int textX;
                     if (DAT_00ed3124::instance == 2) {
-                        int textX;
                         if (DAT_TextManagerObject::instance.gameLanguage == OpenSHC::Text::GL_FRENCH) {
-                            /*
-                              added by script: "Turn off"
-                             */
+                            int const turnOffY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                            textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200;
                             MACRO_CALL_MEMBER(
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200,
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                                0xccfaff, 0x11, FALSE, 0);
+                                textX, turnOffY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                             textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xcc;
                         } else {
-                            /*
-                              added by script: "Turn off"
-                             */
+                            int const turnOffY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                            textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                             MACRO_CALL_MEMBER(
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                                0xccfaff, 0x11, FALSE, 0);
+                                textX, turnOffY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                             textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe;
                         }
-                        /*
-                          added by script: "Custom Games Only"
-                         */
+                        int const customGamesY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            textX, DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100,
-                            OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
+                            textX, customGamesY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
                     } else {
+                        int const customGamesY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                        textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, FALSE, 0);
+                            textX, customGamesY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                     }
                 }
                 if ((int)DAT_00ed27a0::instance < 0x1e) {
+                    int const sortedByY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                    int const sortedByX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 1),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                        0x11, FALSE, 0);
+                        sortedByX, sortedByY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                     int textIndex = 2;
                     if (DAT_00ed27a0::instance == 0x15) {
                         textIndex = 3;
@@ -507,24 +503,24 @@ namespace UI {
                     } else if (DAT_00ed27a0::instance == 0x17) {
                         textIndex = 4;
                     }
+                    int const columnY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                    int const columnX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, textIndex),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                        0x11, TRUE, 0);
+                        columnX, columnY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
                 }
             }
             if (DAT_00ed27a0::instance == 0) {
                 /*
                   added by script: "Sorted by"
                  */
+                int const sortedByY2 = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                int const sortedByX2 = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
+                    sortedByX2, sortedByY2, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                 int textIndex = 2;
                 if (DAT_MissionDefinedData::instance.sortColumn == 2) {
                     textIndex = 3;
@@ -533,12 +529,12 @@ namespace UI {
                 } else if (DAT_MissionDefinedData::instance.sortColumn == 4) {
                     textIndex = 4;
                 }
+                int const columnY2 = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                int const columnX2 = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, textIndex),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, TRUE, 0);
+                    columnX2, columnY2, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
             }
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
