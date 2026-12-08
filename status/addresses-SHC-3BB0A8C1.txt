@@ -35527,7 +35527,7 @@ SHC_3BB0A8C1_0x004D39B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D39F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004D3AE0 | 50.8% | behaviourType declared before the recruit interval (50.0 -> 50.8); left is allocation: the original keeps 0 in ebx until unitType takes it, splits playerID into ebp and this into edi for the loop only and puts i in the dead playerID slot; recruitCount stays a ternary (the ++ form is structurally exact but measured 2.7 lower, msvc-backend.md)
+SHC_3BB0A8C1_0x004D3AE0 | 50.8% | the original keeps 0 in ebx from entry until unitType takes it: declaring unitType at function level gives that, but this then loses edi and i takes ebp instead of the dead playerID slot (quick_diff 0.696 -> 0.670, 301 -> 324 instructions); recruitCount++ (0.673) and an uninitialised behaviourType (the original stores no 0 for it, 0.685) also lower; the raid callee in the same unit (tu_merge) changes nothing
 
 SHC_3BB0A8C1_0x004D3F20 | 100.0% | Reimplemented
 
@@ -37963,7 +37963,7 @@ SHC_3BB0A8C1_0x004EEF20 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004EF090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004EF0D0 | 93.0% | orig spills y in loop 1
+SHC_3BB0A8C1_0x004EF0D0 | 93.0% | stack slots permuted (frame 0x24 both): the original keeps step and mapper as one function-level variable for both scans (the wall scan starts with edx = the first scan's step slot); written that way quick_diff falls 0.984 -> 0.896 because the wall scan then holds step in edx and reorders its stores; 38 forms of the xyAreValid arguments and realX/realY locals and 6 forms of the wall-scan loop head are no better
 
 SHC_3BB0A8C1_0x004EF130 | 0.0% | Pending
 
@@ -37991,7 +37991,7 @@ SHC_3BB0A8C1_0x004EFE30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EFED0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F0060 | 52.0% | allocator: stockpiles in ebx
+SHC_3BB0A8C1_0x004F0060 | 52.0% | /GL build: the original spills the playerID*0x39f4 base to a slot and gives ebx to stockpiles and ebp to the constant 1; ours keeps the base in ebx (highest key, 628), so stockpiles takes ebp and 1 edx and the arms tail-merge differently (21 fewer mov); reading aivID next to aiType no better (quick_gl 0.6892 -> 0.6882)
 
 SHC_3BB0A8C1_0x004F0690 | 0.0% | Pending
 
