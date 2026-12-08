@@ -1,8 +1,12 @@
 """Design of the original's translation units from cmake/function-visibility.txt plus the image evidence.
 
-Inputs:  cmake/function-visibility.txt (origin/main), the *.func.hpp resolvers (qualified name -> address),
-         D:\\Downloads\\openshc-design\\unit-map.tsv / pairs.tsv (research branch: every game function, every call pair).
-Output:  D:\\Downloads\\openshc-design\\unit-design.tsv (one row per proposed unit) and a printed summary.
+usage:   unit_design.py DATA_DIR        (run from inside the repository)
+
+Inputs:  cmake/function-visibility.txt and the *.func.hpp resolvers of origin/main (name -> address), and in DATA_DIR
+         unit-map.tsv and pairs.tsv as written by unit_map.py and unit_evidence.py on branch research/unit-map (every
+         game function and every call pair of the original image).
+Output:  in DATA_DIR unit-design.tsv (one row per proposed unit) and unit-design-functions.tsv (every function with
+         its unit, H = header function), and a printed summary. See translation-units-design.md.
 """
 import collections
 import csv
@@ -10,8 +14,8 @@ import re
 import subprocess
 import sys
 
-REPO = r'S:\Projects\UCP\OpenSHC'
-D = r'D:\Downloads\openshc-design'
+REPO = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
+D = sys.argv[1].rstrip('/\\')
 
 
 def git(*a):
@@ -25,6 +29,14 @@ for r in csv.DictReader(open(D + r'\unit-map.tsv', encoding='utf-8'), delimiter=
     funcs.append(dict(a=int(r['address'], 16), name=r['name'], cls=r['class'].replace('OpenSHC::', ''),
                       size=int(r['size']), span=int(r['proven_span'] or 0)))
 funcs.sort(key=lambda f: f['a'])
+# Functions defined in headers (inline): the first object that uses one emits it as a COMDAT in front of its own
+# code and the linker keeps that copy, so their address says nothing about their unit, and a call to one is neither
+# unit-mate nor boundary evidence. Known so far: the five functions the image starts with (their bodies are inlined
+# in 13-21 units) and the getter in front of the Buildings unit (main, PR #536). See translation-units-design.md.
+HEADER = {0x401000, 0x401040, 0x401060, 0x401090, 0x4010B0, 0x409330}
+hdr_names = {f['a']: f['name'] for f in funcs if f['a'] in HEADER}
+funcs = [f for f in funcs if f['a'] not in HEADER]
+header_funcs = sorted(HEADER)
 idx = {f['a']: i for i, f in enumerate(funcs)}
 N = len(funcs)
 
@@ -49,6 +61,7 @@ name2addr = _N()
 
 # ---- function-visibility.txt
 entries = []  # (caller_addr, callee_addr, caller_name, callee_name)
+header_entries = []
 unknown = set()
 caller = None
 for line in git('show', 'origin/main:cmake/function-visibility.txt').split('\n'):
@@ -59,11 +72,15 @@ for line in git('show', 'origin/main:cmake/function-visibility.txt').split('\n')
         caller = name
         continue
     a, b = name2addr.get(caller), name2addr.get(name)
+    if b in HEADER:
+        header_entries.append((caller, name))
+        continue
     if a is None or b is None or a not in idx or b not in idx:
         unknown.add(caller if a is None or a not in idx else name)
         continue
     entries.append((a, b, caller, name))
-print('visibility entries (caller, callee pairs):', len(entries), ' names not resolved:', len(unknown))
+print('visibility entries (caller, callee pairs):', len(entries), ' to header functions:', len(header_entries),
+      ' names not resolved:', len(unknown))
 
 # ---- call pairs from the image
 pairs = {}
@@ -263,6 +280,8 @@ print('unresolved manifest names:', sorted(unknown)[:13])
 
 with open(D + r'\unit-design-functions.tsv', 'w', encoding='utf-8', newline='\n') as f:
     f.write('address\tname\tclass\tsize\tunit\tproven_span\n')
+    for a in header_funcs:
+        f.write('\t'.join(('%08X' % a, hdr_names.get(a, ''), 'header', '', 'H', '')) + '\n')
     for i, fn in enumerate(funcs):
         f.write('%08X\t%s\t%s\t%d\t%d\t%s\n' % (fn['a'], fn['name'], fn['cls'], fn['size'], unit_of(i),
                                                  fn['span'] or ''))
