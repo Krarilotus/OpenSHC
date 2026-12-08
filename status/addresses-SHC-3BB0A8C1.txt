@@ -13481,7 +13481,7 @@ SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end c
 
 SHC_3BB0A8C1_0x0043C700 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0043C840 | 80.6% | Register allocation
+SHC_3BB0A8C1_0x0043C840 | 87.9% | rewritten from the draft as a for loop; x declared before y fixes the first loads; left: inside the loop the original loads the icon after the amount test and compares the amount in a register, ours keeps the icon in edx and tests the amount from its slot
 
 SHC_3BB0A8C1_0x0043C9F0 | 100.0% | Reimplemented
 
