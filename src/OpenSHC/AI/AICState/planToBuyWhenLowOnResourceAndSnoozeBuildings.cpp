@@ -9,6 +9,8 @@
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace AI {
 
@@ -201,6 +203,24 @@ namespace AI {
         DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BAKERY] = !allowBakeries;
         DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BREWERY] = !allowBreweries;
         DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_INN] = !allowInns;
+#if OPENSHC_FIXES
+        if (OPENSHC_FIX_ACTIVE(AI_NOSLEEP)) {
+            // Fix (ucp2-legacy/ai_nosleep): when the AI runs short of a resource it puts every building of the
+            // industry using it to sleep, and the goods those workers are still carrying or processing are lost
+            // -> never put these production buildings to sleep. Wells, quarries and farms keep their rules.
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WOODCUTTERSHUT] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_IRONMINE] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_PITCHRIG] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_FLETCHER] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_POLETURNER] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BLACKSMITH] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_ARMOURER] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_TANNER] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BAKERY] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_BREWERY] = false;
+            DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_INN] = false;
+        }
+#endif
 
         if (allowFarms) {
             DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[BT_WHEATFARM] = false;
