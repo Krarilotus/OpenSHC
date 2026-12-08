@@ -15,7 +15,13 @@ address|type|size|symbol
 0x0059e880|float|8|__real@4008000000000000
 0x0059e890|float|8|__real@3fd0000000000000
 0x0059e898|float|8|__real@40139fbe76c8b439
+0x005a4df0|float|4|__real@42c80000
 0x005a4e00|float|8|__real@4059000000000000
+0x005a4edc|float|4|__real@43160000
+0x005a4ee0|float|4|__real@43960000
+0x005a4ee4|float|4|__real@41a00000
+0x005a4ee8|float|8|__real@3fb0000000000000
+0x005a4ef0|float|4|__real@4f800000
 0x005ab03c|float|4|__real@41f80000
 0x005ab0ac|float|4|__real@42000000
 0x005ab0b0|float|8|__real@403f000000000000
