@@ -311,7 +311,7 @@ namespace UI {
                     DAT_TextEditorState::instance.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
-                    DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
+                    DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_LINKCOLOUR);
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\n';
                 DAT_TextEditorState::instance
@@ -340,7 +340,7 @@ namespace UI {
                         iVar6 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::findOrAddSoundName,
                             DAT_TextEditorState::ptr)(DAT_ResourceManager::instance.strFileTitle);
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
-                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_STRING);
+                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
                             = L'\v';
@@ -352,7 +352,7 @@ namespace UI {
                             = L'\v';
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
-                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_STRING);
+                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
                         DAT_TextEditorState::instance.activeHelpHotspotIndex += iVar6;
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText,
                             DAT_TextEditorState::ptr)();
@@ -429,6 +429,7 @@ namespace UI {
                         (undefined4)((int)(DAT_TextEditorState::instance.dialogHeight - 45)));
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
+                    return;
                 }
                 DAT_TextEditorState::instance.dialogContentX = DAT_TextEditorState::instance.dialogX + 10;
                 DAT_TextEditorState::instance.dialogContentY = DAT_TextEditorState::instance.dialogY + 10;
@@ -470,6 +471,7 @@ namespace UI {
                                     + 1] = (WCHAR)iVar6;
                         }
                     }
+                    break;
                 case 1:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
@@ -528,8 +530,8 @@ namespace UI {
                     return;
                 case 3:
                 case 10:
-                    iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
+                    iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     iVar9 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getPrevHelpColorEntryIndex,
                         DAT_TextEditorState::ptr)((uint)(ushort)pWVar2[iVar6 + 1]);
                     pWVar2[iVar6 + 1] = (WCHAR)iVar9;

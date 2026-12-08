@@ -18897,7 +18897,7 @@ SHC_3BB0A8C1_0x00462150 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00462190 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00462340 | 84.1% | no gotos; instruction mix differs by 101 (ours is 81 instructions longer)
+SHC_3BB0A8C1_0x00462340 | 92.7% | Four functional bugs fixed: case 12 inserts the link colour token (was sound), case 13 inserts and skips a sound token (was string), case 20 returns after the narrow layout instead of falling into the wide one, and the include dialog (case 32/14) no longer falls into the graphic dialog. With /GL (cmake/compiler-flags-gl.txt) the colour-entry calls keep the text pointer in edx as in the original. Left: the scroll-down clamp: the original evaluates max(height difference, 0) three times, ours once (global CSE; the conditional form is still merged and scores lower), and the jump-table offsets that follow from it
 
 SHC_3BB0A8C1_0x00462550 | 0.0% | Pending
 
