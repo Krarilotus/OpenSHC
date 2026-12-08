@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitsState/LadderClimbFix.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -20,6 +21,11 @@ namespace Map {
     namespace Units {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+#if OPENSHC_FIXES
+        // ASSASSINS_RESUME: per unit, whether its current order was given with the assassin climb flag
+        static bool assassinClimbOrders[2500]; // the length of UnitsState::units
+#endif
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D3D0
         BOOLEnum UnitsState::setDestinationForUnit(int unitID, uint x, uint y, int reusePathingInfo)
@@ -40,6 +46,23 @@ namespace Map {
             }
             int _unitX = this->units[unitID].x;
             this->units[unitID].climbDataID = 0;
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(ASSASSINS_RESUME) && this->units[unitID].unitType == UT_A_ASSASSIN
+                && reusePathingInfo == 0) {
+                // Fix (smarter-pathing/assassinsResume): the climb flag is set only where the order is given, so a
+                // later search for the same order (after a fight, or when the way is blocked) to a target up on a
+                // wall fails and the assassin stops -> remember per unit whether its order came with the flag and
+                // set it again for a search to the same destination.
+                if (DAT_PathFindingState::instance.allAssassinsUnk != 0) {
+                    assassinClimbOrders[unitID] = true;
+                } else if ((short)x != this->units[unitID].destinationX_2Unk
+                    || (short)y != this->units[unitID].destinationY_2Unk) {
+                    assassinClimbOrders[unitID] = false;
+                } else if (assassinClimbOrders[unitID]) {
+                    DAT_PathFindingState::instance.allAssassinsUnk = 1;
+                }
+            }
+#endif
             this->units[unitID].destinationX_2Unk = x;
             this->units[unitID].destinationY_2Unk = y;
             this->units[unitID].field_0x3f4 = 0;
