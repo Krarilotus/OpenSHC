@@ -16971,7 +16971,7 @@ SHC_3BB0A8C1_0x00453600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00453B00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00454080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00454080 | 86.3% | C++ head before the handwritten asm: same 380 instructions (structural_diff delta 0, kind 0.992), but skip / nextSkip / the cached RowsLeft sit in ecx / edx / esi where the original has esi / ecx / edx (colouring keys 111 / 99 / 84 in OrderGlobregs, the original serves skip last) and the surface end row is re-read where the original keeps it in edi; the asm block matches. A separate local for the clipped rows moves nextSkip to ecx but costs an instruction (379), not kept
 
 SHC_3BB0A8C1_0x00454620 | 100.0% | Reimplemented
 
