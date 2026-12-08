@@ -49251,7 +49251,7 @@ SHC_3BB0A8C1_0x0052C810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052C870 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052CAB0 | 96.1% | Asm differs: x/cell stack slots swapped
+SHC_3BB0A8C1_0x0052CAB0 | 97.9% | Asm differs: stack slots of x and the start cell pointer swapped (their reloads at the flood loop's latch come in the other order), and tileY is computed after the tileX test instead of before
 
 SHC_3BB0A8C1_0x0052CBB0 | 0.0% | Pending
 

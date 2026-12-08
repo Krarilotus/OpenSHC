@@ -36,8 +36,8 @@ namespace Map {
         }
         this->DAT_Y10_Array_Section1034[0] = (short)y;
         this->DAT_X10_Array_Section1034[0] = (short)x;
-        int const areaID = this->grid[x][y].separateAreaID;
         this->grid[x][y].casDisRelated2 = always2or3or5;
+        int const areaID = this->grid[x][y].separateAreaID;
         while (this->candidateIndex != this->candidateIndex2) {
             cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
@@ -96,7 +96,7 @@ namespace Map {
         }
         cellY = y;
         cellX = x;
-        uint const rng = (byte)SEC_RNG::instance.currentNumber2;
+        uint const rng = (byte)SEC_RNG::instance.currentNumber2 & 7;
         int threshold = always2or3or5;
         DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = 0;
         DAT_TribesState::instance.tribes[tribeID].rallyPointCount = 0;
@@ -105,7 +105,7 @@ namespace Map {
         while (true) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
-                int direction = (rng & 7) + k;
+                int direction = rng + k;
                 if (direction >= 8) {
                     direction = direction - 8;
                 }
