@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 50.0% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 59.3% | Asm differs: frame matches; the original zeroes ebx (first-loop counter, reused for the == 0 tests) and stores isNear before the early returns, keeps targetTile in ebp and the unit pointer in edi, and reads y again for the second loop. Declaring isNear and the counter at the top gives the zero register, the early store and 100 instructions for 100, but the target tile is then spilled and the registers rotate (58.8); 24 declaration orders and types are identical, and no alias or cast makes the second y read a single movsx
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 
