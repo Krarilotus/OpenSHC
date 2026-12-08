@@ -59923,7 +59923,7 @@ SHC_3BB0A8C1_0x0053D022 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0053D023 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0053D030 | 56.7% | Style pass, asm differs
+SHC_3BB0A8C1_0x0053D030 | 57.9% | Asm differs: one search call with the distance chosen before it and the wall x before y, as the original; the original keeps the search range in edx and the wall height in ebx through the switch and shares one ammunition check (the trebuchet case jumps into the catapult's), ours keeps the range in a slot and a zero in ebp; writing the shared check with a goto gives that shape but a worse allocation (quick_gl 0.54 against 0.57)
 
 SHC_3BB0A8C1_0x0053D388 | 0.0% | Pending
 
