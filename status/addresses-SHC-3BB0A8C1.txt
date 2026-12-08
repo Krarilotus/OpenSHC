@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 71.7% | the farmer animation chooses blended/plain on renderBlendStrength itself (0xBE) like the original; stable blend values int except the three the original tests as 16-bit; image-header lookups index through a local; granary slot loop bounded < 16; remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original keeps the dispatch zero in edx for each case's first frame test (cmp vs test); body still decompiler-shaped
+SHC_3BB0A8C1_0x004E3980 | 71.7% | the farmer animation chooses blended/plain on renderBlendStrength itself (0xBE) like the original; stable blend values int except the three the original tests as 16-bit; image-header lookups index through a local; granary slot loop bounded < 16; remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original keeps the dispatch zero in edx for each case's first frame test (cmp vs test); body still decompiler-shaped; pass 3: computing healthPercent / 10 before the bar-offset switch gives the original block order there but measures 69.7; the original reloads buildingType for each of the six keep/manor tests where ours keeps it in cx (a volatile read gives mov cx instead of movzx); naming the sprite store GID_ANIM_FLAG_SMALL compiles identically
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -36981,7 +36981,7 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 95.5% | built with /GL beside resetupViewport (cmake/compiler-flags-gl.txt); the per-resolution stores are written in the order that lets the late tail merge (FgDoCommonTailMerge, final -> preencode) pair the arms like the original (permutation search, 900 variants, best quick_gl 0.9926); a few arms still pair differently and one register-held store is scheduled one slot early
+SHC_3BB0A8C1_0x004E66F0 | 95.5% | built with /GL beside resetupViewport (cmake/compiler-flags-gl.txt); the per-resolution stores are written in the order that lets the late tail merge (FgDoCommonTailMerge, final -> preencode) pair the arms like the original (permutation search, 900 variants, best quick_gl 0.9926); a few arms still pair differently and one register-held store is scheduled one slot early; pass 3: the original cross-jumps the zoomed 640x480 arm into the unzoomed one right after its viewportWidth store; writing mbr_0xb0 before scrollAccelerationInterval there (the original store order) hoists edx = 30 above the width store and stores the limit 20 from edi, so the two arms no longer merge (quick_gl 0.9854 against 0.9926)
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 78.9% | not allocation-only: 563 instructions against 562, structural_diff delta 13 (kind 0.948). The original reads windowY and windowX into locals at the top (stack slots it reuses for the hover locals before the probe loop) and copies isZoomedOutUnk to the stack beside zoomDivisor; it keeps mouseY in ebp and a zero in ecx across the minimap branch. Window locals for the part before the loop and a zoom local measure 0.8099 against 0.8107 in quick_diff, whole-function window locals 0.7650 with a frame of 0x30 against 0x28, so none is kept
+SHC_3BB0A8C1_0x004E8430 | 78.9% | not allocation-only: 563 instructions against 562, structural_diff delta 13 (kind 0.948). The original reads windowY and windowX into locals at the top (stack slots it reuses for the hover locals before the probe loop) and copies isZoomedOutUnk to the stack beside zoomDivisor; it keeps mouseY in ebp and a zero in ecx across the minimap branch. Window locals for the part before the loop and a zoom local measure 0.8099 against 0.8107 in quick_diff, whole-function window locals 0.7650 with a frame of 0x30 against 0x28, so none is kept; pass 3: the original also adds orientationBase to X/32 before Y*401 in the pre-loop index and keeps quadrantX in ebx up to the field_0xc24 lookup (which is what pushes mouseY to ebp); 13 spellings of that index (term orders, tileX/tileY/rowBase locals, += steps, unclampedX first) compile identically, quadrantX first measures 0.7850 against 0.8107
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 
