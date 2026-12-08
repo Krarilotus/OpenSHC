@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8CF0 | 50.5% | frame 0x64 like the original; healthRating/bVar19/overlayPicture widened; decompiler bit tricks restored as conditionals; siege overlay as the original's switch on field_0x6c; remaining: the original keeps a zero in edi for the whole function and compares against it, the 1/0 flag at the dairy/hunter images and the centre-tile order differ; body still decompiler-shaped (gotos, merged temporaries)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
