@@ -1,0 +1,178 @@
+name: build
+
+# Compiles OpenSHC with the bundled MSVC1400-SP1 toolchain and runs the python unit tests.
+#
+# Nothing here needs the original game: the DLL target only references the game's
+# addresses, and _original/ is used by the deploy/runnable targets and by reccmp, neither
+# of which runs here. So this checks that the code compiles and links, not how well it
+# matches - that still takes a local reccmp run against your own copy of the game.
+#
+#   plan          works out which .cpp files the change touches (tools/ci/changed_sources.py:
+#                 changed .cpp files plus every .cpp that includes a changed header, all of
+#                 them when src/precomp changes) and splits them into 1-4 shards.
+#   build         per shard, on a 4-core Windows runner: builds OpenSHC.dll from the
+#                 committed (empty) source list, then compiles that shard's files 4 at a
+#                 time with build_parallel.py and links them into the DLL.
+#   build-result  one stable check name to require in branch protection.
+#   python-tests  every tools/**/test_*.py (tools/ci/run_python_tests.py).
+#
+# The scheduled and manual runs compile every .cpp under src/OpenSHC (3335 files, roughly
+# 4 x 15-25 minutes), which catches what the per-change selection cannot see - a file broken
+# by an edit to a header it reaches only through a macro, say.
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      total: ${{ steps.plan.outputs.total }}
+      shards: ${{ steps.plan.outputs.shards }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the diff needs the base commit; the pack is ~54 MiB
+          persist-credentials: false
+
+      - name: Select the sources to compile
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          MG_BASE: ${{ github.event.merge_group.base_sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          case "$EVENT" in
+            pull_request) base="$PR_BASE" ;;
+            merge_group)  base="$MG_BASE" ;;
+            push)         base="$BEFORE" ;;
+            *)            base="all" ;;
+          esac
+          # A new branch pushes with an all-zero "before"; a force push can name a commit
+          # that is gone. Fall back to the parent rather than compiling nothing.
+          if [ "$base" != all ] && ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            base=$(git rev-parse HEAD~1)
+          fi
+          if [ "$base" = all ]; then
+            python3 tools/ci/changed_sources.py --all --out selection.txt | tee plan.log
+          else
+            python3 tools/ci/changed_sources.py "$base" HEAD --out selection.txt | tee plan.log
+          fi
+          total=$(sed -n 's/^total=//p' plan.log)
+          # about 250 files per 4-core shard keeps a shard near 5 minutes of compiling
+          shards=$(( (total + 249) / 250 ))
+          [ "$shards" -ge 1 ] || shards=1
+          [ "$shards" -le 4 ] || shards=4
+          list=$(seq -s, 1 "$shards")
+          {
+            echo "base=$base"
+            echo "total=$total"
+            echo "count=$shards"
+            echo "shards=[$list]"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### Compile selection"
+            echo
+            echo "Base: \`$base\`, $total file(s), $shards shard(s)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    needs: plan
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true # MSVC1400-SP1, the compiler
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      # The runner's own cmake can be a major version ahead of what the project is built
+      # with; pin the one that is known to drive the VS2005 NMake toolchain.
+      - name: Install cmake
+        run: python -m pip install --disable-pip-version-check cmake==3.31.10
+
+      - name: Build OpenSHC.dll from the committed source list
+        run: python tools/reimplementation-helper/batch/build_quiet.py
+
+      - name: Select this shard's sources
+        id: select
+        shell: bash
+        env:
+          BASE: ${{ needs.plan.outputs.base }}
+          SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.count }}
+        run: |
+          set -euo pipefail
+          if [ "$BASE" = all ]; then
+            python tools/ci/changed_sources.py --all --shard "$SHARD" | tee select.log
+          else
+            python tools/ci/changed_sources.py "$BASE" HEAD --shard "$SHARD" | tee select.log
+          fi
+          echo "count=$(sed -n 's/^count=//p' select.log)" >> "$GITHUB_OUTPUT"
+
+      - name: Compile and link the selected sources
+        if: ${{ steps.select.outputs.count != '0' }}
+        run: python tools/reimplementation-helper/batch/build_parallel.py -j 4 --max 200
+
+      - name: Keep the build log
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log-shard-${{ matrix.shard }}
+          path: |
+            build-RelWithDebInfo/batch/build.log
+            build-RelWithDebInfo/batch/build_parallel.log
+            cmake/openshc-sources.txt.local
+          if-no-files-found: ignore
+
+  build-result:
+    needs: [plan, build]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: All shards built
+        env:
+          PLAN: ${{ needs.plan.result }}
+          BUILD: ${{ needs.build.result }}
+        run: |
+          echo "plan: $PLAN, build: $BUILD"
+          [ "$PLAN" = success ] && [ "$BUILD" = success ]
+
+  python-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Run the python unit tests
+        run: python tools/ci/run_python_tests.py
