@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -39,6 +40,8 @@
 #include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
+
+#include "core/Fixes.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -884,6 +887,15 @@ namespace Map {
                         // light the arrow at the brazier
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x40d = true;
                         projectile = (OpenSHC::Map::Entities::EntityType)91;
+#if OPENSHC_FIXES
+                        if (OPENSHC_FIX_ACTIVE(AI_CRUSADER_ARCHERS_PITCH)) {
+                            // Fix (ucp2-legacy/ai_fix_crusader_archers_pitch): an AI's European archers never
+                            // check for a pitch ditch under the enemy they shoot at, so they never light it ->
+                            // make the same check as the Arabian archers; it retargets the shot at the ditch.
+                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::lightPitchIfNecessary,
+                                DAT_TroopValueState::ptr)(DAT_CurrentUnitSlotID::instance, target);
+                        }
+#endif
                         if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
                             == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
                             heightOffset = 0;
