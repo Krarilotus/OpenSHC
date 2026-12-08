@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E7810 | 50.8% | the original gives each zero-initialised batch local (drawX, drawY, imageID) its own register from the top (five separate xor) and reloads this each iteration; ours folds the zeros into one register and enregisters the constant 1 of the counter wrap instead (round-3 search: 224 permutations plus a declaration hill-climb, best quick_diff 0.5884)
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
