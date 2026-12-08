@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 79.2% | Asm differs: the original spills param_4 * 4 a
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402E20 | 57.8% | Asm differs: frame and register allocation, the original keeps clearance in ebp and adds 10 to height in its parameter slot
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
