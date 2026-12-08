@@ -27095,7 +27095,7 @@ SHC_3BB0A8C1_0x004B7AB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B7AF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B7C90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B7C90 | 81.7% | The message's text width is saved, the variable reused for the sender's name and restored, as the original's one spill slot shows; frame, slots and all callee-saved registers now match; remaining: the block-local picker (RegAssign, round-robin over eax/ecx/edx through CmdGetNextPos) hands the argument temporaries out rotated where the original takes eax for every pointer and index load, which also keeps the first text-pointer push out of the shared head (2 instructions more)
 
 SHC_3BB0A8C1_0x004B7F60 | 100.0% | Reimplemented
 
