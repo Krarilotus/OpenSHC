@@ -16381,7 +16381,7 @@ SHC_3BB0A8C1_0x004489F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00448D40 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00448E90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00448E90 | 92.5% | One push ahead of two stores, and the box's x: the original keeps the border width in ebx and adds 660 in place, ours computes the right edge early from eax (ebx, ebp and the two side registers rotate)
 
 SHC_3BB0A8C1_0x00449274 | 0.0% | Pending
 
