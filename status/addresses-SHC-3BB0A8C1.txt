@@ -13679,7 +13679,7 @@ SHC_3BB0A8C1_0x00440D60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00440DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00440E50 | 66.9% | activateModalDialogID and buttonID swap eax and ecx from the first test on; structural delta 0
+SHC_3BB0A8C1_0x00440E50 | 66.9% | Register allocation differs: no frame on either side, structural delta 0; the dialog ID and the button ID swap eax and ecx from the first test on. ChoosePhysReg serves the button ID first (key 21 against 8) and it takes eax; the block temporaries follow from that. A local for the dialog ID and separate guards change nothing, a local for the negated ID changes the code
 
 SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
 
