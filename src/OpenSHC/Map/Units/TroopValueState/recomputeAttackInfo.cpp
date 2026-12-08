@@ -130,6 +130,9 @@ namespace Map {
                 sizeof(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray), '\0',
                 (void*)((int)(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray)));
             _startCon = DAT_TroopValueState::instance.attackInfo.startCon;
+            // Both early exits go to the next tile (0x51E5BE and the flood-fill arm jump to 0x51F320, the
+            // increment). They are gotos because one of them leaves the direction loop as well; a `continue`
+            // in a `do ... while (true)` skipped the increment and never ended.
             _tile = 0;
             do {
                 _unitID = DAT_TileMapState::instance.UnitLayer[_tile];
@@ -169,7 +172,7 @@ namespace Map {
                              */
                             if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
                                 <= 0) {
-                                continue;
+                                goto nextTile;
                             }
                             if ((short)DAT_TileMapState::instance.PathConnectionLayer[_tile] == _startCon
                                 && DAT_UnitsState::instance.units[(short)_unitID].isStalked == 0
@@ -421,7 +424,7 @@ namespace Map {
                                                 Map::Navigation::PathFindingState_Func::updateAIZoneWithFloodFill0x20,
                                                 DAT_PathFindingState::ptr)(4,
                                                 (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_directionStep));
-                                            continue;
+                                            goto nextTile;
                                         }
                                     }
                                 }
@@ -828,11 +831,9 @@ namespace Map {
                         }
                     }
                 }
+            nextTile:
                 _tile++;
-                if (0x13a0f < _tile) {
-                    return;
-                }
-            } while (true);
+            } while (_tile < 80400);
         }
 
     }

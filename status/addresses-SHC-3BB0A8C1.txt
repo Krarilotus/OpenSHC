@@ -46327,7 +46327,7 @@ SHC_3BB0A8C1_0x0051E2F2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051E2F3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051E300 | 50.7% | 50.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (42.8 without); the original re-zeroes edi at the tile-loop head where ours keeps one zero in ebx for the whole function, then the allocation and branch polarity drift (kind 0.90)
+SHC_3BB0A8C1_0x0051E300 | 45.6% | 45.6 in the default build (42.8 before; 50.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS on before this fix, not re-measured). Fixed: an enemy unit on a tile with path cost 0 left the tile loop index unchanged (continue in do-while(true)), and a wall tile that flood-filled went on to the next direction instead of the next tile. Left: the original keeps the zero constant in edi and re-zeroes it at the tile-loop head after the handwritten blocks clobber it; ours keeps it in ebx, and the logic word takes edx instead of ebx
 
 SHC_3BB0A8C1_0x0051E4D0 | 0.0% | Pending
 
