@@ -20,8 +20,14 @@ namespace UI {
         {
             switch (param_1) {
             case OpenSHC::UI::Enums::SMCT_TOGGLE_SOUND_ACTIVEUnk:
-                if (DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar != 0) {
-                    DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar = 0;
+                // The original tests and clears the flag with a zero it keeps in eax. A literal 0 or a plain local
+                // compiles to two immediates; only a zero that lives in memory stays in a register, and the
+                // parameter is such a variable because the reset arms take its address. fixme: this costs one
+                // store to the parameter that the original does not have.
+                param_1 = (SoundMenuClickType)0;
+                if (DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar != (int)param_1) {
+                    DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar
+                        = (OpenSHC::WindowsHelper::Enums::BOOLEnum)param_1;
                     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::deactivateSoundFromMenuFuncUnk,
                         DAT_SoundSystemState::ptr)();
                     return;
@@ -43,27 +49,26 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
                 return;
             case OpenSHC::UI::Enums::SMCT_RESET_MUSIC_VOLUME: {
-                int local_8;
-                int local_4;
+                // the slider's maximum and minimum, which this handler does not use. One 8-byte local: as two
+                // ints the two later arms get their stack slots the other way round.
+                int range[2];
                 param_1 = (SoundMenuClickType)90;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    0, 3, &local_4, &local_8, (int*)&param_1);
+                    0, 3, &range[1], &range[0], (int*)&param_1);
                 return;
             }
             case OpenSHC::UI::Enums::SMCT_RESET_SFX_VOLUME: {
-                int local_8;
-                int local_4;
+                int range[2];
                 param_1 = (SoundMenuClickType)80;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    1, 3, &local_4, &local_8, (int*)&param_1);
+                    1, 3, &range[1], &range[0], (int*)&param_1);
                 return;
             }
             case OpenSHC::UI::Enums::SMCT_RESET_SPEECH_VOLUME: {
-                int local_8;
-                int local_4;
+                int range[2];
                 param_1 = (SoundMenuClickType)85;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    2, 3, &local_4, &local_8, (int*)&param_1);
+                    2, 3, &range[1], &range[0], (int*)&param_1);
                 return;
             }
             }
