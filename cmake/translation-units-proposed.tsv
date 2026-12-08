@@ -1,0 +1,36 @@
+unit	first	last	functions	bytes	start_is	proven_spans	visibility_entries_inside	first_name	last_name	classes
+1	00401000	00409300	99	32589	forced	1	1	xyAreValid	processDamageToBuildingThunk	EntityState x47, Map::Entities x32, BinkControlClass x8, Map::Version x4, ViewportRenderState x3, TileMapState x2
+2	00409330	00424310	264	106967	forced	2	26	getBuildingResourceAmountByUid	applyVersionUpgradeAccessibilityRecompute	BuildingsState x165, Map::Buildings x79, Map::Version x19, IO x1
+3	00424320	004246B0	15	851	probable		0	renderInGameText	computeTextWidthForTextGroup	TextManager x15
+4	004246E0	00449B30	314	148066	probable	3	1	renderNonInteractingButtonBackground	loadWavSounds	UI::BuildingMenus x79, UI::Helpers x19, UI::MenuItems::Unused x19, UI::MenuItems::BuildingAndStatusMenu x18, UI::MenuItems::LobbyMenu x17, UI::MenuItems::InGameMenu x11
+5	00449C40	0044C740	38	10889	forced	4	0	setUpSFXToPlayUnk	soundRelatedMethod1	SFXState x26, Audio::SFX x5, UI::GreatestLord x3, Map::Version x2, Audio x1, Game x1
+6	0044C7E0	00455C60	59	37797	probable	5	4	Destructor_TextureRenderCore	loadGmFiles	TextureRenderCore x54, Rendering x3, UI::Rendering x2
+7	00455D40	004572A0	20	5797	probable		0	clearMapAndTimeAndPlayerData	validateBuildingCategoryReference	GameStateStructures x20
+8	004574C0	0045CD10	83	22472	forced	6	2	checkKeepEnclosed	processGameTick	GameStateStructures x80, Map::Version x3
+9	0045D060	0045D9E0	18	2316	probable		0	PrintToDestination	getHelpSectionText	TextEditorState x16, Global x1, AlphaAndButtonSurface x1
+10	0045DA20	00462FF0	33	21850	forced	7	0	getNextHelpColorEntryIndex	prepareButtonAndAlphaSurface	TextEditorState x25, UI::MenuItems::TextEditor x5, AlphaAndButtonSurface x2, UI::MenuItems::DisplayScenarioHelpText x1
+11	004630B0	00467850	86	17602	forced	8	5	getPictureNumberInGm	TransformToCurrentModeColor	UI::MenuItems::BuildingAndStatusMenu x35, Synchrony::Actions x12, UI::Helpers x9, ? x9, AlphaAndButtonSurface x5, UI::Rendering x5
+12	00467890	004689D0	23	4296	probable		0	InitializeColors	resetMouseState2	MouseState x12, WindowAndDirectDraw x7, Rendering x1, Synchrony x1, Global::Init x1, WindowInformation x1
+13	00468A10	004692E0	17	2613	probable		0	Constructor_ModifierKeyState	drawTableCellBackground	PencilRenderCore x11, ScrollingHandler x3, ModifierKeyState x2, InsertKeyState x1
+14	004694A0	004699E0	15	1291	probable		0	Constructor_UserTextHandler	dequeueInputBufferChar	UserTextHandler x15
+15	00469A30	00469FA0	12	1484	probable		0	setupFontSizeClassObject	fillIntegerTextBuffer	TextManager x6, FontSizeClass x5, Global x1
+16	0046A050	00479A60	279	61314	forced	9	6	getTextStringInGroupAtOffset	isSampleOrStreamPlaying	? x90, ResourceManager x33, GameCore x18, TextManager x16, LowLevelMemory x16, WindowAndDirectDraw x14
+17	00479AB0	0047C400	49	10723	forced		0	shouldSoundXNotBePlaying	initMiles	SoundSystem x48, Audio::MSS x1
+18	0047C5D0	00491680	226	84469	probable	10	3	FUN_0047c5d0	Constructor_MenuTextInputState	Synchrony::Commands x113, GameSynchronyState x73, UI::MenuItems::ChooseNetworkServiceProvider x9, UI::MenuItems::FindingNetworkSessions x5, UI::MenuItems::Chat x5, Synchrony x4
+19	004916C0	00496B80	63	21574	forced		0	activateModalDialogAndClearText	MenuItemActionHandler_OptionsMenu_Buttons	MenuTextInputState x8, UI::MenuItems::SaveLoadMap x7, UI::MenuItems::OptionsMenu x4, UI::MenuItems::GameplayOptions x4, UI::MenuItems::SoundOptions x4, UI::MenuItems::IdentityOptions x3
+20	00496E20	004A9EB0	125	76673	probable		0	getComputationalTileIndex	findModalMenu	PathFindingState x115, Map::Navigation x6, MenuModalComposition x3, MenuModal x1
+21	004A9ED0	004B65F0	130	50069	forced	11	0	activateModalDialog	MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield	UI::DisplayElements x27, MinimapViewState x12, MenuModalComposition x9, Synchrony::Actions x6, UI::MenuItems::InGameMenu x4, UI::MenuItems::OverlaySlider x3
+22	004B6640	004C6880	123	63712	forced		0	setMapPropertyDependingOnMapSize	loadMissionMapAndSetLord	MapPropertiesState x33, UI::Helpers x12, UI::MenuItems::EditScenario x11, UI::MenuItems::General x8, MinimapViewState x7, AIMessageQueue x7
+23	004C68D0	004CE110	83	29873	probable		0	SetupSkirmishMode	recomputeAttackAIZone	AICState x80, Game::Skirmish x2, Synchrony x1
+24	004CE1A0	004D55D0	115	29332	forced	12	0	recomputeAIZonerLayer	MenuView_GameLost_Prepare	AICState x109, Game::Skirmish x3, IO x2, UI::MenuViews::GameLost x1
+25	004D5780	004E1F50	104	50330	forced		0	ComputeSkMasterScore	MenuView_CrusadeEndscreen_DoEveryFrame	UI::Credits x23, UI::Helpers x13, UI::Rendering x10, UI::MenuItems::RankingGames x4, UI::MenuViews::CampaignUnk x3, UI::MenuViews::CrusadeEndscreen x3
+26	004E1FA0	004E8CF0	29	43291	probable	13	0	Constructor_ViewportRenderState	renderMap	ViewportRenderState x29
+27	004ECA30	004F1A60	43	20466	probable	14	0	shouldNotBeBuildingGranary	mapUITreeTypeToLogicalTreeType	AIVState x38, AICState x4, LandscapeState x1
+28	004F1BE0	004F3D60	56	8696	forced	15	0	getValueFrom0UpTo3ForTreeTypeAndTreeStage	updateTrees	LandscapeState x29, Map::Rocks x16, Map::Trees x7, Map::Version x4
+29	004F4020	004F6B20	25	11150	probable		0	Constructor_MenuView	setupMovementDirectionTranslationMatrix	Menu x5, MenuHandlerState x5, MenuItem x3, BottomLeftTextDisplayState x3, MenuView x2, UI::Rendering x2
+30	004F6C60	00517790	207	133373	forced	16	8	setupLogicalMapBorders	processEntityDamageToBuildingCollateral	TileMapState x182, WallAndPitchState x11, Map::Version x9, HoveredState x5
+31	00518130	0051FA70	93	30448	probable	17	2	clearAttackInfo	recomputeTotalTroopValueOfTroopsNearKeep	TroopValueState x92, Map::Units x1
+32	0051FB80	00522160	25	9380	forced		0	uselessFunction	playWorkCommandSpeech	TribesState x15, TroopValueState x10
+33	005221A0	0052BF40	103	40962	forced		0	applyTribeBehaviorType	renderDebugDataMapData	TribesState x97, Map::Version x3, WildlifeState x3
+34	0052C570	0052E120	13	8659	forced	18	0	floodFillField13FromCell	updateNofFpoints	WildlifeState x13
+35	0052E7B0	0057BE10	293	313733	probable	19	230	clearAllUnits	WinMain	UnitsState x190, Map::Units x87, Map::Version x13, Map::Navigation x1, UI::Helpers x1, Global x1
