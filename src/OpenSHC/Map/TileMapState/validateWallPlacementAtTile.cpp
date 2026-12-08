@@ -71,11 +71,20 @@ namespace Map {
             return;
         }
 
-        if (this->UnitLayer[tile] != 0 && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
-            int const unitID = this->UnitLayer[tile];
-            if (mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL
-                || mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL2) {
-                DAT_UnitsState::instance.units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
+#if OPENSHC_FIXES
+        if (OPENSHC_FIX_ACTIVE(AI_WALLS_OVER_UNITS)) {
+            // Fix (build-over-workers/walls.ai_wall_units): a unit standing where the AI lays a crenellation was
+            // deleted, and one under any other AI wall or stairs was walled in -> nobody is removed here;
+            // placeDefensiveStructureTile moves whoever stands on the tile out once it is built.
+        } else
+#endif
+        {
+            if (this->UnitLayer[tile] != 0 && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
+                int const unitID = this->UnitLayer[tile];
+                if (mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL
+                    || mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL2) {
+                    DAT_UnitsState::instance.units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
+                }
             }
         }
         this->illegalBuild = FALSE;
