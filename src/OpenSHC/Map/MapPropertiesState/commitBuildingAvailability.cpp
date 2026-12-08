@@ -2,8 +2,16 @@
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
+
+#if OPENSHC_FIXES
+    // scenario-settings-fix/map_settings.archer_flag: the table id whose entry -id lands on
+    // barracksRecruitability's archer flag (0x520 + 49 * 2 = 0x582), one past the end of buildingAvailabilityArray2
+    static int const SAVED_ARCHER_FLAG_ID = -49;
+#endif
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004BAEC0
     void MapPropertiesState::commitBuildingAvailability()
@@ -29,6 +37,15 @@ namespace Map {
                 if (id > 0) {
                     this->buildingAvailabilityRelatedFlags[id] = available;
                 } else if (id < 0) {
+#if OPENSHC_FIXES
+                    if (OPENSHC_FIX_ACTIVE(SCENARIO_ARCHER_FLAG) && id == SAVED_ARCHER_FLAG_ID) {
+                        // Fix (scenario-settings-fix/map_settings.archer_flag): this id indexes past
+                        // buildingAvailabilityArray2 into the map's saved archer recruit flag, so allowing one of the
+                        // first five buildings allows archers even on a map that forbids them -> end the row here,
+                        // as if the id were 0 (it is always the row's last id).
+                        break;
+                    }
+#endif
                     if (available) {
                         this->buildingAvailabilityArray2[-id] = available;
                     }
