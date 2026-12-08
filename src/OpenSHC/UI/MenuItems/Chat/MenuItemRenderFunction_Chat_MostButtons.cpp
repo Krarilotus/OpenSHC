@@ -34,7 +34,6 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0047FD50
             void MenuItemRenderFunction_Chat_MostButtons(int buttonID, ...)
             {
-                int nameWidth = 0;
                 DAT_ButtonUnknownZero::instance = FALSE;
                 if (buttonID < 0) {
                     int const player = -buttonID;
@@ -43,6 +42,7 @@ namespace UI {
                         strncpy(name, DAT_GameSynchronyState::instance.DAT_PlayerNames[player], 99);
                         name[99] = '\0';
                         int const nameLength = strlen(name);
+                        int nameWidth = 0;
                         for (int i = 0; i < nameLength; ++i) {
                             nameWidth += MACRO_CALL_MEMBER(
                                 OpenSHC::Text::TextManager_Func::getCharWidth, DAT_TextManagerObject::ptr)(name[i], 18);
