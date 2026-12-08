@@ -65161,7 +65161,7 @@ SHC_3BB0A8C1_0x00566750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00567320 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00567640 | 65.8% | 65.8 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs
+SHC_3BB0A8C1_0x00567640 | 65.8% | 65.8 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs: we keep the reloaded slot ID in ebx and spill owner to a 4-byte frame slot, the original has no frame, keeps owner in ebp and uses ebx for per-case constants (0, 1, -1); the extra slot and the per-state tail merges follow from that, no source-level handle found
 
 SHC_3BB0A8C1_0x00568264 | 0.0% | Pending
 
