@@ -6225,7 +6225,7 @@ SHC_3BB0A8C1_0x00420120 | 77.0% | crew loop: the original keeps 0 in ebx through
 
 SHC_3BB0A8C1_0x004202E0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004205B0 | 78.8% | Register allocation differs
+SHC_3BB0A8C1_0x004205B0 | 78.8% | crew loop: the original keeps 0 in ebx through the loop and the counter i in a stack slot (frame 0xc); ours gives ebx to i and writes the zeros as immediates (frame 8). Instruction mix delta 8, not register naming only
 
 SHC_3BB0A8C1_0x00420760 | 0.0% | Pending
 
