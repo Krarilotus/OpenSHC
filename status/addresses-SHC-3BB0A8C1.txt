@@ -23415,7 +23415,7 @@ SHC_3BB0A8C1_0x004917C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00491810 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00491840 | 96.5% | a register rename in the death check; structural delta 0
+SHC_3BB0A8C1_0x00491840 | 96.5% | structural delta 0; the death check's index temporary takes edi in ours and ebx in the original. eax, ecx, edx and esi are taken; RegAssign's fallback order is esi, edi, ebx, so the original's temporary was kept out of edi for a reason not found
 
 SHC_3BB0A8C1_0x00491A30 | 100.0% | Reimplemented
 
