@@ -23,11 +23,13 @@ namespace Map {
                 if (DAT_TileMapState::instance.AIInfoLayer[_candidateTile] != 8) {
                     continue;
                 }
-                // Counts the flat, free and reachable tiles around the candidate: 8 neighbours, 8 each.
-                int _flatTileCount = 0;
                 if (DAT_TileMapState::instance.UnitLayer[_candidateTile] != 0) {
                     continue;
                 }
+                // Counts the flat, free and reachable tiles around the candidate: 8 neighbours, 8 each. The
+                // compiler unrolls the inner loop four times (0x51F6A3..0x51F84B) and merges the four terrain
+                // tests only in the first copy, so they have to stay separate tests here.
+                int _flatTileCount = 0;
                 int const _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_candidateTile];
                 int const _baseHeight = DAT_TileMapState::instance.HeightLayer[_candidateTile];
                 for (int _outerDirection = 0; _outerDirection < 8; _outerDirection++) {
@@ -41,65 +43,21 @@ namespace Map {
                         || (DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0xa0002400U)) {
                         break;
                     }
-                    int _inner;
-                    uint _logic;
-                    for (int _innerDirection = 0; _innerDirection < 8; _innerDirection += 4) {
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection]
+                    for (int _innerDirection = 0; _innerDirection < 8; _innerDirection++) {
+                        int const _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection]
                             + _neighbourTile;
                         _height = DAT_TileMapState::instance.HeightLayer[_inner];
                         if (_height > _baseHeight + 8 || _height < _baseHeight - 8
                             || DAT_TileMapState::instance.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState::instance.attackInfo.startCon
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0xa0002400U)) {
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0x2000)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0x20000000)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0x80000000)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0x400)) {
                             break;
                         }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 1]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 2]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 3]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        _flatTileCount += 4;
+                        _flatTileCount++;
                     }
                 }
                 if (_flatTileCount < 64) {
