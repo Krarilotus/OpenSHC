@@ -31,6 +31,8 @@
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
+#include "core/Fixes.hpp"
+
 namespace OpenSHC {
 namespace Map {
 
@@ -145,7 +147,39 @@ namespace Map {
                             0);
                     }
                 }
+#if OPENSHC_FIXES
+                else if (OPENSHC_FIX_ACTIVE(HORSE_ARCHERS_RALLY)) {
+                    // Fix (smarter-recruits/horse-archers-rally): between the 40 tick checks a shot that has
+                    // started froze half drawn -> carry on with it (returns at once when there is none).
+                    DAT_GameState::instance.playerDataArray[owner].countRelatedToHorseArchers++;
+                    MACRO_CALL(OpenSHC::Map::Units_Func::UpdateHorseArcher_DoShooting)(DAT_CurrentUnitSlotID::instance);
+                    return;
+                }
+#endif
             }
+#if OPENSHC_FIXES
+            else if (OPENSHC_FIX_ACTIVE(HORSE_ARCHERS_RALLY)) {
+                // Fix (smarter-recruits/horse-archers-rally): a fresh horse archer riding to its rally point never
+                // looked for enemies -> run the shoot-while-riding check of an ordinary move order.
+                DAT_GameState::instance.playerDataArray[owner].countRelatedToHorseArchers++;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootCheckInterval++;
+                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootCheckInterval
+                    > 100) {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootCheckInterval = 0;
+                    if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootingVariation
+                            == 0
+                        && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance
+                            < 432
+                        && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::acquireShootTarget,
+                            DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance)) {
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootingVariation
+                            = 4;
+                    }
+                }
+                MACRO_CALL(OpenSHC::Map::Units_Func::UpdateHorseArcher_DoShooting)(DAT_CurrentUnitSlotID::instance);
+                return;
+            }
+#endif
             DAT_GameState::instance.playerDataArray[owner].countRelatedToHorseArchers++;
             break;
         case OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION:
@@ -383,6 +417,15 @@ namespace Map {
         }
         case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
+#if OPENSHC_FIXES
+            if (OPENSHC_FIX_ACTIVE(HORSE_ARCHERS_RALLY)
+                && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootingVariation == 0) {
+                // Fix (smarter-recruits/horse-archers-rally): the rally point puts a horse archer into this state
+                // without choosing a shot, and the shooting routine does nothing for "no shot", so it stood idle for
+                // ever -> start the first shot.
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].horseArcherShootingVariation = 4;
+            }
+#endif
             MACRO_CALL(OpenSHC::Map::Units_Func::UpdateHorseArcher_DoShooting)(DAT_CurrentUnitSlotID::instance);
             break;
         case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
