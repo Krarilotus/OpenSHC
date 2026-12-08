@@ -26891,7 +26891,7 @@ SHC_3BB0A8C1_0x004B58D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B5A20 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004B5F70 | 61.1% | the row in ebp and its base tile in a slot, the original the other way round
+SHC_3BB0A8C1_0x004B5F70 | 96.7% | keep store shared after the scale test and the column start recomputed from firstRow (the original subtracts two copies); left: the column start's register (ebx in the original, a reload in ours) and the order of two spills at the row loop's end
 
 SHC_3BB0A8C1_0x004B61F0 | 100.0% | Reimplemented
 

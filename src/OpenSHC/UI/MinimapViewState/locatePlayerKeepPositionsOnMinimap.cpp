@@ -10,9 +10,9 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5F70
     void MinimapViewState::locatePlayerKeepPositionsOnMinimap(uint flags, int widthFactor, int heightFactor)
     {
+        int orientationOffset = 8;
         int scale = 1;
         int firstRow = 0;
-        int orientationOffset = 8;
         int divisor = 2;
         for (int player = 0; player < countof(this->DAT_MapU4B64.keepPositions); ++player) {
             this->DAT_MapU4B64.keepPositions[player].x = -1;
@@ -61,7 +61,8 @@ namespace UI {
                 }
                 if (scale != 2 || (row * heightFactor & 1) == 0) {
                     int const lastColumn = columns / divisor - firstColumn;
-                    for (int column = firstColumn; column < lastColumn; ++column) {
+                    // the start recomputed from firstRow, not firstColumn: the original subtracts the two copies
+                    for (int column = firstRow / 2; column < lastColumn; ++column) {
                         int const x = (column - firstColumn) * widthFactor + rowX;
                         int const buildingID
                             = DAT_TileMapState::instance.BuildingLayer[DAT_ViewportRenderState::instance
@@ -73,13 +74,17 @@ namespace UI {
                                 int const owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
                                 if (this->DAT_MapU4B64.keepPositions[owner - 1].x == -1) {
                                     int const y = (row - firstRow) * heightFactor;
+                                    int keepX;
+                                    int keepY;
                                     if (scale == 1) {
-                                        this->DAT_MapU4B64.keepPositions[owner - 1].x = x;
-                                        this->DAT_MapU4B64.keepPositions[owner - 1].y = y;
+                                        keepX = x;
+                                        keepY = y;
                                     } else {
-                                        this->DAT_MapU4B64.keepPositions[owner - 1].x = x / scale;
-                                        this->DAT_MapU4B64.keepPositions[owner - 1].y = y / scale;
+                                        keepX = x / scale;
+                                        keepY = y / scale;
                                     }
+                                    this->DAT_MapU4B64.keepPositions[owner - 1].x = keepX;
+                                    this->DAT_MapU4B64.keepPositions[owner - 1].y = keepY;
                                 }
                             }
                         }
