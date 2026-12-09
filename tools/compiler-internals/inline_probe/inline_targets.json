@@ -1,0 +1,49 @@
+{
+ "xyAreValid": {
+  "addr": "0x401000",
+  "lo": "0x21AEC98",
+  "hi": "0x21D5D98",
+  "imm": "0x18f",
+  "anybase": true
+ },
+ "translateXYToTile": {
+  "addr": "0x401040",
+  "lo": "0x2337300",
+  "hi": "0x23385C0",
+  "imm": null,
+  "anybase": true
+ },
+ "isAIPlayer": {
+  "addr": "0x4010B0",
+  "lo": "0x191DE10",
+  "hi": "0x191DE38",
+  "imm": "0xffffffff",
+  "anybase": true,
+  "second": [
+   "0x191DE7C",
+   "0x191DEA4"
+  ]
+ },
+ "isSameTeam": {
+  "addr": "0x401090",
+  "lo": "0x117D548",
+  "hi": "0x117D570",
+  "imm": null,
+  "anybase": true,
+  "second": [
+   "0x117D548",
+   "0x117D570"
+  ]
+ },
+ "getBuildingResourceAmountByUid": {
+  "addr": "0x409330",
+  "lo": "0xF9860C",
+  "hi": "0xF9860D",
+  "imm": "0x32c",
+  "anybase": true,
+  "second": [
+   "0xF98654",
+   "0xF986D4"
+  ]
+ }
+}

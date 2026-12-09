@@ -1,0 +1,135 @@
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateHunter
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateWoodcutter
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateAppleFarmer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdatePitchman
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateDairyFarmer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateBaker
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateBlacksmith
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateBrewer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateTanner
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateSlave
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateArmorer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateEngineer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdatePoleTurner
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateFletcher
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateChicken
+ 98.8-> 98.8  norm  82.3-> 82.3        OpenSHC::Map::Units::UpdateMaceman
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateJuggler
+ 80.9-> 80.9  norm  72.7-> 72.7        OpenSHC::Map::Units::UpdateSiegeTower
+ 78.2-> 78.3  norm  75.3-> 75.2 better OpenSHC::Map::Units::UpdateLord
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateMonk
+ 58.4-> 58.4  norm  58.4-> 58.4        OpenSHC::Map::Units::UpdateCow
+100.0->100.0  norm 100.0->100.0        OpenSHC::AI::AICState::playPlayerKilledBiksFromKilledAndKillerPlayer
+100.0->100.0  norm 100.0->100.0        OpenSHC::AI::AICState::playVictory2BikFromPlayerToPlayer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Audio::SFX::SFXState::playSFXAtLocation
+100.0->100.0  norm 100.0->100.0        OpenSHC::Audio::SFX::SFXState::playSFXAtLocationFullVolume
+100.0->100.0  norm 100.0->100.0        OpenSHC::Audio::SFX::SFXState::playWAVSFX
+ 98.7-> 98.7  norm 100.0->100.0        OpenSHC::Game::GameCore::switchToMenuView
+100.0->100.0  norm 100.0->100.0        OpenSHC::Game::GameStateStructures::checkKeepEnclosed
+100.0->100.0  norm 100.0->100.0        OpenSHC::Game::GameStateStructures::destroyPlayerCompletely
+100.0->100.0  norm 100.0->100.0        OpenSHC::Game::GameStateStructures::processUnitLossStatistic
+100.0->100.0  norm 100.0->100.0        OpenSHC::Game::GameStateStructures::setLastEncounteredTroopUnit
+ 97.9-> 97.9  norm  96.4-> 96.4        OpenSHC::Map::Buildings::BuildingsState::addResourceToStockpile
+ 50.7-> 50.7  norm  37.3-> 37.3        OpenSHC::Map::Buildings::BuildingsState::buildingIsAccessible
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::canBuildingStoreTheAmount
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::canNavigateToDefensiveBuilding
+ 70.8-> 70.8  norm  70.8-> 70.8        OpenSHC::Map::Buildings::BuildingsState::destroyBuildingAndLinkedDuplicates
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::findFreeCathedralAssemblyTile
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::findFreeEngineerAssemblyTile
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getActiveEngineerForBuilding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getArmoryWithSpaceLeft
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getBuildingFlammabilityFactor
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getBuildingThatCanStoreThisResource
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getKeepLocationForAIUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getRequiredEngineerCountForSiegeBuilding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::getResourceCountThatCanBeDeposited
+ 58.8-> 58.8  norm  58.8-> 58.8        OpenSHC::Map::Buildings::BuildingsState::getStorageBuildingForResourceTypeAndAmount
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::isEngineerNotAtAssignedWorkTile
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::isSpaceAvailableAtUnitRallyPoint
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::lightUpBuilding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::pickARandomBuildingOfType
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::prepareCampgroundCoords
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::setBuildingToAppleFarm
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Buildings::BuildingsState::updateBuildingSignpostCounter
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Entities::EntityState::arrowShootingRelated
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::advanceTreeDecayState
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::damageTreeAndTriggerDeathIfDepleted
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::findTree
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::isTreeAdult
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::isTreeAliveAndMatchingUID
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::LandscapeState::selectClosestAppleTree
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Navigation::DirectionAlgorithmState::calculateOrientation
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Navigation::DirectionAlgorithmState::calculatePreferredRelativeOrientation
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Navigation::DirectionAlgorithmState::setAxisBasedDistanceResult
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Navigation::PathFindingState::findAccessibleWallAndNearbyFreeTile
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Navigation::PathFindingState::findBestAdjacentClimbTileToTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::advanceMoatDigProgress
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::findNearestFriendlyMoatTileForDigging
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::getBuildingHurtSFXID
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::processDamageToBuildingThunk
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::removeMoat
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::returnOwnedMoatAtTile
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::TileMapState::setXYBasedOnMoatID
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::TribesState::addUnitToNewTribe
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::TribesState::createTribe
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::TribesState::moveUnitToBehaviorTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::TribesState::removeUnitFromTribe
+ 35.7-> 35.7  norm  35.7-> 35.7        OpenSHC::Map::Units::TroopValueState::ifNecessaryThrowOilAutomatically
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::clearHiddenFlagAndUpdatePosition
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::clearOrDeselectUnitFromSelection
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::commitUnitLocation
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::computeLadderClimbPath
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::deselectUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::disbandUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::findEligibleUnitByTimeAndLocation
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::findNearestIdleCowForPlayer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::findNearestShootableDeer
+ 56.5-> 56.5  norm  56.5-> 56.5        OpenSHC::Map::Units::UnitsState::handleUnitMovementWhenTargetingBuildings
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::isAtSecondaryDestination
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::moveToFreeTileNearby
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::playHurtSFXForUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::prepareProjectileTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::resetUnitMovementState
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::resumeMovementIfNoAttackTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setDestinationForUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setDestinationNearTargetedBuilding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setPositionOfUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setUnitFacingDirectionBasedOnBuilding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setUnitFacingDirectionForTargetXandY
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setUnitFacingDirectionTowardsTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setWorkplaceBuildingEntryAsTarget
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::sitDownIfStanding
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::standUpIfSeated
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::updateMicroPosition
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::CheckUnitProductionPaused
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::ComputeGoodsProduced
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::PlayArmoryIsFullWarning
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::PlayStockpileIsFullWarning
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::SetRestingForUnit
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::SetStateToFreetimeWalking
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::WarnIfPlayersGranaryIsFull
+100.0->100.0  norm 100.0->100.0        OpenSHC::Random::RNG::nextRandomNumber2
+100.0->100.0  norm 100.0->100.0        OpenSHC::Rendering::ViewportRenderState::xyAreValid
+100.0->100.0  norm 100.0->100.0        OpenSHC::Synchrony::GameSynchronyState::addChatMessageToDisplayList
+100.0->100.0  norm 100.0->100.0        OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
+100.0->100.0  norm 100.0->100.0        OpenSHC::Text::TextManager::getTextStringInGroupAtOffset
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateTrebuchet
+ 94.6-> 94.6  norm  84.5-> 84.5        OpenSHC::Map::Units::UpdateSpearman
+ 97.7-> 97.7  norm  87.8-> 87.8        OpenSHC::Map::Units::UpdateQuarryWorker
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdatePikeman
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateMiller
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateInnkeeper
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateCrusaderArcher
+100.0->100.0  norm 100.0->100.0        OpenSHC::Map::Units::UpdateCatapult
+100.0->100.0  norm 100.0->100.0        OpenSHC::UI::MenuItems::Roundtable::MenuItemActionHandler_Roundtable_Main
