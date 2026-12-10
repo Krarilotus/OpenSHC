@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -26,8 +27,7 @@ namespace Map {
         y += DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[random & 0x3f][1];
         uint const tileX = x / 8;
         uint const tileY = y / 8;
-        if (tileX > 399 || tileY > 399
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(tileX, tileY)) {
             return;
         }
         int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
