@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -163,8 +164,7 @@ namespace Map {
                                 + DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y
                                 + SEC_RNG::instance.currentNumber2 % 14 - 7;
                             MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-                            if ((uint)x > 399 || (uint)y > 399
-                                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                            if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                                 continue;
                             }
                             int const unitArea
