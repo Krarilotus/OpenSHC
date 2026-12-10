@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -16,9 +17,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3B90
     int LandscapeState::findTree(int playerID, uint unitXPosition, uint unitYPosition)
     {
-        bool const onMap = unitXPosition <= 399 && unitYPosition <= 399
-            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitYPosition * 400 + unitXPosition] != 0;
-        if (!onMap) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(unitXPosition, unitYPosition)) {
             return 0;
         }
         int closestDistance = 10000;

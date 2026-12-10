@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_OrganismDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -23,8 +24,7 @@ namespace Map {
         DAT_PathFindingState::instance.ALG_ResultTile = 0;
         DAT_PathFindingState::instance.ALG_ResultY = 0;
         DAT_PathFindingState::instance.ALG_ResultX = 0;
-        bool const onMap
-            = x <= 399 && y <= 399 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0;
+        bool const onMap = DAT_ViewportRenderState::instance.xyAreValid(x, y);
         if (!onMap) {
             return FALSE;
         }
@@ -37,8 +37,7 @@ namespace Map {
             if (direction >= 8) {
                 direction = 0;
             }
-            if (babyX > 399 || babyY > 399
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[babyY * 400 + babyX] == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(babyX, babyY)) {
                 continue;
             }
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[babyY].addXgetTile + babyX;
