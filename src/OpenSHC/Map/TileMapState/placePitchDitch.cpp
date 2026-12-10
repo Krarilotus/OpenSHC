@@ -3,6 +3,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -18,10 +19,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
     int TileMapState::placePitchDitch(int playerID, int x, int y)
     {
-        if (x < 0 || x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return 0;
-        }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
             return 0;
         }
 

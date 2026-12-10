@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -23,10 +24,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00508A00
     void TileMapState::renderPreviewMapperWithBrush(uint x, uint y, MappersEnum mapper)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
             return;
         }
 

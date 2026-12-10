@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -34,10 +35,7 @@ namespace Map {
                 buildings[count] = 0;
                 int const offsetY = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y;
                 int const offsetX = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x;
-                if (offsetX < 0 || offsetX > MC_MAP_XY_LIMIT_INCLUSIVE || offsetY < 0
-                    || offsetY > MC_MAP_XY_LIMIT_INCLUSIVE
-                    || !DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[offsetY * MC_MAP_XY_LIMIT + offsetX]) {
+                if (!DAT_ViewportRenderState::instance.xyAreValid(offsetX, offsetY)) {
                     break;
                 }
                 int const tile

@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -15,10 +16,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8B50
     CardinalDirection TileMapState::getOrientationThatIsWallTowerOrGatehouse(uint x, uint y)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return OpenSHC::Map::Enums::CD_UNSPECIFIED;
-        }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
             return OpenSHC::Map::Enums::CD_UNSPECIFIED;
         }
 

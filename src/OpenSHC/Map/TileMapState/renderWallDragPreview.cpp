@@ -4,6 +4,7 @@
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -20,12 +21,10 @@ namespace Map {
     void TileMapState::renderWallDragPreview(int playerID, uint x1, uint y1, uint x2, uint y2, short command)
     {
         int budget = 0;
-        if (x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x1, y1)) {
             return;
         }
-        if (x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x2, y2)) {
             return;
         }
 

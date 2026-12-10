@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -38,13 +39,7 @@ namespace Map {
                 index, buildingWidthOrHeight);
             uint const tileY = y + this->buildingY;
             uint const tileX = x + this->buildingX;
-            if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(tileX, tileY)) {
                 return FALSE;
             }
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile

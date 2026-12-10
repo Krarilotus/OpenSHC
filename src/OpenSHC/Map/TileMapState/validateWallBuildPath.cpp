@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -59,20 +60,11 @@ namespace Map {
         this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
         this->field_0x554920 = 0;
-        if (x1 < 0 || x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 < 0 || y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x1, y1)) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
-            this->buildingPlacementFail = BPFS_BLOCKED;
-            return;
-        }
-        bool const endOutsideMap = x2 < 0 || x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 < 0 || y2 > MC_MAP_XY_LIMIT_INCLUSIVE;
-        if (endOutsideMap) {
-            this->buildingPlacementFail = BPFS_BLOCKED;
-            return;
-        }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x2, y2)) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }

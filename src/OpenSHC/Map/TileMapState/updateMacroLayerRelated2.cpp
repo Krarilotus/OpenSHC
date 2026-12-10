@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LogicHelpers/MacroLayerTile.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -37,9 +38,7 @@ namespace Map {
                     for (int column = 0; column < MC_MAP_SECTOR_SIZE; column++, this->DAT_SomeX++) {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
-                        if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                             continue;
                         }
                         this->DAT_SomeTile
@@ -68,9 +67,7 @@ namespace Map {
                     for (int column = 0; column < MC_MAP_SECTOR_SIZE; column++, this->DAT_SomeX++) {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
-                        if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                             continue;
                         }
                         this->DAT_SomeTile
@@ -127,9 +124,7 @@ namespace Map {
                     for (int column = 0; column < MC_MAP_SECTOR_SIZE; column++, this->DAT_SomeX++) {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
-                        if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                             continue;
                         }
                         this->DAT_SomeTile
