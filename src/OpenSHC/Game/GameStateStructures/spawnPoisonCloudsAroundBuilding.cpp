@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -31,10 +32,7 @@ namespace Game {
             uint const yPosition = (SEC_RNG::instance.currentNumber2 >> 8) % 30 - 15
                 + DAT_BuildingsState::instance.buildings[buildingID].y;
             MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            if (xPosition > Map::MC_MAP_XY_LIMIT_MIN_1 || yPosition > Map::MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[yPosition * Map::MC_MAP_XY_LIMIT + xPosition]
-                    == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(xPosition, yPosition)) {
                 attemptsLeft--;
                 continue;
             }

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -20,9 +21,7 @@ namespace Game {
     {
         uint const entryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
         uint const entryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
-        if (entryX > Map::MC_MAP_XY_LIMIT_INCLUSIVE || entryY > Map::MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[entryY * Map::MC_MAP_XY_LIMIT + entryX]
-                == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(entryX, entryY)) {
             return;
         }
         int const playerID = DAT_BuildingsState::instance.buildings[buildingID].owner;
