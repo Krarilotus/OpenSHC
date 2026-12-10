@@ -1,19 +1,5 @@
 #include "../ViewportRenderState.func.hpp"
 
-#include "OpenSHC/Map/MapConstants.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-
-namespace OpenSHC {
-namespace Rendering {
-
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
-    // FUNCTION: STRONGHOLDCRUSADER 0x00401000
-    BOOLEnum ViewportRenderState::xyAreValid(uint x, uint y)
-    {
-        return x <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            && this->DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x];
-    }
-
-}
-}
+// xyAreValid (0x00401000) is defined inline in this header, so that the functions which have its body expanded
+// can include it. This file keeps the resolver's reference to it, which emits the out-of-line copy.
+#include "xyAreValidInline.hpp"
