@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -26,11 +27,7 @@ namespace Map {
                     uint const _spawnY = DAT_GameState::instance.mapAndTime.lionLocationsXY[_slot].y;
                     *_outY = _spawnY;
                     uint const _candidateX = *_outX;
-                    if (_candidateX <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                        && _spawnY <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                        && DAT_ViewportRenderState::instance
-                                .DAT_BinaryTileMap400x400[_spawnY * OpenSHC::Map::MC_MAP_XY_LIMIT + _candidateX]
-                            != 0
+                    if (DAT_ViewportRenderState::instance.xyAreValid(_candidateX, _spawnY)
                         && !(DAT_TileMapState::instance
                                  .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[_spawnY].addXgetTile
                                      + _candidateX]

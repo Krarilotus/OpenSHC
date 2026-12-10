@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_UnitSelectionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -22,10 +23,7 @@ namespace Map {
                 ++candidate) {
                 uint const x1 = DAT_UnitSelectionDefinedData::instance.field_0xcc4[candidate].x + x0;
                 uint const y1 = DAT_UnitSelectionDefinedData::instance.field_0xcc4[candidate].y + y0;
-                if (x1 <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y1 <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState::instance
-                            .DAT_BinaryTileMap400x400[y1 * OpenSHC::Map::MC_MAP_XY_LIMIT + x1]
-                        != 0
+                if (DAT_ViewportRenderState::instance.xyAreValid(x1, y1)
                     && MACRO_CALL_MEMBER(Map::Units::TribesState_Func::isTribePathToDestinationClear, this)(
                            tribeID, x0, y0, x1, y1)
                         != 0) {

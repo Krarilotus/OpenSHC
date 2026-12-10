@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Game/GameModeInt.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -24,8 +25,7 @@ namespace Map {
                 if (i < 4) {
                     uint const spawnX = DAT_GameState::instance.mapAndTime.rabbitSpawnXY[i][0];
                     uint const spawnY = DAT_GameState::instance.mapAndTime.rabbitSpawnXY[i][1];
-                    if (spawnX <= 399 && spawnY <= 399
-                        && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[spawnY * 400 + spawnX] != 0) {
+                    if (DAT_ViewportRenderState::instance.xyAreValid(spawnX, spawnY)) {
                         return TRUE;
                     }
                 } else if (DAT_GameState::instance.mapAndTime.signpostIDs[i - 4] != 0) {

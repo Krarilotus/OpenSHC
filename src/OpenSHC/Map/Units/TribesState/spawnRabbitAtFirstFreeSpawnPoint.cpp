@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -36,9 +37,7 @@ namespace Map {
                     x = DAT_GameState::instance.mapAndTime.signpostsMapEdge[_slot - 4][0].x;
                     y = DAT_GameState::instance.mapAndTime.signpostsMapEdge[_slot - 4][0].y;
                 }
-                if (x <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x]
-                        != 0) {
+                if (DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                     int const _tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
                     if ((DAT_TileMapState::instance.LogicLayer[_tile]
                             & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE
