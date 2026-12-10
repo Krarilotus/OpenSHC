@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -25,8 +26,7 @@ namespace Map {
             int _ableToClimbTowers
                 = DAT_UnitPropertiesDefinedData::instance.ABLE_TO_CLIMB_TOWERS[this->units[unitID].unitType];
             // a flag, not the whole test in the if (inline, the exit moves out of line and loses the match)
-            bool const _onMap = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const _onMap = DAT_ViewportRenderState::instance.xyAreValid(x, y);
             if (!_onMap) {
                 DAT_PathFindingState::instance.allAssassinsUnk = 0;
                 return FALSE;

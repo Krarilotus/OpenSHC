@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -22,9 +23,7 @@ namespace Map {
         {
             int _bestScore = 10000;
             int _bestUnitID = 0;
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
             } else {
                 dword _areaOfOrigin
                     = DAT_TileMapState::instance

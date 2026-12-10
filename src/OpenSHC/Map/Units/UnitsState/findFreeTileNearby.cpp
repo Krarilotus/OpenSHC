@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -96,11 +97,7 @@ namespace Map {
                 for (int i = 0; i < 9; ++i) {
                     uint _checkX = DAT_UnitPropertiesDefinedData::instance.field_0x1213c[i].x + _originX;
                     uint _checkY = DAT_UnitPropertiesDefinedData::instance.field_0x1213c[i].y + _originY;
-                    if (_checkX > MC_MAP_XY_LIMIT_INCLUSIVE || _checkY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                        continue;
-                    }
-                    if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_checkX + _checkY * MC_MAP_XY_LIMIT]
-                        == 0) {
+                    if (!DAT_ViewportRenderState::instance.xyAreValid(_checkX, _checkY)) {
                         continue;
                     }
                     int _checkTile = DAT_ViewportRenderState::instance.translationMatrix[_checkY].addXgetTile
@@ -130,11 +127,7 @@ namespace Map {
                 for (int i = 0; i < 9; ++i) {
                     uint _checkX = DAT_UnitPropertiesDefinedData::instance.field_0x12184[i].x + _originX;
                     uint _checkY = DAT_UnitPropertiesDefinedData::instance.field_0x12184[i].y + _originY;
-                    if (_checkX > MC_MAP_XY_LIMIT_INCLUSIVE || _checkY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                        continue;
-                    }
-                    if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_checkX + _checkY * MC_MAP_XY_LIMIT]
-                        == 0) {
+                    if (!DAT_ViewportRenderState::instance.xyAreValid(_checkX, _checkY)) {
                         continue;
                     }
                     int _checkTile = DAT_ViewportRenderState::instance.translationMatrix[_checkY].addXgetTile
@@ -164,11 +157,7 @@ namespace Map {
                 for (int i = 0; i < 9; ++i) {
                     uint _checkX = DAT_UnitPropertiesDefinedData::instance.field_0x121cc[i].x + _originX;
                     uint _checkY = DAT_UnitPropertiesDefinedData::instance.field_0x121cc[i].y + _originY;
-                    if (_checkX > MC_MAP_XY_LIMIT_INCLUSIVE || _checkY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                        continue;
-                    }
-                    if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_checkX + _checkY * MC_MAP_XY_LIMIT]
-                        == 0) {
+                    if (!DAT_ViewportRenderState::instance.xyAreValid(_checkX, _checkY)) {
                         continue;
                     }
                     int _checkTile = DAT_ViewportRenderState::instance.translationMatrix[_checkY].addXgetTile
@@ -198,11 +187,7 @@ namespace Map {
                 for (int i = 0; i < 9; ++i) {
                     uint _checkX = DAT_UnitPropertiesDefinedData::instance.field_0x12214[i].x + _originX;
                     uint _checkY = DAT_UnitPropertiesDefinedData::instance.field_0x12214[i].y + _originY;
-                    if (_checkX > MC_MAP_XY_LIMIT_INCLUSIVE || _checkY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                        continue;
-                    }
-                    if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_checkX + _checkY * MC_MAP_XY_LIMIT]
-                        == 0) {
+                    if (!DAT_ViewportRenderState::instance.xyAreValid(_checkX, _checkY)) {
                         continue;
                     }
                     int _checkTile = DAT_ViewportRenderState::instance.translationMatrix[_checkY].addXgetTile
