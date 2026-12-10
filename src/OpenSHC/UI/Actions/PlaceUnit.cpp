@@ -14,6 +14,7 @@
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -36,12 +37,8 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004381D0
     void Actions::PlaceUnit()
     {
-        if (DAT_TileMapState::instance.DAT_ClickedTileX > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_TileMapState::instance.DAT_ClickedTileY > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[DAT_TileMapState::instance.DAT_ClickedTileY
-                       * OpenSHC::Map::MC_MAP_XY_LIMIT
-                   + DAT_TileMapState::instance.DAT_ClickedTileX]
-                == 0) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(
+                DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY)) {
             return;
         }
         int secondImageID = -1;
