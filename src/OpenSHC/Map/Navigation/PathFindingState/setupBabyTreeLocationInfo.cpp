@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
@@ -27,10 +28,7 @@ namespace Map {
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(ySpace, y)) {
                 return FALSE;
             }
             this->calculations += 1;

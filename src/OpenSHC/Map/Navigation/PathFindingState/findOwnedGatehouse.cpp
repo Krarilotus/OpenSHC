@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -19,10 +20,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A19B0
         dword PathFindingState::findOwnedGatehouse(int playerID, uint ySpace, uint y)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return 0;
-            }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(ySpace, y)) {
                 return 0;
             }
             this->calculations += 1;

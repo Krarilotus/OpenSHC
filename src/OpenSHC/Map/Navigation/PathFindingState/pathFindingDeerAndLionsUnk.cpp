@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -17,12 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049B1D0
         void PathFindingState::pathFindingDeerAndLionsUnk(int originArea, uint destinationX, uint destinationY)
         {
-            if (destinationX > MC_MAP_XY_LIMIT_MIN_1 || destinationY > MC_MAP_XY_LIMIT_MIN_1) {
-                return;
-            }
-            if (DAT_ViewportRenderState::instance
-                    .DAT_BinaryTileMap400x400[destinationY * MC_MAP_XY_LIMIT + destinationX]
-                == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(destinationX, destinationY)) {
                 return;
             }
             this->climbX = destinationX;

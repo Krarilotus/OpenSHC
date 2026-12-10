@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -21,15 +22,12 @@ namespace Map {
         BOOLEnum PathFindingState::calculatePathKeepAndWallsGatesNotAllowed(
             int x1, int y1, int x2, int y2, int maxTries)
         {
-            bool const onMap = x1 >= 0 && x1 <= MC_MAP_XY_LIMIT_MIN_1 && y1 >= 0 && y1 <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] != 0;
+            bool const onMap = DAT_ViewportRenderState::instance.xyAreValid(x1, y1);
             if (!onMap) {
                 return FALSE;
             }
             if (x2 != -1) {
-                bool const targetOnMap = x2 >= 0 && x2 <= MC_MAP_XY_LIMIT_MIN_1 && y2 >= 0
-                    && y2 <= MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] != 0;
+                bool const targetOnMap = DAT_ViewportRenderState::instance.xyAreValid(x2, y2);
                 if (!targetOnMap) {
                     return FALSE;
                 }

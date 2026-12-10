@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -21,10 +22,8 @@ namespace Map {
         {
             int const x = this->unitX;
             int const unitY = this->unitY;
-            // empty arms: they keep the inline return 0 behind the map test
-            if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if ((uint)unitY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitY * MC_MAP_XY_LIMIT + x] == 0) {
+            // empty arm: it keeps the inline return 0 behind the map test
+            if (!DAT_ViewportRenderState::instance.xyAreValid(x, unitY)) {
             } else {
                 int tile = DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + x;
                 int y = unitY;

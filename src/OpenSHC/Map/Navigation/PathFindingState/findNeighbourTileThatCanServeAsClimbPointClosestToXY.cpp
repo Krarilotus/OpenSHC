@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8IntXY.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -26,16 +27,11 @@ namespace Map {
         BOOL PathFindingState::findNeighbourTileThatCanServeAsClimbPointClosestToXY(
             uint ySpace, uint y, uint x2, uint y2)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(ySpace, y)) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
-                return FALSE;
-            }
-            // empty arms: they keep the early return inline behind the three tests
-            if (x2 > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (y2 > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+            // empty arm: it keeps the early return inline behind the map test
+            if (!DAT_ViewportRenderState::instance.xyAreValid(x2, y2)) {
             } else {
                 BOOL _status = FALSE;
                 int _minDistance = 1000;

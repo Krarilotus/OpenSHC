@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -36,9 +37,7 @@ namespace Map {
             uint _bestTile = 0;
             int _bestBridgeTile = 0;
             int _bestDistance = 10000;
-            if (targetX > MC_MAP_XY_LIMIT_INCLUSIVE || targetY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[targetY * MC_MAP_XY_LIMIT + targetX]
-                    == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(targetX, targetY)) {
                 return FALSE;
             }
             this->searchGeneration++;

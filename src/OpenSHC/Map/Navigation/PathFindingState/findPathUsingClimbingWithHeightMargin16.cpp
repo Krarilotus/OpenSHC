@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -23,14 +24,12 @@ namespace Map {
         BOOLEnum PathFindingState::findPathUsingClimbingWithHeightMargin16(
             uint x, uint y, uint x2, uint y2, int budget, BOOLEnum continueSearch)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const onMap = DAT_ViewportRenderState::instance.xyAreValid(x, y);
             if (!onMap) {
                 return FALSE;
             }
             if (x2 != -1) {
-                bool const targetOnMap = x2 <= MC_MAP_XY_LIMIT_MIN_1 && y2 <= MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] != 0;
+                bool const targetOnMap = DAT_ViewportRenderState::instance.xyAreValid(x2, y2);
                 if (!targetOnMap) {
                     return FALSE;
                 }

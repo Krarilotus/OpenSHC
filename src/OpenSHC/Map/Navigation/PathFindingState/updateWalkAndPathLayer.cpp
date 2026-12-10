@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -17,11 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049AAD0
         void PathFindingState::updateWalkAndPathLayer(int param_1, uint xPosition, uint yPosition)
         {
-            if (xPosition > MC_MAP_XY_LIMIT_MIN_1 || yPosition > MC_MAP_XY_LIMIT_MIN_1) {
-                return;
-            }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[yPosition * MC_MAP_XY_LIMIT + xPosition]
-                == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(xPosition, yPosition)) {
                 return;
             }
             ++this->searchGeneration;

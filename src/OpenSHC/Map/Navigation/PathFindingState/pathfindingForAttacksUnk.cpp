@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -116,9 +117,7 @@ namespace Map {
                             DAT_BuildingsState::ptr)(_size, 1, _ringIndex, 0);
                         uint const _y = _buildingY + DAT_BuildingsState::instance.DAT_TempYOffset;
                         uint const _x = DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
-                        if (_x > MC_MAP_XY_LIMIT_INCLUSIVE || _y > MC_MAP_XY_LIMIT_INCLUSIVE
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_y * MC_MAP_XY_LIMIT + _x]
-                                == 0) {
+                        if (!DAT_ViewportRenderState::instance.xyAreValid(_x, _y)) {
                             continue;
                         }
                         int const _tile = DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile

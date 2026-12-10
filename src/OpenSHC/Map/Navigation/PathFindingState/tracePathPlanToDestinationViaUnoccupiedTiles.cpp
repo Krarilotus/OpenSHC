@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -17,14 +18,10 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A370
         BOOLEnum PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles(uint x, uint y, uint destX, uint destY)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
-            if (!onMap) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                 return FALSE;
             }
-            bool const targetOnMap = destX <= MC_MAP_XY_LIMIT_MIN_1 && destY <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[destY * MC_MAP_XY_LIMIT + destX] != 0;
-            if (!targetOnMap) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(destX, destY)) {
                 return FALSE;
             }
             ++this->searchGeneration;

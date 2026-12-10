@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -29,9 +30,7 @@ namespace Map {
         {
             int _startX = DAT_GameState::instance.playerDataArray[playerID].someKeepRelatedX2;
             int _startY = DAT_GameState::instance.playerDataArray[playerID].someKeepRelatedY2;
-            if (_startX < 0 || _startX > MC_MAP_XY_LIMIT_MIN_1 || _startY < 0 || _startY > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_startY * MC_MAP_XY_LIMIT + _startX]
-                    == 0) {
+            if (!DAT_ViewportRenderState::instance.xyAreValid(_startX, _startY)) {
                 return;
             }
             this->calculations += 1;
