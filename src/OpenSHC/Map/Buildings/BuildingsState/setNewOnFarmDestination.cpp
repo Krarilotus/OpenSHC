@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -18,8 +19,7 @@ namespace Map {
         {
             uint const entryX = this->buildings[buildingID].buildingEntryX;
             uint const entryY = this->buildings[buildingID].buildingEntryY;
-            bool const onMap = entryX <= 399 && entryY <= 399
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0;
+            bool const onMap = DAT_ViewportRenderState::instance.xyAreValid(entryX, entryY);
             if (!onMap) {
                 return FALSE;
             }

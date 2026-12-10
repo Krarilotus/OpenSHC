@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -67,8 +68,7 @@ namespace Map {
                     x = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].x;
                     y = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].y;
                 }
-                if ((uint)x > 399 || (uint)y > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                     continue;
                 }
                 int const occupantID

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -54,9 +55,7 @@ namespace Map {
                     = DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].x;
                 int const y
                     = DAT_GameState::instance.playerDataArray[playerID].tunnelersGuildParadegroundLocations[i].y;
-                if ((uint)x > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 || (uint)y > OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x]
-                        == 0) {
+                if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                     continue;
                 }
                 int const occupantID

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -93,8 +94,7 @@ namespace Map {
                     = DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[group][i].x;
                 int const y
                     = DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[group][i].y;
-                if ((uint)x > 399 || (uint)y > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
                     continue;
                 }
                 int const occupantID
