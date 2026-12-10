@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -65,14 +66,8 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam4, 1,
             OpenSHC::Commands::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
-        if (((DAT_GameSynchronyState::instance.DAT_GameCommandParam0 >= 0
-                 && DAT_GameSynchronyState::instance.DAT_GameCommandParam0 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE)
-                && (DAT_GameSynchronyState::instance.DAT_GameCommandParam1 <= Map::MC_MAP_XY_LIMIT_INCLUSIVE))
-            && (DAT_ViewportRenderState::instance
-                    .DAT_BinaryTileMap400x400[DAT_GameSynchronyState::instance.DAT_GameCommandParam1
-                            * Map::MC_MAP_XY_LIMIT
-                        + DAT_GameSynchronyState::instance.DAT_GameCommandParam0]
-                != 0)) {
+        if (DAT_ViewportRenderState::instance.xyAreValid(DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam1)) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setTerrain, DAT_TileMapState::ptr)(
                 DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
                 (DAT_ViewportRenderState::instance

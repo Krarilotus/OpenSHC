@@ -6,6 +6,7 @@
 #include "OpenSHC/Commands/GameCommandScheduling.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/ViewportRenderState/xyAreValidInline.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -54,10 +55,7 @@ namespace Synchrony {
         uint const y = (short)received;
         DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = y;
         // the point has to be on the map
-        if (x > OpenSHC::Map::MC_MAP_XY_LIMIT_INCLUSIVE || y > OpenSHC::Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState::instance.xyAreValid(x, y)) {
             return;
         }
         // the category is read from the parameter each time (a local for it loses the match)
