@@ -26,6 +26,10 @@ Two things would break a wrapper:
   body).
 
 Names in the manifest that no .cpp in the build defines are skipped, and their count and names are printed.
+
+A function defined `inline` in a hand-written header beside its .cpp (Rendering/ViewportRenderState/
+xyAreValidInline.hpp, included by xyAreValid.cpp) carries its `// FUNCTION:` marker in that header, so a .cpp also
+defines what the headers it includes from its own folder define.
 """
 import io
 import os
@@ -34,10 +38,22 @@ import sys
 
 MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER 0x[0-9A-Fa-f]+[^\n]*\n')
 NAMESPACE = re.compile(r'namespace\s+(\w+)\s*\{|(\{)|\}')
+LOCAL_HEADER = re.compile(r'^#include\s+"([\w.]+\.hpp)"', re.M)
 
 
 def read(path):
     return io.open(path, encoding='utf-8', errors='replace').read()
+
+
+def defined_names_of_source(path):
+    """defined_names() of a .cpp, plus those of the headers it includes from its own folder."""
+    text = read(path)
+    names = defined_names(text)
+    for header in LOCAL_HEADER.findall(text):
+        h = os.path.join(os.path.dirname(path), header)
+        if os.path.isfile(h):
+            names += defined_names(read(h))
+    return names
 
 
 def defined_names(text):
@@ -100,7 +116,7 @@ def main(argv):
             if f.endswith('.cpp'):
                 p = os.path.join(d, f)
                 if os.path.normcase(os.path.abspath(p)) in in_build:
-                    for n in defined_names(read(p)):
+                    for n in defined_names_of_source(p):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
     entries, cur = [], None
