@@ -9,7 +9,9 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/IngameEventType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventConditionIndex.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -101,7 +103,7 @@ namespace UI {
                         DAT_TextManagerObject::ptr)(INT_ARRAY_00ed2fc8::instance[objective], 18);
                     if (DAT_GameCore::instance.gameSuspended == 1) {
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-                            DAT_TextManagerObject::ptr)((char*)s___005aaf78, 18);
+                            DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         switch (objective) {
                         case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
                             value = DAT_GameState::instance
@@ -150,18 +152,18 @@ namespace UI {
                     numberWidth = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeNumberTextWidth,
                         DAT_TextManagerObject::ptr)(INT_ARRAY_00ed2fc8::instance[objective], 18);
                     if (INT_ARRAY_00eb1238::instance[objective] > 0) {
-                        numberWidth = numberWidth
-                            + MACRO_CALL_MEMBER(
-                                OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                    DAT_TextManagerObject::ptr)(
-                                    OpenSHC::DE::SHCDE::TEXT_GOODS, INT_ARRAY_00eb1238::instance[objective]),
-                                18)
+                        numberWidth
+                            += MACRO_CALL_MEMBER(
+                                   OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                                   MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                       DAT_TextManagerObject::ptr)(
+                                       OpenSHC::DE::SHCDE::TEXT_GOODS, INT_ARRAY_00eb1238::instance[objective]),
+                                   18)
                             + 6;
                     }
                     if (DAT_GameCore::instance.gameSuspended == 1) {
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-                            DAT_TextManagerObject::ptr)((char*)s___005aaf78, 18);
+                            DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         int resource = INT_ARRAY_00eb1238::instance[objective];
                         if (resource == Game::Resources::RT_PARTIALPITCH) {
                             resource = Game::Resources::RT_PITCH;
@@ -199,6 +201,7 @@ namespace UI {
                 if (textIndex == 15) {
                     textIndex = 8;
                 }
+                // campaign missions 13, 18 and 21 have their own text for objective text 3
                 if (textIndex == 3 && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     switch (DAT_GameCore::instance.missionNumber1to20) {
                     case 13:
@@ -233,7 +236,7 @@ namespace UI {
                     }
                     // " ("
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
+                        s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     switch (objective) {
                     case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
@@ -272,7 +275,7 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     // ")"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
+                        s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     break;
                 case OpenSHC::Game::ScenarioEvents::Enums::SECI_FOOD_ACQUIRED:
@@ -297,7 +300,7 @@ namespace UI {
                     }
                     // " ("
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
+                        s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     {
                         int resource = INT_ARRAY_00eb1238::instance[objective];
@@ -314,9 +317,8 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     // ")"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s_brace_open_005a2774,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
+                        s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     break;
                 }
                 // tick box: done or not
@@ -378,23 +380,27 @@ namespace UI {
                 y += 30;
             }
 
-            // time until the next one-off invasion or the deadline of the mission, as a progress bar
+            // time until the next one-off invasion (text 15) or the deadline of the mission (text 17), as a progress
+            // bar
             int timerText = 15;
             if (INT_ARRAY_00ed2630::instance[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_AND_INVASIONS_LEFT]
                     != 0
                 || INT_ARRAY_00ed2630::instance[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_ON_MAP] != 0
                 || INT_00ec02e8::instance) {
                 for (int i = 0; i < DAT_MapPropertiesState::instance.eventsCount; ++i) {
-                    if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type == 1
+                    if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type
+                            == OpenSHC::Game::ScenarioEvents::Enums::IET_INVASION
                         && DAT_MapPropertiesState::instance.scenarioEvents[i].data.invasion.repeatMonths == 0) {
                         eventIndex = i;
-                    } else if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type == 3
+                    } else if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type
+                            == OpenSHC::Game::ScenarioEvents::Enums::IET_SCENARIO_EVENT
                         && DAT_MapPropertiesState::instance.scenarioEvents[i]
                             .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_AUTO_STOP]
                             .enabled
-                        && (DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType == 1
+                        && (DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType
+                                == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE
                             || DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType
-                                == 27)) {
+                                == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE)) {
                         if (eventIndex == -1) {
                             eventIndex = i;
                             timerText = 17;
