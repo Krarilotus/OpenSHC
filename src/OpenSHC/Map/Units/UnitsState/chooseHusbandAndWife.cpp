@@ -79,7 +79,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
             int _wife = _womenIDs[SEC_RNG::instance.currentNumber1 % _womenCount];
             MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-            /* the eight most recent couples live in the pair array at 0x00EE0FE8 */
+            /* the eight most recent couples are kept as (husband, wife) pairs, newest first */
             for (int i = 0; i < 8; ++i) {
                 if (_husband == (&DAT_00ee0fe8::instance)[i * 2] && _wife == (&DAT_00ee0fe8::instance)[i * 2 + 1]) {
                     return FALSE;
@@ -87,14 +87,14 @@ namespace Map {
             }
             *husbandID = _husband;
             *wifeID = _wife;
+            DAT_00ee102c::instance = _husband;
+            DAT_00ee1028::instance = _wife;
             for (int i = 7; i > 0; --i) {
                 (&DAT_00ee0fe8::instance)[i * 2] = (&DAT_00ee0fe8::instance)[(i - 1) * 2];
                 (&DAT_00ee0fe8::instance)[i * 2 + 1] = (&DAT_00ee0fe8::instance)[(i - 1) * 2 + 1];
             }
             (&DAT_00ee0fe8::instance)[0] = _husband;
             (&DAT_00ee0fe8::instance)[1] = _wife;
-            DAT_00ee102c::instance = _husband;
-            DAT_00ee1028::instance = _wife;
             return TRUE;
         }
 
