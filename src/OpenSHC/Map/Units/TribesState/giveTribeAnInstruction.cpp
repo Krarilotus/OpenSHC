@@ -115,6 +115,10 @@ namespace Map {
             int tribeID, UnitInstructionType unitInstructionType, int id, int unitUID, int param_5)
         {
             /*
+              The instruction types 26, 32 and 35 to 38 and the unit state 103 have no name
+              in their enums and are written as casts: adding entries to those enums changes
+              the code of other files that include them.
+
               The locals declared up here are shared by several arms. They are the
               decompiler's folded scratch and they stay shared: giving UIT_STOP its own unit
               id or its own loop index costs 0.01 to 0.02 each. What they hold:
@@ -614,7 +618,7 @@ namespace Map {
                     }
                 }
                 break;
-            case Map::Units::UIT_UNKNOWN_32:
+            case (UnitInstructionType)32:
             case Map::Units::UIT_SHOOT_TARGETUnk:
                 targetUnit = DAT_UnitsState::instance.units + id;
                 tribeMemberIndex = 0;
@@ -860,7 +864,7 @@ namespace Map {
                     }
                 }
                 break;
-            case Map::Units::UIT_UNKNOWN_26:
+            case (UnitInstructionType)26:
                 targetID = 0;
                 if (0 < tribeSize) {
                     do {
@@ -1030,8 +1034,8 @@ namespace Map {
                  */
                 break;
             case Map::Units::UIT_ATTACK_BUILDING:
-            case (Map::Units::UIT_UNKNOWN_36):
-            case Map::Units::UIT_UNKNOWN_38:
+            case (UnitInstructionType)36:
+            case (UnitInstructionType)38:
                 tribeMemberIndex = 0;
                 id = 0;
                 this->tribes[tribeID].targetBuildingID = shortID;
@@ -1075,7 +1079,7 @@ namespace Map {
                         case Map::Units::UT_A_ARCHER:
                         case Map::Units::UT_A_SLINGER:
                         case Map::Units::UT_A_FIRETHROWER:
-                            if (unitInstructionType == Map::Units::UIT_UNKNOWN_36) {
+                            if (unitInstructionType == (UnitInstructionType)36) {
                                 switch (DAT_BuildingsState::instance.buildings[targetID].buildingType) {
                                 case Map::Buildings::BT_GATEHOUSELARGE:
                                 case Map::Buildings::BT_GATEHOUSESMALL:
@@ -1092,7 +1096,7 @@ namespace Map {
                                 }
                                 goto countMeleeAttacker;
                             }
-                            if (unitInstructionType != Map::Units::UIT_UNKNOWN_38) {
+                            if (unitInstructionType != (UnitInstructionType)38) {
                             shootAtBuilding:
                                 /*
                                   attack buildings
@@ -1133,7 +1137,7 @@ namespace Map {
                         case Map::Units::UT_S_MANGONEL:
                         case Map::Units::UT_S_BALLISTA:
                         case Map::Units::UT_S_FBALLISTA:
-                            if (unitInstructionType == Map::Units::UIT_UNKNOWN_38
+                            if (unitInstructionType == (UnitInstructionType)38
                                 || DAT_BuildingsState::instance.buildings[targetID].buildingType
                                     == Map::Buildings::BT_PITCHDITCH)
                                 break;
@@ -1191,7 +1195,7 @@ namespace Map {
                     && (id != 0)) {
                     int const buildingSelectionTargetID = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_BUILDING
-                        || unitInstructionType == Map::Units::UIT_UNKNOWN_38) {
+                        || unitInstructionType == (UnitInstructionType)38) {
                         memberUnitID = (int)DAT_UnitsState::instance.units[buildingSelectionTargetID].owner;
                     } else {
                         memberUnitID = 0;
@@ -1233,7 +1237,7 @@ namespace Map {
                                 case Map::Units::UT_A_SLINGER:
                                 case Map::Units::UT_A_HARCHER:
                                 case Map::Units::UT_A_FIRETHROWER:
-                                    if (unitInstructionType == Map::Units::UIT_UNKNOWN_36)
+                                    if (unitInstructionType == (UnitInstructionType)36)
                                         // the original jumps into the melee arm (not measured here; writing other
                                         // shared tails out cost 0.8 to 1.0)
                                         goto sendToBuilding;
@@ -1357,8 +1361,8 @@ namespace Map {
                 }
                 break;
             case Map::Units::UIT_ATTACK_WALL:
-            case Map::Units::UIT_UNKNOWN_35:
-            case Map::Units::UIT_UNKNOWN_37:
+            case (UnitInstructionType)35:
+            case (UnitInstructionType)37:
                 tribeMemberIndex = 0;
                 id = 0;
                 this->tribes[tribeID].isRallyingUnk = 0;
@@ -1400,7 +1404,7 @@ namespace Map {
                         case Map::Units::UT_A_SLINGER:
                         case Map::Units::UT_A_ASSASSIN:
                         case Map::Units::UT_A_FIRETHROWER:
-                            if (unitInstructionType == Map::Units::UIT_UNKNOWN_35) {
+                            if (unitInstructionType == (UnitInstructionType)35) {
                                 ++id;
                             }
                             break;
@@ -1409,7 +1413,7 @@ namespace Map {
                         case Map::Units::UT_S_MANGONEL:
                         case Map::Units::UT_S_BALLISTA:
                         case Map::Units::UT_S_FBALLISTA:
-                            if (unitInstructionType != Map::Units::UIT_UNKNOWN_37) {
+                            if (unitInstructionType != (UnitInstructionType)37) {
                                 int const wallTileY
                                     = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[targetID];
                                 DAT_UnitsState::instance.units[unitIDOrX].targetID_OR_targetBuildingID = shortID;
@@ -1491,7 +1495,7 @@ namespace Map {
                 if (id != 0) {
                     int const wallSelectionTargetID = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_WALL
-                        || unitInstructionType == Map::Units::UIT_UNKNOWN_37) {
+                        || unitInstructionType == (UnitInstructionType)37) {
                         shortValueA = DAT_UnitsState::instance.units[wallSelectionTargetID].facingDirection;
                         memberUnitID = (int)DAT_UnitsState::instance.units[wallSelectionTargetID].owner;
                     } else {
@@ -1526,7 +1530,7 @@ namespace Map {
                                 case Map::Units::UT_A_ASSASSIN:
                                 case Map::Units::UT_A_HARCHER:
                                 case Map::Units::UT_A_FIRETHROWER:
-                                    if (unitInstructionType != Map::Units::UIT_UNKNOWN_35) {
+                                    if (unitInstructionType != (UnitInstructionType)35) {
                                         break;
                                     }
                                 /*
@@ -1721,8 +1725,7 @@ namespace Map {
                                             = DAT_UnitsState::instance.units[laddermanID].movementSpeed * -4;
                                     }
                                     if (destination->tile2OrAHelper != 0) {
-                                        DAT_UnitsState::instance.units[laddermanID].state.generic
-                                            = Map::Units::States::US_UNKNOWN_103;
+                                        DAT_UnitsState::instance.units[laddermanID].state.generic = (UnitState)103;
                                     } else {
                                         DAT_UnitsState::instance.units[laddermanID].state.generic
                                             = Map::Units::States::US_MOVE_TO_DESTINATION;
