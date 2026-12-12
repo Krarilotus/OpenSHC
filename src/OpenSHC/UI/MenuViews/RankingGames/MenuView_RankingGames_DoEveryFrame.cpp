@@ -121,7 +121,7 @@ namespace UI {
                         > 160) {
                         char* const longName = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
                             entry.mapName, &hardcodedMapGroup2);
-                        DAT_TextManagerObject::instance.field_0x30 = 1;
+                        DAT_TextManagerObject::instance.field_0x30 = TRUE;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                             longName, x, nameY, 145, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
@@ -131,7 +131,7 @@ namespace UI {
                     } else {
                         char* const shortName = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
                             entry.mapName, &hardcodedMapGroup1);
-                        DAT_TextManagerObject::instance.field_0x30 = 1;
+                        DAT_TextManagerObject::instance.field_0x30 = TRUE;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                             shortName, x, nameY, 160, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
@@ -143,7 +143,7 @@ namespace UI {
                     MACRO_CALL(OpenSHC::OS_Func::_sprintf)(trailName, s__s__005ab7a0, trail);
                     int const width = MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(trailName, 18);
-                    DAT_TextManagerObject::instance.field_0x30 = 1;
+                    DAT_TextManagerObject::instance.field_0x30 = TRUE;
                     if (width > 160) {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
