@@ -23,6 +23,7 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
+#include "OpenSHC/UI/Enums/ScenarioTextIndex.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-macros.hpp"
 
@@ -58,46 +59,44 @@ namespace UI {
             // The original keeps the archer tribe in the action parameter's slot and the monk tribe in a stack local.
             dword monkTribeSlot;
             switch (action) {
-            case 23:
-                // the button that opens the event dialog
+            case OpenSHC::UI::Enums::STI_EVENTS:
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
                     DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_TRIGGER_EVENT);
                 return;
             default:
                 return;
-            case 46:
-                // the button that opens the invasion dialog
+            case OpenSHC::UI::Enums::STI_INVASION:
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
                     DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_CREATE_OR_TRIGGER_INVASION);
                 return;
-            case 212:
-                // the invasion dialog's confirm button, then closes it like the cancel button (36)
+            case OpenSHC::UI::Enums::STI_INVADE_NOW:
+                // spawn the invasion, then close the dialog like Cancel
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::MapPropertiesState_Func::spawnInvasionEventAttackWave, DAT_MapPropertiesState::ptr)();
-            case 36:
+            case OpenSHC::UI::Enums::STI_CANCEL:
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            // the invasion dialog's side selection
-            case 9:
-            case 221:
+            // the invasion dialog's choice of invader (crusaderArabian: 0 to 4)
+            case OpenSHC::UI::Enums::STI_RAT:
+            case OpenSHC::UI::Enums::STI_CRUSADER:
                 DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian = 0;
                 return;
-            case 10:
-            case 222:
+            case OpenSHC::UI::Enums::STI_SNAKE:
+            case OpenSHC::UI::Enums::STI_ARABIAN:
                 DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian = 1;
                 return;
-            case 11:
+            case OpenSHC::UI::Enums::STI_PIG:
                 DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian = 2;
                 return;
-            case 12:
+            case OpenSHC::UI::Enums::STI_WOLF:
                 DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian = 3;
                 return;
-            case 87:
+            case OpenSHC::UI::Enums::STI_OTHER:
                 DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian = 4;
                 return;
-            case 133:
-                // "A 'Travelling Fair' has come to town, my Lord.": three jugglers and two fire eaters
+            case OpenSHC::UI::Enums::STI_TRAVELING_FAIR:
+                // three jugglers and two fire eaters
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
                     DAT_GameSynchronyState::instance.currentPlayerSlotID, SEC_RNG::instance.currentNumber2 % 9,
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -173,6 +172,7 @@ namespace UI {
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                             .tileEntry]),
                     OpenSHC::Map::Units::UT_FIREEATER);
+                // "A 'Traveling Fair' has come to town, my Lord."
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -181,8 +181,8 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            case 144:
-                // rabbits, only with a hops or wheat farm
+            case OpenSHC::UI::Enums::STI_RABBIT_EXPLOSION:
+                // only with a hops or wheat farm
                 if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::hasAvailableSpawnSlotForWildlifeOrMercs,
                         DAT_TribesState::ptr)()
                     || (!MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findBuildingOfTypeForPlayer,
@@ -200,6 +200,7 @@ namespace UI {
                     OpenSHC::Map::Units::TribesState_Func::spawnRabbitAtFirstFreeSpawnPoint, DAT_TribesState::ptr)();
                 MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
                     DAT_TribesState::instance.unknownX_01, DAT_TribesState::instance.unknownY_01);
+                // "Rabbits are breeding at an alarming rate Liege.  Our crops are threatened."
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -208,10 +209,10 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            case 143:
-                // trees age
+            case OpenSHC::UI::Enums::STI_TREE_FUNGUS:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::LandscapeState_Func::ageFourFifthsOfGrowingTrees, DAT_LandscapeState::ptr)();
+                // "Sire, woodcutters report that the recent drought has killed off many trees."
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -220,8 +221,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            case 149:
-                // marriage
+            case OpenSHC::UI::Enums::STI_MARRIAGE:
                 DAT_GameState::instance.mapAndTime.unitLadyRelated = 1;
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                     .eventMarriageCountdown = 12;
@@ -242,8 +242,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            case 150:
-                // jester
+            case OpenSHC::UI::Enums::STI_JESTER:
                 DAT_GameState::instance.mapAndTime.unitJesterRelated = 1;
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                     .eventJesterCountdown = 48;
@@ -253,6 +252,7 @@ namespace UI {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .popularity = 10000;
                 }
+                // "A Jester has arrived at the castle Liege.  I have taken the liberty of offering him employment."
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -261,33 +261,32 @@ namespace UI {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 return;
-            // the events with a strength: open the slider dialog, the event happens on its confirm button (37)
-            case 139:
-            case 145:
-            case 146:
-            case 148:
-            case 179:
+            // the events with a strength: open the slider dialog, the event happens on its OK button
+            case OpenSHC::UI::Enums::STI_PLAGUE:
+            case OpenSHC::UI::Enums::STI_LION_ATTACK:
+            case OpenSHC::UI::Enums::STI_BANDITS:
+            case OpenSHC::UI::Enums::STI_ARCHERS:
+            case OpenSHC::UI::Enums::STI_FIRE:
                 DAT_MapPropertiesState::instance.invasionEventContent.field_0xa0 = action;
                 DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 = 1;
                 switch (action) {
-                case 146:
-                case 148:
+                case OpenSHC::UI::Enums::STI_BANDITS:
+                case OpenSHC::UI::Enums::STI_ARCHERS:
                     DAT_MapPropertiesState::instance.invasionEventContent.field_0xa4 = 50;
                     break;
-                case 139:
-                case 145:
-                case 179:
+                case OpenSHC::UI::Enums::STI_PLAGUE:
+                case OpenSHC::UI::Enums::STI_LION_ATTACK:
+                case OpenSHC::UI::Enums::STI_FIRE:
                     DAT_MapPropertiesState::instance.invasionEventContent.field_0xa4 = 10;
                     break;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
                     DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_TRIGGER_EVENT_SLIDER);
                 return;
-            case 37:
-                // the slider dialog's confirm button: trigger the chosen event with the slider's strength
+            case OpenSHC::UI::Enums::STI_OK:
+                // the slider dialog: trigger the chosen event with the slider's strength
                 switch (DAT_MapPropertiesState::instance.invasionEventContent.field_0xa0) {
-                case 139: {
-                    // plague
+                case OpenSHC::UI::Enums::STI_PLAGUE: {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .eventPlagueCountdown = 24;
                     int const popularity
@@ -301,6 +300,7 @@ namespace UI {
                         OpenSHC::Game::GameStateStructures_Func::spawnPoisonCloudsAtRandomStorageOrArmyBuilding,
                         DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                         DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8);
+                    // "Plague has descended on our castle your lordship."
                     MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -309,8 +309,7 @@ namespace UI {
                         S_RANDOM_EVENTS2_WAV_005AA888);
                     break;
                 }
-                case 145: {
-                    // lions
+                case OpenSHC::UI::Enums::STI_LION_ATTACK: {
                     dword spawnX;
                     uint spawnY;
                     if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
@@ -340,6 +339,7 @@ namespace UI {
                         DAT_TribesState::instance.tribes[lionTribe].unknownBool02 = 0;
                         DAT_TribesState::instance.tribes[lionTribe].unknownBool01 = 1;
                     }
+                    // "I have alarming reports that lions are abroad in the land. People are scared my Lord."
                     MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -348,8 +348,8 @@ namespace UI {
                         S_RANDOM_EVENTS8_WAV_005AA874);
                     break;
                 }
-                case 146: {
-                    // bandits, attacking as an invasion wave of player 8
+                case OpenSHC::UI::Enums::STI_BANDITS: {
+                    // the bandits attack as an invasion wave of player 8
                     if (!MACRO_CALL_MEMBER(
                             OpenSHC::Game::GameStateStructures_Func::hasAnySignpost, DAT_GameState::ptr)()) {
                         break;
@@ -390,6 +390,7 @@ namespace UI {
                             DAT_UnitsState::instance.units[unitID].logicalState = OpenSHC::Map::Units::ULS_NORMAL;
                         } while (unitSelectionIndex < tribeSize);
                     }
+                    // "Bandits are operating near the castle Lordship."
                     MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -398,8 +399,8 @@ namespace UI {
                         S_RANDOM_EVENTS9_WAV_005AA860);
                     break;
                 }
-                case 148: {
-                    // enemy archers with a monk, sent to the player's keep
+                case OpenSHC::UI::Enums::STI_ARCHERS: {
+                    // outlaw archers and a monk join the player and walk to the keep
                     if (!MACRO_CALL_MEMBER(
                             OpenSHC::Game::GameStateStructures_Func::hasAnySignpost, DAT_GameState::ptr)()) {
                         break;
@@ -485,6 +486,7 @@ namespace UI {
                             OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                             monkTribeSlot, targetX, targetY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                     }
+                    // "Some outlaws from the woods have returned to our cause, my lord."
                     MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -493,8 +495,7 @@ namespace UI {
                         S_RANDOM_EVENTS11_WAV_005AA84C);
                     break;
                 }
-                case 179:
-                    // fire
+                case OpenSHC::UI::Enums::STI_FIRE:
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .eventFireCountdown = 8;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::spreadFireRandomlyToBuildings,
@@ -503,6 +504,7 @@ namespace UI {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
                             DAT_BuildingsState::ptr)(
                             DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Map::Buildings::BT_WELL)) {
+                        // "A fire has broken out in the castle!"
                         MACRO_CALL_MEMBER(
                             OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -512,6 +514,7 @@ namespace UI {
                     } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
                                    DAT_BuildingsState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                                    OpenSHC::Map::Buildings::BT_WATERPOT)) {
+                        // "A fire has broken out in the castle!"
                         MACRO_CALL_MEMBER(
                             OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
