@@ -110,14 +110,14 @@ namespace Map {
                                          & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
-                _shootAtMicroY = DAT_ViewportRenderState::instance
-                                     .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]
-                    * 8;
                 _shootAtMicroX = (this->units[unitID].field_0x3bc
                                      - DAT_ViewportRenderState::instance
                                          .translationMatrix[DAT_ViewportRenderState::instance
                                                  .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]]
                                          .addXgetTile)
+                    * 8;
+                _shootAtMicroY = DAT_ViewportRenderState::instance
+                                     .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]
                     * 8;
             } else {
                 DAT_PathFindingState::instance.ALG_TargetTile = 0;
@@ -138,21 +138,15 @@ namespace Map {
                 }
                 int _attackFacingDirection = this->units[unitID].attackFacingDirection;
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::findBestAttackTargetTileWithHeightAndOwner,
-                        DAT_PathFindingState::ptr)(_searchFlags, this->units[unitID].x, this->units[unitID].y,
-                        this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
-                        _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
-                        DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].someMinimumDistance + 15,
-                        _isFireBallista);
-                } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::findBestAttackTargetTileWithHeightAndOwner,
-                        DAT_PathFindingState::ptr)(_searchFlags, this->units[unitID].x, this->units[unitID].y,
-                        this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
-                        _attackFacingDirection, this->units[unitID].siegeTargetPlayerID, _maxTargetDistance,
-                        _isFireBallista);
+                    _maxTargetDistance
+                        = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].someMinimumDistance + 15;
                 }
+                MACRO_CALL_MEMBER(
+                    OpenSHC::Map::Navigation::PathFindingState_Func::findBestAttackTargetTileWithHeightAndOwner,
+                    DAT_PathFindingState::ptr)(_searchFlags, this->units[unitID].x, this->units[unitID].y,
+                    this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
+                    _attackFacingDirection, this->units[unitID].siegeTargetPlayerID, _maxTargetDistance,
+                    _isFireBallista);
                 if (DAT_PathFindingState::instance.ALG_TargetTile == 0) {
                     ++this->units[unitID].attackFacingDirection;
                     if (this->units[unitID].attackFacingDirection >= 16
