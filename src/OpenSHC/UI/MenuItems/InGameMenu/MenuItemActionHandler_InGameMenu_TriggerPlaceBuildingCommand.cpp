@@ -14,8 +14,10 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
@@ -24,7 +26,10 @@
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementWarning.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -55,7 +60,7 @@ namespace UI {
         using namespace OpenSHC::Synchrony;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004451C0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int param_1, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int unused, ...)
         {
             if (DAT_GameSynchronyState::instance.syncStatus != 0) {
                 return;
@@ -91,6 +96,8 @@ namespace UI {
             }
             DAT_TileMapState::instance.DAT_ClickedTileY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
             DAT_TileMapState::instance.DAT_ClickedTileX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
+            // The previews below pass createFloatingLayerElement a variation of flag bits whose names are unknown; the
+            // blocked form of each preview adds 0x100000 (0x180000 for flags, heads and assembly points).
             if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_MANGONEL) {
                 int const tile = DAT_ViewportRenderState::instance
                                      .translationMatrix[DAT_ViewportRenderState::instance.viewportState.mouseTileY]
@@ -103,7 +110,8 @@ namespace UI {
                             == DAT_GameSynchronyState::instance.currentPlayerSlotID
                         && (DAT_BuildingsState::instance.buildings[tower].buildingType == Map::Buildings::BT_TOWER4
                             || DAT_BuildingsState::instance.buildings[tower].buildingType == Map::Buildings::BT_TOWER5)
-                        && (DAT_TileMapState::instance.LogicLayer[tile] & 0x10000000) != 0
+                        && (DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
+                            != 0
                         && DAT_TileMapState::instance.UnitLayer[tile] == 0
                         && DAT_BuildingsState::instance.buildings[tower].defensiveTowerEngineType == 0) {
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
@@ -125,7 +133,7 @@ namespace UI {
                     && DAT_BuildingsState::instance.buildings[tower].buildingType != Map::Buildings::BT_TOWER5) {
                     return;
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x10000000) == 0) {
+                if ((DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) == 0) {
                     return;
                 }
                 if (DAT_TileMapState::instance.UnitLayer[tile] != 0) {
@@ -154,7 +162,7 @@ namespace UI {
                                            .translationMatrix[DAT_TileMapState::instance.DAT_ClickedTileY]
                                            .addXgetTile
                               + DAT_TileMapState::instance.DAT_ClickedTileX];
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 41;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::Units::UT_S_MANGONEL;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     GCT_SIEGE_TENT);
                 return;
@@ -171,7 +179,8 @@ namespace UI {
                             == DAT_GameSynchronyState::instance.currentPlayerSlotID
                         && (DAT_BuildingsState::instance.buildings[tower].buildingType == Map::Buildings::BT_TOWER4
                             || DAT_BuildingsState::instance.buildings[tower].buildingType == Map::Buildings::BT_TOWER5)
-                        && (DAT_TileMapState::instance.LogicLayer[tile] & 0x10000000) != 0
+                        && (DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
+                            != 0
                         && DAT_TileMapState::instance.UnitLayer[tile] == 0
                         && DAT_BuildingsState::instance.buildings[tower].defensiveTowerEngineType == 0) {
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
@@ -193,7 +202,7 @@ namespace UI {
                     && DAT_BuildingsState::instance.buildings[tower].buildingType != Map::Buildings::BT_TOWER5) {
                     return;
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x10000000) == 0) {
+                if ((DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) == 0) {
                     return;
                 }
                 if (DAT_TileMapState::instance.UnitLayer[tile] != 0) {
@@ -222,7 +231,7 @@ namespace UI {
                                            .translationMatrix[DAT_TileMapState::instance.DAT_ClickedTileY]
                                            .addXgetTile
                               + DAT_TileMapState::instance.DAT_ClickedTileX];
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 61;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::Units::UT_S_BALLISTA;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     GCT_SIEGE_TENT);
                 return;
@@ -274,7 +283,9 @@ namespace UI {
                         if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
                                 tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
                                 >= 0
-                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile] & 0x1000) == 0) {
+                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile]
+                                   & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                                == 0) {
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                                 DAT_ViewportRenderState::ptr)(
                                 (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0xd);
@@ -290,7 +301,8 @@ namespace UI {
                     if (second < 0) {
                         return;
                     }
-                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & 0x1000) != 0) {
+                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                        != 0) {
                         return;
                     }
                     Map::Entities::EntityType entityType;
@@ -357,7 +369,9 @@ namespace UI {
                         if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
                                 tile, DAT_GameSynchronyState::instance.currentPlayerSlotID)
                                 >= 0
-                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile] & 0x1000) == 0) {
+                            && (DAT_TileMapState::instance.MiscDisplayLayer[tile]
+                                   & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                                == 0) {
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                                 DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 0x1d);
                             return;
@@ -371,7 +385,8 @@ namespace UI {
                     if (height < 0) {
                         return;
                     }
-                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & 0x1000) != 0) {
+                    if ((DAT_TileMapState::instance.MiscDisplayLayer[tile] & Map::LogicHelpers::MD_DECORATION_ENTITY)
+                        != 0) {
                         return;
                     }
                     int const y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
@@ -477,7 +492,7 @@ namespace UI {
                     + DAT_TileMapState::instance.DAT_ClickedTileX;
                 int const buildingID
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[5]
+                          .buildingEntryInfos[Game::Player::Enums::BEIE_BARRACKS]
                           .id;
                 BOOLEnum reachable = TRUE;
                 if (buildingID <= 0) {
@@ -541,7 +556,7 @@ namespace UI {
                     + DAT_TileMapState::instance.DAT_ClickedTileX;
                 int const buildingID
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[11]
+                          .buildingEntryInfos[Game::Player::Enums::BEIE_MERCENARYPOST]
                           .id;
                 BOOLEnum reachable = TRUE;
                 if (buildingID <= 0) {
@@ -600,7 +615,7 @@ namespace UI {
                     + DAT_TileMapState::instance.DAT_ClickedTileX;
                 int const buildingID
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[9]
+                          .buildingEntryInfos[Game::Player::Enums::BEIE_ENGINEERSGUILD]
                           .id;
                 BOOLEnum reachable = TRUE;
                 if (buildingID <= 0) {
@@ -658,7 +673,7 @@ namespace UI {
                     + DAT_TileMapState::instance.DAT_ClickedTileX;
                 int const buildingID
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[10]
+                          .buildingEntryInfos[Game::Player::Enums::BEIE_TUNNELERSGUILD]
                           .id;
                 BOOLEnum reachable = TRUE;
                 if (buildingID <= 0) {
@@ -716,11 +731,11 @@ namespace UI {
                 int const fromTile = DAT_ViewportRenderState::instance
                                          .translationMatrix[DAT_GameState::instance
                                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                                 .buildingEntryInfos[8]
+                                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                                  .yEntry]
                                          .addXgetTile
                     + DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[8]
+                          .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                           .xEntry;
                 BOOLEnum reachable = TRUE;
                 if (!MACRO_CALL_MEMBER(
@@ -851,7 +866,7 @@ namespace UI {
                         DAT_ViewportRenderState::instance.viewportState.mouseTileY,
                         DAT_TileMapState::instance.currentMapperCommand);
                     MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                        DAT_BottomLeftTextDisplayState::ptr)(1, 8, 333, 0, 100, 6000);
+                        DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, 333, 0, 100, 6000);
                     return;
                 }
                 if (DAT_MouseState::instance.leftClickState && tile != DAT_00b96110::instance) {
@@ -868,7 +883,7 @@ namespace UI {
                         DAT_ViewportRenderState::instance.viewportState.mouseTileY,
                         DAT_GameState::instance.mapAndTime.unk_signpostDistance + 5)) {
                     MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                        DAT_BottomLeftTextDisplayState::ptr)(1, 77, 21, 0, 100, 6000);
+                        DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_PANEL_FEEDBACK, 21, 0, 100, 6000);
                     return;
                 }
                 if ((DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_MOAT
@@ -894,7 +909,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1
                     = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 2;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0x40000000;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_MOAT;
                 if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_MOAT) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 0;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
@@ -907,8 +922,11 @@ namespace UI {
                         GCT_SET_TERRAIN);
                     return;
                 }
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                    = DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_DUGMOAT ? 2 : 3;
+                if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_DUGMOAT) {
+                    DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 2;
+                } else {
+                    DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 3;
+                }
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     GCT_SET_TERRAIN);
                 return;
@@ -918,7 +936,7 @@ namespace UI {
                 if (MACRO_CALL_MEMBER(Map::TileMapState_Func::countUnownedPitchDitches, DAT_TileMapState::ptr)() < 15) {
                     DAT_TileMapState::instance.buildingPlacementFail = Map::Buildings::Enums::BPFS_BLOCKED;
                     MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                        DAT_BottomLeftTextDisplayState::ptr)(1, 8, 333, 0, 100, 6000);
+                        DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, 333, 0, 100, 6000);
                 }
             } else if (DAT_BuildingsState::instance.unknownCountdown01 < 3
                 || (DAT_BuildingsState::instance.unknownCountdown01 <= 10
@@ -932,13 +950,13 @@ namespace UI {
                     && DAT_BuildingsState::instance.unknownCountdown01 < 20) {
                 DAT_TileMapState::instance.buildingPlacementFail = Map::Buildings::Enums::BPFS_BLOCKED;
                 MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                    DAT_BottomLeftTextDisplayState::ptr)(1, 8, 333, 0, 100, 6000);
+                    DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, 333, 0, 100, 6000);
             }
             if (DAT_MouseState::instance.leftClickStart) {
                 DAT_00b96110::instance = 0;
             }
 
-            bool place = false;
+            BOOLEnum place = FALSE;
             if (DAT_MouseState::instance.leftClickState
                 && DAT_TileMapState::instance.buildingPlacementFail == Map::Buildings::Enums::BPFS_NONE
                 && DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_PITCH_DITCH) {
@@ -962,7 +980,7 @@ namespace UI {
                             Map::WallAndPitchState_Func::resetWallAndPitchState, DAT_WallAndPitchState::ptr)();
                     }
                     DAT_00b96110::instance = tile;
-                    place = true;
+                    place = TRUE;
                 }
             }
             if (!place) {
@@ -1014,16 +1032,16 @@ namespace UI {
                     return;
                 }
                 if (DAT_TileMapState::instance.buildingPlacementFail != Map::Buildings::Enums::BPFS_NONE) {
-                    if (DAT_TileMapState::instance.buildingPlacementFailReason == 1000) {
+                    if (DAT_TileMapState::instance.buildingPlacementFailReason == Map::Buildings::BRE_UNKNOWN_1000) {
                         MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                            DAT_BottomLeftTextDisplayState::ptr)(1, 257, 2, 0, 100, 6000);
+                            DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_MISC2, 2, 0, 100, 6000);
                         return;
                     }
                     if (DAT_TileMapState::instance.buildingPlacementFailReason
                         != Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE) {
                         MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                            DAT_BottomLeftTextDisplayState::ptr)(
-                            1, 77, DAT_TileMapState::instance.buildingPlacementFailReason, 0, 100, 6000);
+                            DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_PANEL_FEEDBACK,
+                            DAT_TileMapState::instance.buildingPlacementFailReason, 0, 100, 6000);
                         MACRO_CALL(UI::Helpers_Func::PlayPlacementWarning)((Map::Buildings::BuildingFailReasonEnum)
                                 DAT_TileMapState::instance.buildingPlacementFailReason);
                         return;
@@ -1091,7 +1109,7 @@ namespace UI {
             case M_MAPPER_BATTERING_RAM:
             case M_MAPPER_PORTABLE_SHIELD:
             case M_MAPPER_ARAB_BALLISTA:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(0x15);
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(21);
                 DAT_TileMapState::instance.currentMapperCommand = M_MAPPER_NULL;
                 break;
             case M_MAPPER_TUNNEL_CONSTRUCTION:
