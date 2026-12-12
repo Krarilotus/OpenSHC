@@ -22,8 +22,8 @@ namespace Map {
     namespace Entities {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00404AE0
-        uint EntityState::spawnProjectileEntity(int unitID, undefined4 playerID1, uint ownerColorUnk, int microX,
-            int microY, int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int param_11)
+        uint EntityState::spawnProjectileEntity(int unitID, undefined4 ownerPlayerID, uint ownerColorUnk, int microX,
+            int microY, int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int variant)
         {
             // set for the burning variants: the fire throwers, the fire ballista and the types 91 to 94
             BOOLEnum isBurningUnk = FALSE;
@@ -44,6 +44,7 @@ namespace Map {
                         }
                     }
                 } else {
+                    BOOLEnum recycled = FALSE;
                     for (entityID = this->everyTenTicks; entityID < countof(this->entityArray); entityID++) {
                         if (this->entityArray[entityID].logicalState == Enums::ELS_UNUSED) {
                             break;
@@ -74,10 +75,9 @@ namespace Map {
                                 this->maxEntityCount = countof(this->entityArray);
                                 for (entityID = Enums::EC_POPUP_RESERVED; entityID < countof(this->entityArray);
                                     entityID++) {
-                                    // the jumps to found skip the everyTenTicks and maxEntityCount update below, as
-                                    // the original does
                                     if (this->entityArray[entityID].logicalState == Enums::ELS_UNUSED) {
-                                        goto found;
+                                        recycled = TRUE;
+                                        break;
                                     }
                                     switch (this->entityArray[entityID].entityType) {
                                     case ET_FIRE:
@@ -87,25 +87,33 @@ namespace Map {
                                     case ET_UNKNOWN_31:
                                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
                                             entityID);
-                                        goto found;
+                                        recycled = TRUE;
+                                    }
+                                    if (recycled) {
+                                        break;
                                     }
                                 }
+                            }
+                            if (recycled) {
+                                break;
                             }
                             this->everyTenTicks = countof(this->entityArray) - 1;
                             return 0;
                         }
                     }
-                    if (entityID >= this->maxEntityCount) {
-                        this->maxEntityCount = entityID + 1;
+                    // a slot taken from a fire, dust cloud or debris entity leaves the search position alone
+                    if (!recycled) {
+                        if (entityID >= this->maxEntityCount) {
+                            this->maxEntityCount = entityID + 1;
+                        }
+                        this->everyTenTicks = entityID;
                     }
-                    this->everyTenTicks = entityID;
                 }
             } else {
                 // -1 spawns into slot 0 as type 8
                 entityID = 0;
                 entityType = ET_UNKNOWN_8;
             }
-        found:
             this->entityArray[entityID].rng_2 = 0;
             if (entityType == ET_UNKNOWN_91) {
                 isBurningUnk = TRUE;
@@ -193,8 +201,8 @@ namespace Map {
             this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
             this->entityArray[entityID].field_0x34 = spawnTime;
-            this->entityArray[entityID].unitID = (short)param_11;
-            this->entityArray[entityID].owner = (short)playerID1;
+            this->entityArray[entityID].unitID = (short)variant;
+            this->entityArray[entityID].owner = (short)ownerPlayerID;
             this->entityArray[entityID].microX = (short)microX;
             this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             this->entityArray[entityID].x_2 = (short)microX;
@@ -229,7 +237,7 @@ namespace Map {
             this->entityArray[entityID].field_0x12 = 0;
             this->entityArray[entityID].unknownAnimationFrameRelated = 0;
             if (entityType == ET_DUST_CLOUD) {
-                if (param_11 == 1) {
+                if (variant == 1) {
                     this->entityArray[entityID].unknownAnimationFrameRelated = 200;
                 }
             }
