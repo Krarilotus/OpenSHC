@@ -58,8 +58,9 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004950B0
-        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int param_1, ...)
+        void ProgressBarBox::MenuItemActionHandler_ProgressBarBox_LoadAndSaveGameButtonLogic(int button, ...)
         {
+            // in multiplayer only while saveRelated is not set
             if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                 && DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
                 && DAT_GameSynchronyState::instance.saveRelated) {
@@ -67,6 +68,8 @@ namespace UI {
             }
             // The original copies the name and appends the extension inline, so the macros are used here.
             char fileName[1008]; // the size of the original's buffer
+            // the progress bar dialog's action, set by ShowProgressBarSaveLoadDialog (32 or 46: save) and
+            // ProgressBarRelated (31: load)
             switch (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter) {
             case 32:
             case 46:
@@ -102,6 +105,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
                         DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_UNKNOWN, fileName);
                 } else if (DAT_GameSynchronyState::instance.isHost) {
+                    // host and client save under the same name
                     strcpy(fileName, DAT_GameSynchronyState::instance.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
@@ -155,6 +159,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
                         DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_MAPS, fileName);
                 } else if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS) {
+                    // in multiplayer only while saveRelated is not set
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && DAT_GameSynchronyState::instance.currentGameMode
                             != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
@@ -198,8 +203,10 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
                         DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_MAPS, fileName);
                 }
-                DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[4] = 0;
-                DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[3] = 0;
+                DAT_SoundSystemState::instance
+                    .streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                DAT_SoundSystemState::instance
+                    .streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
                     OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
@@ -211,7 +218,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 INT_00b95b64::instance = 1;
-                DAT_GameCore::instance.isBinkVideoPlaying = 0;
+                DAT_GameCore::instance.isBinkVideoPlaying = FALSE;
                 DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::BinkControlClass_Func::stopAllBinkPlayback, DAT_BinkControlState::ptr)();
@@ -249,6 +256,7 @@ namespace UI {
                     OpenSHC::Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, DAT_UnitsState::ptr)();
                 if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
                     if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS) {
+                        // in multiplayer only while saveRelated is not set
                         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && DAT_GameSynchronyState::instance.currentGameMode
                                 != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
@@ -268,7 +276,7 @@ namespace UI {
                                 ++i) {
                                 DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
                             }
-                            if (!DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 0) {
                                 DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                             }
                             DAT_GameSynchronyState::instance
@@ -288,7 +296,7 @@ namespace UI {
                         for (int i = 0; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); ++i) {
                             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
                         }
-                        if (!DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                        if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 0) {
                             DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                         }
                         DAT_GameSynchronyState::instance
