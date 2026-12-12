@@ -152,6 +152,7 @@ namespace UI {
                     DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize, 0);
                 DAT_TileMapState::instance.DAT_ClickedTileX = DAT_BuildingsState::instance.buildings[tower].x + 2;
                 DAT_TileMapState::instance.DAT_ClickedTileY = DAT_BuildingsState::instance.buildings[tower].y + 2;
+                // the engine goes onto the tower; the command takes the middle of the tile in 1/8 tile units
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0
                     = DAT_TileMapState::instance.DAT_ClickedTileX * 8 + 4;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1
@@ -221,6 +222,7 @@ namespace UI {
                     DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize, 0);
                 DAT_TileMapState::instance.DAT_ClickedTileX = DAT_BuildingsState::instance.buildings[tower].x + 2;
                 DAT_TileMapState::instance.DAT_ClickedTileY = DAT_BuildingsState::instance.buildings[tower].y + 2;
+                // the engine goes onto the tower; the command takes the middle of the tile in 1/8 tile units
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0
                     = DAT_TileMapState::instance.DAT_ClickedTileX * 8 + 4;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1
@@ -253,6 +255,7 @@ namespace UI {
                         + DAT_ViewportRenderState::instance.viewportState.mouseTileX;
                     int offsetX;
                     int offsetY;
+                    // first frame of the flag's animation and its image offset in pixels
                     switch (DAT_TileMapState::instance.currentMapperCommand) {
                     case M_MAPPER_FLAG_TYPE0:
                         first = 9;
@@ -405,6 +408,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = height;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                         GCT_SPAWN_ENTITY);
+                    // the next head is one of the 7 variants
                     DAT_TileMapState::instance.decorationVariantIndex = (int)SEC_RNG::instance.currentNumber1 % 7;
                     MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
                     return;
@@ -450,6 +454,7 @@ namespace UI {
                         DAT_TileMapState::instance.DAT_ClickedTileX, DAT_TileMapState::instance.DAT_ClickedTileY,
                         DAT_TileMapState::instance.currentMapperCommand, DAT_TileMapState::instance.DAT_BuildingSize,
                         0);
+                    // in 1/8 tile units, shifted by 7/8 of a tile depending on the map orientation
                     int x = DAT_TileMapState::instance.DAT_ClickedTileX * 8;
                     int y = DAT_TileMapState::instance.DAT_ClickedTileY * 8;
                     int const height
@@ -532,6 +537,8 @@ namespace UI {
                 if (!reachable) {
                     return;
                 }
+                // the assembly point number: barracks 0.., mercenary post 10.., engineer's guild 20.., tunneler's guild
+                // 30, cathedral 40
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0
                     = DAT_TileMapState::instance.currentMapperCommand - M_MAPPER_PLACE_ASSEMBLY_POINT1;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = DAT_TileMapState::instance.DAT_ClickedTileX;
@@ -847,6 +854,7 @@ namespace UI {
                 || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_ANTIMOAT
                 || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_DUGMOAT
                 || DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_UNDUGMOAT) {
+                // moats are dug with a 2 tile brush; the command below carries the same size
                 DAT_TileMapState::instance.editorActiveBrush = 2;
                 if (!MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(
                         DAT_ViewportRenderState::instance.viewportState.mouseTileX,
@@ -896,6 +904,7 @@ namespace UI {
                 }
                 if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
                     && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                    // online, at most one command every 200 ms
                     DWORD now = timeGetTime();
                     if (DAT_00b98450::instance == 0) {
                         now = timeGetTime();
@@ -911,6 +920,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 2;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_MOAT;
                 if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_MOAT) {
+                    // param4: 0 moat, 1 anti-moat, 2 dug moat, 3 undug moat
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 0;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                         GCT_SET_TERRAIN);
@@ -962,6 +972,7 @@ namespace UI {
                 && DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_PITCH_DITCH) {
                 if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
                     && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                    // online, at most one command every 200 ms
                     DWORD now = timeGetTime();
                     if (DAT_00b98454::instance == 0) {
                         now = timeGetTime();
@@ -996,6 +1007,8 @@ namespace UI {
                             DAT_TileMapState::instance.DAT_BuildingSize);
                         return;
                     }
+                    // siege engines preview their tent one tile diagonally off, with an image offset per map
+                    // orientation
                     int offsetX = 0;
                     int offsetY = 0;
                     int x = DAT_TileMapState::instance.DAT_ClickedTileX;
@@ -1071,6 +1084,7 @@ namespace UI {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = DAT_TileMapState::instance.DAT_ClickedTileY;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.currentMapperCommand;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = DAT_TileMapState::instance.DAT_BuildingSize;
+            // gates take their variant: the main and inner gate the chosen one, the wooden and stone gates fixed values
             int rotation;
             if (DAT_TileMapState::instance.currentMapperCommand == M_MAPPER_GATE_MAIN) {
                 rotation = DAT_TileMapState::instance.gateOrientationVariant;
