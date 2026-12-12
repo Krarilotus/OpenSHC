@@ -54,6 +54,7 @@ namespace UI {
         int titleX = DAT_MenuHandlerState::instance.x + 25;
         int const iconY = DAT_MenuHandlerState::instance.y + 507;
         int titleY = DAT_MenuHandlerState::instance.y + 467;
+        // "Armory"
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_ARMOURY, 0),
