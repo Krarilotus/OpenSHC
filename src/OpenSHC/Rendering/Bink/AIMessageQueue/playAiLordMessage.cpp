@@ -76,8 +76,8 @@ namespace Rendering {
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                     this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
-            // the sending player; the field is a dword in the header and the original tests it signed
-            if ((int)this->currentMessageUnknownValue2_0xd4 > 0) {
+            // the sending player
+            if (this->currentMessageUnknownValue2_0xd4 > 0) {
                 // The original reuses the width variable for the sender's name and puts the message's width back
                 // afterwards (one stack slot written here and read at the end of this block). A separate nameWidth
                 // local, and locals for the face position below, compile to other registers (74.5%).
