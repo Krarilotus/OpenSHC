@@ -82,6 +82,8 @@ namespace UI {
                 }
                 // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
                 // entry pointer in memory and lose ~6 points)
+                // a player without a lord counts as dead only once the game has run 200 ticks past section1127 (the
+                // start tick: loadMap and LaunchSkirmishGame set it, every reader compares mapTimeInTicks with it)
                 int count;
                 if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_GOLD) {
                     count = 0;
