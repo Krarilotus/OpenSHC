@@ -1,7 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -22,28 +21,17 @@ namespace Map {
     namespace Units {
 
         using Map::Units::UnitInstructionType;
-        using Map::Units::UnitLogicState;
-        using Map::Units::UnitType;
-        using Map::Units::Behavior::UnitStanceEnum;
-        using Map::Units::Instructions::UnitMatchSpeedEnum;
-        using Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0052A7D0
         void TribesState::updateTribeCombatStanceBehavior(int tribeID)
         {
             short* counter;
-            UnitTypeShort targetUnitType;
             int enemyUnitID;
-            BOOLEnum arrived;
             int unitID2;
-            int targetUnitID;
             int index;
-            uint x1;
-            uint y1;
-            int i;
             short shortValue;
-            targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
+            int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             shortValue = this->tribes[tribeID].someUnitID;
             /*
               The non-zero arm comes first. The original tests the id sixteen bits wide
@@ -54,20 +42,21 @@ namespace Map {
               in it is displaced.
              */
             if (shortValue) {
-                index = (int)shortValue;
+                index = shortValue;
                 if (DAT_UnitsState::instance.units[index].uid == this->tribes[tribeID].someUnitUID) {
-                    if ((int)DAT_UnitsState::instance.units[index].destinationX_2Unk
+                    if (DAT_UnitsState::instance.units[index].destinationX_2Unk
                             + DAT_ViewportRenderState::instance
                                 .translationMatrix[DAT_UnitsState::instance.units[index].destinationY_2Unk]
                                 .addXgetTile
                         == this->tribes[tribeID].someTile2) {
                         shortValue = this->tribes[tribeID].field_0x2be;
                         if (shortValue) {
-                            this->tribes[tribeID].field_0x2be = shortValue + -1;
+                            this->tribes[tribeID].field_0x2be = shortValue - 1;
                             goto updateCounters;
                         }
-                        if (DAT_UnitsState::instance.units[index].tile == this->tribes[tribeID].someTile)
+                        if (DAT_UnitsState::instance.units[index].tile == this->tribes[tribeID].someTile) {
                             goto updateCounters;
+                        }
                     }
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
                         tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, index, this->tribes[tribeID].someUnitUID, 1);
@@ -76,10 +65,12 @@ namespace Map {
                 }
             } else {
                 if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
-                    i = 0;
-                    do {
-                        index = ((this->tribes[tribeID].someUnitArrayIndex - i) + 10) % 10;
-                        enemyUnitID = (int)this->tribes[tribeID].someUnitArray[index];
+                    // the ten most recent enemies, newest first
+                    for (int i = 0; i < countof(this->tribes[tribeID].someUnitArray); i++) {
+                        index = (this->tribes[tribeID].someUnitArrayIndex - i
+                                    + countof(this->tribes[tribeID].someUnitArray))
+                            % countof(this->tribes[tribeID].someUnitArray);
+                        enemyUnitID = this->tribes[tribeID].someUnitArray[index];
                         if (enemyUnitID) {
                             if (DAT_UnitsState::instance.units[enemyUnitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState::instance.units[enemyUnitID].dying == 0
@@ -93,16 +84,20 @@ namespace Map {
                                         .PathConnectionLayer[DAT_UnitsState::instance.units[targetUnitID].tile]
                                     == DAT_TileMapState::instance
                                         .PathConnectionLayer[DAT_UnitsState::instance.units[enemyUnitID].tile]) {
-                                unitID2 = (int)DAT_UnitsState::instance.units[targetUnitID].microYPosition
-                                    - (int)DAT_UnitsState::instance.units[enemyUnitID].microYPosition;
-                                index = (int)DAT_UnitsState::instance.units[targetUnitID].microXPosition
-                                    - (int)DAT_UnitsState::instance.units[enemyUnitID].microXPosition;
-                                if (index * index + unitID2 * unitID2 < 250000) {
-                                    if ((this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0)
-                                        && (this->tribes[tribeID].aggressiveStanceCounter == 0x3b)) {
+                                // the distances reuse unitID2 and index: locals of their own change the code
+                                unitID2 = DAT_UnitsState::instance.units[targetUnitID].microYPosition
+                                    - DAT_UnitsState::instance.units[enemyUnitID].microYPosition;
+                                index = DAT_UnitsState::instance.units[targetUnitID].microXPosition
+                                    - DAT_UnitsState::instance.units[enemyUnitID].microXPosition;
+                                // closer than 500 micro units
+                                if (index * index + unitID2 * unitID2 < 500 * 500) {
+                                    // one tick before the aggressive stance counter below reaches 60
+                                    if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0
+                                        && this->tribes[tribeID].aggressiveStanceCounter == 59) {
                                         index = 0;
-                                        if (this->tribes[tribeID].size < 1)
+                                        if (this->tribes[tribeID].size < 1) {
                                             goto attackEnemyUnit;
+                                        }
                                         goto checkIdleMeleeUnits;
                                     }
                                     break;
@@ -111,8 +106,7 @@ namespace Map {
                                 this->tribes[tribeID].someUnitArray[index] = 0;
                             }
                         }
-                        i = i + 1;
-                    } while (i < 10);
+                    }
                 }
             }
             goto updateCounters;
@@ -120,7 +114,7 @@ namespace Map {
             do {
                 unitID2
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
-                index = index + 1;
+                index++;
                 if (DAT_UnitsState::instance.units[unitID2].logicalState == Map::Units::ULS_NORMAL
                     && DAT_UnitsState::instance.units[unitID2].dying == 0
                     && DAT_UnitsState::instance.units[unitID2].state.generic != Map::Units::States::US_MELEE_ATTACK) {
@@ -133,24 +127,26 @@ namespace Map {
                     case Map::Units::UT_E_KNIGHT:
                     case Map::Units::UT_E_MONK:
                     case Map::Units::UT_S_BATTERINGRAM:
-                        if (DAT_UnitsState::instance.units[unitID2].SA == 0)
+                        if (DAT_UnitsState::instance.units[unitID2].SA == 0) {
                             goto updateCounters;
+                        }
                     }
                 }
             } while (index < this->tribes[tribeID].size);
         attackEnemyUnit:
+            // instruction 32 is handled like UIT_SHOOT_TARGETUnk by giveTribeAnInstruction; not in the enum yet
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                tribeID, ((UnitInstructionType)0x20), enemyUnitID, DAT_UnitsState::instance.units[enemyUnitID].uid, 0);
+                tribeID, (UnitInstructionType)32, enemyUnitID, DAT_UnitsState::instance.units[enemyUnitID].uid, 0);
         updateCounters:
             counter = (short*)&this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-            *counter = *counter + 1;
+            (*counter)++;
             /*
               Both counters are tested through the `short*` that incremented them. The
               original re-reads each field after the add (`movzx eax, word ptr
               [esi + 0x56]`, `cmp ax, 0x32`, signed `jle`). A fresh read of the ushort
               field folds into `cmp word ptr [mem]` instead, and the test is unsigned.
              */
-            if (0x32 < *counter) {
+            if (*counter > 50) {
                 /*
                   The rallying arm comes first: `xor ebx, ebx; cmp word ptr [esi + 0x22e],
                   bx; je 0x109` jumps away when the flag is clear, so the tribe-is-rallying
@@ -158,17 +154,17 @@ namespace Map {
                   block.
                  */
                 if (this->tribes[tribeID].isRallyingUnk) {
-                    arrived = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::allUnitsReachedTheirDestination, this)(
-                        tribeID);
+                    BOOLEnum const arrived = MACRO_CALL_MEMBER(
+                        Map::Units::TribesState_Func::allUnitsReachedTheirDestination, this)(tribeID);
                     /*
                       The import had this guard with an empty body; nothing advances the
                       rally point until the tribe has arrived.
                      */
                     if (arrived) {
-                        shortValue = this->tribes[tribeID].rallyPointCount;
+                        short const rallyPointCount = this->tribes[tribeID].rallyPointCount;
                         index = this->tribes[tribeID].currentRallyPointIndex + 1;
                         this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                        if (index >= shortValue) {
+                        if (index >= rallyPointCount) {
                             if (this->tribes[tribeID].isRallyingUnk == -1) {
                                 this->tribes[tribeID].currentRallyPointIndex = 0;
                                 this->tribes[tribeID].isRallyingUnk = 0;
@@ -176,15 +172,15 @@ namespace Map {
                             index = 0;
                         }
                         if (this->tribes[tribeID].isRallyingUnk != 0) {
-                            x1 = (uint)this->tribes[tribeID].rallyPointArray[index][0];
-                            y1 = (uint)this->tribes[tribeID].rallyPointArray[index][1];
+                            uint const x1 = this->tribes[tribeID].rallyPointArray[index][0];
+                            uint const y1 = this->tribes[tribeID].rallyPointArray[index][1];
                             this->tribes[tribeID].currentRallyPointIndex = (short)index;
-                            targetUnitType = DAT_UnitsState::instance.units[targetUnitID].unitType;
+                            UnitTypeShort const targetUnitType = DAT_UnitsState::instance.units[targetUnitID].unitType;
                             if (targetUnitType == Map::Units::UT_E_ARCHER || targetUnitType == Map::Units::UT_E_XBOW
                                 || targetUnitType == Map::Units::UT_A_ARCHER
                                 || targetUnitType == Map::Units::UT_A_SLINGER
                                 || targetUnitType == Map::Units::UT_A_FIRETHROWER) {
-                                if (0x1b0 < DAT_UnitsState::instance.units[targetUnitID].closestEnemyMicroDistance) {
+                                if (DAT_UnitsState::instance.units[targetUnitID].closestEnemyMicroDistance > 432) {
                                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(
                                         tribeID, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);
                                 }
@@ -192,8 +188,8 @@ namespace Map {
                                 MACRO_CALL_MEMBER(
                                     Map::Units::TribesState_Func::giveUnitSelectionMoveInstructionNoMatchedSpeed, this)(
                                     tribeID, x1, y1, 0, 0);
-                            } else if ((0x60 < DAT_UnitsState::instance.units[targetUnitID].closestEnemyMicroDistance)
-                                || (this->tribes[tribeID].unitStance != Map::Units::Behavior::USE_AGGRESSIVE)) {
+                            } else if (DAT_UnitsState::instance.units[targetUnitID].closestEnemyMicroDistance > 96
+                                || this->tribes[tribeID].unitStance != Map::Units::Behavior::USE_AGGRESSIVE) {
                                 MACRO_CALL_MEMBER(
                                     Map::Units::TribesState_Func::giveUnitSelectionMoveInstructionNoMatchedSpeed, this)(
                                     tribeID, x1, y1, 0, 0);
@@ -203,21 +199,21 @@ namespace Map {
                 } else {
                     if (this->tribes[tribeID].unitStance == Map::Units::Behavior::USE_AGGRESSIVE) {
                         counter = &this->tribes[tribeID].aggressiveStanceCounter;
-                        *counter = *counter + 1;
+                        (*counter)++;
                         /*
                           The import had this guard with an empty body, so the counter was
                           reset and the arm entered on every tick. The original's
                           `cmp ax, 0x3c; jl` skips the whole arm.
                          */
-                        if (0x3c <= *counter) {
-                            shortValue = this->tribes[tribeID].size;
+                        if (*counter >= 60) {
+                            short const tribeSize = this->tribes[tribeID].size;
                             this->tribes[tribeID].aggressiveStanceCounter = 0;
-                            if (0 < shortValue) {
+                            if (tribeSize > 0) {
                                 index = 0;
                                 do {
                                     unitID2 = MACRO_CALL_MEMBER(
                                         Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
-                                    index = index + 1;
+                                    index++;
                                     if (DAT_UnitsState::instance.units[unitID2].logicalState == Map::Units::ULS_NORMAL
                                         && DAT_UnitsState::instance.units[unitID2].dying == 0
                                         && DAT_UnitsState::instance.units[unitID2].state.generic
@@ -234,8 +230,9 @@ namespace Map {
                                         case Map::Units::UT_A_SLAVE:
                                         case Map::Units::UT_A_ASSASSIN:
                                         case Map::Units::UT_A_SWORDSMAN:
-                                            if (DAT_UnitsState::instance.units[unitID2].SA == 0)
+                                            if (DAT_UnitsState::instance.units[unitID2].SA == 0) {
                                                 goto checkScatterMove;
+                                            }
                                         }
                                     }
                                 } while (index < this->tribes[tribeID].size);
@@ -244,23 +241,26 @@ namespace Map {
                                 Map::Navigation::PathFindingState_Func::aggressiveStanceTargetBuildingAtRange,
                                 DAT_PathFindingState::ptr)(targetUnitID, 15);
                             if (DAT_PathFindingState::instance.ALG_ResultTile) {
-                                shortValue = DAT_TileMapState::instance
-                                                 .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
-                                if (shortValue) {
+                                short const buildingID
+                                    = DAT_TileMapState::instance
+                                          .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
+                                if (buildingID) {
                                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                        tribeID, (UnitInstructionType)0x26, (int)shortValue,
-                                        DAT_BuildingsState::instance.buildings[shortValue].uid, 0);
+                                        // instruction 38 with a building id and uid, not in the enum yet
+                                        tribeID, (UnitInstructionType)38, buildingID,
+                                        DAT_BuildingsState::instance.buildings[buildingID].uid, 0);
                                 } else {
                                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                        tribeID, (UnitInstructionType)0x25,
-                                        DAT_PathFindingState::instance.ALG_ResultTile, 0, 0);
+                                        // instruction 37 with a tile, not in the enum yet
+                                        tribeID, (UnitInstructionType)37, DAT_PathFindingState::instance.ALG_ResultTile,
+                                        0, 0);
                                 }
                             }
                         }
                     }
                 }
             checkScatterMove:
-                if (this->tribes[tribeID].pendingScatterMove != 0) {
+                if (this->tribes[tribeID].pendingScatterMove) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::moveTribeToIndexedNearbyTile, this)(tribeID);
                     this->tribes[tribeID].pendingScatterMove = 0;
                 }
