@@ -81,6 +81,7 @@ namespace UI {
             }
             short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                .currentlyNeededEmployeeCount;
+            // "No labor", or "Needs one more person" / "Needs two more people"
             if (needed != 0) {
                 int textID;
                 if (employees == 0) {
@@ -120,24 +121,29 @@ namespace UI {
                                     .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                     .workerID[i]]
                             .state.generic) {
+                    // "Milling Flour"
                     case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
                         status = 0;
                         break;
+                    // "Delivering Flour"
                     case OpenSHC::Map::Units::States::US_STAND_UPUnk:
                         if (status > 1) {
                             status = 1;
                         }
                         break;
+                    // "Returning with Wheat"
                     case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
                         if (status > 2) {
                             status = 2;
                         }
                         break;
+                    // "Collecting Wheat"
                     case OpenSHC::Map::Units::States::US_STATE_3Unk:
                         if (status > 3) {
                             status = 3;
                         }
                         break;
+                    // "Idle"
                     case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk:
                     case OpenSHC::Map::Units::States::US_STATE_2Unk:
                     case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
@@ -146,6 +152,7 @@ namespace UI {
                             status = 4;
                         }
                         break;
+                    // "Waiting for Wheat"
                     case OpenSHC::Map::Units::States::US_IDLEUnk:
                         if (status > 5) {
                             status = 5;
