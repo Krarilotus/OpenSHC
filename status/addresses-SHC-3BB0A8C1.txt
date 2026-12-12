@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 99.1% | Identical code (normalized 100%); only the _chkstk call target differs
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
