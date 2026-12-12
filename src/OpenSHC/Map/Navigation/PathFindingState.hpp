@@ -337,7 +337,7 @@ namespace Map {
 
             void updateClimbData();
 
-            void traceAndCommitPathPlan(uint x, uint y, uint x2, uint y2, int param_5);
+            void traceAndCommitPathPlan(uint x, uint y, uint x2, uint y2, int traceMode);
 
             dword doPathfinding(int param_1, int param_2);
 
