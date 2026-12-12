@@ -28,6 +28,7 @@ namespace UI {
         void CampaignUnk::MenuView_CampaignUnk_Prepare()
         {
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
+            // INT_00ed3110: set by ParseCampaignMapHotspotBitmap, so the hotspot picture is read only once
             if (!INT_00ed3110::instance) {
                 MACRO_CALL(UI::Helpers_Func::ParseCampaignMapHotspotBitmap)();
             }
