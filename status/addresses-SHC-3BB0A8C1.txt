@@ -5519,7 +5519,7 @@ SHC_3BB0A8C1_0x00416630 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00416720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004167E0 | 97.9% | Register allocation differs
+SHC_3BB0A8C1_0x004167E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00416F80 | 100.0% | Reimplemented
 
