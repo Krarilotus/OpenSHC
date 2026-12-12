@@ -20,6 +20,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using Map::Units::UnitInstructionType;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0052A7D0
@@ -138,9 +139,9 @@ namespace Map {
                 }
             } while (index < this->tribes[tribeID].size);
         attackEnemyUnit:
-            // instruction 32 is handled like UIT_SHOOT_TARGETUnk by giveTribeAnInstruction
+            // instruction 32 is handled like UIT_SHOOT_TARGETUnk by giveTribeAnInstruction; not in the enum yet
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                tribeID, Map::Units::UIT_UNKNOWN_32, enemyUnitID, DAT_UnitsState::instance.units[enemyUnitID].uid, 0);
+                tribeID, (UnitInstructionType)32, enemyUnitID, DAT_UnitsState::instance.units[enemyUnitID].uid, 0);
         updateCounters:
             counter = (short*)&this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
             (*counter)++;
@@ -256,13 +257,13 @@ namespace Map {
                                               .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
                                     if (buildingID) {
                                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                            // instruction 38 takes a building id and uid
-                                            tribeID, Map::Units::UIT_UNKNOWN_38, buildingID,
+                                            // instruction 38 with a building id and uid, not in the enum yet
+                                            tribeID, (UnitInstructionType)38, buildingID,
                                             DAT_BuildingsState::instance.buildings[buildingID].uid, 0);
                                     } else {
                                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                            // instruction 37 takes a tile
-                                            tribeID, Map::Units::UIT_UNKNOWN_37,
+                                            // instruction 37 with a tile, not in the enum yet
+                                            tribeID, (UnitInstructionType)37,
                                             DAT_PathFindingState::instance.ALG_ResultTile, 0, 0);
                                     }
                                 }
