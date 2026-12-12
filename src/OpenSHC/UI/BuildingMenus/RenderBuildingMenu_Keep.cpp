@@ -79,7 +79,8 @@ namespace UI {
         }
         int const buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        // the title names the keep type; a keep door shows the title of its keep
+        // the title names the keep type ("Manor House", "Stone Keep", "Stronghold", ...); a keep door shows the title
+        // of its keep
         if (buildingType >= OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT
             && buildingType <= OpenSHC::Map::Buildings::BT_KEEPDOOR) {
             int const keepID = DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID;
@@ -102,7 +103,8 @@ namespace UI {
                 DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT,
                 0, 16, FALSE, 0);
         }
-        // the tax rate's name, and population x tax per head = income (a bribe below slider position 3)
+        // the tax rate's name (TEXT_IN_KEEP 7 "Bribe level 2" to 18 "Tax level 9"), and population x tax per head =
+        // income (a bribe below slider position 3)
         int const taxes = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                               .taxesSliderUI;
         int blendStrength = 0;
