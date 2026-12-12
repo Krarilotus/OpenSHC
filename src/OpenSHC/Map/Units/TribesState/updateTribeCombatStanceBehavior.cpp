@@ -44,6 +44,7 @@ namespace Map {
             if (shortValue) {
                 index = shortValue;
                 if (DAT_UnitsState::instance.units[index].uid == this->tribes[tribeID].someUnitUID) {
+                    BOOLEnum attack = TRUE;
                     if (DAT_UnitsState::instance.units[index].destinationX_2Unk
                             + DAT_ViewportRenderState::instance
                                 .translationMatrix[DAT_UnitsState::instance.units[index].destinationY_2Unk]
@@ -52,14 +53,15 @@ namespace Map {
                         shortValue = this->tribes[tribeID].field_0x2be;
                         if (shortValue) {
                             this->tribes[tribeID].field_0x2be = shortValue - 1;
-                            goto updateCounters;
-                        }
-                        if (DAT_UnitsState::instance.units[index].tile == this->tribes[tribeID].someTile) {
-                            goto updateCounters;
+                            attack = FALSE;
+                        } else if (DAT_UnitsState::instance.units[index].tile == this->tribes[tribeID].someTile) {
+                            attack = FALSE;
                         }
                     }
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                        tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, index, this->tribes[tribeID].someUnitUID, 1);
+                    if (attack) {
+                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
+                            tribeID, Map::Units::UIT_UNIT_ATTACK_UNIT, index, this->tribes[tribeID].someUnitUID, 1);
+                    }
                 } else {
                     this->tribes[tribeID].someUnitID = 0;
                 }
@@ -94,6 +96,9 @@ namespace Map {
                                     // one tick before the aggressive stance counter below reaches 60
                                     if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0
                                         && this->tribes[tribeID].aggressiveStanceCounter == 59) {
+                                        // the idle melee check sits out of line behind gotos: a flag with the check
+                                        // after the loop costs 2.3 points (83.7 -> 81.4), inlined in the loop
+                                        // quick_diff 0.88 -> 0.76
                                         index = 0;
                                         if (this->tribes[tribeID].size < 1) {
                                             goto attackEnemyUnit;
@@ -208,6 +213,8 @@ namespace Map {
                         if (*counter >= 60) {
                             short const tribeSize = this->tribes[tribeID].size;
                             this->tribes[tribeID].aggressiveStanceCounter = 0;
+                            // a tribe with an idle melee unit does not look for a building
+                            BOOLEnum idleMelee = FALSE;
                             if (tribeSize > 0) {
                                 index = 0;
                                 do {
@@ -231,35 +238,39 @@ namespace Map {
                                         case Map::Units::UT_A_ASSASSIN:
                                         case Map::Units::UT_A_SWORDSMAN:
                                             if (DAT_UnitsState::instance.units[unitID2].SA == 0) {
-                                                goto checkScatterMove;
+                                                idleMelee = TRUE;
                                             }
                                         }
                                     }
+                                    if (idleMelee) {
+                                        break;
+                                    }
                                 } while (index < this->tribes[tribeID].size);
                             }
-                            MACRO_CALL_MEMBER(
-                                Map::Navigation::PathFindingState_Func::aggressiveStanceTargetBuildingAtRange,
-                                DAT_PathFindingState::ptr)(targetUnitID, 15);
-                            if (DAT_PathFindingState::instance.ALG_ResultTile) {
-                                short const buildingID
-                                    = DAT_TileMapState::instance
-                                          .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
-                                if (buildingID) {
-                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                        // instruction 38 with a building id and uid, not in the enum yet
-                                        tribeID, (UnitInstructionType)38, buildingID,
-                                        DAT_BuildingsState::instance.buildings[buildingID].uid, 0);
-                                } else {
-                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                        // instruction 37 with a tile, not in the enum yet
-                                        tribeID, (UnitInstructionType)37, DAT_PathFindingState::instance.ALG_ResultTile,
-                                        0, 0);
+                            if (!idleMelee) {
+                                MACRO_CALL_MEMBER(
+                                    Map::Navigation::PathFindingState_Func::aggressiveStanceTargetBuildingAtRange,
+                                    DAT_PathFindingState::ptr)(targetUnitID, 15);
+                                if (DAT_PathFindingState::instance.ALG_ResultTile) {
+                                    short const buildingID
+                                        = DAT_TileMapState::instance
+                                              .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
+                                    if (buildingID) {
+                                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
+                                            // instruction 38 with a building id and uid, not in the enum yet
+                                            tribeID, (UnitInstructionType)38, buildingID,
+                                            DAT_BuildingsState::instance.buildings[buildingID].uid, 0);
+                                    } else {
+                                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
+                                            // instruction 37 with a tile, not in the enum yet
+                                            tribeID, (UnitInstructionType)37,
+                                            DAT_PathFindingState::instance.ALG_ResultTile, 0, 0);
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            checkScatterMove:
                 if (this->tribes[tribeID].pendingScatterMove) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::moveTribeToIndexedNearbyTile, this)(tribeID);
                     this->tribes[tribeID].pendingScatterMove = 0;
