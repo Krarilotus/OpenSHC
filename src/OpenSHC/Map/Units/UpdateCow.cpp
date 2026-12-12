@@ -25,13 +25,15 @@ namespace Map {
     {
         int const owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         int const workplace = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
-        DAT_GameState::instance.playerDataArray[owner].nonInteractiveCitizenCountUnk += 1;
+        DAT_GameState::instance.playerDataArray[owner].nonInteractiveCitizenCountUnk++;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].calculatedOwnerPlayerIndex = 0;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].movementSpeed = 2;
         }
+        // the dairy farm is gone, replaced, asleep or without a farmer: the cow goes too; one arm per test, a single
+        // `||` condition merges the four stores and drops 6 instructions the original has
         if (workplace == 0) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                 = OpenSHC::Map::Units::ULS_REMOVE;
@@ -59,24 +61,25 @@ namespace Map {
                 }
                 break;
             default:
-                DAT_BuildingsState::instance.buildings[workplace].numberOfAnimals += 1;
+                DAT_BuildingsState::instance.buildings[workplace].numberOfAnimals++;
             }
         }
         if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
             != 0) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 -= 1;
+                .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300--;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                 == 0) {
-                DAT_GameState::instance.playerDataArray[owner].availableCows -= 1;
+                DAT_GameState::instance.playerDataArray[owner].availableCows--;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
         }
-        UnitStateShort state = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
+        UnitStateShort const state = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
+            // grazing
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 2;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
@@ -116,43 +119,33 @@ namespace Map {
                           [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
             }
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame <= 0) {
-                DAT_UnitHasBecomeIdle::instance = 1;
+                DAT_UnitHasBecomeIdle::instance = TRUE;
             } else {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 121 + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame * 8;
             }
-            if (DAT_UnitHasBecomeIdle::instance == 0) {
+            if (!DAT_UnitHasBecomeIdle::instance) {
                 return;
             }
+            // next step of the cycle
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 101) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 106;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].seated = 1;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                return;
-            }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 100) {
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 100) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 102;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].seated = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                return;
-            }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 106) {
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 106) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 100;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                return;
-            }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 102) {
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 102) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 103;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                return;
-            }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 103) {
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 103) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 101;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
         } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+            // inside the dairy farm, until its production stage leaves 3..4
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 32;
             if (DAT_BuildingsState::instance.buildings[workplace].dairyProductionStage >= 3
                 && DAT_BuildingsState::instance.buildings[workplace].dairyProductionStage <= 4) {
@@ -162,11 +155,12 @@ namespace Map {
                 DAT_CurrentUnitSlotID::instance);
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
-            // the byte field holds the signed fade step of US_JESTER_ROAM_TO: 0xff is -1 (fade out), read back as
+            // the byte field holds the signed fade step of US_JESTER_ROAM_TO: 255 is -1, the cow fades in; read back as
             // (char)
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].engineerManningSiegeStateRef_checkType
-                = 0xff;
+                = 255;
         } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
+            // walking to its target unit
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 1;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 8;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
@@ -192,21 +186,23 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
                 DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance);
-            DAT_GameState::instance.playerDataArray[owner].availableCows -= 1;
+            DAT_GameState::instance.playerDataArray[owner].availableCows--;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_DISAPPEAR;
         } else if (state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+            // standing at the destination, for at most 1000 ticks
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 1;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 16;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker += 1;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker++;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker > 1000) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk;
             }
         } else if (state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
+            // fading in or out at the dairy farm
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                 = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirectionMapOrientationCorrected
                 + 1;
@@ -219,7 +215,7 @@ namespace Map {
                 >= 32) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 31;
             }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker += 1;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker++;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker <= 32) {
                 return;
             }
@@ -245,6 +241,7 @@ namespace Map {
             || state == OpenSHC::Map::Units::States::US_DEATH_03
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01
             || state == OpenSHC::Map::Units::States::US_DEATH_01) {
+            // dying
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 4;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
@@ -252,7 +249,7 @@ namespace Map {
                 = DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x66cc
                       [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame <= 0) {
-                DAT_UnitHasBecomeIdle::instance = 1;
+                DAT_UnitHasBecomeIdle::instance = TRUE;
             } else {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame + 384;
@@ -274,20 +271,21 @@ namespace Map {
                         OpenSHC::DE::SHCDE::FX_HORSE_FALL);
                 }
             }
-            if (DAT_UnitHasBecomeIdle::instance == 0) {
+            if (!DAT_UnitHasBecomeIdle::instance) {
                 return;
             }
-            DAT_GameState::instance.playerDataArray[owner].availableCows -= 1;
+            DAT_GameState::instance.playerDataArray[owner].availableCows--;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_DISAPPEAR;
         } else if (state == OpenSHC::Map::Units::States::US_DISAPPEAR) {
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown += 1;
+            // dead: fading out, then removed
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown++;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown > 32) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 32;
             }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker += 1;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker++;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].updateTickTracker > 32) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                     = OpenSHC::Map::Units::ULS_REMOVE;
