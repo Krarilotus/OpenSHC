@@ -29,6 +29,7 @@
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
+#include "OpenSHC/UI/Enums/MenuOptionsAction.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-macros.hpp"
 
@@ -68,12 +69,9 @@ namespace UI {
             }
             // The original copies the name and appends the extension inline, so the macros are used here.
             char fileName[1008]; // the size of the original's buffer
-            // the progress bar dialog's action, set by ShowProgressBarSaveLoadDialog (32 or 46: save) and
-            // ProgressBarRelated (31: load)
             switch (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter) {
-            case 32:
-            case 46:
-                // save
+            case OpenSHC::UI::Enums::MOA_SAVING:
+            case OpenSHC::UI::Enums::MOA_AUTO_SAVING:
                 DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
                     OpenSHC::Text::TAIT_TWO__FILTER_A);
@@ -141,8 +139,7 @@ namespace UI {
                         FALSE);
                 }
                 break;
-            case 31: {
-                // load
+            case OpenSHC::UI::Enums::MOA_LOADING: {
                 int const index = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex
                     + DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
                 DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
