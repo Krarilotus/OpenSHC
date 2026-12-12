@@ -6,6 +6,7 @@
 #include "OpenSHC/AI/AIRecruitUnitChoice.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
+#include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -108,10 +109,10 @@ namespace AI {
             && MACRO_CALL_MEMBER(
                    OpenSHC::Map::TileMapState_Func::countUnfinishedMoatTilesForPlayer, DAT_TileMapState::ptr)(playerID)
                 != 0) {
-            // tribe slot 10 holds the moat diggers; AITribeIndex has no entry for it
-            int diggerTribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[10];
+            int diggerTribeID
+                = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS];
             if (diggerTribeID == 0
-                || DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[10]
+                || DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_MOAT_DIGGERS]
                     != DAT_TribesState::instance.tribes[diggerTribeID].uid
                 || DAT_TribesState::instance.tribes[diggerTribeID].size < this->aics[aicIndex].DefDiggingUnitMax) {
                 recruitDiggingUnit = TRUE;
