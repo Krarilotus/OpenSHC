@@ -289,8 +289,9 @@ namespace Map {
 
             void updatePathLinkagesInAllEightDirections(int y, int tile);
 
-            void findBestAttackTargetTileWithHeightAndOwner(int param_1, uint param_2, uint param_3, int param_4,
-                int param_5, int param_6, int param_7, int param_8, int param_9);
+            void findBestAttackTargetTileWithHeightAndOwner(int maxDistance, uint x, uint y, int direction,
+                int heightMargin, int attackFacingDirection, int targetPlayerID, int maxZoneDistance,
+                BOOLEnum isFireBallista);
 
             void storeDestinationOptionsUnk(int signpostID);
 
