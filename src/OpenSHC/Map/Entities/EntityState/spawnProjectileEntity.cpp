@@ -25,9 +25,11 @@ namespace Map {
         uint EntityState::spawnProjectileEntity(int unitID, undefined4 ownerPlayerID, uint ownerColorUnk, int microX,
             int microY, int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int variant)
         {
+            // The entity types 24, 25, 31, 32 and 91 to 94 have no name in EntityType and are written as casts:
+            // adding entries to that enum changes the code of other files that include it.
             // set for the burning variants: the fire throwers, the fire ballista and the types 91 to 94
             BOOLEnum isBurningUnk = FALSE;
-            if ((entityType > ET_TRADE_SELL_POPUP && entityType < ET_UNKNOWN_91) || entityType > ET_UNKNOWN_94) {
+            if ((entityType > ET_TRADE_SELL_POPUP && entityType < (EntityType)91) || entityType > (EntityType)94) {
                 return 0;
             }
             int entityID;
@@ -60,18 +62,18 @@ namespace Map {
                             case ET_UNKNOWN_8:
                             case ET_COW_POISON_CLOUD:
                             case ET_COW_FLYING:
-                            case ET_UNKNOWN_24:
-                            case ET_UNKNOWN_25:
+                            case (EntityType)24:
+                            case (EntityType)25:
                             case EntityTypeInt__ET_EXPLOSION:
                             case ET_SLINGER:
                             case ET_FIRETHROWER:
                             case ET_UNKNOWN_35:
                             case ET_FIRETHROWER_UNTARGETED:
                             case ET_FIREBALLISTA:
-                            case ET_UNKNOWN_91:
-                            case ET_UNKNOWN_92:
-                            case ET_UNKNOWN_93:
-                            case ET_UNKNOWN_94:
+                            case (EntityType)91:
+                            case (EntityType)92:
+                            case (EntityType)93:
+                            case (EntityType)94:
                                 this->maxEntityCount = countof(this->entityArray);
                                 for (entityID = Enums::EC_POPUP_RESERVED; entityID < countof(this->entityArray);
                                     entityID++) {
@@ -84,7 +86,7 @@ namespace Map {
                                     case ET_DUST_CLOUD:
                                     case ET_IMPACT_DEBRIS:
                                     case ET_UNKNOWN_30:
-                                    case ET_UNKNOWN_31:
+                                    case (EntityType)31:
                                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
                                             entityID);
                                         recycled = TRUE;
@@ -115,7 +117,7 @@ namespace Map {
                 entityType = ET_UNKNOWN_8;
             }
             this->entityArray[entityID].rng_2 = 0;
-            if (entityType == ET_UNKNOWN_91) {
+            if (entityType == (EntityType)91) {
                 isBurningUnk = TRUE;
                 this->entityArray[entityID].rng_2 = 1;
                 entityType = ET_ARROW_AND_DEFAULT;
@@ -127,23 +129,23 @@ namespace Map {
                 if (entityType == ET_FIRETHROWER || entityType == ET_FIRETHROWER_UNTARGETED) {
                     isBurningUnk = TRUE;
                 }
-                if (entityType == ET_UNKNOWN_92) {
+                if (entityType == (EntityType)92) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 1;
-                    entityType = ET_UNKNOWN_24;
-                } else if (entityType == ET_UNKNOWN_93) {
+                    entityType = (EntityType)24;
+                } else if (entityType == (EntityType)93) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
                     entityType = ET_ARROW_AND_DEFAULT;
-                } else if (entityType == ET_UNKNOWN_94) {
+                } else if (entityType == (EntityType)94) {
                     isBurningUnk = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
-                    entityType = ET_UNKNOWN_24;
+                    entityType = (EntityType)24;
                 } else if (entityType == ET_IMPACT_DEBRIS) {
                     // scatter the target by up to 160 micro units
                     targetX = targetX - 160 + (SEC_RNG::instance.currentNumber2 % 80) * 4;
                     targetY = targetY - 160 + ((SEC_RNG::instance.currentNumber2 >> 8) % 80) * 4;
-                } else if (entityType == ET_UNKNOWN_32) {
+                } else if (entityType == (EntityType)32) {
                     // scatter the target by up to 24 micro units
                     targetX = targetX - 24 + SEC_RNG::instance.currentNumber2 % 48;
                     targetY = targetY - 24 + (SEC_RNG::instance.currentNumber2 >> 8) % 48;
@@ -157,19 +159,19 @@ namespace Map {
             case ET_CROSSBOWARROW:
             case ET_BALLISTA:
             case ET_COW_FLYING:
-            case ET_UNKNOWN_24:
-            case ET_UNKNOWN_25:
+            case (EntityType)24:
+            case (EntityType)25:
             case ET_IMPACT_DEBRIS:
-            case ET_UNKNOWN_32:
+            case (EntityType)32:
             case ET_SLINGER:
             case ET_FIRETHROWER:
             case ET_UNKNOWN_35:
             case ET_FIRETHROWER_UNTARGETED:
             case ET_FIREBALLISTA:
-            case ET_UNKNOWN_91:
-            case ET_UNKNOWN_92:
-            case ET_UNKNOWN_93:
-            case ET_UNKNOWN_94:
+            case (EntityType)91:
+            case (EntityType)92:
+            case (EntityType)93:
+            case (EntityType)94:
                 // projectiles need a start and a target tile on the map
                 uint tileY = microY / 8;
                 uint tileX = microX / 8;
@@ -250,7 +252,7 @@ namespace Map {
                 }
                 if (entityType == ET_SEAGULLUnk) {
                     this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 100 + 120;
-                } else if (entityType == ET_UNKNOWN_31) {
+                } else if (entityType == (EntityType)31) {
                     if (unitID != 0) {
                         this->entityArray[entityID].unkOne_1 = 2;
                     }
@@ -261,10 +263,10 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::initializeProjectileVelocities, this)(
                 entityID, microX, microY, totalHeight, targetX, targetY, targetZUnk);
-            if (this->entityArray[entityID].entityType == ET_UNKNOWN_24) {
+            if (this->entityArray[entityID].entityType == (EntityType)24) {
                 this->entityArray[entityID].entityType = ET_ARROW_AND_DEFAULT;
             }
-            if (this->entityArray[entityID].entityType == ET_UNKNOWN_25) {
+            if (this->entityArray[entityID].entityType == (EntityType)25) {
                 this->entityArray[entityID].entityType = ET_CROSSBOWARROW;
             }
             if (this->entityArray[entityID].entityType == ET_UNKNOWN_35) {
