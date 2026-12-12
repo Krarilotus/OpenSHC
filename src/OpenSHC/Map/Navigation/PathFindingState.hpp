@@ -124,7 +124,8 @@ namespace Map {
             BOOLEnum findLinkageBasedPathOrWalkRadius(
                 uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
-            BOOLEnum findSuitableSpawnLocationUnk(int x, int y, int x2, int y2, int param_5, int param_6);
+            BOOLEnum findSuitableSpawnLocationUnk(
+                int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
             BOOLEnum findPathUsingClimbingWithHeightMargin16(
                 uint x, uint y, uint x2, uint y2, int budget, BOOLEnum continueSearch);
