@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/Building.hpp"
 #include "OpenSHC/Map/Buildings/BuildingCostStruct.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingEntranceSearchResult.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -22,9 +22,9 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::Resources::ResourceType;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Buildings::Building;
         using OpenSHC::Map::Buildings::BuildingCostStruct;
         using OpenSHC::Map::Buildings::BuildingType;
@@ -405,7 +405,8 @@ namespace Map {
 
             BuildingEntranceSearchResult resolveBuildingEntryAccessibility(int buildingID, int param_2, int x, int y);
 
-            void giveBackResourceForDestroyedBuilding(int buildingIDORIfNegResourceType, int playerID, int param_3);
+            void giveBackResourceForDestroyedBuilding(
+                int buildingIDORIfNegResourceType, int playerID, int returnPercentage);
 
             int getBuildingThatCanStoreThisResource(ResourceType resourceType, int amount, int playerID);
 

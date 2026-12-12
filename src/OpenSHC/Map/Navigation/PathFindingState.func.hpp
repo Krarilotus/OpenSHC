@@ -66,11 +66,11 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00497690, &PathFindingState::findPositionForGivenClimbArea)
             findPositionForGivenClimbArea;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(uint, uint, int, int, int, BOOLEnum), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(uint, uint, uint, uint, int, BOOLEnum), false,
                 Address::SHC_3BB0A8C1_0x00497740, &PathFindingState::findLinkageBasedPathOrWalkRadius)
             findLinkageBasedPathOrWalkRadius;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, int, BOOLEnum), false,
                 Address::SHC_3BB0A8C1_0x00497B80, &PathFindingState::findSuitableSpawnLocationUnk)
             findSuitableSpawnLocationUnk;
 
@@ -323,7 +323,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A36B0, &PathFindingState::healUnitsOfPlayerWithinRadius)
             healUnitsOfPlayerWithinRadius;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, bool), false,
                 Address::SHC_3BB0A8C1_0x004A3B20, &PathFindingState::certainDamageToUnitsUnk)
             certainDamageToUnitsUnk;
 
@@ -363,7 +363,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A5320, &PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea)
             calculateCanPlayerUnitsNavigateToAreaFromArea;
 
-            MACRO_FUNCTION_RESOLVER(dword (PathFindingState::*)(int, dword, dword), false,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, dword, dword), false,
                 Address::SHC_3BB0A8C1_0x004A58A0, &PathFindingState::findConnectingAreaBetweenTwoAreas)
             findConnectingAreaBetweenTwoAreas;
 
@@ -383,8 +383,8 @@ namespace Map {
                 &PathFindingState::updatePathLinkagesInAllEightDirections)
             updatePathLinkagesInAllEightDirections;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint, int, int, int, int, int, int), false,
-                Address::SHC_3BB0A8C1_0x004A6010, &PathFindingState::findBestAttackTargetTileWithHeightAndOwner)
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint, int, int, int, int, int, BOOLEnum),
+                false, Address::SHC_3BB0A8C1_0x004A6010, &PathFindingState::findBestAttackTargetTileWithHeightAndOwner)
             findBestAttackTargetTileWithHeightAndOwner;
 
             MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int), false, Address::SHC_3BB0A8C1_0x004A6520,
@@ -399,7 +399,7 @@ namespace Map {
                 &PathFindingState::setMoveDestinationPairs)
             setMoveDestinationPairs;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x004A67D0, &PathFindingState::spawnUnitAndAddToTribe)
             spawnUnitAndAddToTribe;
 

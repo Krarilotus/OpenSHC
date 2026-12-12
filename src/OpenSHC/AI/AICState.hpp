@@ -13,8 +13,8 @@
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/AI/AIVUnitType.hpp"
 #include "OpenSHC/AI/TileDistancePair.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -26,8 +26,8 @@ namespace AI {
     using OpenSHC::AI::AIVUnitType;
     using OpenSHC::AI::TileDistancePair;
     using OpenSHC::AI::AIC::AICSpecification;
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Game::Resources::ResourceType;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::Units::UnitType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -392,7 +392,7 @@ namespace AI {
 
         BOOLEnum sendUnitsToAttackBreachedCastle(int attackingPlayerIndex);
 
-        void updateAIStrengthState(int playerID, int aiRecruitUnitChoicePreference);
+        void updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate);
 
         void computeNervousness(int playerID);
 

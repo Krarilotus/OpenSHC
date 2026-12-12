@@ -6,8 +6,8 @@
 #include "OpenSHC/AI/AINervousDestroyBuildingCategory.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/AI/AIVUnitType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
@@ -17,8 +17,8 @@ namespace AI {
         using OpenSHC::AI::AINervousDestroyBuildingCategory;
         using OpenSHC::AI::AIUnitBehaviourType;
         using OpenSHC::AI::AIVUnitType;
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::Resources::ResourceType;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -694,8 +694,8 @@ namespace AI {
             &AICState::sendUnitsToAttackBreachedCastle)
         sendUnitsToAttackBreachedCastle;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (AICState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004D3320, &AICState::updateAIStrengthState)
+        MACRO_FUNCTION_RESOLVER(void (AICState::*)(int, BOOLEnum), false, Address::SHC_3BB0A8C1_0x004D3320,
+            &AICState::updateAIStrengthState)
         updateAIStrengthState;
 
         MACRO_FUNCTION_RESOLVER(
