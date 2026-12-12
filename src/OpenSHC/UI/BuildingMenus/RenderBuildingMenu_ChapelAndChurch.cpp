@@ -54,6 +54,7 @@ namespace UI {
             int fontSize = 16;
             BGR24 color = 0;
             TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
+            // "Chapel"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_CHURCH, 0),
@@ -66,6 +67,7 @@ namespace UI {
             int fontSize = 16;
             BGR24 color = 0;
             TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
+            // "Church"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_CHURCH, 3),
@@ -78,6 +80,7 @@ namespace UI {
             int fontSize = 16;
             BGR24 color = 0;
             TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
+            // "Cathedral"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_CHURCH, 4),
@@ -161,6 +164,8 @@ namespace UI {
                 int fontSize = 18;
                 uint color = 0;
                 int maxWidth = 350;
+                // the wedding text: TEXT_MARRIAGE 1-10 for a brewer's, 12-21 for a tanner's and 23-32 for any other
+                // wedding ("Who would have thought it ever possible.", "A dangerous liaison, I'd say.", ...)
                 switch (DAT_WifeUnitType::instance) {
                 case OpenSHC::Map::Units::UT_BREWER: {
                     int textY = DAT_MenuHandlerState::instance.y + 559;
