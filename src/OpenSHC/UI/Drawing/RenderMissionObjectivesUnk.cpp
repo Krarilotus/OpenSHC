@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Game/Enums/MissionWonContinueState.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/IngameEventType.hpp"
@@ -48,8 +49,10 @@ namespace UI {
         int objective;
         int const headerX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
         int const headerY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 50;
+        // the header's first letter is drawn decorated (renderTextChar clears the flag after one letter)
         DAT_TextManagerObject::instance.field_0x24 = 1;
-        if (DAT_GameCore::instance.section1095 == 2) {
+        // after a won mission the player plays on: "Objectives Complete" instead of "Objectives"
+        if (DAT_GameCore::instance.section1095 == OpenSHC::Game::Enums::MWCS_CONTINUING_AFTER_WIN) {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, 26),
@@ -70,6 +73,9 @@ namespace UI {
                     && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk) {
                     continue;
                 }
+                // the text of an objective is its condition index, one further from SECI_PERCENT_BLESSED on (text
+                // 20 is "Time until weapons shipment is due"); for the measurement the texts 17 "Time Until Defeat"
+                // and 15 "Time Until Last Battle" stand for 6 "Acquire Weapons:" and 8 "Eliminate all Enemy Units"
                 int textIndex = objective;
                 if (objective >= OpenSHC::Game::ScenarioEvents::Enums::SECI_PERCENT_BLESSED) {
                     textIndex = objective + 1;
@@ -195,13 +201,16 @@ namespace UI {
                 if (objective >= OpenSHC::Game::ScenarioEvents::Enums::SECI_PERCENT_BLESSED) {
                     textIndex = objective + 1;
                 }
+                // food and both weapon conditions are shown as 7 "Acquire Goods:" followed by the goods' name, the
+                // no-enemy condition as 8 "Eliminate all Enemy Units"
                 if (textIndex == 17 || textIndex == 5 || textIndex == 6) {
                     textIndex = 7;
                 }
                 if (textIndex == 15) {
                     textIndex = 8;
                 }
-                // campaign missions 13, 18 and 21 have their own text for objective text 3
+                // campaign missions 13, 18 and 21 replace 3 "Kill Enemy Lord" by 12 "Kill The Snake", 13 "Kill The
+                // Pig" and 14 "Kill The Wolf"
                 if (textIndex == 3 && DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                     switch (DAT_GameCore::instance.missionNumber1to20) {
                     case 13:
@@ -345,6 +354,7 @@ namespace UI {
                 // the bar's top: the text sits 9 below it
                 y -= 9;
                 int const labelX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30;
+                // "Time Until Victory"
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_OBJECTIVES, 25),
@@ -380,8 +390,8 @@ namespace UI {
                 y += 30;
             }
 
-            // time until the next one-off invasion (text 15) or the deadline of the mission (text 17), as a progress
-            // bar
+            // time until the next one-off invasion (15 "Time Until Last Battle") or the deadline of the mission
+            // (17 "Time Until Defeat"), as a progress bar
             int timerText = 15;
             if (INT_ARRAY_00ed2630::instance[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_AND_INVASIONS_LEFT]
                     != 0
