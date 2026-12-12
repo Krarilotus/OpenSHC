@@ -6203,7 +6203,7 @@ SHC_3BB0A8C1_0x0041EB00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0041EC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0041EDA0 | 82.4% | Register allocation differs; reaches 99.0 with computeBuildingEntranceFlagsForOrientations from #377
+SHC_3BB0A8C1_0x0041EDA0 | 100.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (49.5% without)
 
 SHC_3BB0A8C1_0x0041EF30 | 0.0% | Pending
 
