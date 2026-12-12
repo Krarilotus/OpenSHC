@@ -84,8 +84,8 @@ namespace UI {
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
             }
-            // pendingBltMode (set by RenderLoadAndSaveBar and WinMain): 1 the map with the menu bar, 2 the map over
-            // the whole height
+            // pendingBltMode (set by RenderLoadAndSaveBar and WinMain): 1 the map above the 128-pixel menu bar, 2 the
+            // map over the whole height
             if (this->pendingBltMode != 0) {
                 // both camera offsets are read in front of the mode test, as in the original
                 int const cameraOffsetX = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
