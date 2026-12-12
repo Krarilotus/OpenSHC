@@ -62,6 +62,7 @@ namespace UI {
                 sourceRect.right = this->gameResolutionX;
                 sourceRect.bottom = this->gameResolutionY;
                 if (request == 1) {
+                    // a debug text with the two surface pointers, built and never shown (the original keeps the call)
                     char debugText[2000];
                     MACRO_CALL(OpenSHC::OS_Func::_sprintf)(debugText, s_Vid__d__sys__d_005a6208,
                         this->directDrawBackbufferSurfacePointer, this->directDrawOffscreenSurfacePointer_screenMenu);
