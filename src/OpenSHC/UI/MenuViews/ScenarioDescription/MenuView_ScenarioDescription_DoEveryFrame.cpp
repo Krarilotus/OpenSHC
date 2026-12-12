@@ -53,7 +53,8 @@ namespace UI {
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
             MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
             MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
-            // the mission speech starts 1.5 seconds after DAT_00ed2794 was set
+            // the mission speech starts 1.5 seconds after the view was opened (MenuView_ScenarioDescription_Prepare
+            // stores the time in DAT_00ed2794)
             if (DAT_00ed2794::instance && (int)(now - DAT_00ed2794::instance) > 1500) {
                 int const missionIndex = DAT_GameCore::instance.missionNumber1to20 - 1;
                 DAT_00ed2794::instance = 0;
@@ -72,6 +73,7 @@ namespace UI {
                 MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
+            // INT_00ed27bc is 1 while the whole briefing is shown ("View Briefing" pressed, cleared by button 11)
             if (INT_00ed27bc::instance == 1) {
                 DAT_TextManagerObject::instance.field_0x24 = 1;
                 // "Briefing"
@@ -177,6 +179,8 @@ namespace UI {
                     briefingSection, briefingIndex),
                 0, 0, 720, 0, 0, 1);
             if (height + 50 + textOffset > 420 && INT_00ed27bc::instance != 1) {
+                // the briefing does not fit: MenuItemRenderFunction_ScenarioDescription_Main then shows the "View
+                // Briefing" button (slot 0 of the hotspot marker array is used for this flag)
                 DAT_ARRAY_00ed26d0::instance[0].y = 1;
                 return;
             }
