@@ -1773,3 +1773,7 @@ OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
+OpenSHC::Rendering::ProcessCreditsScriptCommands
+    OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
