@@ -107,10 +107,10 @@ namespace Map {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
         }
         DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
-        // restored one dword at a time, around the slot write, as the original orders the stores
-        DAT_GameState::instance.mapAndTime.hintRevealed[0] = *(int*)&savedFields[0];
+        // restored in two halves around the slot write, as the original orders the stores
+        memcpy(&DAT_GameState::instance.mapAndTime.hintRevealed[0], &savedFields[0], sizeof(savedFields) / 2);
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerSlotID] = 1;
-        DAT_GameState::instance.mapAndTime.hintRevealed[1] = *(int*)&savedFields[4];
+        memcpy(&DAT_GameState::instance.mapAndTime.hintRevealed[4], &savedFields[4], sizeof(savedFields) / 2);
         for (int i = 1; i < 9; i++) {
             DAT_GameState::instance.playerDataArray[i].tacticalPowersBarLevel = 0;
         }
