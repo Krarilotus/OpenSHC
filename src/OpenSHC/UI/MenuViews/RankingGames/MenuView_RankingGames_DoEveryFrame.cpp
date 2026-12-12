@@ -121,6 +121,8 @@ namespace UI {
                         > 160) {
                         char* const longName = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
                             entry.mapName, &hardcodedMapGroup2);
+                        // field_0x30: the next multiline text stays on one line, cut by character
+                        // (renderMultilineTextUnk and getWordStartingFromPos read it)
                         DAT_TextManagerObject::instance.field_0x30 = TRUE;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
@@ -422,8 +424,8 @@ namespace UI {
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 10),
                     noGamesX, noGamesY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
             }
-            // DAT_00ed27a0 is the button under the mouse: 30 and 31 are the filter headers, 21 to 23 the headers that
-            // sort by LBSC_MISSION, LBSC_DURATION and LBSC_DATE (the action handler sorts by button - 19)
+            // DAT_00ed27a0 is the button under the mouse, stored by MenuItemRenderFunction_RankingGames_Main (0: none):
+            // 30 and 31 the filter headers, 20 to 23 the column headers (the action handler sorts by button - 19)
             if (DAT_00ed27a0::instance != 0) {
                 if (DAT_00ed27a0::instance == 30) {
                     int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
@@ -455,7 +457,8 @@ namespace UI {
                     }
                 }
                 if (DAT_00ed27a0::instance == 31) {
-                    // y is named ahead of x for every call here as well; x is one variable for all of them
+                    // "Turn off" (when the filter is on) and "Custom Games Only"; y is named ahead of x for every call
+                    // here as well, x is one variable for all of them
                     int textX;
                     if (DAT_00ed3124::instance == OpenSHC::Game::Skirmish::Enums::LBF_CUSTOM_GAMES_ONLY) {
                         if (DAT_TextManagerObject::instance.gameLanguage == OpenSHC::Text::GL_FRENCH) {
@@ -497,6 +500,8 @@ namespace UI {
                             FALSE, 0);
                     }
                 }
+                // a column header: "Sort by" and the column's name, 2 "Score", 3 "Map Name", 5 "Time Played" or
+                // 4 "Date"
                 if ((int)DAT_00ed27a0::instance < 30) {
                     int const sortedByY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
                     int const sortedByX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 250;
@@ -530,6 +535,7 @@ namespace UI {
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0),
                     sortedByX2, sortedByY2, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE,
                     0);
+                // the column's name, as above
                 int textIndex = 2;
                 if (DAT_MissionDefinedData::instance.sortColumn == OpenSHC::Game::Skirmish::Enums::LBSC_MISSION) {
                     textIndex = 3;
