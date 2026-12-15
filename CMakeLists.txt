@@ -146,17 +146,20 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
 option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
+# Another manifest for an experiment (e.g. larger units), without touching the committed one.
+set(OPENSHC_FUNCTION_VISIBILITY_MANIFEST "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt" CACHE FILEPATH
+    "The manifest cmake/function-visibility-units.py reads when OPENSHC_FUNCTION_VISIBILITY_UNITS is ON")
 if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(VISIBILITY_DIR "${CMAKE_BINARY_DIR}/function-visibility-units")
     file(MAKE_DIRECTORY "${VISIBILITY_DIR}")
     string(REPLACE ";" "\n" VISIBILITY_SOURCES_TEXT "${OPENSHC_SOURCES}")
     file(WRITE "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_SOURCES_TEXT}\n")
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
+    file_add_depends("${OPENSHC_FUNCTION_VISIBILITY_MANIFEST}")
     file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
     execute_process(
         COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
-            "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
+            "${CMAKE_SOURCE_DIR}" "${OPENSHC_FUNCTION_VISIBILITY_MANIFEST}"
             "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}"
         RESULT_VARIABLE VISIBILITY_RESULT
     )
