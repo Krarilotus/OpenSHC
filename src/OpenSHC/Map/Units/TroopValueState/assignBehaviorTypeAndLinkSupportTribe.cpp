@@ -1,8 +1,8 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
-#include "OpenSHC/Map/Enums/TribeState.hpp"
 
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -11,15 +11,17 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using AI::Tribes::AITribeType;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x00518A10
-        void TroopValueState::assignBehaviorTypeAndLinkSupportTribe(int attackWave, int playerID,
-            SomeTribeBehaviorType behaviorType, undefined4 updateLimitBase, undefined4 updateLimitStep)
+        void TroopValueState::assignBehaviorTypeAndLinkSupportTribe(
+            int param_1, int param_2, SomeTribeBehaviorType param_3, undefined4 param_4, undefined4 param_5)
         {
-            if (playerID <= 0) {
-                playerID = 2;
+            if (param_2 <= 0) {
+                param_2 = 2;
             }
-            for (int _tribeID = 1; _tribeID < countof(DAT_TribesState::instance.tribes); ++_tribeID) {
-                if (DAT_TribesState::instance.tribes[_tribeID].owner == playerID) {
+            for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
+                if (DAT_TribesState::instance.tribes[_tribeID].owner == param_2) {
                     DAT_TribesState::instance.tribes[_tribeID].tribeID = 0;
                 }
             }
@@ -29,59 +31,58 @@ namespace Map {
                 if (11 <= DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i]) {
                     return;
                 }
-                int _supportTribeID = DAT_TribesState::instance.tribes[_tribeID].supportTribeID;
+                int _supportTribeID = (int)DAT_TribesState::instance.tribes[_tribeID].supportTribeID;
                 if (_supportTribeID
                     && DAT_TribesState::instance.tribes[_tribeID].uid2
                         == DAT_TribesState::instance.tribes[_supportTribeID].uid) {
                     return;
                 }
+                // The original stores the update limit first.
                 DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
-                    = (i + 1) * updateLimitStep + updateLimitBase;
-                DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = behaviorType;
+                    = ((short)i + 1) * (short)param_5 + (short)param_4;
+                DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = (undefined2)param_3;
                 DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
-                    = DAT_TroopValueState::instance.attackInfo.someCounter1;
+                    = (short)DAT_TroopValueState::instance.attackInfo.someCounter1;
                 DAT_TribesState::instance.tribes[_tribeID].unknownAttackRelatedUpdateCounter = 0;
-                bool found = false;
-                for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
-                    ++_supportTribeID) {
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
+                bool linked = false;
+                for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
+                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 0
+                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 3
                         && DAT_TribesState::instance.tribes[_supportTribeID].owner
                             == DAT_TribesState::instance.tribes[_tribeID].owner
                         && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
                         && (DAT_TribesState::instance.tribes[_supportTribeID].tribeType == AI::Tribes::AITT_CATAPULT
                             || (DAT_TribesState::instance.tribes[_supportTribeID].tribeType
                                 == AI::Tribes::AITT_TREBUCHET))) {
-                        found = true;
+                        linked = true;
                         break;
                     }
                 }
-                if (!found) {
-                    for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
-                        ++_supportTribeID) {
-                        if (DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave]
+                if (!linked) {
+                    for (_supportTribeID = 1; _supportTribeID < 1250; ++_supportTribeID) {
+                        if (DAT_TroopValueState::instance.attackInfo.value3Array01[param_1]
                             == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
                             break;
                         }
-                        if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
-                            && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
+                        if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 0
+                            && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 3
                             && DAT_TribesState::instance.tribes[_supportTribeID].owner
                                 == DAT_TribesState::instance.tribes[_tribeID].owner
                             && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
                             && (DAT_TribesState::instance.tribes[_supportTribeID].tribeType == AI::Tribes::AITT_ARCHERS
                                 || (DAT_TribesState::instance.tribes[_supportTribeID].tribeType
                                     == AI::Tribes::AITT_CROSSBOWMEN))) {
-                            found = true;
+                            linked = true;
                             break;
                         }
                     }
                 }
-                if (found) {
-                    DAT_TribesState::instance.tribes[_tribeID].supportTribeID = _supportTribeID;
-                    DAT_TribesState::instance.tribes[_tribeID].uid2
-                        = DAT_TribesState::instance.tribes[_supportTribeID].uid;
-                    DAT_TribesState::instance.tribes[_supportTribeID].tribeID = _tribeID;
+                if (!linked) {
+                    continue;
                 }
+                DAT_TribesState::instance.tribes[_tribeID].supportTribeID = (short)_supportTribeID;
+                DAT_TribesState::instance.tribes[_tribeID].uid2 = DAT_TribesState::instance.tribes[_supportTribeID].uid;
+                DAT_TribesState::instance.tribes[_supportTribeID].tribeID = (short)_tribeID;
             }
         }
 

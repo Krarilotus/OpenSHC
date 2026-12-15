@@ -1,6 +1,6 @@
 #include "../EntityState.func.hpp"
 
-#include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map.func.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -12,18 +12,17 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004036F0
         void EntityState::calculateEntityDrawOffset(int entityID)
         {
-            uint x = this->entityArray[entityID].microX & 7;
-            uint y = this->entityArray[entityID].microY & 7;
-            if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
+            uint x = (byte)this->entityArray[entityID].microX & 7;
+            uint y = (byte)this->entityArray[entityID].microY & 7;
+            if (DAT_TileMapState::instance.mapOrientation == 4) {
                 x = 7 - x;
                 y = 7 - y;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
+            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
                 x = 7 - x;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
+            } else if (DAT_TileMapState::instance.mapOrientation == 6) {
                 y = 7 - y;
             }
-            if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH
-                || DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_NORTH) {
+            if (DAT_TileMapState::instance.mapOrientation == 0 || DAT_TileMapState::instance.mapOrientation == 4) {
                 x <<= 1;
                 y <<= 4;
             } else {

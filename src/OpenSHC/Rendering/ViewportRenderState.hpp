@@ -84,11 +84,9 @@ namespace Rendering {
         void operator=(ViewportRenderState const&);
 
     public:
-        ViewportRenderState() {};
-        ~ViewportRenderState() {};
+        ~ViewportRenderState();
 
-        // Constructor
-        ViewportRenderState* Constructor_ViewportRenderState();
+        ViewportRenderState();
 
         BOOLEnum xyAreValid(uint x, uint y);
 

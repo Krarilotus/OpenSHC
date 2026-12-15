@@ -24,12 +24,13 @@ namespace UI {
         using OpenSHC::DE::SHCDE::eTextSections;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::Map::Units::UnitType;
+        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::Text::TextAlignment;
         using OpenSHC::UI::Enums::BuildingsAndStatusMenuTabType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004476B0
-        void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int button, ...)
+        void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1, ...)
         {
             if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_PEASANT) {
                 return;
@@ -50,17 +51,17 @@ namespace UI {
                 return;
             }
             if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
-                    >= OpenSHC::Map::Buildings::BT_MANORHOUSE
+                    >= 40
                 && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                         .buildingType
-                    <= OpenSHC::Map::Buildings::BT_KEEPFIVE) {
+                    <= 44) {
                 return;
             }
             if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
-                    >= OpenSHC::Map::Buildings::BT_CHAPEL
+                    >= 36
                 && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                         .buildingType
-                    <= OpenSHC::Map::Buildings::BT_CATHEDRAL) {
+                    <= 38) {
                 return;
             }
             if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
@@ -81,25 +82,23 @@ namespace UI {
             }
             short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                .currentlyNeededEmployeeCount;
-            // "No labor", or "Needs one more person" / "Needs two more people"
             if (needed != 0) {
-                int textID;
                 if (employees == 0) {
-                    textID = 3;
-                } else {
-                    textID = needed + 4;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 3, DAT_ButtonX::instance + 150,
+                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, textID, DAT_ButtonX::instance + 150,
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, needed + 4, DAT_ButtonX::instance + 150,
                     DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             }
-            // the last worker in the list, whose current action is shown below
-            int workerID;
+            int unit;
             for (int i = 0; i < employees; i++) {
-                workerID = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                               .workerID[i];
-                if (DAT_UnitsState::instance.units[workerID].unitType == OpenSHC::Map::Units::UT_PEASANT) {
+                unit = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                           .workerID[i];
+                if (DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_PEASANT) {
                     noPeasantWalking = FALSE;
                 }
             }
@@ -113,7 +112,6 @@ namespace UI {
             switch (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                     .buildingType) {
             case OpenSHC::Map::Buildings::BT_MILL: {
-                // the most urgent state of the mill's workers picks the text
                 int status = 100;
                 for (int i = 0; i < employees; i++) {
                     switch (DAT_UnitsState::instance
@@ -121,38 +119,32 @@ namespace UI {
                                     .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                     .workerID[i]]
                             .state.generic) {
-                    // "Milling Flour"
                     case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
                         status = 0;
                         break;
-                    // "Delivering Flour"
                     case OpenSHC::Map::Units::States::US_STAND_UPUnk:
                         if (status > 1) {
                             status = 1;
                         }
                         break;
-                    // "Returning with Wheat"
                     case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
                         if (status > 2) {
                             status = 2;
                         }
                         break;
-                    // "Collecting Wheat"
-                    case OpenSHC::Map::Units::States::US_STATE_3Unk:
+                    case ((UnitState)3):
                         if (status > 3) {
                             status = 3;
                         }
                         break;
-                    // "Idle"
                     case OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk:
-                    case OpenSHC::Map::Units::States::US_STATE_2Unk:
+                    case ((UnitState)2):
                     case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
                     case OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk:
                         if (status > 4) {
                             status = 4;
                         }
                         break;
-                    // "Waiting for Wheat"
                     case OpenSHC::Map::Units::States::US_IDLEUnk:
                         if (status > 5) {
                             status = 5;
@@ -181,19 +173,18 @@ namespace UI {
                     OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 150,
                     DAT_ButtonY::instance - 10, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
-                    workerID, DAT_ButtonX::instance + 150, DAT_ButtonY::instance + 10);
+                    unit, DAT_ButtonX::instance + 150, DAT_ButtonY::instance + 10);
                 return;
             case OpenSHC::Map::Buildings::BT_IRONMINE:
-                // the iron mine shows its second worker
-                workerID = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                               .workerID[1];
+                unit = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                           .workerID[1];
             default:
                 // "Worker:"
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                     OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 150,
                     DAT_ButtonY::instance - 20, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
-                    workerID, DAT_ButtonX::instance + 150, DAT_ButtonY::instance);
+                    unit, DAT_ButtonX::instance + 150, DAT_ButtonY::instance);
                 return;
             }
         }

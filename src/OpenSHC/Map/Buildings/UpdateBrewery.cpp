@@ -1,11 +1,13 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -20,6 +22,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00414B60
     void Buildings::UpdateBrewery()
@@ -60,6 +64,7 @@ namespace Map {
                 = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive;
         }
 
+        BOOLEnum animationDone = FALSE;
         if (visuallyActive == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
         } else {
@@ -79,10 +84,9 @@ namespace Map {
         }
 
         // BreweryAnimationFrames1..3 are declared byte, but the original reads them signed
-        int animationDone = 0;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 52
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 100
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 150
@@ -100,7 +104,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.BreweryAnimationFrames1
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -109,13 +113,13 @@ namespace Map {
                 = DAT_BuildingDefinedData::instance.BreweryAnimationFrames4
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 16;
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 2) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -125,7 +129,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.BreweryAnimationFrames2
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -134,13 +138,13 @@ namespace Map {
                 = DAT_BuildingDefinedData::instance.BreweryAnimationFrames4
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 16;
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -150,7 +154,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.BreweryAnimationFrames2
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -159,7 +163,7 @@ namespace Map {
                 = DAT_BuildingDefinedData::instance.BreweryAnimationFrames4
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 16;
             }
@@ -168,13 +172,13 @@ namespace Map {
                 = DAT_BuildingDefinedData::instance.BreweryAnimationFrames5
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 32;
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 7) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -184,12 +188,12 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.BreweryAnimationFrames3
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
         }
-        if (animationDone != 0) {
+        if (animationDone) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;
@@ -233,7 +237,7 @@ namespace Map {
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter > 3) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter = 0;
         }
-        if (workerID == 0) {
+        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[0] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
         } else {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter == 0) {

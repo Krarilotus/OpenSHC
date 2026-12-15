@@ -19,7 +19,7 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
     OpenSHC::Map::Version::UpgradeSetCurrentEntityID3000
     OpenSHC::Map::Version::SetFlagEntityColor
     OpenSHC::Map::Entities::EntityState::removeEntityFromTileLinkedList
-    OpenSHC::Map::Entities::EntityState::Constructor_EntityState
+    OpenSHC::Map::Entities::EntityState::EntityState
     OpenSHC::Map::Entities::EntityState::activateProjectileEntity
     OpenSHC::Map::Entities::EntityState::deleteEntity
     OpenSHC::Map::Entities::EntityState::initializeProjectileVelocities
@@ -247,7 +247,7 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Version::UpgradeKnightsAndStables
     OpenSHC::Map::Version::UpgradeOutpostField
     OpenSHC::IO::SwapInts
-    OpenSHC::Map::Buildings::BuildingsState::Constructor_BuildingsState
+    OpenSHC::Map::Buildings::BuildingsState::BuildingsState
     OpenSHC::Map::Buildings::BuildingsState::destroyBuilding
     OpenSHC::Map::Buildings::BuildingsState::destroyBuildings
     OpenSHC::Map::Buildings::BuildingsState::swapOwnersOfCastle
@@ -469,7 +469,7 @@ OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
     OpenSHC::Map::Version::UpdateUnitLossData
     OpenSHC::Map::Version::UpdateDestroyedBuildingCountData
     OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie
-    OpenSHC::Audio::SFX::SFXState::Constructor_SFXState
+    OpenSHC::Audio::SFX::SFXState::SFXState
 # span 5: 44 functions with a .cpp, 0 without
 OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::transformRawToRGB555To565
@@ -511,7 +511,7 @@ OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::setMenuTabIndexUnk
     OpenSHC::UI::Drawing::TextureRenderCore::setActiveMenuTabIndexToZero
     OpenSHC::UI::Drawing::TextureRenderCore::moveOverlappingMenuPartsToMapSurface
-    OpenSHC::UI::Drawing::TextureRenderCore::Constructor_TextureRenderCore
+    OpenSHC::UI::Drawing::TextureRenderCore::TextureRenderCore
     OpenSHC::UI::Drawing::TextureRenderCore::transformUncompressedImageWithMarkerUnkToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::transformTgxCompressedImageToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::transformTilesetToRGB565
@@ -574,7 +574,7 @@ OpenSHC::Text::TextEditorState::getNextHelpColorEntryIndex
     OpenSHC::Text::TextEditorState::helpToken_getHelpTokenAdvanceLength
     OpenSHC::Text::TextEditorState::helpToken_insertSpaceForHelpTextToken
     OpenSHC::UI::MenuItems::DisplayScenarioHelpText::MenuItemRenderFunction_DisplayScenarioHelpText_AnotherButtonUnk
-    OpenSHC::Text::TextEditorState::Constructor_TextEditorState
+    OpenSHC::Text::TextEditorState::TextEditorState
     OpenSHC::Text::TextEditorState::closeHelpDialogAndReturnToMenu
     OpenSHC::Text::TextEditorState::readCrusaderHelpHlp
     OpenSHC::Text::TextEditorState::loadAndParseHelpFile
@@ -680,8 +680,8 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Util::WideCharMultiByteState::multiByteToWideCharWithSize
     OpenSHC::Util::WideCharMultiByteState::singleWideCharToMultiByte
     OpenSHC::Util::WideCharMultiByteState::singleMultiByteToWideChar
-    OpenSHC::Game::GameCore::Constructor_GameCore
-    OpenSHC::Game::GameCore::Destructor_GameCore
+    OpenSHC::Game::GameCore::GameCore
+    OpenSHC::Game::GameCore
     OpenSHC::Game::GameCore::setTabToSwitchTo
     OpenSHC::Game::GameCore::swapBuildMenuTab
     OpenSHC::Game::GameCore::switchToMenuView
@@ -703,7 +703,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::IO::ResourceManager::setHelpFileFilter
     OpenSHC::IO::ResourceManager::setSoundFileFilter
     OpenSHC::IO::ResourceManager::getSimpleFirst1024ByteSumOfFile
-    OpenSHC::IO::BitMapState::Constructor_BitMapState
+    OpenSHC::IO::BitMapState::BitMapState
     OpenSHC::IO::BitMapState::readBitmapFace
     OpenSHC::IO::BitMapState::blitBitmap24BitToSurface565
     OpenSHC::IO::BitMapState::blitPalettedBitmapToSurface565
@@ -717,14 +717,14 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHash
     OpenSHC::Map::Navigation::DirectionAlgorithmState::computeMaskedBitAccumulator
     OpenSHC::Map::Navigation::DirectionAlgorithmState::rotateByteLeft
-    OpenSHC::Util::Timing::Stopwatch::Constructor_Stopwatch
+    OpenSHC::Util::Timing::Stopwatch::Stopwatch
     OpenSHC::Util::Timing::Stopwatch::start
     OpenSHC::Util::Timing::Stopwatch::stop
     OpenSHC::Rendering::TicksStartCounter
     OpenSHC::UI::Helpers::TicksSinceCounterStart
-    OpenSHC::IO::FilePackager::Constructor_FilePackager
+    OpenSHC::IO::FilePackager::FilePackager
     OpenSHC::IO::FilePackager::copyFromOldToNewMapDirectory
-    OpenSHC::IO::DecoderState::Constructor_DecoderState
+    OpenSHC::IO::DecoderState::DecoderState
     OpenSHC::IO::DecoderState::compressRLE
     OpenSHC::IO::DecoderState::decompressRLE
     OpenSHC::IO::DecoderBuffer::ReadBufferAndComputeHash
@@ -732,7 +732,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Global::GetStringBasedOnHardcodedMaps
     OpenSHC::Global::DetectDXVersionByLoadingDDRAW
     OpenSHC::Global::TestOSVersion
-    OpenSHC::UI::Drawing::WindowAndDirectDraw::Destructor_WindowAndDirectDraw
+    OpenSHC::UI::Drawing::WindowAndDirectDraw
     OpenSHC::UI::Drawing::WindowAndDirectDraw::setWindowStyleRectAndPosition
     OpenSHC::UI::Drawing::WindowAndDirectDraw::setupPreferredScreenResolution
     OpenSHC::UI::Drawing::WindowAndDirectDraw::initializeDirectDraw
@@ -744,7 +744,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::UI::Drawing::WindowAndDirectDraw::bltMapGameSurfaceToScreen
     OpenSHC::UI::Drawing::WindowAndDirectDraw::bltScreenMenuSurfaceToScreen
     OpenSHC::UI::Drawing::WindowAndDirectDraw::reinitWindow
-    OpenSHC::Input::MouseState::Constructor_MouseState
+    OpenSHC::Input::MouseState::MouseState
     OpenSHC::Input::MouseState::loadAndSetCursor
     OpenSHC::Input::MouseState::extendSelectionBoxToMouse
     OpenSHC::Input::MouseState::updateRightDragCameraControl
@@ -766,7 +766,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Text::TextManager::computeTextWidth
     OpenSHC::Text::TextManager::computeNumberTextWidth
     OpenSHC::Audio::MissingResourceState::playResourceLackSFX
-    OpenSHC::Random::RNG::Constructor_RNG
+    OpenSHC::Random::RNG::RNG
     OpenSHC::IO::LowLevelMemory::copyData
     OpenSHC::IO::LowLevelMemory::fillMemory_IntegerValue
     OpenSHC::IO::LowLevelMemory::fillMemory_ShortValue
@@ -776,7 +776,7 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Game::GameCore::incrementMission
     OpenSHC::Game::GameCore::exitToScenarioDescriptionMenu
     OpenSHC::Game::GameCore::hideOrUnhideUI
-    OpenSHC::IO::ResourceManager::Constructor_ResourceManager
+    OpenSHC::IO::ResourceManager::ResourceManager
     OpenSHC::IO::ResourceManager::mapNames_syncLoadedMapNames
     OpenSHC::IO::ResourceManager::swapMapDataWithNextMap
     OpenSHC::IO::ResourceManager::replaceMapNameWith
@@ -1005,7 +1005,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::GameSynchronyState::compareGameVersions
     OpenSHC::UI::MenuItems::FindingNetworkSessions::MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions
     OpenSHC::Synchrony::GameSynchronyState::initializeMultiplayerLobby
-    OpenSHC::Synchrony::GameSynchronyState::Constructor_GameSynchronyState
+    OpenSHC::Synchrony::GameSynchronyState::GameSynchronyState
     OpenSHC::Synchrony::GameSynchronyState::initMultiplayerLobbyState
     OpenSHC::Synchrony::GameSynchronyState::queueSynchronizedAutosaveProtocol
     OpenSHC::Synchrony::GameSynchronyState::sendPeriodicSyncMessages
@@ -1095,7 +1095,7 @@ OpenSHC::AI::AICState::getCurrentDesiredAttackRaidUnitCount
     OpenSHC::AI::AICState::computeNervousness
     OpenSHC::AI::AICState::determineAIPlayerHelp
     OpenSHC::AI::AICState::determineAIPlayerAttackRequestResponse
-    OpenSHC::AI::AICState::Constructor_AICState
+    OpenSHC::AI::AICState::AICState
     OpenSHC::AI::AICState::makeOutpostTribesAttack
     OpenSHC::AI::AICState::buyRequiredGoods
     OpenSHC::AI::AICState::aiRecruitUnits
@@ -1191,7 +1191,7 @@ OpenSHC::Map::LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage
     OpenSHC::Map::Version::UpgradeRemoveCertainRockTypesUnk
     OpenSHC::Map::Version::UpdateTreesOfCertainTypes
     OpenSHC::Map::Version::UpgradeRemoveRocksBeyond1000
-    OpenSHC::Map::LandscapeState::Constructor_LandscapeState
+    OpenSHC::Map::LandscapeState::LandscapeState
     OpenSHC::Map::LandscapeState::updateTreeStage
 # span 16: 200 functions with a .cpp, 0 without
 OpenSHC::Map::TileMapState::setupLogicalMapBorders
@@ -1376,7 +1376,7 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::Map::TileMapState::placePitchDitch
     OpenSHC::Map::TileMapState::updateGameRelatedValue
     OpenSHC::Map::WallAndPitchState::confirmAndQueueDestructionCommand
-    OpenSHC::UI::HoveredState::Constructor_HoveredState
+    OpenSHC::UI::HoveredState::HoveredState
     OpenSHC::UI::HoveredState::calculateHoveredTile
     OpenSHC::Map::TileMapState::upgradeMapFormatLogicLayer
     OpenSHC::Map::TileMapState::setupTileMapSections
@@ -1417,7 +1417,7 @@ OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
     OpenSHC::Map::Units::TroopValueState::moveTribeToNearbyGatehouse
     OpenSHC::Map::Units::TroopValueState::moveTowardsParticularUnits
     OpenSHC::Map::Units::TroopValueState::decrementTileMap1104
-    OpenSHC::Map::Units::TroopValueState::Constructor_TroopValueState
+    OpenSHC::Map::Units::TroopValueState::TroopValueState
     OpenSHC::Map::Units::TroopValueState::advanceAttackWaveStaging
     OpenSHC::Map::Units::TroopValueState::updateActiveAttackWaveState
     OpenSHC::Map::Units::TroopValueState::updateTribeBehaviorBasedOnBehaviorType
@@ -1437,7 +1437,7 @@ OpenSHC::Map::WildlifeState::floodFillField13FromCell
     OpenSHC::Map::WildlifeState::floodFillZoneProximityFromCell
     OpenSHC::Map::WildlifeState::floodFillCasDisFromSignpost
     OpenSHC::Map::WildlifeState::getDistanceFromAttackSignpostToZoneProximity
-    OpenSHC::Map::WildlifeState::Constructor_WildlifeState
+    OpenSHC::Map::WildlifeState::WildlifeState
     OpenSHC::Map::WildlifeState::updateWildlife
     OpenSHC::Map::WildlifeState::updateSection1034Info
     OpenSHC::Map::WildlifeState::updateNofFpoints
@@ -1618,7 +1618,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Version::UpgradeMapUnitsTo_155
     OpenSHC::Map::Version::UpgradeMapUnitsLordHealthTo_169
     OpenSHC::Map::Version::UpgradeMapUnitsTo_170
-    OpenSHC::Map::Units::UnitsState::Constructor_UnitsState
+    OpenSHC::Map::Units::UnitsState::UnitsState
     OpenSHC::Map::Units::UnitsState::setUnitValues
     OpenSHC::Map::Units::UnitsState::commitPendingUnitPosition
     OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
@@ -1771,9 +1771,30 @@ OpenSHC::Map::Units::UpdateSlave
     inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Buildings::UpdateQuarry
+    inline OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
+    OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
+    OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
 OpenSHC::Rendering::ProcessCreditsScriptCommands
     OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
+OpenSHC::Map::TileMapState::checkBuildingCanBePlacedHere
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::UnitsState::updateUnits
+    OpenSHC::Map::Units::UnitsState::isUnitRegisteredOnItsOwnTile
+OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback
+    OpenSHC::Audio::SFX::SFXState::playWAVSFX
+OpenSHC::Text::TextManager::setupFontSizeClassObjects
+    OpenSHC::Text::FontSizeClass::setupFontSizeClassObject
+OpenSHC::Map::TileMapState::placeTree
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::UI::Actions::LaunchSkirmishGame
+    OpenSHC::Synchrony::GetPlayerPosition

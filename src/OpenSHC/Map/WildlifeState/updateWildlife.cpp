@@ -1,5 +1,6 @@
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -7,14 +8,16 @@
 namespace OpenSHC {
 namespace Map {
 
+    using Game::GameMode;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DF30
     void WildlifeState::updateWildlife()
     {
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
-        for (int y = 0; y < countof(this->grid[0]); y++) {
-            for (int x = 0; x < countof(this->grid); x++) {
+        for (int y = 0; y < 40; y++) {
+            for (int x = 0; x < 40; x++) {
                 this->grid[x][y].field_0x34 = 0;
                 this->grid[x][y].field_0x50 = 0;
                 this->grid[x][y].field_0x60 = 0;
@@ -30,8 +33,8 @@ namespace Map {
                 }
             }
         }
-        for (int y = 0; y < countof(this->grid[0]); y++) {
-            for (int x = 0; x < countof(this->grid); x++) {
+        for (int y = 0; y < 40; y++) {
+            for (int x = 0; x < 40; x++) {
                 if (this->grid[x][y].unstalkedUnitCount) {
                     MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillField13FromCell, this)(x, y, 2);
                 } else if (this->grid[x][y].buildingTiles) {
@@ -46,5 +49,5 @@ namespace Map {
         }
     }
 
-} // namespace Map
-} // namespace OpenSHC
+}
+}

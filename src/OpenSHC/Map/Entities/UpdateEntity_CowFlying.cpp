@@ -1,5 +1,6 @@
 #include "../Entities.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
@@ -36,7 +37,7 @@ namespace Map {
                 = DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset
                 + DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated;
             DAT_EntityState::instance.entityArray[entityID].imageID
-                = (DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
+                = (short)(DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
         }
         if (DAT_EntityState::instance.entityArray[entityID].orientation == 76) {
             DAT_EntityState::instance.entityArray[entityID].orientation = 60;

@@ -4,7 +4,6 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
-#include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -22,36 +21,46 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        using OpenSHC::Rendering::Colors::BGR24;
+        using OpenSHC::DE::SHCDE::eTextSections;
+        using OpenSHC::Rendering::Enums::RenderTarget;
+        using OpenSHC::Text::TextAlignment;
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004BFFA0
-        void General::MenuItemRenderFunction_General_EventButtonAndData(int itemIndex, ...)
+        void General::MenuItemRenderFunction_General_EventButtonAndData(int param_1, ...)
         {
-            int month;
-            BGR24 color;
-            if (itemIndex != -1) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(itemIndex);
+            if (param_1 != -1) {
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(param_1);
                 return;
             }
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-            int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            int const textY = DAT_ButtonY::instance + 6;
-            if (!DAT_ButtonCurrentlyInteracting::instance) {
-                month = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .header.month;
-                color = OpenSHC::Rendering::Colors::COL_C2F0EB;
+            // One call per colour, merged by MSVC, with the position and the month's text index in each branch
+            if (DAT_ButtonCurrentlyInteracting::instance == FALSE) {
+                int const yParam = DAT_ButtonY::instance + 6;
+                int const xParam = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
+                int const monthTextIndex
+                    = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                          .header.month
+                    + 12;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, monthTextIndex),
+                    xParam, yParam, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             } else {
-                month = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                            .header.month;
-                color = OpenSHC::Rendering::Colors::COL_CCFAFF;
+                int const yParam = DAT_ButtonY::instance + 6;
+                int const xParam = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
+                int const monthTextIndex
+                    = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                          .header.month
+                    + 12;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, monthTextIndex),
+                    xParam, yParam, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month + 12),
-                textX, textY, OpenSHC::Text::TTA_CENTER, color, 18, FALSE, 0);
         }
 
-    } // namespace MenuItems
-} // namespace UI
-} // namespace OpenSHC
+    }
+}
+}

@@ -266,11 +266,9 @@ namespace Map {
         void operator=(TileMapState const&);
 
     public:
-        TileMapState() {};
-        ~TileMapState() {};
+        ~TileMapState();
 
-        // Constructor
-        TileMapState* Constructor_TileMapState();
+        TileMapState();
 
         void processEntityDamageToBuildingCollateralThunk(
             int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused);
@@ -368,7 +366,7 @@ namespace Map {
         int getBuildingSizeForCommandBuildingType(MappersEnum commandBuildingType);
 
         void demolishBuildingsInKeepsConstructionFootprint(
-            int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height);
+            int playerID, int x, int y, BuildingTypeShort buildingType, int size, int orientation, int height);
 
         void markBuildingFootprintFlag(int param_1, int param_2, int param_3);
 

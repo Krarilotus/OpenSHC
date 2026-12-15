@@ -247,7 +247,7 @@ namespace Audio {
                     }
                 } else {
                     if (DAT_GameCore::instance.battleLevel2 < 50000) {
-                        DAT_GameCore::instance.battleLevel2 = DAT_GameCore::instance.battleLevel2 + 1;
+                        DAT_GameCore::instance.battleLevel2++;
                     }
                 }
                 if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
@@ -260,12 +260,13 @@ namespace Audio {
                         && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1::instance.DAT_SomeSoundTime2) {
                         MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
                         int const randomNumber = SEC_RNG::instance.currentNumber1 % 3;
-                        if (randomNumber == 0)
+                        if (randomNumber == 0) {
                             DAT_SoundEffectsHelperData1::instance.battleMoodState = 1;
-                        else if (randomNumber == 1)
+                        } else if (randomNumber == 1) {
                             DAT_SoundEffectsHelperData1::instance.battleMoodState = 2;
-                        else
+                        } else {
                             DAT_SoundEffectsHelperData1::instance.battleMoodState = 0;
+                        }
                     }
                 }
 

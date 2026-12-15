@@ -40,10 +40,6 @@ namespace Map {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(TileMapState* (TileMapState::*)(), false, Address::SHC_3BB0A8C1_0x00515F40,
-            &TileMapState::Constructor_TileMapState)
-        Constructor_TileMapState;
-
         MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, int, int, undefined4), false,
             Address::SHC_3BB0A8C1_0x00401060, &TileMapState::processEntityDamageToBuildingCollateralThunk)
         processEntityDamageToBuildingCollateralThunk;
@@ -228,7 +224,7 @@ namespace Map {
             &TileMapState::getBuildingSizeForCommandBuildingType)
         getBuildingSizeForCommandBuildingType;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, BuildingType, int, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, BuildingTypeShort, int, int, int), false,
             Address::SHC_3BB0A8C1_0x004FA760, &TileMapState::demolishBuildingsInKeepsConstructionFootprint)
         demolishBuildingsInKeepsConstructionFootprint;
 

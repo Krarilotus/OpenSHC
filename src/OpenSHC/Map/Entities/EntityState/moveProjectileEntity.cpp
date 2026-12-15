@@ -1,7 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -42,7 +41,7 @@ namespace Map {
             double const distance = vCos * speed;
             double const rise = vSin * speed - speed * speed * 4.906;
             int const dx = (long)(distance * 0.25);
-            int const targetHeight = (long)(rise + rise);
+            int const targetHeight = (long)(rise * 2.0);
             double angle;
             if (speed != 0) {
                 speed -= this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
@@ -59,9 +58,8 @@ namespace Map {
                 heightStep = (targetHeight - height) / remaining;
             }
             while (this->entityArray[entityID].travelledDistance < dx) {
-                this->entityArray[entityID].travelledDistance = this->entityArray[entityID].travelledDistance + 1;
-                this->entityArray[entityID].clearanceStepsRemaining
-                    = this->entityArray[entityID].clearanceStepsRemaining - 1;
+                this->entityArray[entityID].travelledDistance++;
+                this->entityArray[entityID].clearanceStepsRemaining--;
                 if (entityID != 0) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(
                         entityID);
@@ -73,7 +71,7 @@ namespace Map {
                     && DAT_EntityDefinedData::instance
                             .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 10) {
-                    height = height + heightStep;
+                    height += heightStep;
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
                         entityID, height, (long)angle, 1);
                 }
@@ -92,9 +90,9 @@ namespace Map {
                     .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 9) {
                 if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
-                    this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
+                    this->entityArray[entityID].height++;
                 } else if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
-                    this->entityArray[entityID].height = this->entityArray[entityID].height - 8;
+                    this->entityArray[entityID].height -= 8;
                     if (this->entityArray[entityID].height <= 0) {
                         int const microY = this->entityArray[entityID].microY;
                         int const microX = this->entityArray[entityID].microX;
@@ -102,7 +100,7 @@ namespace Map {
                         this->entityArray[entityID].someMicroX = 0;
                         this->entityArray[entityID].height = 0;
                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                            0, 0, 0, microX, microY, 0, microX, microY, 0, ((EntityType)0x1f), 0);
+                            0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL_DIVE);
@@ -111,7 +109,7 @@ namespace Map {
             } else if (DAT_EntityDefinedData::instance
                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 10) {
-                this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
+                this->entityArray[entityID].height++;
             } else {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
                     entityID, targetHeight, (long)angle, 0);

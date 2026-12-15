@@ -11,9 +11,6 @@
 namespace OpenSHC {
 namespace OS {
 
-    // FUNCTION: STRONGHOLDCRUSADER 0x0047C5D0
-    BOOLEnum isEqualGUID(GUID* param_1, GUID* param_2) { return !memcmp(param_1, param_2, sizeof(GUID)); }
-
     // Very likely just default function call, using time64_t and localtime64 behind
     // STUB: STRONGHOLDCRUSADER 0x0057F5FE
     tm* _localtime(time_t* _Time) { return localtime(_Time); }
@@ -136,6 +133,9 @@ namespace OS {
     {
         return _strnicmp(_Str1, _Str2, _MaxCount);
     }
+
+    // STUB: STRONGHOLDCRUSADER 0x00583760
+    void* _memmove(void* _Dst, void* _Src, size_t _Size) { return memmove(_Dst, _Src, _Size); }
 
     // STUB: STRONGHOLDCRUSADER 0x00583D55
     void _exit(int _Code) { exit(_Code); }
