@@ -169,14 +169,14 @@ class ProcessWatcher(threading.Thread):
         self.seen = {}  # pid -> [name, handle, peak commit bytes]
         self.stop = threading.Event()
 
-    def _name(self, handle):
+    def _image_name(self, handle):
         buf = ctypes.create_unicode_buffer(1024)
         size = W.DWORD(1024)
         if _k32.QueryFullProcessImageNameW(W.HANDLE(handle), 0, buf, ctypes.byref(size)):
             return os.path.basename(buf.value).lower()
         return None
 
-    def _peak(self, handle):
+    def _peak_commit(self, handle):
         mc = _MemCounters()
         mc.cb = ctypes.sizeof(mc)
         if _psapi.GetProcessMemoryInfo(W.HANDLE(handle), ctypes.byref(mc), mc.cb):
@@ -189,12 +189,12 @@ class ProcessWatcher(threading.Thread):
                 if pid in self.seen:
                     rec = self.seen[pid]
                     if rec[1]:
-                        rec[2] = max(rec[2], self._peak(rec[1]))
+                        rec[2] = max(rec[2], self._peak_commit(rec[1]))
                     continue
                 handle = _k32.OpenProcess(PROCESS_QUERY_LIMITED | PROCESS_VM_READ, False, pid)
-                name = self._name(handle) if handle else None
+                name = self._image_name(handle) if handle else None
                 if name in self.names:
-                    self.seen[pid] = [name, handle, self._peak(handle)]
+                    self.seen[pid] = [name, handle, self._peak_commit(handle)]
                 else:
                     self.seen[pid] = [name, None, 0]
                     if handle:
@@ -210,7 +210,7 @@ class ProcessWatcher(threading.Thread):
                 continue
             c, e, k, u = W.FILETIME(), W.FILETIME(), W.FILETIME(), W.FILETIME()
             _k32.GetProcessTimes(W.HANDLE(handle), ctypes.byref(c), ctypes.byref(e), ctypes.byref(k), ctypes.byref(u))
-            peak = max(peak, self._peak(handle))
+            peak = max(peak, self._peak_commit(handle))
             start, end = _filetime(c) - epoch_offset, _filetime(e) - epoch_offset
             out.append({"name": name, "start": start, "end": end if end > start else None,
                         "wall": round(end - start, 2) if end > start else None,
