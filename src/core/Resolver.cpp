@@ -34,37 +34,6 @@ static void createRelativeJump(int from, int to)
 
 #endif
 
-void StructResolver::initialize(
-    bool& initialized, bool isImplemented, int gameAddress, void const* structPtr, char const* typeName)
-{
-    if (initialized) {
-#ifdef OPEN_SHC_EXE
-        abort(); // crash silently; if we switch to exe, we should already be sure to never trigger this
-#endif
-
-#ifdef OPEN_SHC_DLL
-        std::ostringstream oss;
-        oss << "Abort execution, since address '" << (void*)gameAddress << "' was resolved more then once.";
-        ucp_log(Verbosity_FATAL, oss.str().c_str());
-#endif
-        return;
-    }
-    initialized = true;
-
-#ifdef OPEN_SHC_DLL
-    if (ucp_logLevel() < Verbosity_1) {
-        return;
-    }
-    std::ostringstream oss;
-    if (isImplemented) {
-        oss << "Implemented '" << (void*)gameAddress << "' at address '" << structPtr << "' as '" << typeName << "'";
-    } else {
-        oss << "Use '" << (void*)gameAddress << "' as '" << typeName << "'";
-    }
-    ucp_log(Verbosity_1, oss.str().c_str());
-#endif
-}
-
 void FunctionResolver::initialize(
     bool& initialized, bool isImplemented, int gameAddress, void const* funcPtr, char const* funcName)
 {

@@ -28,9 +28,9 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        // The same address DAT_TileMapState.hpp hands to MACRO_STRUCT_RESOLVER,
-        // so with the struct resolvers enabled these are the original's own
-        // addresses. Unqualified on purpose: __asm cannot parse `::`.
+        // The address of DAT_TileMapState in the original (its GLOBAL marker), so
+        // these are the original's own addresses. Unqualified on purpose: __asm
+        // cannot parse `::`.
         enum {
             ASM_TileMapState = Address::SHC_3BB0A8C1_0x01A93208,
 
