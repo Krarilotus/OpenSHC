@@ -11,13 +11,13 @@
 #include "OpenSHC/Map/Units/TroopValueState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01763348
-// StructResolver::Instance<OpenSHC::Map::Units::TroopValueState,24523592>::instance
+// OpenSHC::DAT_TroopValueState
 
 namespace OpenSHC {
 
 using OpenSHC::Map::Units::TroopValueState;
 
-MACRO_STRUCT_RESOLVER(TroopValueState, false, Address::SHC_3BB0A8C1_0x01763348) DAT_TroopValueState;
+extern TroopValueState DAT_TroopValueState;
+// The resolver's `ptr`, kept as a constant pointer: it compiles differently from `(&DAT_TroopValueState)->`.
+extern __declspec(selectany) TroopValueState* const DAT_TroopValueState_ptr = &DAT_TroopValueState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x01763348);

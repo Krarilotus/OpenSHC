@@ -11,13 +11,13 @@
 #include "OpenSHC/Audio/SoundEffectsHelperData1.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF37F0
-// StructResolver::Instance<OpenSHC::Audio::SoundEffectsHelperData1,14628848>::instance
+// OpenSHC::DAT_SoundEffectsHelperData1
 
 namespace OpenSHC {
 
 using OpenSHC::Audio::SoundEffectsHelperData1;
 
-MACRO_STRUCT_RESOLVER(SoundEffectsHelperData1, false, Address::SHC_3BB0A8C1_0x00DF37F0) DAT_SoundEffectsHelperData1;
+extern SoundEffectsHelperData1 DAT_SoundEffectsHelperData1;
+// The resolver's `ptr`, kept as a constant pointer: it compiles differently from `(&DAT_SoundEffectsHelperData1)->`.
+extern __declspec(selectany) SoundEffectsHelperData1* const DAT_SoundEffectsHelperData1_ptr = &DAT_SoundEffectsHelperData1;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF37F0);
