@@ -18,11 +18,11 @@ namespace Rendering {
         BOOLEnum AIMessageQueue::playNextStoredAIMessage()
         {
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
-                MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(
+                MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, (&DAT_BinkControlState))(
                     1);
             }
             this->mbr_0x928 = 0;
-            DAT_GameCore::instance.countdown = 2;
+            DAT_GameCore.countdown = 2;
             this->currentMessageVfxFile_0xc[0] = '\0';
             this->currentMessageSfxFile_0x70[0] = '\0';
             this->currentMessageText_0x8 = NULL;

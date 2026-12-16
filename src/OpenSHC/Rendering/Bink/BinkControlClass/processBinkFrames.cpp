@@ -20,7 +20,7 @@ namespace Rendering {
             for (int binkObjIndex = 0; binkObjIndex < 2; binkObjIndex++) {
                 if (this->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
                     if (MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                            DAT_SoundSystemState::ptr)((SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
+                            (&DAT_SoundSystemState))((SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
                             == FALSE
                         || timeGetTime() - this->startTime[binkObjIndex] > 20000) {
                         this->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;

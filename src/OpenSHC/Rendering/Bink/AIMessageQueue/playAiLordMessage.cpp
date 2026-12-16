@@ -36,14 +36,14 @@ namespace Rendering {
         {
             DWORD const now = timeGetTime();
             int yOffset = 0;
-            if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
                 return;
             }
-            if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                 // two arms with the same value: joined with || the original's second compare and store are lost
-                if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
+                if (DAT_GameCore.activeMenuTab.tabType == UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                     yOffset = -40;
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
+                } else if (DAT_GameCore.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
                     yOffset = -40;
                 } else {
                     yOffset = -20;
@@ -60,20 +60,20 @@ namespace Rendering {
             char* const message = this->currentMessageText_0x8;
             if (!this->currentMessageUnknownValue_0x4) {
                 textHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineWideTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])((WCHAR*)message, 0, 0, 580, 0, 0, 1);
+                    &DAT_TextManagerObject.fontSizeClassArray[18])((WCHAR*)message, 0, 0, 580, 0, 0, 1);
                 textWidth = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineWideTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
+                    &DAT_TextManagerObject.fontSizeClassArray[18])(
                     (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineWideTextUnk, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineWideTextUnk, (&DAT_TextManagerObject))(
                     (WCHAR*)this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0,
                     18, 0);
             } else {
                 textHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(message, 0, 0, 580, 0, 0, 1);
+                    &DAT_TextManagerObject.fontSizeClassArray[18])(message, 0, 0, 580, 0, 0, 1);
                 textWidth = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
+                    &DAT_TextManagerObject.fontSizeClassArray[18])(
                     this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, (&DAT_TextManagerObject))(
                     this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
             // the sending player
@@ -83,35 +83,35 @@ namespace Rendering {
                 // local, and locals for the face position below, compile to other registers (74.5%).
                 int const savedTextWidth = textWidth;
                 int const nameHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
-                    DAT_GameSynchronyState::instance.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580,
+                    &DAT_TextManagerObject.fontSizeClassArray[18])(
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580,
                     0, 0, 1);
                 textWidth = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
-                    DAT_GameSynchronyState::instance.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580,
+                    &DAT_TextManagerObject.fontSizeClassArray[18])(
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4], 0, 0, 580,
                     0, 0, 2);
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4],
+                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, (&DAT_TextManagerObject))(
+                    DAT_GameSynchronyState.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4],
                     x - textWidth, yOffset - nameHeight + y, 580, COL_CCFAFF, 0, 18, 0);
                 int aiCharacter = 0;
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->currentMessageUnknownValue2_0xd4]
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[this->currentMessageUnknownValue2_0xd4]
                     == -1) {
                     aiCharacter
-                        = DAT_GameSynchronyState::instance.currentAIArray[this->currentMessageUnknownValue2_0xd4];
+                        = DAT_GameSynchronyState.currentAIArray[this->currentMessageUnknownValue2_0xd4];
                 }
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
                     DE::SHCDE::GM_INTERFACE_ICONS2, this->currentMessageUnknownValue2_0xd4 + 546, x - textWidth - 80,
                     y - nameHeight - 48);
                 if (!aiCharacter) {
-                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
                         DE::SHCDE::GM_INTERFACE_ICONS2, 539, x - textWidth - 80, y - nameHeight - 48);
                 } else {
-                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
                         DE::SHCDE::GM_INTERFACE_ICONS2, aiCharacter + 522, x - textWidth - 80, y - nameHeight - 48);
                 }
                 textWidth = savedTextWidth;
             }
-            if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+            if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                     Audio::MSS::enums::SND_STR_SPEECH_1)) {
                 this->mbr_0x92c = 1;
             }
@@ -119,19 +119,19 @@ namespace Rendering {
                 return;
             }
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
-                if (DAT_BinkControlState::instance.binkObjPtrArray[1] != NULL) {
+                if (DAT_BinkControlState.binkObjPtrArray[1] != NULL) {
                     return;
                 }
-            } else if (this->currentMessageSfxFile_0x70[0] != '\0' && DAT_SoundSystemState::instance.waveOutOpenUnk_0x8
-                && DAT_SoundSystemState::instance.soundActiveUnk_0x0 && !this->mbr_0x92c) {
+            } else if (this->currentMessageSfxFile_0x70[0] != '\0' && DAT_SoundSystemState.waveOutOpenUnk_0x8
+                && DAT_SoundSystemState.soundActiveUnk_0x0 && !this->mbr_0x92c) {
                 return;
             }
-            if (DAT_GameCore::instance.gamePausedLogical) {
+            if (DAT_GameCore.gamePausedLogical) {
                 return;
             }
             this->mbr_0x928 = 0;
-            DAT_GameCore::instance.countdown = 2;
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition2::ptr)(
+            DAT_GameCore.countdown = 2;
+            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition2))(
                 UI::Enums::MMT_NONE, FALSE);
         }
 

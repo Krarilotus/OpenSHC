@@ -35,48 +35,48 @@ namespace Rendering {
             strcpy(this->currentMessageVfxFile_0xc, binkFileName);
             strcpy(this->currentMessageSfxFile_0x70, sfxFileName);
             this->mbr_0x928 = this->currentMessageUnknownValue2_0xd4;
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
-                UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE, DAT_MenuHandlerState::instance.x + 725,
-                DAT_WindowAndDirectDraw::instance.resolutionY - 153);
+            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setExtraActiveModalDialog, (&DAT_MenuModalComposition2))(
+                UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE, DAT_MenuHandlerState.x + 725,
+                DAT_WindowAndDirectDraw.resolutionY - 153);
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
-                DAT_GameCore::instance.isBinkVideoPlaying = 1;
-                if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
-                    && (DAT_GameCore::instance.activeMenuTab.buildMenuTab == UI::Enums::BMTT_MENU_HIDDEN
-                        || DAT_GameCore::instance.activeMenuTab.buildMenuTab == 62)) {
-                    MACRO_CALL_MEMBER(Game::GameCore_Func::swapBuildMenuTab, DAT_GameCore::ptr)();
-                    if (DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_MENU_HIDDEN) {
-                        if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU) {
-                            DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.buildMenuTab = UI::Enums::BMTT_CASTLE;
-                        } else if (DAT_GameCore::instance.currentMenuViewType
+                DAT_GameCore.isBinkVideoPlaying = 1;
+                if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
+                    && (DAT_GameCore.activeMenuTab.buildMenuTab == UI::Enums::BMTT_MENU_HIDDEN
+                        || DAT_GameCore.activeMenuTab.buildMenuTab == 62)) {
+                    MACRO_CALL_MEMBER(Game::GameCore_Func::swapBuildMenuTab, (&DAT_GameCore))();
+                    if (DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab == UI::Enums::BMTT_MENU_HIDDEN) {
+                        if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_BUILD_MENU) {
+                            DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = UI::Enums::BMTT_CASTLE;
+                        } else if (DAT_GameCore.currentMenuViewType
                             == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                            DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab = 231;
+                            DAT_GameCore.landscapingmenuMenuTabToSwitchTo.buildMenuTab = 231;
                         }
                     }
-                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        (UI::Enums::MenuViewType)DAT_GameCore::instance.currentMenuViewType, 0);
+                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
+                        (UI::Enums::MenuViewType)DAT_GameCore.currentMenuViewType, 0);
                 }
-                MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::playBINK, DAT_BinkControlState::ptr)(1,
-                    binkFileName, 0, 0, DAT_MenuHandlerState::instance.x + 571, DAT_MenuHandlerState::instance.y + 465,
+                MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::playBINK, (&DAT_BinkControlState))(1,
+                    binkFileName, 0, 0, DAT_MenuHandlerState.x + 571, DAT_MenuHandlerState.y + 465,
                     1);
             }
             if (this->currentMessageSfxFile_0x70[0] != '\0') {
-                MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+                MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
                     IO::FRT_GFX_SPEECH, this->currentMessageSfxFile_0x70);
-                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
+                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, (&DAT_SoundSystemState))(
                     Audio::MSS::enums::SND_STR_SPEECH_1);
-                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
+                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, (&DAT_SoundSystemState))(
                     Audio::MSS::enums::SND_STR_SPEECH_2);
-                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk, DAT_SoundSystemState::ptr)(
+                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk, (&DAT_SoundSystemState))(
                     MACRO_CALL_MEMBER(
-                        IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)(),
+                        IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))(),
                     Audio::MSS::FLAG_SOUND_UNINTERRUPTABLE | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_2
                         | Audio::MSS::FLAG_SOUND_UNKNOWN_FLAG_1 | 1);
                 this->mbr_0x92c = 0;
                 if (this->currentMessageVfxFile_0xc[0] != '\0'
                     && MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                        DAT_SoundSystemState::ptr)(Audio::MSS::enums::SND_STR_SPEECH_1)) {
+                        (&DAT_SoundSystemState))(Audio::MSS::enums::SND_STR_SPEECH_1)) {
                     MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::setBinkSndStreamAndStartTime,
-                        DAT_BinkControlState::ptr)(1, Audio::MSS::enums::SND_STR_SPEECH_1);
+                        (&DAT_BinkControlState))(1, Audio::MSS::enums::SND_STR_SPEECH_1);
                 }
             }
             this->messagePlaying_0x0 = TRUE;
