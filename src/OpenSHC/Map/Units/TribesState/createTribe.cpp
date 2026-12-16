@@ -33,7 +33,7 @@ namespace Map {
                 return 0;
             }
             if (playerID == DAT_GameSynchronyState.currentPlayerSlotID && setAsCurrentTribeID) {
-                this->OpenSHC::DAT_CurrentTribeID = tribeID;
+                this->DAT_CurrentTribeID = tribeID;
             }
             this->tribes[tribeID].owner = playerID;
             this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
