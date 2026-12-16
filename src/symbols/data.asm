@@ -3,505 +3,505 @@
 
 
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOCA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_IID_IDirectPlay4@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGODA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_IID_IDirectPlay4A@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOEA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_CLSID_DirectPlay@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOFA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPSPGUID_IPX@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOGA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPSPGUID_TCPIP@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOHA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPSPGUID_MODEM@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOIA@@StructResolver@@2U_GUID@@A
+PUBLIC ?IID_IDirectDraw7@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOJA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_IID_IDirectPlayLobby3@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOKA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_CLSID_DirectPlayLobby@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOLA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPAID_ServiceProvider@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOMA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPAID_Phone@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGONA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPAID_Modem@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOOA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_DPAID_INet@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKGOPA@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_APP@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0FKMBCM@@StructResolver@@2U_GUID@@A
+PUBLIC ?GUID_NULL@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@UEntityDefinedData@Entities@Map@OpenSHC@@$0FLGAAE@@StructResolver@@2UEntityDefinedData@Entities@Map@OpenSHC@@A
+PUBLIC ?DAT_EntityDefinedData@OpenSHC@@3UEntityDefinedData@Entities@Map@1@A
 
-PUBLIC ?instance@?$Extern@UBuildingDefinedData@Buildings@Map@OpenSHC@@$0FLHJHE@@StructResolver@@2UBuildingDefinedData@Buildings@Map@OpenSHC@@A
+PUBLIC ?DAT_BuildingDefinedData@OpenSHC@@3UBuildingDefinedData@Buildings@Map@1@A
 
-PUBLIC ?instance@?$Extern@URenderingDefinedData@Game@OpenSHC@@$0FMCKGM@@StructResolver@@2URenderingDefinedData@Game@OpenSHC@@A
+PUBLIC ?DAT_RenderingDefinedData@OpenSHC@@3URenderingDefinedData@Game@1@A
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBHONA@@StructResolver@@2PAHA
+PUBLIC ?DAT_StockpileMenuResourceTypes@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBHOPA@@StructResolver@@2PAHA
+PUBLIC ?DAT_StockpileMenuResourceIcons@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07UPosition@UI@OpenSHC@@$0GBHPBA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A
+PUBLIC ?DAT_StockpileIconsPositionNudges@OpenSHC@@3PAUPosition@UI@1@A
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBHPFA@@StructResolver@@2PAHA
+PUBLIC ?DAT_ArmoryMenuResourceTypes@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBHPHA@@StructResolver@@2PAHA
+PUBLIC ?DAT_ArmoryMenuResourceIcons@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07UPosition@UI@OpenSHC@@$0GBHPJA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A
+PUBLIC ?DAT_ArmoryIconsPositionNudges@OpenSHC@@3PAUPosition@UI@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0BE@H$0GBHPNA@@StructResolver@@2PAHA
+PUBLIC ?DAT_MarketStonksOrder@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBIACA@@StructResolver@@2PAHA
+PUBLIC ?DAT_FoodTypes@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY03H$0GBIAEA@@StructResolver@@2PAHA
+PUBLIC ?DAT_RawResourceTypes@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY07H$0GBIAFA@@StructResolver@@2PAHA
+PUBLIC ?DAT_ARRAY_00618050@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0BJ@UPosition@UI@OpenSHC@@$0GBIAHA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A
+PUBLIC ?DAT_ARRAY_00618070@OpenSHC@@3PAUPosition@UI@1@A
 
-PUBLIC ?instance@?$Extern@$$BY162H$0GBIBDI@@StructResolver@@2PAY02HA
+PUBLIC ?DAT_PopularityMessageLayout@OpenSHC@@3PAY02HA
 
-PUBLIC ?instance@?$Extern@$$BY0BF@H$0GBIBIM@@StructResolver@@2PAHA
+PUBLIC ?DAT_ARRAY_0061818c@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY128H$0GBIBOA@@StructResolver@@2PAY08HA
+PUBLIC ?DAT_UnitTypeGroups@OpenSHC@@3PAY08HA
 
-PUBLIC ?instance@?$Extern@USpeechDefinedData@Speech@Audio@OpenSHC@@$0GBICFE@@StructResolver@@2USpeechDefinedData@Speech@Audio@OpenSHC@@A
+PUBLIC ?DAT_SpeechDefinedData@OpenSHC@@3USpeechDefinedData@Speech@Audio@1@A
 
-PUBLIC ?instance@?$Extern@UBlendingDefinedData@Rendering@OpenSHC@@$0KLFHBM@@StructResolver@@2UBlendingDefinedData@Rendering@OpenSHC@@A
+PUBLIC ?DAT_BlendingDefinedData@OpenSHC@@3UBlendingDefinedData@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@UTroopDefinedData@Game@OpenSHC@@$0KLIOBE@@StructResolver@@2UTroopDefinedData@Game@OpenSHC@@A
+PUBLIC ?DAT_TroopDefinedData@OpenSHC@@3UTroopDefinedData@Game@1@A
 
-PUBLIC ?instance@?$Extern@UUserHelpDefinedData@UI@OpenSHC@@$0KLJBGM@@StructResolver@@2UUserHelpDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_UserHelpDefinedData@OpenSHC@@3UUserHelpDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@UUIButtonDefinedData@UI@OpenSHC@@$0LDDDKM@@StructResolver@@2UUIButtonDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_UIButtonDefinedData@OpenSHC@@3UUIButtonDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@$$BY16CA@D$0LDHKPI@@StructResolver@@2PAY0CA@DA
+PUBLIC ?DAT_WavEuropeanUnitRecruitment@OpenSHC@@3PAY0CA@DA
 
-PUBLIC ?instance@?$Extern@$$BY16CA@D$0LDHLNI@@StructResolver@@2PAY0CA@DA
+PUBLIC ?DAT_WavArabianUnitRecruitment@OpenSHC@@3PAY0CA@DA
 
-PUBLIC ?instance@?$Extern@UTextInputDefinedData@UI@OpenSHC@@$0LDHMLM@@StructResolver@@2UTextInputDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_TextInputDefinedData@OpenSHC@@3UTextInputDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@USFXDefinedData@SFX@Audio@OpenSHC@@$0LDIGIM@@StructResolver@@2USFXDefinedData@SFX@Audio@OpenSHC@@A
+PUBLIC ?DAT_SFXDefinedData@OpenSHC@@3USFXDefinedData@SFX@Audio@1@A
 
-PUBLIC ?instance@?$Extern@UProtocolDefinedData@Synchrony@OpenSHC@@$0LDILHM@@StructResolver@@2UProtocolDefinedData@Synchrony@OpenSHC@@A
+PUBLIC ?DAT_ProtocolDefinedData@OpenSHC@@3UProtocolDefinedData@Synchrony@1@A
 
-PUBLIC ?instance@?$Extern@UClimbLogicDefinedData@Climbing@Units@Map@OpenSHC@@$0LDJAHM@@StructResolver@@2UClimbLogicDefinedData@Climbing@Units@Map@OpenSHC@@A
+PUBLIC ?DAT_ClimbLogicDefinedData@OpenSHC@@3UClimbLogicDefinedData@Climbing@Units@Map@1@A
 
-PUBLIC ?instance@?$Extern@UGreatestLordDefinedData@UI@OpenSHC@@$0LDJDDM@@StructResolver@@2UGreatestLordDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_GreatestLordDefinedData@OpenSHC@@3UGreatestLordDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@UShortcutDefinedData@UI@OpenSHC@@$0LDJDEE@@StructResolver@@2UShortcutDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_ShortcutDefinedData@OpenSHC@@3UShortcutDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@UMiniMapDefinedData@MiniMap@UI@OpenSHC@@$0LDJDGE@@StructResolver@@2UMiniMapDefinedData@MiniMap@UI@OpenSHC@@A
+PUBLIC ?DAT_MiniMapDefinedData@OpenSHC@@3UMiniMapDefinedData@MiniMap@UI@1@A
 
-PUBLIC ?instance@?$Extern@UMissionAestheticsDefinedData@Game@OpenSHC@@$0LDJGCM@@StructResolver@@2UMissionAestheticsDefinedData@Game@OpenSHC@@A
+PUBLIC ?DAT_MissionAestheticsDefinedData@OpenSHC@@3UMissionAestheticsDefinedData@Game@1@A
 
-PUBLIC ?instance@?$Extern@USkirmishDefinedData@Skirmish@Game@OpenSHC@@$0LDOLDE@@StructResolver@@2USkirmishDefinedData@Skirmish@Game@OpenSHC@@A
+PUBLIC ?DAT_SkirmishDefinedData@OpenSHC@@3USkirmishDefinedData@Skirmish@Game@1@A
 
-PUBLIC ?instance@?$Extern@UMissionDefinedData@Game@OpenSHC@@$0LECLFE@@StructResolver@@2UMissionDefinedData@Game@OpenSHC@@A
+PUBLIC ?DAT_MissionDefinedData@OpenSHC@@3UMissionDefinedData@Game@1@A
 
-PUBLIC ?instance@?$Extern@UMapRenderDefinedData@Rendering@OpenSHC@@$0LEECBM@@StructResolver@@2UMapRenderDefinedData@Rendering@OpenSHC@@A
+PUBLIC ?DAT_MapRenderDefinedData@OpenSHC@@3UMapRenderDefinedData@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@UAIVDefinedData@AIV@AI@OpenSHC@@$0LEGBCE@@StructResolver@@2UAIVDefinedData@AIV@AI@OpenSHC@@A
+PUBLIC ?DAT_AIVDefinedData@OpenSHC@@3UAIVDefinedData@AIV@AI@1@A
 
-PUBLIC ?instance@?$Extern@UOrganismDefinedData@Map@OpenSHC@@$0LEHOBE@@StructResolver@@2UOrganismDefinedData@Map@OpenSHC@@A
+PUBLIC ?DAT_OrganismDefinedData@OpenSHC@@3UOrganismDefinedData@Map@1@A
 
-PUBLIC ?instance@?$Extern@UUIDragDropDefinedData@UI@OpenSHC@@$0LEIOOE@@StructResolver@@2UUIDragDropDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_UIDragDropDefinedData@OpenSHC@@3UUIDragDropDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@UTerrainDefinedData@Map@OpenSHC@@$0LEIPFE@@StructResolver@@2UTerrainDefinedData@Map@OpenSHC@@A
+PUBLIC ?DAT_TerrainDefinedData@OpenSHC@@3UTerrainDefinedData@Map@1@A
 
-PUBLIC ?instance@?$Extern@UAttackInfoDefinedData@AttackInfo@AI@OpenSHC@@$0LEMHAE@@StructResolver@@2UAttackInfoDefinedData@AttackInfo@AI@OpenSHC@@A
+PUBLIC ?DAT_AttackInfoDefinedData@OpenSHC@@3UAttackInfoDefinedData@AttackInfo@AI@1@A
 
-PUBLIC ?instance@?$Extern@UUnitSelectionDefinedData@UI@OpenSHC@@$0LENBDM@@StructResolver@@2UUnitSelectionDefinedData@UI@OpenSHC@@A
+PUBLIC ?DAT_UnitSelectionDefinedData@OpenSHC@@3UUnitSelectionDefinedData@UI@1@A
 
-PUBLIC ?instance@?$Extern@UUnitPropertiesDefinedData@Units@Map@OpenSHC@@$0LENPEM@@StructResolver@@2UUnitPropertiesDefinedData@Units@Map@OpenSHC@@A
+PUBLIC ?DAT_UnitPropertiesDefinedData@OpenSHC@@3UUnitPropertiesDefinedData@Units@Map@1@A
 
-PUBLIC ?instance@?$Extern@UMapDefinedData@Map@OpenSHC@@$0LGABLM@@StructResolver@@2UMapDefinedData@Map@OpenSHC@@A
+PUBLIC ?DAT_MapDefinedData@OpenSHC@@3UMapDefinedData@Map@1@A
 
-PUBLIC ?instance@?$Extern@I$0LJECCA@@StructResolver@@2IA
+PUBLIC ?MSVC_SecurityCookie@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJECCE@@StructResolver@@2IA
+PUBLIC ?MSVC_SecurityCookie_Inverse@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJFHIA@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentEntityID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFHII@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentBuildingID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0BLM@E$0LJFHIM@@StructResolver@@2PAEA
+PUBLIC ?UNK_Unused_00b9578c@OpenSHC@@3PAEA
 
-PUBLIC ?instance@?$Extern@I$0LJFJEI@@StructResolver@@2IA
+PUBLIC ?DAT_SFX_Interval_Campfire@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJFJFM@@StructResolver@@2HA
+PUBLIC ?DAT_UnknownGFXIndex@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFJGE@@StructResolver@@2HA
+PUBLIC ?DAT_MainMenuSwingSwordBool@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY2362H$0LJFJGI@@StructResolver@@2PAY162HA
+PUBLIC ?DAT_SiegeInformationArray_2@OpenSHC@@3PAY162HA
 
-PUBLIC ?instance@?$Extern@K$0LJFKMA@@StructResolver@@2KA
+PUBLIC ?TIME_IntroVideo_Prepare@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0LJFKME@@StructResolver@@2HA
+PUBLIC ?DAT_MapEditorProperties_ClickedButton@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY162H$0LJFKMI@@StructResolver@@2PAY02HA
+PUBLIC ?DAT_SiegeInformationArray@OpenSHC@@3PAY02HA
 
-PUBLIC ?instance@?$Extern@H$0LJFLCI@@StructResolver@@2HA
+PUBLIC ?DAT_HighlightedSkirmishType@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJFLDI@@StructResolver@@2IA
+PUBLIC ?DAT_MapMissionType@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY08H$0LJFLEA@@StructResolver@@2PAHA
+PUBLIC ?DAT_AIVPlacementFit@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0DOM@D$0LJFLHI@@StructResolver@@2PADA
+PUBLIC ?DAT_MapNameCache@OpenSHC@@3PADA
 
-PUBLIC ?instance@?$Extern@$$BY0FA@H$0LJFPHA@@StructResolver@@2PAHA
+PUBLIC ?DAT_UnitTypeRelatedCounter@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0LJGALE@@StructResolver@@2IA
+PUBLIC ?DAT_SiegeRemainingPoints@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGAMI@@StructResolver@@2HA
+PUBLIC ?DAT_SH1_SiegeAdvancedMode@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJGANI@@StructResolver@@2IA
+PUBLIC ?DAT_IntroTimestamp@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGAOI@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonBackgroundBlendStrength@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGAPE@@StructResolver@@2HA
+PUBLIC ?DAT_00b960f4@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJGBBE@@StructResolver@@2IA
+PUBLIC ?DAT_IntroTransitionStep@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGBBI@@StructResolver@@2HA
+PUBLIC ?DAT_IntroBlendStrength@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGBBM@@StructResolver@@2HA
+PUBLIC ?DAT_IntroStep@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBCI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SelectCrusade@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBHA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DisplayAiLordMessage@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBLI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_GreatestLord@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCAA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_AlliesSendGoods@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCEI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedEconomicMissionSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCJA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SaveMap@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCNI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_EnterTitleOnGameStart@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDCA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MissionFinishedTransition@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDGI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewInvasion@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGDKM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_NewMapMaptype@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGDME@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_LobbyMenu@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDOA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TriggerEvent@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGECI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ScenarioDescription@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGEHA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedSelectRandomNumberOfEnemies@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGELI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_BuildMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGEPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Unknown61ReturnToSkrimishMenuUnk@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFBI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedChooseGameType@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFGA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ExtendedAiLordSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFKI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_CrusadeMap@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFPA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MainMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGDE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricMissionIntro@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGGFA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DisableWeapon@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGGJI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MapDescriptionEditor@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGNM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Unknown21@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGPE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_MissionFinishedTransition@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGHAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_RankingGames@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHCI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_IdentityOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGHGM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_MainMenu@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHII@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedChooseMessageBox@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHNA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SkirmishPlayOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIBI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SendMapTo@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIGA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_BuildingHelpText@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIKI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SkirmishConnectionOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGIOM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_SingleplayerMapChoice@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJAI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedChooseAvailableKeeps@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJFA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_StartGoods@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGJJE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_CustomScenarios@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJLA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_InGameHelpText@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGJPE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedDemoBuyItScreen@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGKAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricMissionSelect@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKCI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_PauseMenuOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKHA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_HistoricCampaignSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKLI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedSiegeAttackingForceUnk@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGKPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_GameLost@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLBI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_GameplayOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGLFM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_MpConnection@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLHI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewEventCondition@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLMA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Unknown27CampaignUnk@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMAI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedWinCondition@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMFA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_IntroVideo@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMJI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_BuildingAndStatusMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMOA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SingleplayerMapChoice@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNCI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_SoundOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNHA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MapEditorLandscaping@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNLI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_HistoricMissionSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGNPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedChooseGameType@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedSomeMissionStartUnk@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Unknown33@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedExtremeAd@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGOGA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TraderSettings@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_CampaignUnk@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGOMA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedCreateTimedMessageEvent@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGPAE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricCampaignIntro@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPCA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TriggerEventSlider@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGPGE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_IntroLogos@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPIA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedExtremeAd@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPMI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Allies@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHABA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewMapMaptype@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAFI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TutorialBoxWithLeave@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAKA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TriggerInvasion@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAOI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_OnlineQuitGame@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHBCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_SelectCrusade@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBEI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MapEditorProperties@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBJA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_GameLostUnk@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHBNE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricCampaignSelect@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBPA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_PauseMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCDI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_EditorMapTypeQuickChange@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCIA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedCreateSiege@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCMI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewEventAction@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDBA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_HistoricCampaignOutroAndMissionIntro@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDFI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_AlliesRequestGoods@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHDJM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_MapEditorLandscaping@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDLI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TacticalPowerBar@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEAA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DisableArabTroops@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHEEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedHelpTextEditor@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHEFM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_ScenarioDescription@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEHI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_LobbyMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHENE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Credits@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEPA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DebugModals@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFDI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewMapMapsize@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFIA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedEconomicGametypeSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFMI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_CrusadeEndscreen@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHGAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Unknown49DoesNothingUnk@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHGCE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_GameStartEnterName@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGEA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_CustomScenarios@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGII@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_LoadMap@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGNA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_QuitDialog@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedOldTitleMenu@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_BuildMenu@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHEI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DeleteGameRecord@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHIM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedEconomicMissionSelect@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHKI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedSetName@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHPA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ChooseNetworkServiceProvider@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIDI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Chat@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIIA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedCreateMessageEvent@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHIME@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_NewMapMapsize@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIOA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_RankingGames@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJCI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NewEvent@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJHA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_BasicAiLordSelect@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHJLE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedEconomicGametypeSelect@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJNA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_StartEnterName@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHKBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedChooseAvailableKeeps@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHKCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedSelectRandomNumberOfEnemies@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKEI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_AlliesOrder@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKJA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_OnlineVoteQuitGame@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKNI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_YesNoDialog@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLCA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedOldTitleMenu@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLGI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Credits@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLLA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TutorialBox@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLPI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_BuildingAvailability@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMEA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Empty11@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMII@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_WaitingForHost@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHMMM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_IntroVideo@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMOI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_VideoOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHNDA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Roundtable@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNHE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_CrusadeMap@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNIM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_UnusedCreateSiege@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricMissionPicture@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHNMA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_MainMenuOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOAI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_IntroLogos@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOFA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ChooseRandomNumberOfEnemies@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOJI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_NetworkOptions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHONM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_Unknown26_CampaignRelatedUnk@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOPI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ProgressBarBox@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHPDM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_BuildingAndStatusMenu@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHPFI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedDemoBuyItScreen@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHPKA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_TriggerEventOrInvasion@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHPOE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_HistoricCampaignOutro@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAAA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DisplayScenarioHelpText@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIAEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_EditScenario@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAGA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Empty10@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAKI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedHelpTextEditor@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAPA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_ReceiveMapFrom@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIBDE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_MapEditorProperties@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIBEM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_CrusadeMissionIntro@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBGI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Unknown_ManyThings@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBLA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_UnusedSomeMissionStartUnk@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBPI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_Unknown26CampaignRelatedUnk@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICEA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_CrusadeMissionIntro@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICII@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_OverlaySlider@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICNA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_EditScenario@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDBI@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_DisableEuroTroops@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDGA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_HistoricCampaignIntroAndMissionPicture@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIDKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?MenuView_CrusadeEndscreen@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDMA@@StructResolver@@2VMenu@UI@OpenSHC@@A
+PUBLIC ?Menu_FindingNetworkSessions@OpenSHC@@3VMenu@UI@1@A
 
-PUBLIC ?instance@?$Extern@H$0LJIEAI@@StructResolver@@2HA
+PUBLIC ?BOOL_WasInteracting@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0LJIEBI@@StructResolver@@2KA
+PUBLIC ?TIME_PreviousClick@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0LJIECI@@StructResolver@@2HA
+PUBLIC ?DAT_00b98428@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIECM@@StructResolver@@2HA
+PUBLIC ?DAT_00b9842c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEDA@@StructResolver@@2HA
+PUBLIC ?DAT_00b98430@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEDE@@StructResolver@@2HA
+PUBLIC ?DAT_WifeUnitType@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEDI@@StructResolver@@2HA
+PUBLIC ?DAT_HusbandUnitType@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIEEA@@StructResolver@@2IA
+PUBLIC ?DAT_HusbandID@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIEEE@@StructResolver@@2IA
+PUBLIC ?DAT_WifeID@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJIEEI@@StructResolver@@2HA
+PUBLIC ?DAT_00b98448@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEFM@@StructResolver@@2HA
+PUBLIC ?DAT_00b9845c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY08H$0LJIEGA@@StructResolver@@2PAHA
+PUBLIC ?DAT_UnitValueLossesPerEnemyPlayer@OpenSHC@@3PAHA
 
 PUBLIC ?Dat_UnitValueLossesHistoryPerEnemyPlayer@OpenSHC@@3PAY09HA
 
@@ -531,775 +531,775 @@ PUBLIC ?DAT_VictoryMusicVariation@OpenSHC@@3HA
 
 PUBLIC ?DAT_SFX_Cooldown_WeAreUnderAttack@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0LJIGPE@@StructResolver@@2HA
+PUBLIC ?DAT_GL_Counter@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIGPM@@StructResolver@@2HA
+PUBLIC ?DAT_SFXFadeState@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@M$0LJIHAA@@StructResolver@@2MA
+PUBLIC ?DAT_SFXFadeDeltaAccumulator@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@$$BY0CA@PAX$0LJIHBA@@StructResolver@@2PAPAXA
+PUBLIC ?PTR_ARRAY_Unknown_UnitGMHeights@OpenSHC@@3PAPAXA
 
-PUBLIC ?instance@?$Extern@UImageHeaders@Graphics@IO@OpenSHC@@$0LJIHJA@@StructResolver@@2UImageHeaders@Graphics@IO@OpenSHC@@A
+PUBLIC ?DAT_GMImageHeaders@OpenSHC@@3UImageHeaders@Graphics@IO@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0CA@PAX$0MJKFBA@@StructResolver@@2PAPAXA
+PUBLIC ?TGX_RepeatRunHandlers@OpenSHC@@3PAPAXA
 
-PUBLIC ?instance@?$Extern@$$BY0BMFCA@H$0MJKFJA@@StructResolver@@2PAHA
+PUBLIC ?DAT_GMImageSizes@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0BMFCA@H$0NALKBA@@StructResolver@@2PAHA
+PUBLIC ?DAT_GMImageOffsets@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0PA@H$0NHMOJA@@StructResolver@@2PAHA
+PUBLIC ?GMFirstPictureIndex@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0CA@PAX$0NHNCFA@@StructResolver@@2PAPAXA
+PUBLIC ?TGX_StreamRunHandlers@OpenSHC@@3PAPAXA
 
-PUBLIC ?instance@?$Extern@I$0NHNCNA@@StructResolver@@2IA
+PUBLIC ?DAT_LoadingBarProgress@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY2CB@EA@3F$0NHNCNI@@StructResolver@@2PAY1EA@3FA
+PUBLIC ?DAT_BlendFilterArrays@OpenSHC@@3PAY1EA@3FA
 
-PUBLIC ?instance@?$Extern@$$BY0BMFCA@H$0NIBENI@@StructResolver@@2PAHA
+PUBLIC ?DAT_PictureNumToGmIDArray_UNUSED@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0NPCJFI@@StructResolver@@2IA
+PUBLIC ?TIME_LastVisualLoadingBarUpdate@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPCJFM@@StructResolver@@2IA
+PUBLIC ?DAT_RotateMapOrPullDownTerrain@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPCJGA@@StructResolver@@2HA
+PUBLIC ?DAT_CounterFoodWarningInterval@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0BAA@_W$0NPCJHI@@StructResolver@@2PA_WA
+PUBLIC ?HLP_WCHAR_Buffer@OpenSHC@@3PA_WA
 
-PUBLIC ?instance@?$Extern@H$0NPDDFE@@StructResolver@@2HA
+PUBLIC ?DAT_DisableMercPostPortraits@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPDDFI@@StructResolver@@2HA
+PUBLIC ?DAT_EnoughGoldForRequestedUnit@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPDDHM@@StructResolver@@2KA
+PUBLIC ?TIME_ClickedMercUnitTypeMoment@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPDDIA@@StructResolver@@2HA
+PUBLIC ?DAT_ClickedMercUnitType@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPDDIE@@StructResolver@@2KA
+PUBLIC ?TIME_MercPostAudio@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0NPDDII@@StructResolver@@2IA
+PUBLIC ?TIME_PreviousQuery@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDIM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_WHITE@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDJA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_MODERATE_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@M$0NPDDJE@@StructResolver@@2MA
+PUBLIC ?FLOAT_Between1And5@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0NPDDJI@@StructResolver@@2HA
+PUBLIC ?DAT_HasNoQueryPerformanceFrequency@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDJM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_MAGENTA@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_VIVID_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKI@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_DARK_GRAYISH_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_DARK_CYAN_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_VERY_SOFT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@M$0NPDDLI@@StructResolver@@2MA
+PUBLIC ?FLOAT_Between1and0dot2@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_DARK_LIME@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDMA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_DARK_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDME@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@I$0NPDDMI@@StructResolver@@2IA
+PUBLIC ?TIME_QueryMargin@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDMM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_LIME@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_BLACK@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_BRIGHT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNI@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_GREYISH_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_VERY_DARK_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDOA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_DARK_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@T_LARGE_INTEGER@@$0NPDDOI@@StructResolver@@2T_LARGE_INTEGER@@A
+PUBLIC ?DAT_PerformanceCounterFrequency@OpenSHC@@3T_LARGE_INTEGER@@A
 
-PUBLIC ?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDPA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A
+PUBLIC ?COL_LIGHT_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0DOI@D$0NPDDPI@@StructResolver@@2PADA
+PUBLIC ?DAT_CurrentResourceCoreName@OpenSHC@@3PADA
 
-PUBLIC ?instance@?$Extern@I$0NPDHOA@@StructResolver@@2IA
+PUBLIC ?LIB_00df37e0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPDHOE@@StructResolver@@2IA
+PUBLIC ?LIB_00df37e4@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPDHOI@@StructResolver@@2IA
+PUBLIC ?LIB_00df37e8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPDHOM@@StructResolver@@2IA
+PUBLIC ?LIB_00df37ec@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@USoundEffectsHelperData1@Audio@OpenSHC@@$0NPDHPA@@StructResolver@@2USoundEffectsHelperData1@Audio@OpenSHC@@A
+PUBLIC ?DAT_SoundEffectsHelperData1@OpenSHC@@3USoundEffectsHelperData1@Audio@1@A
 
-PUBLIC ?instance@?$Extern@USkirmishLobbySetupStructureLongName@Skirmish@Game@OpenSHC@@$0NPDIHI@@StructResolver@@2USkirmishLobbySetupStructureLongName@Skirmish@Game@OpenSHC@@A
+PUBLIC ?DAT_SkirmishLobbySetupStructureLongMapName@OpenSHC@@3USkirmishLobbySetupStructureLongName@Skirmish@Game@1@A
 
-PUBLIC ?instance@?$Extern@PAUIDirectPlay4@@$0NPDNBI@@StructResolver@@2PAUIDirectPlay4@@A
+PUBLIC ?DPLAY_InterfacePointer@OpenSHC@@3PAUIDirectPlay4@@A
 
-PUBLIC ?instance@?$Extern@U_GUID@@$0NPDNBM@@StructResolver@@2U_GUID@@A
+PUBLIC ?DPLAY_CurrentSessionGUID@OpenSHC@@3U_GUID@@A
 
-PUBLIC ?instance@?$Extern@$$BY0DOM@E$0NPDNCM@@StructResolver@@2PAEA
+PUBLIC ?UNK_Unused_00df3d2c@OpenSHC@@3PAEA
 
-PUBLIC ?instance@?$Extern@VSkirmishLobbySetupStructure@Skirmish@Game@OpenSHC@@$0NPEBBI@@StructResolver@@2VSkirmishLobbySetupStructure@Skirmish@Game@OpenSHC@@A
+PUBLIC ?SEC_SkirmishLobbySetupStructure@OpenSHC@@3VSkirmishLobbySetupStructure@Skirmish@Game@1@A
 
-PUBLIC ?instance@?$Extern@I$0NPECCA@@StructResolver@@2IA
+PUBLIC ?UI_NetworkSessionsShadeLogic@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0NPECCE@@StructResolver@@2KA
+PUBLIC ?TIME_EnumerateSessionsMoment@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPECCI@@StructResolver@@2HA
+PUBLIC ?DAT_MillisecCarry@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPECCM@@StructResolver@@2HA
+PUBLIC ?UI_MissionModeIntent@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPECDA@@StructResolver@@2KA
+PUBLIC ?TIME_IdentityOptions@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0NPECDE@@StructResolver@@2KA
+PUBLIC ?TIME_LoadSaveBar@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPECDI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentClimbDataID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPECEI@@StructResolver@@2IA
+PUBLIC ?DAT_LobbyAddAICurrentlyHoveredAI@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY06H$0NPECEM@@StructResolver@@2PAHA
+PUBLIC ?DAT_RequestedGoodsByWhoArray@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0NPECGI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentFramerate@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY05H$0NPECGM@@StructResolver@@2PAHA
+PUBLIC ?DAT_SomeTeamMemberPlayerIDArray@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0NPECIM@@StructResolver@@2HA
+PUBLIC ?DAT_SentOrRequestedGoodsAmount@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPECJE@@StructResolver@@2HA
+PUBLIC ?DAT_EnemyArrayIndex@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPECJM@@StructResolver@@2HA
+PUBLIC ?DAT_AlliesCount@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPECKA@@StructResolver@@2HA
+PUBLIC ?BOOL_RelatedToInitialGranaryAndKeepPlacement@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@PAVMenuModal@UI@OpenSHC@@$0NPECKE@@StructResolver@@2PAVMenuModal@UI@OpenSHC@@A
+PUBLIC ?DAT_ModalMenuArrayPointerToStackTop@OpenSHC@@3PAVMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@I$0NPECKI@@StructResolver@@2IA
+PUBLIC ?DAT_LastTeamMemberIndex@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECKM@@StructResolver@@2IA
+PUBLIC ?DAT_Time_Allies1@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@PAVDisplayElement@UI@OpenSHC@@$0NPECLE@@StructResolver@@2PAVDisplayElement@UI@OpenSHC@@A
+PUBLIC ?DAT_PointerToDisplayElementStackTop@OpenSHC@@3PAVDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPECLI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_NewInvasion@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPECOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DeleteGameRecord@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDAI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?InGameWinDefeatWindowDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDCM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_AlliesOrder@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDFE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_NewEvent@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDHM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?DebugNumbersDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDKA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?ResourceMissing1DisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDME@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?PlayerPingUnkDisplayElement22@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDOI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataCurrentPlayerData@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEBA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_InGameHelpText@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEDI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedSetName@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEGA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_WaitingForHost@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEEII@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?KeepAndGranaryPlacementInfoDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEKM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TutorialBox@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEENE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_NewEventAction@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEPM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_MapDescriptionEditor@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFCE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_StartGoods@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFEM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_EnterTitleOnGameStart@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEFHE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?InGameChatDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEFJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?PlayerInfoOnHoverDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_OnlineQuitGame@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFOE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_BuildingHelpText@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEGAM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?MissionWinDefeatBannerDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_IdentityOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_CreditsScroll@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_ChooseNetworkServiceProvider@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGKI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_VideoOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGNA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_ExtendedAiLordSelect@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGPI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_AlliesRequestGoods@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHCA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TriggerInvasion@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHEI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DisableArabTroops@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEHHA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?GamePausedTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHJE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_BasicAiLordSelect@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_MainMenuOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHOE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_SkirmishPlayOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEIAM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?TimeUntilVictoryDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataUnitData@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataZoneDataUnk@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_OverlaySlider@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEIKI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?UnknownDisplayElement0@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIMM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_PauseMenuOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIPE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TraderSettings@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJBM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_AlliesSendGoods@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEJEE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?UnknownDisplayElement7@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJGI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_Roundtable@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJJA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataAivStateUnk@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJLI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataNetwork@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_YesNoDialog@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_ChooseRandomNumberOfEnemies@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEKDA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?TimeUntilDefeatDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKFE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataSplitInfo@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKHM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_ReceiveMapFrom@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEKKE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?PeopleLeftToPlaceDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKMI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_EditorMapTypeQuickChange@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKPA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_GreatestLord@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPELBI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?UnknownDisplayElement18@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPELDM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?NoTreeGrowthTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELGA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_LoadMap@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELII@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TriggerEventOrInvasion@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELLA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_SaveMap@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELNI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TriggerEventSlider@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMAA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataMapData@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMCI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?ConnectAndPathLinkageInfoTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMEM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_NetworkOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMHE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?ResourceMissing2DisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?GameSpeedTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMLM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?SomeMissionNumberUnkDisplayElement9@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_SkirmishConnectionOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_ProgressBarBox@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataAiInfo@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DisableEuroTroops@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedCreateTimedMessageEvent@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENKI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedSiegeAttackingForceUnk@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENNA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DisableWeapon@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENPI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DebugDataMousePointing@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOCA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DisplayAiLordMessage@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOEI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_DisplayScenarioHelpText@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOHA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_SendMapTo@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEOJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?InGameStartingGoodsCounterDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_FindingNetworkSessions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEOOE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?SomeMultiplayerInfoUnkDisplayElement19@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_NewEventCondition@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TriggerEvent@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedChooseMessageBox@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_SoundOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEPKI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?SomeMultiplayerInfoUnkDisplayElement28@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPMM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_OnlineVoteQuitGame@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPPE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_QuitDialog@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFABM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_Allies@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAEE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_GameplayOptions@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAGM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_Chat@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAJE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_BuildingAvailability@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFALM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_TutorialBoxWithLeave@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFAOE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?UnknownDisplayElement25@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModa_TacticalPowerBar@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedCreateMessageEvent@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFBFI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?NoRushDisplayElementUnk@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFBHM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A
+PUBLIC ?BottomLeftDateDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBKA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_UnusedWinCondition@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBMI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A
+PUBLIC ?MenuModal_PauseMenu@OpenSHC@@3VMenuModal@UI@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0GE@H$0NPFCAI@@StructResolver@@2PAHA
+PUBLIC ?DAT_TickRateBuffer@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0GE@H$0NPFDJI@@StructResolver@@2PAHA
+PUBLIC ?DAT_GameLoopDurationBuffer@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0NPFFCI@@StructResolver@@2HA
+PUBLIC ?INT_GameLoopTimeDataIndex@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFDM@@StructResolver@@2HA
+PUBLIC ?DAT_CheatCodeStringTrackerIndex@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFEM@@StructResolver@@2HA
+PUBLIC ?DAT_DisableTutorialRestrictions@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFFA@@StructResolver@@2HA
+PUBLIC ?DAT_TutorialCurrentStep@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFFI@@StructResolver@@2HA
+PUBLIC ?DAT_00df5558@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFFM@@StructResolver@@2HA
+PUBLIC ?DAT_00df555c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFGM@@StructResolver@@2HA
+PUBLIC ?DAT_00df556c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFHA@@StructResolver@@2HA
+PUBLIC ?DAT_FileDoesntExist@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFHI@@StructResolver@@2HA
+PUBLIC ?TUT_RotateMapHappened@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFJE@@StructResolver@@2HA
+PUBLIC ?DAT_CopyOfScenarioGold@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPFGDI@@StructResolver@@2IA
+PUBLIC ?DAT_UnknownTime_01@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@USkMasterDataEntry@IO@OpenSHC@@$0NPFGFI@@StructResolver@@2USkMasterDataEntry@IO@OpenSHC@@A
+PUBLIC ?DAT_SkMasterDataEntry@OpenSHC@@3USkMasterDataEntry@IO@1@A
 
-PUBLIC ?instance@?$Extern@USkMasters2Data@IO@OpenSHC@@$0NPGCEI@@StructResolver@@2USkMasters2Data@IO@OpenSHC@@A
+PUBLIC ?DAT_SkMasters2Data@OpenSHC@@3USkMasters2Data@IO@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0EA@D$0OLAKLA@@StructResolver@@2PADA
+PUBLIC ?CHAR_ARRAY_00eb0ab0@OpenSHC@@3PADA
 
-PUBLIC ?instance@?$Extern@K$0OLALBI@@StructResolver@@2KA
+PUBLIC ?TIME_LastThanksBikPlaybackTime@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0OLAODM@@StructResolver@@2IA
+PUBLIC ?DAT_RenderRelatedY@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OLAOEA@@StructResolver@@2HA
+PUBLIC ?DAT_00eb0e40@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY1CB@EAA@D$0OLBCNI@@StructResolver@@2PAY0EAA@DA
+PUBLIC ?DAT_ArrayOfStoredMenuStrings@OpenSHC@@3PAY0EAA@DA
 
-PUBLIC ?instance@?$Extern@$$BY0CA@D$0OLJKMI@@StructResolver@@2PADA
+PUBLIC ?CHAR_ARRAY_00eb9ac8@OpenSHC@@3PADA
 
-PUBLIC ?instance@?$Extern@H$0OLJKPA@@StructResolver@@2HA
+PUBLIC ?DAT_UnknownBinkIndex@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLFA@@StructResolver@@2HA
+PUBLIC ?DAT_UnknownBinkCount@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLFI@@StructResolver@@2HA
+PUBLIC ?DAT_StoredGameMode@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLGE@@StructResolver@@2HA
+PUBLIC ?DAT_FinalResultsOrderByColumn@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OMACOM@@StructResolver@@2HA
+PUBLIC ?DAT_NumberOfStoredMenuStrings@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OMAIDA@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentMenuID_3@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHIE@@StructResolver@@2HA
+PUBLIC ?DAT_00ed2784@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHJI@@StructResolver@@2HA
+PUBLIC ?DAT_00ed2798@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHMA@@StructResolver@@2HA
+PUBLIC ?DAT_SkirmishTrailRelated1@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY09H$0ONCHMI@@StructResolver@@2PAHA
+PUBLIC ?DAT_MissionScores@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0ONDAGM@@StructResolver@@2IA
+PUBLIC ?DAT_RenderRelatedX@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@_N$0ONDBCI@@StructResolver@@2_NA
+PUBLIC ?DAT_TacticalPowersHelpTextDisplayBool@OpenSHC@@3_NA
 
-PUBLIC ?instance@?$Extern@H$0ONDBFI@@StructResolver@@2HA
+PUBLIC ?DAT_RenderedUnitOwner@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBGA@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMap_DrawSomeY@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBGE@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMap_YOffset@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBGI@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMap_ImageID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBGM@@StructResolver@@2IA
+PUBLIC ?DAT_RenderMap_SecondBlitImageIndex@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBHA@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMap_RowsLeft@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBHE@@StructResolver@@2HA
+PUBLIC ?DAT_GmImageAddressToBeRendered@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBHI@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMap_DrawSomeX@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBHM@@StructResolver@@2IA
+PUBLIC ?DAT_RenderMap_WhatToDraw@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBIA@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentlyRenderedSpriteID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBJI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentRockID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBJM@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentTreeID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBKE@@StructResolver@@2HA
+PUBLIC ?DAT_MenuView_TriggerPrepare@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBKI@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonX@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBKM@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonY@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBLA@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonW@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBLE@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonH@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBLI@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonCurrentlyInteracting@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBLM@@StructResolver@@2IA
+PUBLIC ?DAT_CurrentButtonGmDataIndex@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBMA@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentButtonPictureInGm@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBME@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonBlendStrength@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBMI@@StructResolver@@2IA
+PUBLIC ?DAT_StopHandlingMenuItems@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBMM@@StructResolver@@2HA
+PUBLIC ?DAT_ButtonUnknownZero@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBNE@@StructResolver@@2HA
+PUBLIC ?BOOL_CurrentMenuClickState@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@PAVMenuView@UI@OpenSHC@@$0ONDBNI@@StructResolver@@2PAVMenuView@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuViewStackTop@OpenSHC@@3PAVMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@K$0ONDBNM@@StructResolver@@2KA
+PUBLIC ?DAT_TextRelatedTime@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@$$BY1O@KJ@UBuildingSizeIndexMapping@Buildings@Map@OpenSHC@@$0ONDBOA@@StructResolver@@2PAY0KJ@UBuildingSizeIndexMapping@Buildings@Map@OpenSHC@@A
+PUBLIC ?DAT_BuildingSizeIndexMapping@OpenSHC@@3PAY0KJ@UBuildingSizeIndexMapping@Buildings@Map@1@A
 
-PUBLIC ?instance@?$Extern@H$0OOAPLA@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentTribeID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OOAPLI@@StructResolver@@2HA
+PUBLIC ?DAT_Tribe_HighestID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OOAPLM@@StructResolver@@2HA
+PUBLIC ?DAT_UnitHasBecomeIdle@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OOAPME@@StructResolver@@2IA
+PUBLIC ?DAT_UpdateUnitsTracker@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OOAPMI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentUnitSlotID@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0BA@I$0OOAPOI@@StructResolver@@2PAIA
+PUBLIC ?DAT_00ee0fe8@OpenSHC@@3PAIA
 
-PUBLIC ?instance@?$Extern@K$0OOBADM@@StructResolver@@2KA
+PUBLIC ?TIME_LastGhostSoundMoment@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAEA@@StructResolver@@2KA
+PUBLIC ?TIME_LastSiegeTowerWarningMoment@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0OOBAGI@@StructResolver@@2IA
+PUBLIC ?TIME_Sum_1@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@VBottomLeftTextDisplayState@UI@OpenSHC@@$0OOBAGM@@StructResolver@@2VBottomLeftTextDisplayState@UI@OpenSHC@@A
+PUBLIC ?DAT_BottomLeftTextDisplayState@OpenSHC@@3VBottomLeftTextDisplayState@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMissingResourceState@Audio@OpenSHC@@$0OOBAJI@@StructResolver@@2VMissingResourceState@Audio@OpenSHC@@A
+PUBLIC ?DAT_MissingResourceState@OpenSHC@@3VMissingResourceState@Audio@1@A
 
-PUBLIC ?instance@?$Extern@VWideCharMultiByteState@Util@OpenSHC@@$0OOBAJJ@@StructResolver@@2VWideCharMultiByteState@Util@OpenSHC@@A
+PUBLIC ?DAT_WideCharMultiByteState@OpenSHC@@3VWideCharMultiByteState@Util@1@A
 
-PUBLIC ?instance@?$Extern@VSettingsFileState@IO@OpenSHC@@$0OOBAJK@@StructResolver@@2VSettingsFileState@IO@OpenSHC@@A
+PUBLIC ?DAT_SettingsFileState@OpenSHC@@3VSettingsFileState@IO@1@A
 
-PUBLIC ?instance@?$Extern@H$0OOBAJM@@StructResolver@@2HA
+PUBLIC ?TIME_2@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@VAIMessageQueue@Bink@Rendering@OpenSHC@@$0OOBAKA@@StructResolver@@2VAIMessageQueue@Bink@Rendering@OpenSHC@@A
+PUBLIC ?DAT_VideoBikQueue@OpenSHC@@3VAIMessageQueue@Bink@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@VWallAndPitchState@Map@OpenSHC@@$0OOBJNA@@StructResolver@@2VWallAndPitchState@Map@OpenSHC@@A
+PUBLIC ?DAT_WallAndPitchState@OpenSHC@@3VWallAndPitchState@Map@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0BB@H$0OOCDFA@@StructResolver@@2PAHA
+PUBLIC ?FLAG_JokeAIMessageArray@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0OOCDJE@@StructResolver@@2IA
+PUBLIC ?TIME_ReceivedMessage_1@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOCDJI@@StructResolver@@2IA
+PUBLIC ?TIME_ReceivedMessage_2@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@VInsertKeyState@Input@OpenSHC@@$0OOCDJM@@StructResolver@@2VInsertKeyState@Input@OpenSHC@@A
+PUBLIC ?DAT_InsertKeyState@OpenSHC@@3VInsertKeyState@Input@1@A
 
-PUBLIC ?instance@?$Extern@VDirectionAlgorithmState@Navigation@Map@OpenSHC@@$0OOCDLM@@StructResolver@@2VDirectionAlgorithmState@Navigation@Map@OpenSHC@@A
+PUBLIC ?DAT_DirectionAlgorithmState@OpenSHC@@3VDirectionAlgorithmState@Navigation@Map@1@A
 
-PUBLIC ?instance@?$Extern@VWildlifeState@Map@OpenSHC@@$0OOCDNI@@StructResolver@@2VWildlifeState@Map@OpenSHC@@A
+PUBLIC ?DAT_WildlifeState@OpenSHC@@3VWildlifeState@Map@1@A
 
-PUBLIC ?instance@?$Extern@VModifierKeyState@Input@OpenSHC@@$0PCCEOI@@StructResolver@@2VModifierKeyState@Input@OpenSHC@@A
+PUBLIC ?DAT_ModifierKeyState@OpenSHC@@3VModifierKeyState@Input@1@A
 
-PUBLIC ?instance@?$Extern@VSFXState@SFX@Audio@OpenSHC@@$0PCCFAA@@StructResolver@@2VSFXState@SFX@Audio@OpenSHC@@A
+PUBLIC ?DAT_SFXState@OpenSHC@@3VSFXState@SFX@Audio@1@A
 
-PUBLIC ?instance@?$Extern@VMenuHandlerState@UI@OpenSHC@@$0PCLDJA@@StructResolver@@2VMenuHandlerState@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuHandlerState@OpenSHC@@3VMenuHandlerState@UI@1@A
 
-PUBLIC ?instance@?$Extern@VFilePackager@IO@OpenSHC@@$0PCLDNA@@StructResolver@@2VFilePackager@IO@OpenSHC@@A
+PUBLIC ?FilePackagerObj@OpenSHC@@3VFilePackager@IO@1@A
 
-PUBLIC ?instance@?$Extern@VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@A
+PUBLIC ?AlphaAndButtonSurfaceObj@OpenSHC@@3VAlphaAndButtonSurface@Drawing@UI@1@A
 
-PUBLIC ?instance@?$Extern@VHoveredState@UI@OpenSHC@@$0PCMHNA@@StructResolver@@2VHoveredState@UI@OpenSHC@@A
+PUBLIC ?DAT_HoveredState@OpenSHC@@3VHoveredState@UI@1@A
 
-PUBLIC ?instance@?$Extern@VMouseState@Input@OpenSHC@@$0PCMJLA@@StructResolver@@2VMouseState@Input@OpenSHC@@A
+PUBLIC ?DAT_MouseState@OpenSHC@@3VMouseState@Input@1@A
 
-PUBLIC ?instance@?$Extern@VDecoderState@IO@OpenSHC@@$0PCMMCE@@StructResolver@@2VDecoderState@IO@OpenSHC@@A
+PUBLIC ?DAT_DecoderState@OpenSHC@@3VDecoderState@IO@1@A
 
-PUBLIC ?instance@?$Extern@VLandscapeState@Map@OpenSHC@@$0PCMMDI@@StructResolver@@2VLandscapeState@Map@OpenSHC@@A
+PUBLIC ?DAT_LandscapeState@OpenSHC@@3VLandscapeState@Map@1@A
 
-PUBLIC ?instance@?$Extern@VWindowAndDirectDraw@Drawing@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Drawing@UI@OpenSHC@@A
+PUBLIC ?DAT_WindowAndDirectDraw@OpenSHC@@3VWindowAndDirectDraw@Drawing@UI@1@A
 
-PUBLIC ?instance@?$Extern@VBuildingsState@Buildings@Map@OpenSHC@@$0PJIFCA@@StructResolver@@2VBuildingsState@Buildings@Map@OpenSHC@@A
+PUBLIC ?DAT_BuildingsState@OpenSHC@@3VBuildingsState@Buildings@Map@1@A
 
-PUBLIC ?instance@?$Extern@VMenuTextInputState@UI@OpenSHC@@$0BBCGFKI@@StructResolver@@2VMenuTextInputState@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuTextInputState@OpenSHC@@3VMenuTextInputState@UI@1@A
 
-PUBLIC ?instance@?$Extern@VSoundSystem@MSS@Audio@OpenSHC@@$0BBCHNNA@@StructResolver@@2VSoundSystem@MSS@Audio@OpenSHC@@A
+PUBLIC ?DAT_SoundSystemState@OpenSHC@@3VSoundSystem@MSS@Audio@1@A
 
-PUBLIC ?instance@?$Extern@VStopwatch@Timing@Util@OpenSHC@@$0BBCLAFM@@StructResolver@@2VStopwatch@Timing@Util@OpenSHC@@A
+PUBLIC ?DAT_UnknownStopwatch@OpenSHC@@3VStopwatch@Timing@Util@1@A
 
-PUBLIC ?instance@?$Extern@VScrollingHandler@UI@OpenSHC@@$0BBCLAHA@@StructResolver@@2VScrollingHandler@UI@OpenSHC@@A
+PUBLIC ?DAT_ScrollingHandler@OpenSHC@@3VScrollingHandler@UI@1@A
 
-PUBLIC ?instance@?$Extern@VGameStateStructures@Game@OpenSHC@@$0BBCLALI@@StructResolver@@2VGameStateStructures@Game@OpenSHC@@A
+PUBLIC ?DAT_GameState@OpenSHC@@3VGameStateStructures@Game@1@A
 
-PUBLIC ?instance@?$Extern@VBitMapState@IO@OpenSHC@@$0BBLOMLA@@StructResolver@@2VBitMapState@IO@OpenSHC@@A
+PUBLIC ?DAT_BitMapState@OpenSHC@@3VBitMapState@IO@1@A
 
-PUBLIC ?instance@?$Extern@VResourceManager@IO@OpenSHC@@$0BBLPBDA@@StructResolver@@2VResourceManager@IO@OpenSHC@@A
+PUBLIC ?DAT_ResourceManager@OpenSHC@@3VResourceManager@IO@1@A
 
-PUBLIC ?instance@?$Extern@VPathFindingState@Navigation@Map@OpenSHC@@$0BCLLIMI@@StructResolver@@2VPathFindingState@Navigation@Map@OpenSHC@@A
+PUBLIC ?DAT_PathFindingState@OpenSHC@@3VPathFindingState@Navigation@Map@1@A
 
-PUBLIC ?instance@?$Extern@VUnitsState@Units@Map@OpenSHC@@$0BDIHPDI@@StructResolver@@2VUnitsState@Units@Map@OpenSHC@@A
+PUBLIC ?DAT_UnitsState@OpenSHC@@3VUnitsState@Units@Map@1@A
 
-PUBLIC ?instance@?$Extern@VStopwatch@Timing@Util@OpenSHC@@$0BGFCHBM@@StructResolver@@2VStopwatch@Timing@Util@OpenSHC@@A
+PUBLIC ?DAT_GameLoopStopwatch@OpenSHC@@3VStopwatch@Timing@Util@1@A
 
-PUBLIC ?instance@?$Extern@VLowLevelMemory@IO@OpenSHC@@$0BGFCHCM@@StructResolver@@2VLowLevelMemory@IO@OpenSHC@@A
+PUBLIC ?DAT_LowLevelMemory@OpenSHC@@3VLowLevelMemory@IO@1@A
 
-PUBLIC ?instance@?$Extern@VUserTextHandler@Text@OpenSHC@@$0BGFCHEA@@StructResolver@@2VUserTextHandler@Text@OpenSHC@@A
+PUBLIC ?DAT_UserTextHandlerState@OpenSHC@@3VUserTextHandler@Text@1@A
 
-PUBLIC ?instance@?$Extern@VMapPropertiesState@Map@OpenSHC@@$0BGFDIFI@@StructResolver@@2VMapPropertiesState@Map@OpenSHC@@A
+PUBLIC ?DAT_MapPropertiesState@OpenSHC@@3VMapPropertiesState@Map@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0BGGHOPI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuModalComposition3@OpenSHC@@3VMenuModalComposition@UI@1@A
 
-PUBLIC ?instance@?$Extern@VTribesState@Units@Map@OpenSHC@@$0BGGHPHI@@StructResolver@@2VTribesState@Units@Map@OpenSHC@@A
+PUBLIC ?DAT_TribesState@OpenSHC@@3VTribesState@Units@Map@1@A
 
-PUBLIC ?instance@?$Extern@VTroopValueState@Units@Map@OpenSHC@@$0BHGDDEI@@StructResolver@@2VTroopValueState@Units@Map@OpenSHC@@A
+PUBLIC ?DAT_TroopValueState@OpenSHC@@3VTroopValueState@Units@Map@1@A
 
-PUBLIC ?instance@?$Extern@VAIVState@AI@OpenSHC@@$0BIGGKLA@@StructResolver@@2VAIVState@AI@OpenSHC@@A
+PUBLIC ?DAT_AIVState@OpenSHC@@3VAIVState@AI@1@A
 
-PUBLIC ?instance@?$Extern@VPencilRenderCore@Drawing@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Drawing@UI@OpenSHC@@A
+PUBLIC ?DAT_PencilRenderCore@OpenSHC@@3VPencilRenderCore@Drawing@UI@1@A
 
-PUBLIC ?instance@?$Extern@VGameSynchronyState@Synchrony@OpenSHC@@$0BJBNHGI@@StructResolver@@2VGameSynchronyState@Synchrony@OpenSHC@@A
+PUBLIC ?DAT_GameSynchronyState@OpenSHC@@3VGameSynchronyState@Synchrony@1@A
 
-PUBLIC ?instance@?$Extern@VWindowInformation@Rendering@OpenSHC@@$0BKCHJIA@@StructResolver@@2VWindowInformation@Rendering@OpenSHC@@A
+PUBLIC ?DAT_WindowInformation@OpenSHC@@3VWindowInformation@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@VRNG@Random@OpenSHC@@$0BKCHJMA@@StructResolver@@2VRNG@Random@OpenSHC@@A
+PUBLIC ?SEC_RNG@OpenSHC@@3VRNG@Random@1@A
 
-PUBLIC ?instance@?$Extern@VMinimapViewState@UI@OpenSHC@@$0BKDBGBA@@StructResolver@@2VMinimapViewState@UI@OpenSHC@@A
+PUBLIC ?DAT_MinimapViewState@OpenSHC@@3VMinimapViewState@UI@1@A
 
-PUBLIC ?instance@?$Extern@VTileMapState@Map@OpenSHC@@$0BKJDCAI@@StructResolver@@2VTileMapState@Map@OpenSHC@@A
+PUBLIC ?DAT_TileMapState@OpenSHC@@3VTileMapState@Map@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0BPOHMJA@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuModalComposition1@OpenSHC@@3VMenuModalComposition@UI@1@A
 
-PUBLIC ?instance@?$Extern@VGameCore@Game@OpenSHC@@$0BPOHNBA@@StructResolver@@2VGameCore@Game@OpenSHC@@A
+PUBLIC ?DAT_GameCore@OpenSHC@@3VGameCore@Game@1@A
 
-PUBLIC ?instance@?$Extern@VTextureRenderCore@Drawing@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Drawing@UI@OpenSHC@@A
+PUBLIC ?DAT_TextureRenderCoreObject@OpenSHC@@3VTextureRenderCore@Drawing@UI@1@A
 
-PUBLIC ?instance@?$Extern@VBinkControlClass@Bink@Rendering@OpenSHC@@$0CBFHFBI@@StructResolver@@2VBinkControlClass@Bink@Rendering@OpenSHC@@A
+PUBLIC ?DAT_BinkControlState@OpenSHC@@3VBinkControlClass@Bink@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@VTextManager@Text@OpenSHC@@$0CBFHFHI@@StructResolver@@2VTextManager@Text@OpenSHC@@A
+PUBLIC ?DAT_TextManagerObject@OpenSHC@@3VTextManager@Text@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0DOM@E$0CBKOHOM@@StructResolver@@2PAEA
+PUBLIC ?UNK_UnusedTextLocation1@OpenSHC@@3PAEA
 
-PUBLIC ?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A
+PUBLIC ?DAT_ViewportRenderState@OpenSHC@@3VViewportRenderState@Rendering@1@A
 
-PUBLIC ?instance@?$Extern@UUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2UUnusedClass1@Global@OpenSHC@@A
+PUBLIC ?UNK_UnusedClass1Location@OpenSHC@@3UUnusedClass1@Global@1@A
 
-PUBLIC ?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A
+PUBLIC ?DAT_EntityState@OpenSHC@@3VEntityState@Entities@Map@1@A
 
-PUBLIC ?instance@?$Extern@VAICState@AI@OpenSHC@@$0CDPMIOI@@StructResolver@@2VAICState@AI@OpenSHC@@A
+PUBLIC ?DAT_AICState@OpenSHC@@3VAICState@AI@1@A
 
-PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A
+PUBLIC ?DAT_MenuModalComposition2@OpenSHC@@3VMenuModalComposition@UI@1@A
 
-PUBLIC ?instance@?$Extern@UUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2UUnknownClass1@Global@OpenSHC@@A
+PUBLIC ?UNK_UnknownClassLocation2@OpenSHC@@3UUnknownClass1@Global@1@A
 
-PUBLIC ?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A
+PUBLIC ?DAT_TextEditorState@OpenSHC@@3VTextEditorState@Text@1@A
 
-PUBLIC ?instance@?$Extern@H$0CECHEHE@@StructResolver@@2HA
+PUBLIC ?DAT_RenderMiniMapOrBinkFlag@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@PAX$0FLHJGI@@StructResolver@@2PAXA
+PUBLIC ?PTR_005b7968@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0FLHJHA@@StructResolver@@2PAXA
+PUBLIC ?PTR_005b7970@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0FMCKGI@@StructResolver@@2PAXA
+PUBLIC ?PTR_005c2a68@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@H$0GBICEM@@StructResolver@@2HA
+PUBLIC ?INT_0061824c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@PAX$0KLFHBI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00ab5718@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0KLIOBA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00ab8e10@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0KLJBGI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00ab9168@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDDDKI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b333a8@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDHMLI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b37cb8@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDILHI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b38b78@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJAHE@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39074@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJAHI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39078@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJDDI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39338@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJDEA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39340@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJDGA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39360@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDJGCI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b39628@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LDOLDA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b3eb30@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LECLFA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b42b50@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEECBI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b44218@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEGBCA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b46120@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEHOBA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b47e10@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEIOOA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b48ee0@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b48f50@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b4c700@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00b4d0f0@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b4d138@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b4df40@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b4df48@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA
+PUBLIC ?PTR_00b601b8@OpenSHC@@3PAXA
 
-PUBLIC ?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA
+PUBLIC ?DOUBLE_00b941c0@OpenSHC@@3NA
 
-PUBLIC ?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA
+PUBLIC ?INT_00b95950@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFJFE@@StructResolver@@2HA
+PUBLIC ?INT_00b95954@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFJFI@@StructResolver@@2HA
+PUBLIC ?INT_00b95958@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFJGA@@StructResolver@@2HA
+PUBLIC ?INT_00b95960@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFKLI@@StructResolver@@2HA
+PUBLIC ?INT_00b95ab8@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFKLM@@StructResolver@@2HA
+PUBLIC ?INT_00b95abc@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0LJFLBM@@StructResolver@@2KA
+PUBLIC ?DWORD_00b95b1c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0LJFLCM@@StructResolver@@2HA
+PUBLIC ?INT_00b95b2c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFLDE@@StructResolver@@2HA
+PUBLIC ?INT_00b95b34@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJFLDM@@StructResolver@@2IA
+PUBLIC ?DAT_00b95b3c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJFLGE@@StructResolver@@2HA
+PUBLIC ?INT_00b95b64@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJFLGI@@StructResolver@@2IA
+PUBLIC ?DAT_00b95b68@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJFLGM@@StructResolver@@2IA
+PUBLIC ?DAT_00b95b6c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJFLHA@@StructResolver@@2IA
+PUBLIC ?DAT_00b95b70@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJFLHE@@StructResolver@@2HA
+PUBLIC ?INT_00b95b74@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFPGE@@StructResolver@@2HA
+PUBLIC ?INT_00b95f64@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFPGI@@StructResolver@@2HA
+PUBLIC ?INT_00b95f68@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJFPGM@@StructResolver@@2HA
+PUBLIC ?INT_00b95f6c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGALA@@StructResolver@@2HA
+PUBLIC ?INT_00b960b0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY03H$0LJGALI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00b960b8@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0LJGAMM@@StructResolver@@2HA
+PUBLIC ?INT_00b960cc@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGANA@@StructResolver@@2HA
+PUBLIC ?INT_00b960d0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGANE@@StructResolver@@2HA
+PUBLIC ?INT_00b960d4@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJGANM@@StructResolver@@2IA
+PUBLIC ?DAT_00b960dc@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGAOA@@StructResolver@@2HA
+PUBLIC ?INT_00b960e0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGAOE@@StructResolver@@2HA
+PUBLIC ?INT_00b960e4@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGAOM@@StructResolver@@2HA
+PUBLIC ?INT_00b960ec@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGAPA@@StructResolver@@2HA
+PUBLIC ?INT_00b960f0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJGAPI@@StructResolver@@2IA
+PUBLIC ?DAT_00b960f8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGAPM@@StructResolver@@2HA
+PUBLIC ?INT_00b960fc@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGBAA@@StructResolver@@2HA
+PUBLIC ?INT_00b96100@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJGBAI@@StructResolver@@2IA
+PUBLIC ?DAT_00b96108@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJGBAM@@StructResolver@@2IA
+PUBLIC ?DAT_00b9610c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJGBBA@@StructResolver@@2IA
+PUBLIC ?DAT_00b96110@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJGBCA@@StructResolver@@2HA
+PUBLIC ?INT_00b96120@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJGBCE@@StructResolver@@2HA
+PUBLIC ?INT_00b96124@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHELM@@StructResolver@@2VMenuView@UI@OpenSHC@@A
+PUBLIC ?DAT_00b974bc@OpenSHC@@3VMenuView@UI@1@A
 
-PUBLIC ?instance@?$Extern@H$0LJIEAE@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00b98404@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEAM@@StructResolver@@2HA
+PUBLIC ?INT_00b9840c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0LJIEBA@@StructResolver@@2KA
+PUBLIC ?DWORD_00b98410@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0LJIEBE@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00b98414@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIEBM@@StructResolver@@2IA
+PUBLIC ?DAT_00b9841c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIECA@@StructResolver@@2IA
+PUBLIC ?DAT_00b98420@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIECE@@StructResolver@@2IA
+PUBLIC ?DAT_00b98424@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIEDM@@StructResolver@@2IA
+PUBLIC ?DAT_00b9843c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJIEEM@@StructResolver@@2HA
+PUBLIC ?INT_00b9844c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIEFA@@StructResolver@@2IA
+PUBLIC ?DAT_00b98450@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIEFE@@StructResolver@@2IA
+PUBLIC ?DAT_00b98454@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJIEFI@@StructResolver@@2HA
+PUBLIC ?INT_00b98458@OpenSHC@@3HA
 
 PUBLIC ?INT_00b98484@OpenSHC@@3HA
 
@@ -1309,864 +1309,864 @@ PUBLIC ?INT_00b98698@OpenSHC@@3HA
 
 PUBLIC ?DAT_00b9869c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@M$0LJIGOI@@StructResolver@@2MA
+PUBLIC ?FLOAT_00b986e8@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@M$0LJIGOM@@StructResolver@@2MA
+PUBLIC ?FLOAT_00b986ec@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@I$0LJIGPA@@StructResolver@@2IA
+PUBLIC ?DAT_00b986f0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@M$0LJIGPI@@StructResolver@@2MA
+PUBLIC ?FLOAT_00b986f8@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@M$0LJIHAE@@StructResolver@@2MA
+PUBLIC ?FLOAT_00b98704@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@M$0LJIHAI@@StructResolver@@2MA
+PUBLIC ?FLOAT_00b98708@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0LJIHAM@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00b9870c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0CA@PAX$0MJKEJA@@StructResolver@@2PAPAXA
+PUBLIC ?PTR_ARRAY_00c9a490@OpenSHC@@3PAPAXA
 
-PUBLIC ?instance@?$Extern@I$0NPCJGE@@StructResolver@@2IA
+PUBLIC ?DAT_00df2964@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPCJGI@@StructResolver@@2HA
+PUBLIC ?INT_00df2968@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPCJGM@@StructResolver@@2IA
+PUBLIC ?DAT_00df296c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPCJHA@@StructResolver@@2HA
+PUBLIC ?INT_00df2970@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0DOI@_W$0NPCLHI@@StructResolver@@2PA_WA
+PUBLIC ?DAT_ARRAY_00df2b78@OpenSHC@@3PA_WA
 
-PUBLIC ?instance@?$Extern@I$0NPDDEI@@StructResolver@@2IA
+PUBLIC ?DAT_00df3348@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPDDEM@@StructResolver@@2IA
+PUBLIC ?DAT_00df334c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPDDFA@@StructResolver@@2HA
+PUBLIC ?INT_00df3350@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPDDFM@@StructResolver@@2HA
+PUBLIC ?INT_00df335c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPDDGA@@StructResolver@@2HA
+PUBLIC ?INT_00df3360@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPDDGE@@StructResolver@@2KA
+PUBLIC ?DWORD_00df3364@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPDDGI@@StructResolver@@2HA
+PUBLIC ?INT_00df3368@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPDDGM@@StructResolver@@2KA
+PUBLIC ?DWORD_00df336c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0NPDDHA@@StructResolver@@2KA
+PUBLIC ?DWORD_00df3370@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0NPDDHE@@StructResolver@@2IA
+PUBLIC ?DAT_00df3374@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0NPDDHI@@StructResolver@@2KA
+PUBLIC ?DWORD_00df3378@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0NPDDKM@@StructResolver@@2IA
+PUBLIC ?DAT_00df33ac@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECDM@@StructResolver@@2IA
+PUBLIC ?DAT_00df423c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECEA@@StructResolver@@2IA
+PUBLIC ?DAT_00df4240@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPECEE@@StructResolver@@2HA
+PUBLIC ?INT_00df4244@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPECIE@@StructResolver@@2IA
+PUBLIC ?DAT_00df4284@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECII@@StructResolver@@2IA
+PUBLIC ?DAT_00df4288@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECJA@@StructResolver@@2IA
+PUBLIC ?DAT_00df4290@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECJI@@StructResolver@@2IA
+PUBLIC ?DAT_00df4298@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPECLA@@StructResolver@@2IA
+PUBLIC ?DAT_00df42b0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFBPA@@StructResolver@@2IA
+PUBLIC ?DAT_00df51f0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFBPE@@StructResolver@@2IA
+PUBLIC ?DAT_00df51f4@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFBPI@@StructResolver@@2IA
+PUBLIC ?DAT_00df51f8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFBPM@@StructResolver@@2IA
+PUBLIC ?DAT_00df51fc@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFCAA@@StructResolver@@2IA
+PUBLIC ?DAT_00df5200@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPFFCM@@StructResolver@@2HA
+PUBLIC ?INT_00df552c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPFFDA@@StructResolver@@2IA
+PUBLIC ?DAT_00df5530@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0NPFFDE@@StructResolver@@2KA
+PUBLIC ?DWORD_00df5534@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0NPFFDI@@StructResolver@@2IA
+PUBLIC ?DAT_00df5538@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFFEA@@StructResolver@@2IA
+PUBLIC ?DAT_00df5540@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFFEE@@StructResolver@@2IA
+PUBLIC ?DAT_00df5544@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0NPFFEI@@StructResolver@@2KA
+PUBLIC ?DWORD_00df5548@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPFFFE@@StructResolver@@2HA
+PUBLIC ?INT_00df5554@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPFFGA@@StructResolver@@2IA
+PUBLIC ?DAT_00df5560@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPFFGE@@StructResolver@@2HA
+PUBLIC ?INT_00df5564@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPFFGI@@StructResolver@@2KA
+PUBLIC ?DWORD_00df5568@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPFFHE@@StructResolver@@2HA
+PUBLIC ?INT_00df5574@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFHM@@StructResolver@@2HA
+PUBLIC ?INT_00df557c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFIA@@StructResolver@@2HA
+PUBLIC ?INT_00df5580@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFFIE@@StructResolver@@2HA
+PUBLIC ?INT_00df5584@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0NPFFII@@StructResolver@@2IA
+PUBLIC ?DAT_00df5588@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA
+PUBLIC ?DAT_00df558c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA
+PUBLIC ?INT_00df5590@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00df5598@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0NPFGDM@@StructResolver@@2HA
+PUBLIC ?INT_00df563c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFGEA@@StructResolver@@2HA
+PUBLIC ?INT_00df5640@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFGEE@@StructResolver@@2HA
+PUBLIC ?INT_00df5644@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFGEI@@StructResolver@@2HA
+PUBLIC ?INT_00df5648@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0NPFGEM@@StructResolver@@2KA
+PUBLIC ?DWORD_00df564c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0NPFGFA@@StructResolver@@2HA
+PUBLIC ?INT_00df5650@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0NPFGFE@@StructResolver@@2HA
+PUBLIC ?INT_00df5654@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY08H$0OLAKPA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00eb0af0@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0OLALCA@@StructResolver@@2IA
+PUBLIC ?DAT_00eb0b20@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OLALCE@@StructResolver@@2HA
+PUBLIC ?INT_00eb0b24@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY1DA@3H$0OLALCI@@StructResolver@@2PAY03HA
+PUBLIC ?INT_ARRAY_00eb0b28@OpenSHC@@3PAY03HA
 
-PUBLIC ?instance@?$Extern@H$0OLAOCI@@StructResolver@@2HA
+PUBLIC ?INT_00eb0e28@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@M$0OLAOCM@@StructResolver@@2MA
+PUBLIC ?FLOAT_00eb0e2c@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0OLAODA@@StructResolver@@2HA
+PUBLIC ?INT_00eb0e30@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@D$0OLAOEE@@StructResolver@@2DA
+PUBLIC ?CHAR_00eb0e44@OpenSHC@@3DA
 
-PUBLIC ?instance@?$Extern@$$BY0PK@H$0OLAOEI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00eb0e48@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0OLBCDA@@StructResolver@@2HA
+PUBLIC ?INT_00eb1230@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OLBCDE@@StructResolver@@2IA
+PUBLIC ?DAT_00eb1234@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY0CI@H$0OLBCDI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00eb1238@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0PK@H$0OLJGNI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00eb96d8@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0OLJKMA@@StructResolver@@2HA
+PUBLIC ?INT_00eb9ac0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OLJKME@@StructResolver@@2IA
+PUBLIC ?DWORD_00eb9ac4@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OLJKOI@@StructResolver@@2HA
+PUBLIC ?INT_00eb9ae8@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OLJKPE@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9af4@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJKPI@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9af8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY03H$0OLJKPM@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00eb9afc@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0OLJLAM@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b0c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@M$0OLJLBM@@StructResolver@@2MA
+PUBLIC ?FLOAT_00eb9b1c@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0OLJLCA@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b20@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLCE@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b24@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OLJLCI@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b28@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLCM@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b2c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLDA@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b30@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLDE@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b34@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLDI@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b38@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLDM@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b3c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OLJLEA@@StructResolver@@2IA
+PUBLIC ?DAT_00eb9b40@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OLJLEE@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b44@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLEI@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b48@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLEM@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b4c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OLJLGA@@StructResolver@@2HA
+PUBLIC ?INT_00eb9b60@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0BCA@UCreditsRelatedStructure2@Credits@UI@OpenSHC@@$0OLJLGI@@StructResolver@@2PAUCreditsRelatedStructure2@Credits@UI@OpenSHC@@A
+PUBLIC ?DAT_ARRAY_00eb9b68@OpenSHC@@3PAUCreditsRelatedStructure2@Credits@UI@1@A
 
-PUBLIC ?instance@?$Extern@H$0OMACOI@@StructResolver@@2HA
+PUBLIC ?INT_00ec02e8@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@UCampaignInfoSubStructure1@Game@OpenSHC@@$0OMACPE@@StructResolver@@2UCampaignInfoSubStructure1@Game@OpenSHC@@A
+PUBLIC ?DAT_00ec02f4@OpenSHC@@3UCampaignInfoSubStructure1@Game@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0BI@UCreditsRelatedStructure@Credits@UI@OpenSHC@@$0OMADEI@@StructResolver@@2PAUCreditsRelatedStructure@Credits@UI@OpenSHC@@A
+PUBLIC ?DAT_ARRAY_00ec0348@OpenSHC@@3PAUCreditsRelatedStructure@Credits@UI@1@A
 
-PUBLIC ?instance@?$Extern@H$0OMAICI@@StructResolver@@2HA
+PUBLIC ?INT_00ec0828@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0OMAICM@@StructResolver@@2HA
+PUBLIC ?INT_00ec082c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@M$0OMAIDE@@StructResolver@@2MA
+PUBLIC ?FLOAT_00ec0834@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0OMAIDI@@StructResolver@@2HA
+PUBLIC ?INT_00ec0838@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@M$0OMAIDM@@StructResolver@@2MA
+PUBLIC ?FLOAT_00ec083c@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@$$BY0CFI@UGFXRelatedBuffer1@Graphics@IO@OpenSHC@@$0OMAIEA@@StructResolver@@2PAUGFXRelatedBuffer1@Graphics@IO@OpenSHC@@A
+PUBLIC ?DAT_ARRAY_00ec0840@OpenSHC@@3PAUGFXRelatedBuffer1@Graphics@IO@1@A
 
-PUBLIC ?instance@?$Extern@$$BY0CI@H$0ONCGDA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00ed2630@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0BF@UXYPair@Algorithms@Navigation@Map@OpenSHC@@$0ONCGNA@@StructResolver@@2PAUXYPair@Algorithms@Navigation@Map@OpenSHC@@A
+PUBLIC ?DAT_ARRAY_00ed26d0@OpenSHC@@3PAUXYPair@Algorithms@Navigation@Map@1@A
 
-PUBLIC ?instance@?$Extern@H$0ONCHHI@@StructResolver@@2HA
+PUBLIC ?INT_00ed2778@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHHM@@StructResolver@@2HA
+PUBLIC ?INT_00ed277c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONCHIA@@StructResolver@@2IA
+PUBLIC ?DAT_00ed2780@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0ONCHII@@StructResolver@@2IA
+PUBLIC ?DAT_00ed2788@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0ONCHIM@@StructResolver@@2IA
+PUBLIC ?DAT_00ed278c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONCHJA@@StructResolver@@2HA
+PUBLIC ?INT_00ed2790@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONCHJE@@StructResolver@@2IA
+PUBLIC ?DAT_00ed2794@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONCHJM@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00ed279c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONCHKA@@StructResolver@@2IA
+PUBLIC ?DAT_00ed27a0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONCHKE@@StructResolver@@2HA
+PUBLIC ?INT_00ed27a4@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONCHKI@@StructResolver@@2IA
+PUBLIC ?DWORD_00ed27a8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONCHLA@@StructResolver@@2HA
+PUBLIC ?INT_00ed27b0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0ONCHLE@@StructResolver@@2KA
+PUBLIC ?DWORD_00ed27b4@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0ONCHLI@@StructResolver@@2HA
+PUBLIC ?INT_00ed27b8@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHLM@@StructResolver@@2HA
+PUBLIC ?INT_00ed27bc@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONCHME@@StructResolver@@2HA
+PUBLIC ?INT_00ed27c4@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0PK@H$0ONCHPA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00ed27f0@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0ONCLNI@@StructResolver@@2IA
+PUBLIC ?DAT_00ed2bd8@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONCLNM@@StructResolver@@2HA
+PUBLIC ?INT_00ed2bdc@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0PK@H$0ONCLOA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00ed2be0@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0CI@H$0ONCPMI@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00ed2fc8@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0ONDAGI@@StructResolver@@2HA
+PUBLIC ?INT_00ed3068@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@$$BY0CI@H$0ONDAHA@@StructResolver@@2PAHA
+PUBLIC ?INT_ARRAY_00ed3070@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0ONDBBA@@StructResolver@@2HA
+PUBLIC ?INT_00ed3110@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBBE@@StructResolver@@2HA
+PUBLIC ?INT_00ed3114@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBBI@@StructResolver@@2IA
+PUBLIC ?DAT_00ed3118@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0ONDBBM@@StructResolver@@2IA
+PUBLIC ?DWORD_00ed311c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBCA@@StructResolver@@2HA
+PUBLIC ?INT_00ed3120@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBCE@@StructResolver@@2IA
+PUBLIC ?DAT_00ed3124@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@M$0ONDBCM@@StructResolver@@2MA
+PUBLIC ?FLOAT_00ed312c@OpenSHC@@3MA
 
-PUBLIC ?instance@?$Extern@H$0ONDBDA@@StructResolver@@2HA
+PUBLIC ?INT_00ed3130@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBDE@@StructResolver@@2HA
+PUBLIC ?INT_00ed3134@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBDI@@StructResolver@@2IA
+PUBLIC ?DWORD_00ed3138@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBDM@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00ed313c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBEA@@StructResolver@@2HA
+PUBLIC ?INT_00ed3140@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBEE@@StructResolver@@2HA
+PUBLIC ?INT_00ed3144@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBEI@@StructResolver@@2IA
+PUBLIC ?DAT_00ed3148@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0ONDBEM@@StructResolver@@2HA
+PUBLIC ?INT_00ed314c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBFE@@StructResolver@@2HA
+PUBLIC ?INT_00ed3154@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0ONDBFM@@StructResolver@@2HA
+PUBLIC ?INT_00ed315c@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBKA@@StructResolver@@2IA
+PUBLIC ?DAT_00ed31a0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0ONDBNA@@StructResolver@@2IA
+PUBLIC ?DAT_00ed31d0@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOAPLE@@StructResolver@@2IA
+PUBLIC ?DAT_00ee0fb4@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0OOAPMM@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee0fcc@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0OOAPNA@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00ee0fd0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0OOAPNE@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee0fd4@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0OOAPNI@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00ee0fd8@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0OOAPNM@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee0fdc@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0OOAPOA@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_00ee0fe0@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0OOBACI@@StructResolver@@2IA
+PUBLIC ?DAT_00ee1028@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOBACM@@StructResolver@@2IA
+PUBLIC ?DAT_00ee102c@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOBADA@@StructResolver@@2IA
+PUBLIC ?DAT_00ee1030@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOBADE@@StructResolver@@2IA
+PUBLIC ?DAT_00ee1034@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0OOBADI@@StructResolver@@2HA
+PUBLIC ?INT_00ee1038@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0OOBAEE@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1044@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAEI@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1048@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAEM@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee104c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAFA@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1050@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAFE@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1054@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAFI@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1058@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAFM@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee105c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAGA@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1060@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@K$0OOBAGE@@StructResolver@@2KA
+PUBLIC ?DWORD_00ee1064@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@I$0OOBAJA@@StructResolver@@2IA
+PUBLIC ?DAT_00ee1090@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0OOBAJE@@StructResolver@@2IA
+PUBLIC ?DAT_00ee1094@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@K$0CECHEGM@@StructResolver@@2KA
+PUBLIC ?DWORD_0242746c@OpenSHC@@3KA
 
-PUBLIC ?instance@?$Extern@H$0CECHEHA@@StructResolver@@2HA
+PUBLIC ?BOOLEnum_02427470@OpenSHC@@3HA
 
 
 _TEXT SEGMENT
 
 
 
-?instance@?$Extern@U_GUID@@$0FKGOCA@@StructResolver@@2U_GUID@@A EQU 005A6E20h
+?GUID_IID_IDirectPlay4@OpenSHC@@3U_GUID@@A EQU 005A6E20h
 
-?instance@?$Extern@U_GUID@@$0FKGODA@@StructResolver@@2U_GUID@@A EQU 005A6E30h
+?GUID_IID_IDirectPlay4A@OpenSHC@@3U_GUID@@A EQU 005A6E30h
 
-?instance@?$Extern@U_GUID@@$0FKGOEA@@StructResolver@@2U_GUID@@A EQU 005A6E40h
+?GUID_CLSID_DirectPlay@OpenSHC@@3U_GUID@@A EQU 005A6E40h
 
-?instance@?$Extern@U_GUID@@$0FKGOFA@@StructResolver@@2U_GUID@@A EQU 005A6E50h
+?GUID_DPSPGUID_IPX@OpenSHC@@3U_GUID@@A EQU 005A6E50h
 
-?instance@?$Extern@U_GUID@@$0FKGOGA@@StructResolver@@2U_GUID@@A EQU 005A6E60h
+?GUID_DPSPGUID_TCPIP@OpenSHC@@3U_GUID@@A EQU 005A6E60h
 
-?instance@?$Extern@U_GUID@@$0FKGOHA@@StructResolver@@2U_GUID@@A EQU 005A6E70h
+?GUID_DPSPGUID_MODEM@OpenSHC@@3U_GUID@@A EQU 005A6E70h
 
-?instance@?$Extern@U_GUID@@$0FKGOIA@@StructResolver@@2U_GUID@@A EQU 005A6E80h
+?IID_IDirectDraw7@OpenSHC@@3U_GUID@@A EQU 005A6E80h
 
-?instance@?$Extern@U_GUID@@$0FKGOJA@@StructResolver@@2U_GUID@@A EQU 005A6E90h
+?GUID_IID_IDirectPlayLobby3@OpenSHC@@3U_GUID@@A EQU 005A6E90h
 
-?instance@?$Extern@U_GUID@@$0FKGOKA@@StructResolver@@2U_GUID@@A EQU 005A6EA0h
+?GUID_CLSID_DirectPlayLobby@OpenSHC@@3U_GUID@@A EQU 005A6EA0h
 
-?instance@?$Extern@U_GUID@@$0FKGOLA@@StructResolver@@2U_GUID@@A EQU 005A6EB0h
+?GUID_DPAID_ServiceProvider@OpenSHC@@3U_GUID@@A EQU 005A6EB0h
 
-?instance@?$Extern@U_GUID@@$0FKGOMA@@StructResolver@@2U_GUID@@A EQU 005A6EC0h
+?GUID_DPAID_Phone@OpenSHC@@3U_GUID@@A EQU 005A6EC0h
 
-?instance@?$Extern@U_GUID@@$0FKGONA@@StructResolver@@2U_GUID@@A EQU 005A6ED0h
+?GUID_DPAID_Modem@OpenSHC@@3U_GUID@@A EQU 005A6ED0h
 
-?instance@?$Extern@U_GUID@@$0FKGOOA@@StructResolver@@2U_GUID@@A EQU 005A6EE0h
+?GUID_DPAID_INet@OpenSHC@@3U_GUID@@A EQU 005A6EE0h
 
-?instance@?$Extern@U_GUID@@$0FKGOPA@@StructResolver@@2U_GUID@@A EQU 005A6EF0h
+?GUID_APP@OpenSHC@@3U_GUID@@A EQU 005A6EF0h
 
-?instance@?$Extern@U_GUID@@$0FKMBCM@@StructResolver@@2U_GUID@@A EQU 005AC12Ch
+?GUID_NULL@OpenSHC@@3U_GUID@@A EQU 005AC12Ch
 
-?instance@?$Extern@UEntityDefinedData@Entities@Map@OpenSHC@@$0FLGAAE@@StructResolver@@2UEntityDefinedData@Entities@Map@OpenSHC@@A EQU 005B6004h
+?DAT_EntityDefinedData@OpenSHC@@3UEntityDefinedData@Entities@Map@1@A EQU 005B6004h
 
-?instance@?$Extern@UBuildingDefinedData@Buildings@Map@OpenSHC@@$0FLHJHE@@StructResolver@@2UBuildingDefinedData@Buildings@Map@OpenSHC@@A EQU 005B7974h
+?DAT_BuildingDefinedData@OpenSHC@@3UBuildingDefinedData@Buildings@Map@1@A EQU 005B7974h
 
-?instance@?$Extern@URenderingDefinedData@Game@OpenSHC@@$0FMCKGM@@StructResolver@@2URenderingDefinedData@Game@OpenSHC@@A EQU 005C2A6Ch
+?DAT_RenderingDefinedData@OpenSHC@@3URenderingDefinedData@Game@1@A EQU 005C2A6Ch
 
-?instance@?$Extern@$$BY07H$0GBHONA@@StructResolver@@2PAHA EQU 00617ED0h
+?DAT_StockpileMenuResourceTypes@OpenSHC@@3PAHA EQU 00617ED0h
 
-?instance@?$Extern@$$BY07H$0GBHOPA@@StructResolver@@2PAHA EQU 00617EF0h
+?DAT_StockpileMenuResourceIcons@OpenSHC@@3PAHA EQU 00617EF0h
 
-?instance@?$Extern@$$BY07UPosition@UI@OpenSHC@@$0GBHPBA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A EQU 00617F10h
+?DAT_StockpileIconsPositionNudges@OpenSHC@@3PAUPosition@UI@1@A EQU 00617F10h
 
-?instance@?$Extern@$$BY07H$0GBHPFA@@StructResolver@@2PAHA EQU 00617F50h
+?DAT_ArmoryMenuResourceTypes@OpenSHC@@3PAHA EQU 00617F50h
 
-?instance@?$Extern@$$BY07H$0GBHPHA@@StructResolver@@2PAHA EQU 00617F70h
+?DAT_ArmoryMenuResourceIcons@OpenSHC@@3PAHA EQU 00617F70h
 
-?instance@?$Extern@$$BY07UPosition@UI@OpenSHC@@$0GBHPJA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A EQU 00617F90h
+?DAT_ArmoryIconsPositionNudges@OpenSHC@@3PAUPosition@UI@1@A EQU 00617F90h
 
-?instance@?$Extern@$$BY0BE@H$0GBHPNA@@StructResolver@@2PAHA EQU 00617FD0h
+?DAT_MarketStonksOrder@OpenSHC@@3PAHA EQU 00617FD0h
 
-?instance@?$Extern@$$BY07H$0GBIACA@@StructResolver@@2PAHA EQU 00618020h
+?DAT_FoodTypes@OpenSHC@@3PAHA EQU 00618020h
 
-?instance@?$Extern@$$BY03H$0GBIAEA@@StructResolver@@2PAHA EQU 00618040h
+?DAT_RawResourceTypes@OpenSHC@@3PAHA EQU 00618040h
 
-?instance@?$Extern@$$BY07H$0GBIAFA@@StructResolver@@2PAHA EQU 00618050h
+?DAT_ARRAY_00618050@OpenSHC@@3PAHA EQU 00618050h
 
-?instance@?$Extern@$$BY0BJ@UPosition@UI@OpenSHC@@$0GBIAHA@@StructResolver@@2PAUPosition@UI@OpenSHC@@A EQU 00618070h
+?DAT_ARRAY_00618070@OpenSHC@@3PAUPosition@UI@1@A EQU 00618070h
 
-?instance@?$Extern@$$BY162H$0GBIBDI@@StructResolver@@2PAY02HA EQU 00618138h
+?DAT_PopularityMessageLayout@OpenSHC@@3PAY02HA EQU 00618138h
 
-?instance@?$Extern@$$BY0BF@H$0GBIBIM@@StructResolver@@2PAHA EQU 0061818Ch
+?DAT_ARRAY_0061818c@OpenSHC@@3PAHA EQU 0061818Ch
 
-?instance@?$Extern@$$BY128H$0GBIBOA@@StructResolver@@2PAY08HA EQU 006181E0h
+?DAT_UnitTypeGroups@OpenSHC@@3PAY08HA EQU 006181E0h
 
-?instance@?$Extern@USpeechDefinedData@Speech@Audio@OpenSHC@@$0GBICFE@@StructResolver@@2USpeechDefinedData@Speech@Audio@OpenSHC@@A EQU 00618254h
+?DAT_SpeechDefinedData@OpenSHC@@3USpeechDefinedData@Speech@Audio@1@A EQU 00618254h
 
-?instance@?$Extern@UBlendingDefinedData@Rendering@OpenSHC@@$0KLFHBM@@StructResolver@@2UBlendingDefinedData@Rendering@OpenSHC@@A EQU 00AB571Ch
+?DAT_BlendingDefinedData@OpenSHC@@3UBlendingDefinedData@Rendering@1@A EQU 00AB571Ch
 
-?instance@?$Extern@UTroopDefinedData@Game@OpenSHC@@$0KLIOBE@@StructResolver@@2UTroopDefinedData@Game@OpenSHC@@A EQU 00AB8E14h
+?DAT_TroopDefinedData@OpenSHC@@3UTroopDefinedData@Game@1@A EQU 00AB8E14h
 
-?instance@?$Extern@UUserHelpDefinedData@UI@OpenSHC@@$0KLJBGM@@StructResolver@@2UUserHelpDefinedData@UI@OpenSHC@@A EQU 00AB916Ch
+?DAT_UserHelpDefinedData@OpenSHC@@3UUserHelpDefinedData@UI@1@A EQU 00AB916Ch
 
-?instance@?$Extern@UUIButtonDefinedData@UI@OpenSHC@@$0LDDDKM@@StructResolver@@2UUIButtonDefinedData@UI@OpenSHC@@A EQU 00B333ACh
+?DAT_UIButtonDefinedData@OpenSHC@@3UUIButtonDefinedData@UI@1@A EQU 00B333ACh
 
-?instance@?$Extern@$$BY16CA@D$0LDHKPI@@StructResolver@@2PAY0CA@DA EQU 00B37AF8h
+?DAT_WavEuropeanUnitRecruitment@OpenSHC@@3PAY0CA@DA EQU 00B37AF8h
 
-?instance@?$Extern@$$BY16CA@D$0LDHLNI@@StructResolver@@2PAY0CA@DA EQU 00B37BD8h
+?DAT_WavArabianUnitRecruitment@OpenSHC@@3PAY0CA@DA EQU 00B37BD8h
 
-?instance@?$Extern@UTextInputDefinedData@UI@OpenSHC@@$0LDHMLM@@StructResolver@@2UTextInputDefinedData@UI@OpenSHC@@A EQU 00B37CBCh
+?DAT_TextInputDefinedData@OpenSHC@@3UTextInputDefinedData@UI@1@A EQU 00B37CBCh
 
-?instance@?$Extern@USFXDefinedData@SFX@Audio@OpenSHC@@$0LDIGIM@@StructResolver@@2USFXDefinedData@SFX@Audio@OpenSHC@@A EQU 00B3868Ch
+?DAT_SFXDefinedData@OpenSHC@@3USFXDefinedData@SFX@Audio@1@A EQU 00B3868Ch
 
-?instance@?$Extern@UProtocolDefinedData@Synchrony@OpenSHC@@$0LDILHM@@StructResolver@@2UProtocolDefinedData@Synchrony@OpenSHC@@A EQU 00B38B7Ch
+?DAT_ProtocolDefinedData@OpenSHC@@3UProtocolDefinedData@Synchrony@1@A EQU 00B38B7Ch
 
-?instance@?$Extern@UClimbLogicDefinedData@Climbing@Units@Map@OpenSHC@@$0LDJAHM@@StructResolver@@2UClimbLogicDefinedData@Climbing@Units@Map@OpenSHC@@A EQU 00B3907Ch
+?DAT_ClimbLogicDefinedData@OpenSHC@@3UClimbLogicDefinedData@Climbing@Units@Map@1@A EQU 00B3907Ch
 
-?instance@?$Extern@UGreatestLordDefinedData@UI@OpenSHC@@$0LDJDDM@@StructResolver@@2UGreatestLordDefinedData@UI@OpenSHC@@A EQU 00B3933Ch
+?DAT_GreatestLordDefinedData@OpenSHC@@3UGreatestLordDefinedData@UI@1@A EQU 00B3933Ch
 
-?instance@?$Extern@UShortcutDefinedData@UI@OpenSHC@@$0LDJDEE@@StructResolver@@2UShortcutDefinedData@UI@OpenSHC@@A EQU 00B39344h
+?DAT_ShortcutDefinedData@OpenSHC@@3UShortcutDefinedData@UI@1@A EQU 00B39344h
 
-?instance@?$Extern@UMiniMapDefinedData@MiniMap@UI@OpenSHC@@$0LDJDGE@@StructResolver@@2UMiniMapDefinedData@MiniMap@UI@OpenSHC@@A EQU 00B39364h
+?DAT_MiniMapDefinedData@OpenSHC@@3UMiniMapDefinedData@MiniMap@UI@1@A EQU 00B39364h
 
-?instance@?$Extern@UMissionAestheticsDefinedData@Game@OpenSHC@@$0LDJGCM@@StructResolver@@2UMissionAestheticsDefinedData@Game@OpenSHC@@A EQU 00B3962Ch
+?DAT_MissionAestheticsDefinedData@OpenSHC@@3UMissionAestheticsDefinedData@Game@1@A EQU 00B3962Ch
 
-?instance@?$Extern@USkirmishDefinedData@Skirmish@Game@OpenSHC@@$0LDOLDE@@StructResolver@@2USkirmishDefinedData@Skirmish@Game@OpenSHC@@A EQU 00B3EB34h
+?DAT_SkirmishDefinedData@OpenSHC@@3USkirmishDefinedData@Skirmish@Game@1@A EQU 00B3EB34h
 
-?instance@?$Extern@UMissionDefinedData@Game@OpenSHC@@$0LECLFE@@StructResolver@@2UMissionDefinedData@Game@OpenSHC@@A EQU 00B42B54h
+?DAT_MissionDefinedData@OpenSHC@@3UMissionDefinedData@Game@1@A EQU 00B42B54h
 
-?instance@?$Extern@UMapRenderDefinedData@Rendering@OpenSHC@@$0LEECBM@@StructResolver@@2UMapRenderDefinedData@Rendering@OpenSHC@@A EQU 00B4421Ch
+?DAT_MapRenderDefinedData@OpenSHC@@3UMapRenderDefinedData@Rendering@1@A EQU 00B4421Ch
 
-?instance@?$Extern@UAIVDefinedData@AIV@AI@OpenSHC@@$0LEGBCE@@StructResolver@@2UAIVDefinedData@AIV@AI@OpenSHC@@A EQU 00B46124h
+?DAT_AIVDefinedData@OpenSHC@@3UAIVDefinedData@AIV@AI@1@A EQU 00B46124h
 
-?instance@?$Extern@UOrganismDefinedData@Map@OpenSHC@@$0LEHOBE@@StructResolver@@2UOrganismDefinedData@Map@OpenSHC@@A EQU 00B47E14h
+?DAT_OrganismDefinedData@OpenSHC@@3UOrganismDefinedData@Map@1@A EQU 00B47E14h
 
-?instance@?$Extern@UUIDragDropDefinedData@UI@OpenSHC@@$0LEIOOE@@StructResolver@@2UUIDragDropDefinedData@UI@OpenSHC@@A EQU 00B48EE4h
+?DAT_UIDragDropDefinedData@OpenSHC@@3UUIDragDropDefinedData@UI@1@A EQU 00B48EE4h
 
-?instance@?$Extern@UTerrainDefinedData@Map@OpenSHC@@$0LEIPFE@@StructResolver@@2UTerrainDefinedData@Map@OpenSHC@@A EQU 00B48F54h
+?DAT_TerrainDefinedData@OpenSHC@@3UTerrainDefinedData@Map@1@A EQU 00B48F54h
 
-?instance@?$Extern@UAttackInfoDefinedData@AttackInfo@AI@OpenSHC@@$0LEMHAE@@StructResolver@@2UAttackInfoDefinedData@AttackInfo@AI@OpenSHC@@A EQU 00B4C704h
+?DAT_AttackInfoDefinedData@OpenSHC@@3UAttackInfoDefinedData@AttackInfo@AI@1@A EQU 00B4C704h
 
-?instance@?$Extern@UUnitSelectionDefinedData@UI@OpenSHC@@$0LENBDM@@StructResolver@@2UUnitSelectionDefinedData@UI@OpenSHC@@A EQU 00B4D13Ch
+?DAT_UnitSelectionDefinedData@OpenSHC@@3UUnitSelectionDefinedData@UI@1@A EQU 00B4D13Ch
 
-?instance@?$Extern@UUnitPropertiesDefinedData@Units@Map@OpenSHC@@$0LENPEM@@StructResolver@@2UUnitPropertiesDefinedData@Units@Map@OpenSHC@@A EQU 00B4DF4Ch
+?DAT_UnitPropertiesDefinedData@OpenSHC@@3UUnitPropertiesDefinedData@Units@Map@1@A EQU 00B4DF4Ch
 
-?instance@?$Extern@UMapDefinedData@Map@OpenSHC@@$0LGABLM@@StructResolver@@2UMapDefinedData@Map@OpenSHC@@A EQU 00B601BCh
+?DAT_MapDefinedData@OpenSHC@@3UMapDefinedData@Map@1@A EQU 00B601BCh
 
-?instance@?$Extern@I$0LJECCA@@StructResolver@@2IA EQU 00B94220h
+?MSVC_SecurityCookie@OpenSHC@@3IA EQU 00B94220h
 
-?instance@?$Extern@I$0LJECCE@@StructResolver@@2IA EQU 00B94224h
+?MSVC_SecurityCookie_Inverse@OpenSHC@@3IA EQU 00B94224h
 
-?instance@?$Extern@H$0LJFHIA@@StructResolver@@2HA EQU 00B95780h
+?DAT_CurrentEntityID@OpenSHC@@3HA EQU 00B95780h
 
-?instance@?$Extern@H$0LJFHII@@StructResolver@@2HA EQU 00B95788h
+?DAT_CurrentBuildingID@OpenSHC@@3HA EQU 00B95788h
 
-?instance@?$Extern@$$BY0BLM@E$0LJFHIM@@StructResolver@@2PAEA EQU 00B9578Ch
+?UNK_Unused_00b9578c@OpenSHC@@3PAEA EQU 00B9578Ch
 
-?instance@?$Extern@I$0LJFJEI@@StructResolver@@2IA EQU 00B95948h
+?DAT_SFX_Interval_Campfire@OpenSHC@@3IA EQU 00B95948h
 
-?instance@?$Extern@H$0LJFJFM@@StructResolver@@2HA EQU 00B9595Ch
+?DAT_UnknownGFXIndex@OpenSHC@@3HA EQU 00B9595Ch
 
-?instance@?$Extern@H$0LJFJGE@@StructResolver@@2HA EQU 00B95964h
+?DAT_MainMenuSwingSwordBool@OpenSHC@@3HA EQU 00B95964h
 
-?instance@?$Extern@$$BY2362H$0LJFJGI@@StructResolver@@2PAY162HA EQU 00B95968h
+?DAT_SiegeInformationArray_2@OpenSHC@@3PAY162HA EQU 00B95968h
 
-?instance@?$Extern@K$0LJFKMA@@StructResolver@@2KA EQU 00B95AC0h
+?TIME_IntroVideo_Prepare@OpenSHC@@3KA EQU 00B95AC0h
 
-?instance@?$Extern@H$0LJFKME@@StructResolver@@2HA EQU 00B95AC4h
+?DAT_MapEditorProperties_ClickedButton@OpenSHC@@3HA EQU 00B95AC4h
 
-?instance@?$Extern@$$BY162H$0LJFKMI@@StructResolver@@2PAY02HA EQU 00B95AC8h
+?DAT_SiegeInformationArray@OpenSHC@@3PAY02HA EQU 00B95AC8h
 
-?instance@?$Extern@H$0LJFLCI@@StructResolver@@2HA EQU 00B95B28h
+?DAT_HighlightedSkirmishType@OpenSHC@@3HA EQU 00B95B28h
 
-?instance@?$Extern@I$0LJFLDI@@StructResolver@@2IA EQU 00B95B38h
+?DAT_MapMissionType@OpenSHC@@3IA EQU 00B95B38h
 
-?instance@?$Extern@$$BY08H$0LJFLEA@@StructResolver@@2PAHA EQU 00B95B40h
+?DAT_AIVPlacementFit@OpenSHC@@3PAHA EQU 00B95B40h
 
-?instance@?$Extern@$$BY0DOM@D$0LJFLHI@@StructResolver@@2PADA EQU 00B95B78h
+?DAT_MapNameCache@OpenSHC@@3PADA EQU 00B95B78h
 
-?instance@?$Extern@$$BY0FA@H$0LJFPHA@@StructResolver@@2PAHA EQU 00B95F70h
+?DAT_UnitTypeRelatedCounter@OpenSHC@@3PAHA EQU 00B95F70h
 
-?instance@?$Extern@I$0LJGALE@@StructResolver@@2IA EQU 00B960B4h
+?DAT_SiegeRemainingPoints@OpenSHC@@3IA EQU 00B960B4h
 
-?instance@?$Extern@H$0LJGAMI@@StructResolver@@2HA EQU 00B960C8h
+?DAT_SH1_SiegeAdvancedMode@OpenSHC@@3HA EQU 00B960C8h
 
-?instance@?$Extern@I$0LJGANI@@StructResolver@@2IA EQU 00B960D8h
+?DAT_IntroTimestamp@OpenSHC@@3IA EQU 00B960D8h
 
-?instance@?$Extern@H$0LJGAOI@@StructResolver@@2HA EQU 00B960E8h
+?DAT_ButtonBackgroundBlendStrength@OpenSHC@@3HA EQU 00B960E8h
 
-?instance@?$Extern@H$0LJGAPE@@StructResolver@@2HA EQU 00B960F4h
+?DAT_00b960f4@OpenSHC@@3HA EQU 00B960F4h
 
-?instance@?$Extern@I$0LJGBBE@@StructResolver@@2IA EQU 00B96114h
+?DAT_IntroTransitionStep@OpenSHC@@3IA EQU 00B96114h
 
-?instance@?$Extern@H$0LJGBBI@@StructResolver@@2HA EQU 00B96118h
+?DAT_IntroBlendStrength@OpenSHC@@3HA EQU 00B96118h
 
-?instance@?$Extern@H$0LJGBBM@@StructResolver@@2HA EQU 00B9611Ch
+?DAT_IntroStep@OpenSHC@@3HA EQU 00B9611Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBCI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96128h
+?Menu_SelectCrusade@OpenSHC@@3VMenu@UI@1@A EQU 00B96128h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBHA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96170h
+?Menu_DisplayAiLordMessage@OpenSHC@@3VMenu@UI@1@A EQU 00B96170h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGBLI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B961B8h
+?Menu_GreatestLord@OpenSHC@@3VMenu@UI@1@A EQU 00B961B8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCAA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96200h
+?Menu_AlliesSendGoods@OpenSHC@@3VMenu@UI@1@A EQU 00B96200h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCEI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96248h
+?Menu_UnusedEconomicMissionSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B96248h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCJA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96290h
+?Menu_SaveMap@OpenSHC@@3VMenu@UI@1@A EQU 00B96290h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGCNI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B962D8h
+?Menu_EnterTitleOnGameStart@OpenSHC@@3VMenu@UI@1@A EQU 00B962D8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDCA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96320h
+?Menu_MissionFinishedTransition@OpenSHC@@3VMenu@UI@1@A EQU 00B96320h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDGI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96368h
+?Menu_NewInvasion@OpenSHC@@3VMenu@UI@1@A EQU 00B96368h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGDKM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B963ACh
+?MenuView_NewMapMaptype@OpenSHC@@3VMenuView@UI@1@A EQU 00B963ACh
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGDME@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B963C4h
+?MenuView_LobbyMenu@OpenSHC@@3VMenuView@UI@1@A EQU 00B963C4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGDOA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B963E0h
+?Menu_TriggerEvent@OpenSHC@@3VMenu@UI@1@A EQU 00B963E0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGECI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96428h
+?Menu_ScenarioDescription@OpenSHC@@3VMenu@UI@1@A EQU 00B96428h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGEHA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96470h
+?Menu_UnusedSelectRandomNumberOfEnemies@OpenSHC@@3VMenu@UI@1@A EQU 00B96470h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGELI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B964B8h
+?Menu_BuildMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B964B8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGEPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B964FCh
+?MenuView_Unknown61ReturnToSkrimishMenuUnk@OpenSHC@@3VMenuView@UI@1@A EQU 00B964FCh
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFBI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96518h
+?Menu_UnusedChooseGameType@OpenSHC@@3VMenu@UI@1@A EQU 00B96518h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFGA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96560h
+?Menu_ExtendedAiLordSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B96560h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFKI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B965A8h
+?Menu_CrusadeMap@OpenSHC@@3VMenu@UI@1@A EQU 00B965A8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGFPA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B965F0h
+?Menu_MainMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B965F0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGDE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96634h
+?MenuView_HistoricMissionIntro@OpenSHC@@3VMenuView@UI@1@A EQU 00B96634h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGGFA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96650h
+?Menu_DisableWeapon@OpenSHC@@3VMenu@UI@1@A EQU 00B96650h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGGJI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96698h
+?Menu_MapDescriptionEditor@OpenSHC@@3VMenu@UI@1@A EQU 00B96698h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGNM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B966DCh
+?MenuView_Unknown21@OpenSHC@@3VMenuView@UI@1@A EQU 00B966DCh
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGGPE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B966F4h
+?MenuView_MissionFinishedTransition@OpenSHC@@3VMenuView@UI@1@A EQU 00B966F4h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGHAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9670Ch
+?MenuView_RankingGames@OpenSHC@@3VMenuView@UI@1@A EQU 00B9670Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHCI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96728h
+?Menu_IdentityOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B96728h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGHGM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9676Ch
+?MenuView_MainMenu@OpenSHC@@3VMenuView@UI@1@A EQU 00B9676Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHII@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96788h
+?Menu_UnusedChooseMessageBox@OpenSHC@@3VMenu@UI@1@A EQU 00B96788h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGHNA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B967D0h
+?Menu_SkirmishPlayOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B967D0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIBI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96818h
+?Menu_SendMapTo@OpenSHC@@3VMenu@UI@1@A EQU 00B96818h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIGA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96860h
+?Menu_BuildingHelpText@OpenSHC@@3VMenu@UI@1@A EQU 00B96860h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGIKI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B968A8h
+?Menu_SkirmishConnectionOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B968A8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGIOM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B968ECh
+?MenuView_SingleplayerMapChoice@OpenSHC@@3VMenuView@UI@1@A EQU 00B968ECh
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJAI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96908h
+?Menu_UnusedChooseAvailableKeeps@OpenSHC@@3VMenu@UI@1@A EQU 00B96908h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJFA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96950h
+?Menu_StartGoods@OpenSHC@@3VMenu@UI@1@A EQU 00B96950h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGJJE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96994h
+?MenuView_CustomScenarios@OpenSHC@@3VMenuView@UI@1@A EQU 00B96994h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGJLA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B969B0h
+?Menu_InGameHelpText@OpenSHC@@3VMenu@UI@1@A EQU 00B969B0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGJPE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B969F4h
+?MenuView_UnusedDemoBuyItScreen@OpenSHC@@3VMenuView@UI@1@A EQU 00B969F4h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGKAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96A0Ch
+?MenuView_HistoricMissionSelect@OpenSHC@@3VMenuView@UI@1@A EQU 00B96A0Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKCI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96A28h
+?Menu_PauseMenuOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B96A28h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKHA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96A70h
+?Menu_HistoricCampaignSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B96A70h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGKLI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96AB8h
+?Menu_UnusedSiegeAttackingForceUnk@OpenSHC@@3VMenu@UI@1@A EQU 00B96AB8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGKPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96AFCh
+?MenuView_GameLost@OpenSHC@@3VMenuView@UI@1@A EQU 00B96AFCh
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLBI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96B18h
+?Menu_GameplayOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B96B18h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGLFM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96B5Ch
+?MenuView_MpConnection@OpenSHC@@3VMenuView@UI@1@A EQU 00B96B5Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLHI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96B78h
+?Menu_NewEventCondition@OpenSHC@@3VMenu@UI@1@A EQU 00B96B78h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGLMA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96BC0h
+?Menu_Unknown27CampaignUnk@OpenSHC@@3VMenu@UI@1@A EQU 00B96BC0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMAI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96C08h
+?Menu_UnusedWinCondition@OpenSHC@@3VMenu@UI@1@A EQU 00B96C08h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMFA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96C50h
+?Menu_IntroVideo@OpenSHC@@3VMenu@UI@1@A EQU 00B96C50h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMJI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96C98h
+?Menu_BuildingAndStatusMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B96C98h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGMOA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96CE0h
+?Menu_SingleplayerMapChoice@OpenSHC@@3VMenu@UI@1@A EQU 00B96CE0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNCI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96D28h
+?Menu_SoundOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B96D28h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNHA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96D70h
+?Menu_MapEditorLandscaping@OpenSHC@@3VMenu@UI@1@A EQU 00B96D70h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGNLI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96DB8h
+?Menu_HistoricMissionSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B96DB8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGNPM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96DFCh
+?MenuView_UnusedChooseGameType@OpenSHC@@3VMenuView@UI@1@A EQU 00B96DFCh
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96E14h
+?MenuView_UnusedSomeMissionStartUnk@OpenSHC@@3VMenuView@UI@1@A EQU 00B96E14h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96E2Ch
+?MenuView_Unknown33@OpenSHC@@3VMenuView@UI@1@A EQU 00B96E2Ch
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96E44h
+?MenuView_UnusedExtremeAd@OpenSHC@@3VMenuView@UI@1@A EQU 00B96E44h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGOGA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96E60h
+?Menu_TraderSettings@OpenSHC@@3VMenu@UI@1@A EQU 00B96E60h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGOKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96EA4h
+?MenuView_CampaignUnk@OpenSHC@@3VMenuView@UI@1@A EQU 00B96EA4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGOMA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96EC0h
+?Menu_UnusedCreateTimedMessageEvent@OpenSHC@@3VMenu@UI@1@A EQU 00B96EC0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGPAE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96F04h
+?MenuView_HistoricCampaignIntro@OpenSHC@@3VMenuView@UI@1@A EQU 00B96F04h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPCA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96F20h
+?Menu_TriggerEventSlider@OpenSHC@@3VMenu@UI@1@A EQU 00B96F20h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJGPGE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B96F64h
+?MenuView_IntroLogos@OpenSHC@@3VMenuView@UI@1@A EQU 00B96F64h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPIA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96F80h
+?Menu_UnusedExtremeAd@OpenSHC@@3VMenu@UI@1@A EQU 00B96F80h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJGPMI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B96FC8h
+?Menu_Allies@OpenSHC@@3VMenu@UI@1@A EQU 00B96FC8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHABA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97010h
+?Menu_NewMapMaptype@OpenSHC@@3VMenu@UI@1@A EQU 00B97010h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAFI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97058h
+?Menu_TutorialBoxWithLeave@OpenSHC@@3VMenu@UI@1@A EQU 00B97058h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAKA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B970A0h
+?Menu_TriggerInvasion@OpenSHC@@3VMenu@UI@1@A EQU 00B970A0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHAOI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B970E8h
+?Menu_OnlineQuitGame@OpenSHC@@3VMenu@UI@1@A EQU 00B970E8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHBCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9712Ch
+?MenuView_SelectCrusade@OpenSHC@@3VMenuView@UI@1@A EQU 00B9712Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBEI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97148h
+?Menu_MapEditorProperties@OpenSHC@@3VMenu@UI@1@A EQU 00B97148h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBJA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97190h
+?Menu_GameLostUnk@OpenSHC@@3VMenu@UI@1@A EQU 00B97190h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHBNE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B971D4h
+?MenuView_HistoricCampaignSelect@OpenSHC@@3VMenuView@UI@1@A EQU 00B971D4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHBPA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B971F0h
+?Menu_PauseMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B971F0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCDI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97238h
+?Menu_EditorMapTypeQuickChange@OpenSHC@@3VMenu@UI@1@A EQU 00B97238h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCIA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97280h
+?Menu_UnusedCreateSiege@OpenSHC@@3VMenu@UI@1@A EQU 00B97280h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHCMI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B972C8h
+?Menu_NewEventAction@OpenSHC@@3VMenu@UI@1@A EQU 00B972C8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDBA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97310h
+?Menu_HistoricCampaignOutroAndMissionIntro@OpenSHC@@3VMenu@UI@1@A EQU 00B97310h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDFI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97358h
+?Menu_AlliesRequestGoods@OpenSHC@@3VMenu@UI@1@A EQU 00B97358h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHDJM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9739Ch
+?MenuView_MapEditorLandscaping@OpenSHC@@3VMenuView@UI@1@A EQU 00B9739Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHDLI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B973B8h
+?Menu_TacticalPowerBar@OpenSHC@@3VMenu@UI@1@A EQU 00B973B8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEAA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97400h
+?Menu_DisableArabTroops@OpenSHC@@3VMenu@UI@1@A EQU 00B97400h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHEEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97444h
+?MenuView_UnusedHelpTextEditor@OpenSHC@@3VMenuView@UI@1@A EQU 00B97444h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHEFM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9745Ch
+?MenuView_ScenarioDescription@OpenSHC@@3VMenuView@UI@1@A EQU 00B9745Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEHI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97478h
+?Menu_LobbyMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B97478h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHENE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B974D4h
+?MenuView_Credits@OpenSHC@@3VMenuView@UI@1@A EQU 00B974D4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHEPA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B974F0h
+?Menu_DebugModals@OpenSHC@@3VMenu@UI@1@A EQU 00B974F0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFDI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97538h
+?Menu_NewMapMapsize@OpenSHC@@3VMenu@UI@1@A EQU 00B97538h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFIA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97580h
+?Menu_UnusedEconomicGametypeSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B97580h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHFMI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B975C8h
+?Menu_CrusadeEndscreen@OpenSHC@@3VMenu@UI@1@A EQU 00B975C8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHGAM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9760Ch
+?MenuView_Unknown49DoesNothingUnk@OpenSHC@@3VMenuView@UI@1@A EQU 00B9760Ch
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHGCE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97624h
+?MenuView_GameStartEnterName@OpenSHC@@3VMenuView@UI@1@A EQU 00B97624h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGEA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97640h
+?Menu_CustomScenarios@OpenSHC@@3VMenu@UI@1@A EQU 00B97640h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGII@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97688h
+?Menu_LoadMap@OpenSHC@@3VMenu@UI@1@A EQU 00B97688h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHGNA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B976D0h
+?Menu_QuitDialog@OpenSHC@@3VMenu@UI@1@A EQU 00B976D0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97714h
+?MenuView_UnusedOldTitleMenu@OpenSHC@@3VMenuView@UI@1@A EQU 00B97714h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9772Ch
+?MenuView_BuildMenu@OpenSHC@@3VMenuView@UI@1@A EQU 00B9772Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHEI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97748h
+?Menu_DeleteGameRecord@OpenSHC@@3VMenu@UI@1@A EQU 00B97748h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHHIM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9778Ch
+?MenuView_UnusedEconomicMissionSelect@OpenSHC@@3VMenuView@UI@1@A EQU 00B9778Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHKI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B977A8h
+?Menu_UnusedSetName@OpenSHC@@3VMenu@UI@1@A EQU 00B977A8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHHPA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B977F0h
+?Menu_ChooseNetworkServiceProvider@OpenSHC@@3VMenu@UI@1@A EQU 00B977F0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIDI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97838h
+?Menu_Chat@OpenSHC@@3VMenu@UI@1@A EQU 00B97838h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIIA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97880h
+?Menu_UnusedCreateMessageEvent@OpenSHC@@3VMenu@UI@1@A EQU 00B97880h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHIME@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B978C4h
+?MenuView_NewMapMapsize@OpenSHC@@3VMenuView@UI@1@A EQU 00B978C4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHIOA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B978E0h
+?Menu_RankingGames@OpenSHC@@3VMenu@UI@1@A EQU 00B978E0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJCI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97928h
+?Menu_NewEvent@OpenSHC@@3VMenu@UI@1@A EQU 00B97928h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJHA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97970h
+?Menu_BasicAiLordSelect@OpenSHC@@3VMenu@UI@1@A EQU 00B97970h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHJLE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B979B4h
+?MenuView_UnusedEconomicGametypeSelect@OpenSHC@@3VMenuView@UI@1@A EQU 00B979B4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHJNA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B979D0h
+?Menu_StartEnterName@OpenSHC@@3VMenu@UI@1@A EQU 00B979D0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHKBE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97A14h
+?MenuView_UnusedChooseAvailableKeeps@OpenSHC@@3VMenuView@UI@1@A EQU 00B97A14h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHKCM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97A2Ch
+?MenuView_UnusedSelectRandomNumberOfEnemies@OpenSHC@@3VMenuView@UI@1@A EQU 00B97A2Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKEI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97A48h
+?Menu_AlliesOrder@OpenSHC@@3VMenu@UI@1@A EQU 00B97A48h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKJA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97A90h
+?Menu_OnlineVoteQuitGame@OpenSHC@@3VMenu@UI@1@A EQU 00B97A90h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHKNI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97AD8h
+?Menu_YesNoDialog@OpenSHC@@3VMenu@UI@1@A EQU 00B97AD8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLCA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97B20h
+?Menu_UnusedOldTitleMenu@OpenSHC@@3VMenu@UI@1@A EQU 00B97B20h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLGI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97B68h
+?Menu_Credits@OpenSHC@@3VMenu@UI@1@A EQU 00B97B68h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLLA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97BB0h
+?Menu_TutorialBox@OpenSHC@@3VMenu@UI@1@A EQU 00B97BB0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHLPI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97BF8h
+?Menu_BuildingAvailability@OpenSHC@@3VMenu@UI@1@A EQU 00B97BF8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMEA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97C40h
+?Menu_Empty11@OpenSHC@@3VMenu@UI@1@A EQU 00B97C40h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMII@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97C88h
+?Menu_WaitingForHost@OpenSHC@@3VMenu@UI@1@A EQU 00B97C88h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHMMM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97CCCh
+?MenuView_IntroVideo@OpenSHC@@3VMenuView@UI@1@A EQU 00B97CCCh
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHMOI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97CE8h
+?Menu_VideoOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B97CE8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHNDA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97D30h
+?Menu_Roundtable@OpenSHC@@3VMenu@UI@1@A EQU 00B97D30h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNHE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97D74h
+?MenuView_CrusadeMap@OpenSHC@@3VMenuView@UI@1@A EQU 00B97D74h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNIM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97D8Ch
+?MenuView_UnusedCreateSiege@OpenSHC@@3VMenuView@UI@1@A EQU 00B97D8Ch
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHNKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97DA4h
+?MenuView_HistoricMissionPicture@OpenSHC@@3VMenuView@UI@1@A EQU 00B97DA4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHNMA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97DC0h
+?Menu_MainMenuOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B97DC0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOAI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97E08h
+?Menu_IntroLogos@OpenSHC@@3VMenu@UI@1@A EQU 00B97E08h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOFA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97E50h
+?Menu_ChooseRandomNumberOfEnemies@OpenSHC@@3VMenu@UI@1@A EQU 00B97E50h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOJI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97E98h
+?Menu_NetworkOptions@OpenSHC@@3VMenu@UI@1@A EQU 00B97E98h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHONM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97EDCh
+?MenuView_Unknown26_CampaignRelatedUnk@OpenSHC@@3VMenuView@UI@1@A EQU 00B97EDCh
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHOPI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97EF8h
+?Menu_ProgressBarBox@OpenSHC@@3VMenu@UI@1@A EQU 00B97EF8h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHPDM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97F3Ch
+?MenuView_BuildingAndStatusMenu@OpenSHC@@3VMenuView@UI@1@A EQU 00B97F3Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHPFI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97F58h
+?Menu_UnusedDemoBuyItScreen@OpenSHC@@3VMenu@UI@1@A EQU 00B97F58h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJHPKA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B97FA0h
+?Menu_TriggerEventOrInvasion@OpenSHC@@3VMenu@UI@1@A EQU 00B97FA0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHPOE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B97FE4h
+?MenuView_HistoricCampaignOutro@OpenSHC@@3VMenuView@UI@1@A EQU 00B97FE4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAAA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98000h
+?Menu_DisplayScenarioHelpText@OpenSHC@@3VMenu@UI@1@A EQU 00B98000h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIAEE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B98044h
+?MenuView_EditScenario@OpenSHC@@3VMenuView@UI@1@A EQU 00B98044h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAGA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98060h
+?Menu_Empty10@OpenSHC@@3VMenu@UI@1@A EQU 00B98060h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAKI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B980A8h
+?Menu_UnusedHelpTextEditor@OpenSHC@@3VMenu@UI@1@A EQU 00B980A8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIAPA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B980F0h
+?Menu_ReceiveMapFrom@OpenSHC@@3VMenu@UI@1@A EQU 00B980F0h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIBDE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B98134h
+?MenuView_MapEditorProperties@OpenSHC@@3VMenuView@UI@1@A EQU 00B98134h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIBEM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B9814Ch
+?MenuView_CrusadeMissionIntro@OpenSHC@@3VMenuView@UI@1@A EQU 00B9814Ch
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBGI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98168h
+?Menu_Unknown_ManyThings@OpenSHC@@3VMenu@UI@1@A EQU 00B98168h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBLA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B981B0h
+?Menu_UnusedSomeMissionStartUnk@OpenSHC@@3VMenu@UI@1@A EQU 00B981B0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIBPI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B981F8h
+?Menu_Unknown26CampaignRelatedUnk@OpenSHC@@3VMenu@UI@1@A EQU 00B981F8h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICEA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98240h
+?Menu_CrusadeMissionIntro@OpenSHC@@3VMenu@UI@1@A EQU 00B98240h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICII@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98288h
+?Menu_OverlaySlider@OpenSHC@@3VMenu@UI@1@A EQU 00B98288h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJICNA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B982D0h
+?Menu_EditScenario@OpenSHC@@3VMenu@UI@1@A EQU 00B982D0h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDBI@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98318h
+?Menu_DisableEuroTroops@OpenSHC@@3VMenu@UI@1@A EQU 00B98318h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDGA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B98360h
+?Menu_HistoricCampaignIntroAndMissionPicture@OpenSHC@@3VMenu@UI@1@A EQU 00B98360h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJIDKE@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B983A4h
+?MenuView_CrusadeEndscreen@OpenSHC@@3VMenuView@UI@1@A EQU 00B983A4h
 
-?instance@?$Extern@VMenu@UI@OpenSHC@@$0LJIDMA@@StructResolver@@2VMenu@UI@OpenSHC@@A EQU 00B983C0h
+?Menu_FindingNetworkSessions@OpenSHC@@3VMenu@UI@1@A EQU 00B983C0h
 
-?instance@?$Extern@H$0LJIEAI@@StructResolver@@2HA EQU 00B98408h
+?BOOL_WasInteracting@OpenSHC@@3HA EQU 00B98408h
 
-?instance@?$Extern@K$0LJIEBI@@StructResolver@@2KA EQU 00B98418h
+?TIME_PreviousClick@OpenSHC@@3KA EQU 00B98418h
 
-?instance@?$Extern@H$0LJIECI@@StructResolver@@2HA EQU 00B98428h
+?DAT_00b98428@OpenSHC@@3HA EQU 00B98428h
 
-?instance@?$Extern@H$0LJIECM@@StructResolver@@2HA EQU 00B9842Ch
+?DAT_00b9842c@OpenSHC@@3HA EQU 00B9842Ch
 
-?instance@?$Extern@H$0LJIEDA@@StructResolver@@2HA EQU 00B98430h
+?DAT_00b98430@OpenSHC@@3HA EQU 00B98430h
 
-?instance@?$Extern@H$0LJIEDE@@StructResolver@@2HA EQU 00B98434h
+?DAT_WifeUnitType@OpenSHC@@3HA EQU 00B98434h
 
-?instance@?$Extern@H$0LJIEDI@@StructResolver@@2HA EQU 00B98438h
+?DAT_HusbandUnitType@OpenSHC@@3HA EQU 00B98438h
 
-?instance@?$Extern@I$0LJIEEA@@StructResolver@@2IA EQU 00B98440h
+?DAT_HusbandID@OpenSHC@@3IA EQU 00B98440h
 
-?instance@?$Extern@I$0LJIEEE@@StructResolver@@2IA EQU 00B98444h
+?DAT_WifeID@OpenSHC@@3IA EQU 00B98444h
 
-?instance@?$Extern@H$0LJIEEI@@StructResolver@@2HA EQU 00B98448h
+?DAT_00b98448@OpenSHC@@3HA EQU 00B98448h
 
-?instance@?$Extern@H$0LJIEFM@@StructResolver@@2HA EQU 00B9845Ch
+?DAT_00b9845c@OpenSHC@@3HA EQU 00B9845Ch
 
-?instance@?$Extern@$$BY08H$0LJIEGA@@StructResolver@@2PAHA EQU 00B98460h
+?DAT_UnitValueLossesPerEnemyPlayer@OpenSHC@@3PAHA EQU 00B98460h
 
 ?Dat_UnitValueLossesHistoryPerEnemyPlayer@OpenSHC@@3PAY09HA EQU 00B98488h
 
@@ -2196,775 +2196,775 @@ _TEXT SEGMENT
 
 ?DAT_SFX_Cooldown_WeAreUnderAttack@OpenSHC@@3KA EQU 00B986E4h
 
-?instance@?$Extern@H$0LJIGPE@@StructResolver@@2HA EQU 00B986F4h
+?DAT_GL_Counter@OpenSHC@@3HA EQU 00B986F4h
 
-?instance@?$Extern@H$0LJIGPM@@StructResolver@@2HA EQU 00B986FCh
+?DAT_SFXFadeState@OpenSHC@@3HA EQU 00B986FCh
 
-?instance@?$Extern@M$0LJIHAA@@StructResolver@@2MA EQU 00B98700h
+?DAT_SFXFadeDeltaAccumulator@OpenSHC@@3MA EQU 00B98700h
 
-?instance@?$Extern@$$BY0CA@PAX$0LJIHBA@@StructResolver@@2PAPAXA EQU 00B98710h
+?PTR_ARRAY_Unknown_UnitGMHeights@OpenSHC@@3PAPAXA EQU 00B98710h
 
-?instance@?$Extern@UImageHeaders@Graphics@IO@OpenSHC@@$0LJIHJA@@StructResolver@@2UImageHeaders@Graphics@IO@OpenSHC@@A EQU 00B98790h
+?DAT_GMImageHeaders@OpenSHC@@3UImageHeaders@Graphics@IO@1@A EQU 00B98790h
 
-?instance@?$Extern@$$BY0CA@PAX$0MJKFBA@@StructResolver@@2PAPAXA EQU 00C9A510h
+?TGX_RepeatRunHandlers@OpenSHC@@3PAPAXA EQU 00C9A510h
 
-?instance@?$Extern@$$BY0BMFCA@H$0MJKFJA@@StructResolver@@2PAHA EQU 00C9A590h
+?DAT_GMImageSizes@OpenSHC@@3PAHA EQU 00C9A590h
 
-?instance@?$Extern@$$BY0BMFCA@H$0NALKBA@@StructResolver@@2PAHA EQU 00D0BA10h
+?DAT_GMImageOffsets@OpenSHC@@3PAHA EQU 00D0BA10h
 
-?instance@?$Extern@$$BY0PA@H$0NHMOJA@@StructResolver@@2PAHA EQU 00D7CE90h
+?GMFirstPictureIndex@OpenSHC@@3PAHA EQU 00D7CE90h
 
-?instance@?$Extern@$$BY0CA@PAX$0NHNCFA@@StructResolver@@2PAPAXA EQU 00D7D250h
+?TGX_StreamRunHandlers@OpenSHC@@3PAPAXA EQU 00D7D250h
 
-?instance@?$Extern@I$0NHNCNA@@StructResolver@@2IA EQU 00D7D2D0h
+?DAT_LoadingBarProgress@OpenSHC@@3IA EQU 00D7D2D0h
 
-?instance@?$Extern@$$BY2CB@EA@3F$0NHNCNI@@StructResolver@@2PAY1EA@3FA EQU 00D7D2D8h
+?DAT_BlendFilterArrays@OpenSHC@@3PAY1EA@3FA EQU 00D7D2D8h
 
-?instance@?$Extern@$$BY0BMFCA@H$0NIBENI@@StructResolver@@2PAHA EQU 00D814D8h
+?DAT_PictureNumToGmIDArray_UNUSED@OpenSHC@@3PAHA EQU 00D814D8h
 
-?instance@?$Extern@I$0NPCJFI@@StructResolver@@2IA EQU 00DF2958h
+?TIME_LastVisualLoadingBarUpdate@OpenSHC@@3IA EQU 00DF2958h
 
-?instance@?$Extern@I$0NPCJFM@@StructResolver@@2IA EQU 00DF295Ch
+?DAT_RotateMapOrPullDownTerrain@OpenSHC@@3IA EQU 00DF295Ch
 
-?instance@?$Extern@H$0NPCJGA@@StructResolver@@2HA EQU 00DF2960h
+?DAT_CounterFoodWarningInterval@OpenSHC@@3HA EQU 00DF2960h
 
-?instance@?$Extern@$$BY0BAA@_W$0NPCJHI@@StructResolver@@2PA_WA EQU 00DF2978h
+?HLP_WCHAR_Buffer@OpenSHC@@3PA_WA EQU 00DF2978h
 
-?instance@?$Extern@H$0NPDDFE@@StructResolver@@2HA EQU 00DF3354h
+?DAT_DisableMercPostPortraits@OpenSHC@@3HA EQU 00DF3354h
 
-?instance@?$Extern@H$0NPDDFI@@StructResolver@@2HA EQU 00DF3358h
+?DAT_EnoughGoldForRequestedUnit@OpenSHC@@3HA EQU 00DF3358h
 
-?instance@?$Extern@K$0NPDDHM@@StructResolver@@2KA EQU 00DF337Ch
+?TIME_ClickedMercUnitTypeMoment@OpenSHC@@3KA EQU 00DF337Ch
 
-?instance@?$Extern@H$0NPDDIA@@StructResolver@@2HA EQU 00DF3380h
+?DAT_ClickedMercUnitType@OpenSHC@@3HA EQU 00DF3380h
 
-?instance@?$Extern@K$0NPDDIE@@StructResolver@@2KA EQU 00DF3384h
+?TIME_MercPostAudio@OpenSHC@@3KA EQU 00DF3384h
 
-?instance@?$Extern@I$0NPDDII@@StructResolver@@2IA EQU 00DF3388h
+?TIME_PreviousQuery@OpenSHC@@3IA EQU 00DF3388h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDIM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF338Ch
+?COL_WHITE@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF338Ch
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDJA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF3390h
+?COL_MODERATE_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF3390h
 
-?instance@?$Extern@M$0NPDDJE@@StructResolver@@2MA EQU 00DF3394h
+?FLOAT_Between1And5@OpenSHC@@3MA EQU 00DF3394h
 
-?instance@?$Extern@H$0NPDDJI@@StructResolver@@2HA EQU 00DF3398h
+?DAT_HasNoQueryPerformanceFrequency@OpenSHC@@3HA EQU 00DF3398h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDJM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF339Ch
+?COL_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF339Ch
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33A0h
+?COL_MAGENTA@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33A0h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33A4h
+?COL_VIVID_BLUE@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33A4h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDKI@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33A8h
+?COL_DARK_GRAYISH_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33A8h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33B0h
+?COL_DARK_CYAN_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33B0h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33B4h
+?COL_VERY_SOFT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33B4h
 
-?instance@?$Extern@M$0NPDDLI@@StructResolver@@2MA EQU 00DF33B8h
+?FLOAT_Between1and0dot2@OpenSHC@@3MA EQU 00DF33B8h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDLM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33BCh
+?COL_DARK_LIME@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33BCh
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDMA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33C0h
+?COL_DARK_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33C0h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDME@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33C4h
+?COL_RED@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33C4h
 
-?instance@?$Extern@I$0NPDDMI@@StructResolver@@2IA EQU 00DF33C8h
+?TIME_QueryMargin@OpenSHC@@3IA EQU 00DF33C8h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDMM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33CCh
+?COL_LIME@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33CCh
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33D0h
+?COL_BLACK@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33D0h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNE@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33D4h
+?COL_BRIGHT_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33D4h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNI@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33D8h
+?COL_GREYISH_YELLOW@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33D8h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDNM@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33DCh
+?COL_VERY_DARK_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33DCh
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDOA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33E0h
+?COL_DARK_GREEN@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33E0h
 
-?instance@?$Extern@T_LARGE_INTEGER@@$0NPDDOI@@StructResolver@@2T_LARGE_INTEGER@@A EQU 00DF33E8h
+?DAT_PerformanceCounterFrequency@OpenSHC@@3T_LARGE_INTEGER@@A EQU 00DF33E8h
 
-?instance@?$Extern@TColorUnion@Helpers@IO@OpenSHC@@$0NPDDPA@@StructResolver@@2TColorUnion@Helpers@IO@OpenSHC@@A EQU 00DF33F0h
+?COL_LIGHT_GREY@OpenSHC@@3TColorUnion@Helpers@IO@1@A EQU 00DF33F0h
 
-?instance@?$Extern@$$BY0DOI@D$0NPDDPI@@StructResolver@@2PADA EQU 00DF33F8h
+?DAT_CurrentResourceCoreName@OpenSHC@@3PADA EQU 00DF33F8h
 
-?instance@?$Extern@I$0NPDHOA@@StructResolver@@2IA EQU 00DF37E0h
+?LIB_00df37e0@OpenSHC@@3IA EQU 00DF37E0h
 
-?instance@?$Extern@I$0NPDHOE@@StructResolver@@2IA EQU 00DF37E4h
+?LIB_00df37e4@OpenSHC@@3IA EQU 00DF37E4h
 
-?instance@?$Extern@I$0NPDHOI@@StructResolver@@2IA EQU 00DF37E8h
+?LIB_00df37e8@OpenSHC@@3IA EQU 00DF37E8h
 
-?instance@?$Extern@I$0NPDHOM@@StructResolver@@2IA EQU 00DF37ECh
+?LIB_00df37ec@OpenSHC@@3IA EQU 00DF37ECh
 
-?instance@?$Extern@USoundEffectsHelperData1@Audio@OpenSHC@@$0NPDHPA@@StructResolver@@2USoundEffectsHelperData1@Audio@OpenSHC@@A EQU 00DF37F0h
+?DAT_SoundEffectsHelperData1@OpenSHC@@3USoundEffectsHelperData1@Audio@1@A EQU 00DF37F0h
 
-?instance@?$Extern@USkirmishLobbySetupStructureLongName@Skirmish@Game@OpenSHC@@$0NPDIHI@@StructResolver@@2USkirmishLobbySetupStructureLongName@Skirmish@Game@OpenSHC@@A EQU 00DF3878h
+?DAT_SkirmishLobbySetupStructureLongMapName@OpenSHC@@3USkirmishLobbySetupStructureLongName@Skirmish@Game@1@A EQU 00DF3878h
 
-?instance@?$Extern@PAUIDirectPlay4@@$0NPDNBI@@StructResolver@@2PAUIDirectPlay4@@A EQU 00DF3D18h
+?DPLAY_InterfacePointer@OpenSHC@@3PAUIDirectPlay4@@A EQU 00DF3D18h
 
-?instance@?$Extern@U_GUID@@$0NPDNBM@@StructResolver@@2U_GUID@@A EQU 00DF3D1Ch
+?DPLAY_CurrentSessionGUID@OpenSHC@@3U_GUID@@A EQU 00DF3D1Ch
 
-?instance@?$Extern@$$BY0DOM@E$0NPDNCM@@StructResolver@@2PAEA EQU 00DF3D2Ch
+?UNK_Unused_00df3d2c@OpenSHC@@3PAEA EQU 00DF3D2Ch
 
-?instance@?$Extern@VSkirmishLobbySetupStructure@Skirmish@Game@OpenSHC@@$0NPEBBI@@StructResolver@@2VSkirmishLobbySetupStructure@Skirmish@Game@OpenSHC@@A EQU 00DF4118h
+?SEC_SkirmishLobbySetupStructure@OpenSHC@@3VSkirmishLobbySetupStructure@Skirmish@Game@1@A EQU 00DF4118h
 
-?instance@?$Extern@I$0NPECCA@@StructResolver@@2IA EQU 00DF4220h
+?UI_NetworkSessionsShadeLogic@OpenSHC@@3IA EQU 00DF4220h
 
-?instance@?$Extern@K$0NPECCE@@StructResolver@@2KA EQU 00DF4224h
+?TIME_EnumerateSessionsMoment@OpenSHC@@3KA EQU 00DF4224h
 
-?instance@?$Extern@H$0NPECCI@@StructResolver@@2HA EQU 00DF4228h
+?DAT_MillisecCarry@OpenSHC@@3HA EQU 00DF4228h
 
-?instance@?$Extern@H$0NPECCM@@StructResolver@@2HA EQU 00DF422Ch
+?UI_MissionModeIntent@OpenSHC@@3HA EQU 00DF422Ch
 
-?instance@?$Extern@K$0NPECDA@@StructResolver@@2KA EQU 00DF4230h
+?TIME_IdentityOptions@OpenSHC@@3KA EQU 00DF4230h
 
-?instance@?$Extern@K$0NPECDE@@StructResolver@@2KA EQU 00DF4234h
+?TIME_LoadSaveBar@OpenSHC@@3KA EQU 00DF4234h
 
-?instance@?$Extern@H$0NPECDI@@StructResolver@@2HA EQU 00DF4238h
+?DAT_CurrentClimbDataID@OpenSHC@@3HA EQU 00DF4238h
 
-?instance@?$Extern@I$0NPECEI@@StructResolver@@2IA EQU 00DF4248h
+?DAT_LobbyAddAICurrentlyHoveredAI@OpenSHC@@3IA EQU 00DF4248h
 
-?instance@?$Extern@$$BY06H$0NPECEM@@StructResolver@@2PAHA EQU 00DF424Ch
+?DAT_RequestedGoodsByWhoArray@OpenSHC@@3PAHA EQU 00DF424Ch
 
-?instance@?$Extern@H$0NPECGI@@StructResolver@@2HA EQU 00DF4268h
+?DAT_CurrentFramerate@OpenSHC@@3HA EQU 00DF4268h
 
-?instance@?$Extern@$$BY05H$0NPECGM@@StructResolver@@2PAHA EQU 00DF426Ch
+?DAT_SomeTeamMemberPlayerIDArray@OpenSHC@@3PAHA EQU 00DF426Ch
 
-?instance@?$Extern@H$0NPECIM@@StructResolver@@2HA EQU 00DF428Ch
+?DAT_SentOrRequestedGoodsAmount@OpenSHC@@3HA EQU 00DF428Ch
 
-?instance@?$Extern@H$0NPECJE@@StructResolver@@2HA EQU 00DF4294h
+?DAT_EnemyArrayIndex@OpenSHC@@3HA EQU 00DF4294h
 
-?instance@?$Extern@H$0NPECJM@@StructResolver@@2HA EQU 00DF429Ch
+?DAT_AlliesCount@OpenSHC@@3HA EQU 00DF429Ch
 
-?instance@?$Extern@H$0NPECKA@@StructResolver@@2HA EQU 00DF42A0h
+?BOOL_RelatedToInitialGranaryAndKeepPlacement@OpenSHC@@3HA EQU 00DF42A0h
 
-?instance@?$Extern@PAVMenuModal@UI@OpenSHC@@$0NPECKE@@StructResolver@@2PAVMenuModal@UI@OpenSHC@@A EQU 00DF42A4h
+?DAT_ModalMenuArrayPointerToStackTop@OpenSHC@@3PAVMenuModal@UI@1@A EQU 00DF42A4h
 
-?instance@?$Extern@I$0NPECKI@@StructResolver@@2IA EQU 00DF42A8h
+?DAT_LastTeamMemberIndex@OpenSHC@@3IA EQU 00DF42A8h
 
-?instance@?$Extern@I$0NPECKM@@StructResolver@@2IA EQU 00DF42ACh
+?DAT_Time_Allies1@OpenSHC@@3IA EQU 00DF42ACh
 
-?instance@?$Extern@PAVDisplayElement@UI@OpenSHC@@$0NPECLE@@StructResolver@@2PAVDisplayElement@UI@OpenSHC@@A EQU 00DF42B4h
+?DAT_PointerToDisplayElementStackTop@OpenSHC@@3PAVDisplayElement@UI@1@A EQU 00DF42B4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPECLI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF42B8h
+?MenuModal_NewInvasion@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF42B8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPECOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF42E0h
+?MenuModal_DeleteGameRecord@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF42E0h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDAI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4308h
+?InGameWinDefeatWindowDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4308h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDCM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF432Ch
+?MenuModal_AlliesOrder@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF432Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDFE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4354h
+?MenuModal_NewEvent@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4354h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDHM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF437Ch
+?DebugNumbersDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF437Ch
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDKA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF43A0h
+?ResourceMissing1DisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF43A0h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEDME@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF43C4h
+?PlayerPingUnkDisplayElement22@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF43C4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEDOI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF43E8h
+?MenuModal_DebugDataCurrentPlayerData@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF43E8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEBA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4410h
+?MenuModal_InGameHelpText@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4410h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEDI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4438h
+?MenuModal_UnusedSetName@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4438h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEGA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4460h
+?MenuModal_WaitingForHost@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4460h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEEII@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4488h
+?KeepAndGranaryPlacementInfoDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4488h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEKM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF44ACh
+?MenuModal_TutorialBox@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF44ACh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEENE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF44D4h
+?MenuModal_NewEventAction@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF44D4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEEPM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF44FCh
+?MenuModal_MapDescriptionEditor@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF44FCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFCE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4524h
+?MenuModal_StartGoods@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4524h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFEM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF454Ch
+?MenuModal_EnterTitleOnGameStart@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF454Ch
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEFHE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4574h
+?InGameChatDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4574h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEFJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4598h
+?PlayerInfoOnHoverDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4598h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF45BCh
+?MenuModal_OnlineQuitGame@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF45BCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEFOE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF45E4h
+?MenuModal_BuildingHelpText@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF45E4h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEGAM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF460Ch
+?MissionWinDefeatBannerDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF460Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4630h
+?MenuModal_IdentityOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4630h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4658h
+?MenuModal_CreditsScroll@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4658h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4680h
+?MenuModal_ChooseNetworkServiceProvider@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4680h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGKI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF46A8h
+?MenuModal_VideoOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF46A8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGNA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF46D0h
+?MenuModal_ExtendedAiLordSelect@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF46D0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEGPI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF46F8h
+?MenuModal_AlliesRequestGoods@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF46F8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHCA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4720h
+?MenuModal_TriggerInvasion@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4720h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHEI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4748h
+?MenuModal_DisableArabTroops@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4748h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEHHA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4770h
+?GamePausedTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4770h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHJE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4794h
+?MenuModal_BasicAiLordSelect@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4794h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF47BCh
+?MenuModal_MainMenuOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF47BCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEHOE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF47E4h
+?MenuModal_SkirmishPlayOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF47E4h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEIAM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF480Ch
+?TimeUntilVictoryDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF480Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4830h
+?MenuModal_DebugDataUnitData@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4830h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4858h
+?MenuModal_DebugDataZoneDataUnk@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4858h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4880h
+?MenuModal_OverlaySlider@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4880h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEIKI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF48A8h
+?UnknownDisplayElement0@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF48A8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIMM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF48CCh
+?MenuModal_PauseMenuOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF48CCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEIPE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF48F4h
+?MenuModal_TraderSettings@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF48F4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJBM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF491Ch
+?MenuModal_AlliesSendGoods@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF491Ch
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEJEE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4944h
+?UnknownDisplayElement7@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4944h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJGI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4968h
+?MenuModal_Roundtable@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4968h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJJA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4990h
+?MenuModal_DebugDataAivStateUnk@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4990h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJLI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF49B8h
+?MenuModal_DebugDataNetwork@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF49B8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEJOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF49E0h
+?MenuModal_YesNoDialog@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF49E0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4A08h
+?MenuModal_ChooseRandomNumberOfEnemies@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4A08h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEKDA@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4A30h
+?TimeUntilDefeatDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4A30h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKFE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4A54h
+?MenuModal_DebugDataSplitInfo@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4A54h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKHM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4A7Ch
+?MenuModal_ReceiveMapFrom@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4A7Ch
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEKKE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4AA4h
+?PeopleLeftToPlaceDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4AA4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKMI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4AC8h
+?MenuModal_EditorMapTypeQuickChange@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4AC8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEKPA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4AF0h
+?MenuModal_GreatestLord@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4AF0h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPELBI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4B18h
+?UnknownDisplayElement18@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4B18h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPELDM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4B3Ch
+?NoTreeGrowthTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4B3Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELGA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4B60h
+?MenuModal_LoadMap@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4B60h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELII@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4B88h
+?MenuModal_TriggerEventOrInvasion@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4B88h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELLA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4BB0h
+?MenuModal_SaveMap@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4BB0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPELNI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4BD8h
+?MenuModal_TriggerEventSlider@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4BD8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMAA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4C00h
+?MenuModal_DebugDataMapData@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4C00h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMCI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4C28h
+?ConnectAndPathLinkageInfoTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4C28h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMEM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4C4Ch
+?MenuModal_NetworkOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4C4Ch
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMHE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4C74h
+?ResourceMissing2DisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4C74h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4C98h
+?GameSpeedTextDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4C98h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEMLM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4CBCh
+?SomeMissionNumberUnkDisplayElement9@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4CBCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEMOA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4CE0h
+?MenuModal_SkirmishConnectionOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4CE0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4D08h
+?MenuModal_ProgressBarBox@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4D08h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4D30h
+?MenuModal_DebugDataAiInfo@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4D30h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4D58h
+?MenuModal_DisableEuroTroops@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4D58h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4D80h
+?MenuModal_UnusedCreateTimedMessageEvent@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4D80h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENKI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4DA8h
+?MenuModal_UnusedSiegeAttackingForceUnk@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4DA8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENNA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4DD0h
+?MenuModal_DisableWeapon@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4DD0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPENPI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4DF8h
+?MenuModal_DebugDataMousePointing@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4DF8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOCA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4E20h
+?MenuModal_DisplayAiLordMessage@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4E20h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOEI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4E48h
+?MenuModal_DisplayScenarioHelpText@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4E48h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOHA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4E70h
+?MenuModal_SendMapTo@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4E70h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEOJI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4E98h
+?InGameStartingGoodsCounterDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4E98h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEOLM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4EBCh
+?MenuModal_FindingNetworkSessions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4EBCh
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEOOE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4EE4h
+?SomeMultiplayerInfoUnkDisplayElement19@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4EE4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4F08h
+?MenuModal_NewEventCondition@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4F08h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4F30h
+?MenuModal_TriggerEvent@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4F30h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPFI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4F58h
+?MenuModal_UnusedChooseMessageBox@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4F58h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPIA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4F80h
+?MenuModal_SoundOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4F80h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPEPKI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF4FA8h
+?SomeMultiplayerInfoUnkDisplayElement28@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF4FA8h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPMM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4FCCh
+?MenuModal_OnlineVoteQuitGame@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4FCCh
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPEPPE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF4FF4h
+?MenuModal_QuitDialog@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF4FF4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFABM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF501Ch
+?MenuModal_Allies@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF501Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAEE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF5044h
+?MenuModal_GameplayOptions@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF5044h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAGM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF506Ch
+?MenuModal_Chat@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF506Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFAJE@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF5094h
+?MenuModal_BuildingAvailability@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF5094h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFALM@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF50BCh
+?MenuModal_TutorialBoxWithLeave@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF50BCh
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFAOE@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF50E4h
+?UnknownDisplayElement25@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF50E4h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBAI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF5108h
+?MenuModa_TacticalPowerBar@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF5108h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBDA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF5130h
+?MenuModal_UnusedCreateMessageEvent@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF5130h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFBFI@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF5158h
+?NoRushDisplayElementUnk@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF5158h
 
-?instance@?$Extern@VDisplayElement@UI@OpenSHC@@$0NPFBHM@@StructResolver@@2VDisplayElement@UI@OpenSHC@@A EQU 00DF517Ch
+?BottomLeftDateDisplayElement@OpenSHC@@3VDisplayElement@UI@1@A EQU 00DF517Ch
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBKA@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF51A0h
+?MenuModal_UnusedWinCondition@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF51A0h
 
-?instance@?$Extern@VMenuModal@UI@OpenSHC@@$0NPFBMI@@StructResolver@@2VMenuModal@UI@OpenSHC@@A EQU 00DF51C8h
+?MenuModal_PauseMenu@OpenSHC@@3VMenuModal@UI@1@A EQU 00DF51C8h
 
-?instance@?$Extern@$$BY0GE@H$0NPFCAI@@StructResolver@@2PAHA EQU 00DF5208h
+?DAT_TickRateBuffer@OpenSHC@@3PAHA EQU 00DF5208h
 
-?instance@?$Extern@$$BY0GE@H$0NPFDJI@@StructResolver@@2PAHA EQU 00DF5398h
+?DAT_GameLoopDurationBuffer@OpenSHC@@3PAHA EQU 00DF5398h
 
-?instance@?$Extern@H$0NPFFCI@@StructResolver@@2HA EQU 00DF5528h
+?INT_GameLoopTimeDataIndex@OpenSHC@@3HA EQU 00DF5528h
 
-?instance@?$Extern@H$0NPFFDM@@StructResolver@@2HA EQU 00DF553Ch
+?DAT_CheatCodeStringTrackerIndex@OpenSHC@@3HA EQU 00DF553Ch
 
-?instance@?$Extern@H$0NPFFEM@@StructResolver@@2HA EQU 00DF554Ch
+?DAT_DisableTutorialRestrictions@OpenSHC@@3HA EQU 00DF554Ch
 
-?instance@?$Extern@H$0NPFFFA@@StructResolver@@2HA EQU 00DF5550h
+?DAT_TutorialCurrentStep@OpenSHC@@3HA EQU 00DF5550h
 
-?instance@?$Extern@H$0NPFFFI@@StructResolver@@2HA EQU 00DF5558h
+?DAT_00df5558@OpenSHC@@3HA EQU 00DF5558h
 
-?instance@?$Extern@H$0NPFFFM@@StructResolver@@2HA EQU 00DF555Ch
+?DAT_00df555c@OpenSHC@@3HA EQU 00DF555Ch
 
-?instance@?$Extern@H$0NPFFGM@@StructResolver@@2HA EQU 00DF556Ch
+?DAT_00df556c@OpenSHC@@3HA EQU 00DF556Ch
 
-?instance@?$Extern@H$0NPFFHA@@StructResolver@@2HA EQU 00DF5570h
+?DAT_FileDoesntExist@OpenSHC@@3HA EQU 00DF5570h
 
-?instance@?$Extern@H$0NPFFHI@@StructResolver@@2HA EQU 00DF5578h
+?TUT_RotateMapHappened@OpenSHC@@3HA EQU 00DF5578h
 
-?instance@?$Extern@H$0NPFFJE@@StructResolver@@2HA EQU 00DF5594h
+?DAT_CopyOfScenarioGold@OpenSHC@@3HA EQU 00DF5594h
 
-?instance@?$Extern@I$0NPFGDI@@StructResolver@@2IA EQU 00DF5638h
+?DAT_UnknownTime_01@OpenSHC@@3IA EQU 00DF5638h
 
-?instance@?$Extern@USkMasterDataEntry@IO@OpenSHC@@$0NPFGFI@@StructResolver@@2USkMasterDataEntry@IO@OpenSHC@@A EQU 00DF5658h
+?DAT_SkMasterDataEntry@OpenSHC@@3USkMasterDataEntry@IO@1@A EQU 00DF5658h
 
-?instance@?$Extern@USkMasters2Data@IO@OpenSHC@@$0NPGCEI@@StructResolver@@2USkMasters2Data@IO@OpenSHC@@A EQU 00DF6248h
+?DAT_SkMasters2Data@OpenSHC@@3USkMasters2Data@IO@1@A EQU 00DF6248h
 
-?instance@?$Extern@$$BY0EA@D$0OLAKLA@@StructResolver@@2PADA EQU 00EB0AB0h
+?CHAR_ARRAY_00eb0ab0@OpenSHC@@3PADA EQU 00EB0AB0h
 
-?instance@?$Extern@K$0OLALBI@@StructResolver@@2KA EQU 00EB0B18h
+?TIME_LastThanksBikPlaybackTime@OpenSHC@@3KA EQU 00EB0B18h
 
-?instance@?$Extern@I$0OLAODM@@StructResolver@@2IA EQU 00EB0E3Ch
+?DAT_RenderRelatedY@OpenSHC@@3IA EQU 00EB0E3Ch
 
-?instance@?$Extern@H$0OLAOEA@@StructResolver@@2HA EQU 00EB0E40h
+?DAT_00eb0e40@OpenSHC@@3HA EQU 00EB0E40h
 
-?instance@?$Extern@$$BY1CB@EAA@D$0OLBCNI@@StructResolver@@2PAY0EAA@DA EQU 00EB12D8h
+?DAT_ArrayOfStoredMenuStrings@OpenSHC@@3PAY0EAA@DA EQU 00EB12D8h
 
-?instance@?$Extern@$$BY0CA@D$0OLJKMI@@StructResolver@@2PADA EQU 00EB9AC8h
+?CHAR_ARRAY_00eb9ac8@OpenSHC@@3PADA EQU 00EB9AC8h
 
-?instance@?$Extern@H$0OLJKPA@@StructResolver@@2HA EQU 00EB9AF0h
+?DAT_UnknownBinkIndex@OpenSHC@@3HA EQU 00EB9AF0h
 
-?instance@?$Extern@H$0OLJLFA@@StructResolver@@2HA EQU 00EB9B50h
+?DAT_UnknownBinkCount@OpenSHC@@3HA EQU 00EB9B50h
 
-?instance@?$Extern@H$0OLJLFI@@StructResolver@@2HA EQU 00EB9B58h
+?DAT_StoredGameMode@OpenSHC@@3HA EQU 00EB9B58h
 
-?instance@?$Extern@H$0OLJLGE@@StructResolver@@2HA EQU 00EB9B64h
+?DAT_FinalResultsOrderByColumn@OpenSHC@@3HA EQU 00EB9B64h
 
-?instance@?$Extern@H$0OMACOM@@StructResolver@@2HA EQU 00EC02ECh
+?DAT_NumberOfStoredMenuStrings@OpenSHC@@3HA EQU 00EC02ECh
 
-?instance@?$Extern@H$0OMAIDA@@StructResolver@@2HA EQU 00EC0830h
+?DAT_CurrentMenuID_3@OpenSHC@@3HA EQU 00EC0830h
 
-?instance@?$Extern@H$0ONCHIE@@StructResolver@@2HA EQU 00ED2784h
+?DAT_00ed2784@OpenSHC@@3HA EQU 00ED2784h
 
-?instance@?$Extern@H$0ONCHJI@@StructResolver@@2HA EQU 00ED2798h
+?DAT_00ed2798@OpenSHC@@3HA EQU 00ED2798h
 
-?instance@?$Extern@H$0ONCHMA@@StructResolver@@2HA EQU 00ED27C0h
+?DAT_SkirmishTrailRelated1@OpenSHC@@3HA EQU 00ED27C0h
 
-?instance@?$Extern@$$BY09H$0ONCHMI@@StructResolver@@2PAHA EQU 00ED27C8h
+?DAT_MissionScores@OpenSHC@@3PAHA EQU 00ED27C8h
 
-?instance@?$Extern@I$0ONDAGM@@StructResolver@@2IA EQU 00ED306Ch
+?DAT_RenderRelatedX@OpenSHC@@3IA EQU 00ED306Ch
 
-?instance@?$Extern@_N$0ONDBCI@@StructResolver@@2_NA EQU 00ED3128h
+?DAT_TacticalPowersHelpTextDisplayBool@OpenSHC@@3_NA EQU 00ED3128h
 
-?instance@?$Extern@H$0ONDBFI@@StructResolver@@2HA EQU 00ED3158h
+?DAT_RenderedUnitOwner@OpenSHC@@3HA EQU 00ED3158h
 
-?instance@?$Extern@H$0ONDBGA@@StructResolver@@2HA EQU 00ED3160h
+?DAT_RenderMap_DrawSomeY@OpenSHC@@3HA EQU 00ED3160h
 
-?instance@?$Extern@H$0ONDBGE@@StructResolver@@2HA EQU 00ED3164h
+?DAT_RenderMap_YOffset@OpenSHC@@3HA EQU 00ED3164h
 
-?instance@?$Extern@H$0ONDBGI@@StructResolver@@2HA EQU 00ED3168h
+?DAT_RenderMap_ImageID@OpenSHC@@3HA EQU 00ED3168h
 
-?instance@?$Extern@I$0ONDBGM@@StructResolver@@2IA EQU 00ED316Ch
+?DAT_RenderMap_SecondBlitImageIndex@OpenSHC@@3IA EQU 00ED316Ch
 
-?instance@?$Extern@H$0ONDBHA@@StructResolver@@2HA EQU 00ED3170h
+?DAT_RenderMap_RowsLeft@OpenSHC@@3HA EQU 00ED3170h
 
-?instance@?$Extern@H$0ONDBHE@@StructResolver@@2HA EQU 00ED3174h
+?DAT_GmImageAddressToBeRendered@OpenSHC@@3HA EQU 00ED3174h
 
-?instance@?$Extern@H$0ONDBHI@@StructResolver@@2HA EQU 00ED3178h
+?DAT_RenderMap_DrawSomeX@OpenSHC@@3HA EQU 00ED3178h
 
-?instance@?$Extern@I$0ONDBHM@@StructResolver@@2IA EQU 00ED317Ch
+?DAT_RenderMap_WhatToDraw@OpenSHC@@3IA EQU 00ED317Ch
 
-?instance@?$Extern@H$0ONDBIA@@StructResolver@@2HA EQU 00ED3180h
+?DAT_CurrentlyRenderedSpriteID@OpenSHC@@3HA EQU 00ED3180h
 
-?instance@?$Extern@H$0ONDBJI@@StructResolver@@2HA EQU 00ED3198h
+?DAT_CurrentRockID@OpenSHC@@3HA EQU 00ED3198h
 
-?instance@?$Extern@H$0ONDBJM@@StructResolver@@2HA EQU 00ED319Ch
+?DAT_CurrentTreeID@OpenSHC@@3HA EQU 00ED319Ch
 
-?instance@?$Extern@H$0ONDBKE@@StructResolver@@2HA EQU 00ED31A4h
+?DAT_MenuView_TriggerPrepare@OpenSHC@@3HA EQU 00ED31A4h
 
-?instance@?$Extern@H$0ONDBKI@@StructResolver@@2HA EQU 00ED31A8h
+?DAT_ButtonX@OpenSHC@@3HA EQU 00ED31A8h
 
-?instance@?$Extern@H$0ONDBKM@@StructResolver@@2HA EQU 00ED31ACh
+?DAT_ButtonY@OpenSHC@@3HA EQU 00ED31ACh
 
-?instance@?$Extern@H$0ONDBLA@@StructResolver@@2HA EQU 00ED31B0h
+?DAT_ButtonW@OpenSHC@@3HA EQU 00ED31B0h
 
-?instance@?$Extern@H$0ONDBLE@@StructResolver@@2HA EQU 00ED31B4h
+?DAT_ButtonH@OpenSHC@@3HA EQU 00ED31B4h
 
-?instance@?$Extern@H$0ONDBLI@@StructResolver@@2HA EQU 00ED31B8h
+?DAT_ButtonCurrentlyInteracting@OpenSHC@@3HA EQU 00ED31B8h
 
-?instance@?$Extern@I$0ONDBLM@@StructResolver@@2IA EQU 00ED31BCh
+?DAT_CurrentButtonGmDataIndex@OpenSHC@@3IA EQU 00ED31BCh
 
-?instance@?$Extern@H$0ONDBMA@@StructResolver@@2HA EQU 00ED31C0h
+?DAT_CurrentButtonPictureInGm@OpenSHC@@3HA EQU 00ED31C0h
 
-?instance@?$Extern@H$0ONDBME@@StructResolver@@2HA EQU 00ED31C4h
+?DAT_ButtonBlendStrength@OpenSHC@@3HA EQU 00ED31C4h
 
-?instance@?$Extern@I$0ONDBMI@@StructResolver@@2IA EQU 00ED31C8h
+?DAT_StopHandlingMenuItems@OpenSHC@@3IA EQU 00ED31C8h
 
-?instance@?$Extern@H$0ONDBMM@@StructResolver@@2HA EQU 00ED31CCh
+?DAT_ButtonUnknownZero@OpenSHC@@3HA EQU 00ED31CCh
 
-?instance@?$Extern@H$0ONDBNE@@StructResolver@@2HA EQU 00ED31D4h
+?BOOL_CurrentMenuClickState@OpenSHC@@3HA EQU 00ED31D4h
 
-?instance@?$Extern@PAVMenuView@UI@OpenSHC@@$0ONDBNI@@StructResolver@@2PAVMenuView@UI@OpenSHC@@A EQU 00ED31D8h
+?DAT_MenuViewStackTop@OpenSHC@@3PAVMenuView@UI@1@A EQU 00ED31D8h
 
-?instance@?$Extern@K$0ONDBNM@@StructResolver@@2KA EQU 00ED31DCh
+?DAT_TextRelatedTime@OpenSHC@@3KA EQU 00ED31DCh
 
-?instance@?$Extern@$$BY1O@KJ@UBuildingSizeIndexMapping@Buildings@Map@OpenSHC@@$0ONDBOA@@StructResolver@@2PAY0KJ@UBuildingSizeIndexMapping@Buildings@Map@OpenSHC@@A EQU 00ED31E0h
+?DAT_BuildingSizeIndexMapping@OpenSHC@@3PAY0KJ@UBuildingSizeIndexMapping@Buildings@Map@1@A EQU 00ED31E0h
 
-?instance@?$Extern@H$0OOAPLA@@StructResolver@@2HA EQU 00EE0FB0h
+?DAT_CurrentTribeID@OpenSHC@@3HA EQU 00EE0FB0h
 
-?instance@?$Extern@H$0OOAPLI@@StructResolver@@2HA EQU 00EE0FB8h
+?DAT_Tribe_HighestID@OpenSHC@@3HA EQU 00EE0FB8h
 
-?instance@?$Extern@H$0OOAPLM@@StructResolver@@2HA EQU 00EE0FBCh
+?DAT_UnitHasBecomeIdle@OpenSHC@@3HA EQU 00EE0FBCh
 
-?instance@?$Extern@I$0OOAPME@@StructResolver@@2IA EQU 00EE0FC4h
+?DAT_UpdateUnitsTracker@OpenSHC@@3IA EQU 00EE0FC4h
 
-?instance@?$Extern@H$0OOAPMI@@StructResolver@@2HA EQU 00EE0FC8h
+?DAT_CurrentUnitSlotID@OpenSHC@@3HA EQU 00EE0FC8h
 
-?instance@?$Extern@$$BY0BA@I$0OOAPOI@@StructResolver@@2PAIA EQU 00EE0FE8h
+?DAT_00ee0fe8@OpenSHC@@3PAIA EQU 00EE0FE8h
 
-?instance@?$Extern@K$0OOBADM@@StructResolver@@2KA EQU 00EE103Ch
+?TIME_LastGhostSoundMoment@OpenSHC@@3KA EQU 00EE103Ch
 
-?instance@?$Extern@K$0OOBAEA@@StructResolver@@2KA EQU 00EE1040h
+?TIME_LastSiegeTowerWarningMoment@OpenSHC@@3KA EQU 00EE1040h
 
-?instance@?$Extern@I$0OOBAGI@@StructResolver@@2IA EQU 00EE1068h
+?TIME_Sum_1@OpenSHC@@3IA EQU 00EE1068h
 
-?instance@?$Extern@VBottomLeftTextDisplayState@UI@OpenSHC@@$0OOBAGM@@StructResolver@@2VBottomLeftTextDisplayState@UI@OpenSHC@@A EQU 00EE106Ch
+?DAT_BottomLeftTextDisplayState@OpenSHC@@3VBottomLeftTextDisplayState@UI@1@A EQU 00EE106Ch
 
-?instance@?$Extern@VMissingResourceState@Audio@OpenSHC@@$0OOBAJI@@StructResolver@@2VMissingResourceState@Audio@OpenSHC@@A EQU 00EE1098h
+?DAT_MissingResourceState@OpenSHC@@3VMissingResourceState@Audio@1@A EQU 00EE1098h
 
-?instance@?$Extern@VWideCharMultiByteState@Util@OpenSHC@@$0OOBAJJ@@StructResolver@@2VWideCharMultiByteState@Util@OpenSHC@@A EQU 00EE1099h
+?DAT_WideCharMultiByteState@OpenSHC@@3VWideCharMultiByteState@Util@1@A EQU 00EE1099h
 
-?instance@?$Extern@VSettingsFileState@IO@OpenSHC@@$0OOBAJK@@StructResolver@@2VSettingsFileState@IO@OpenSHC@@A EQU 00EE109Ah
+?DAT_SettingsFileState@OpenSHC@@3VSettingsFileState@IO@1@A EQU 00EE109Ah
 
-?instance@?$Extern@H$0OOBAJM@@StructResolver@@2HA EQU 00EE109Ch
+?TIME_2@OpenSHC@@3HA EQU 00EE109Ch
 
-?instance@?$Extern@VAIMessageQueue@Bink@Rendering@OpenSHC@@$0OOBAKA@@StructResolver@@2VAIMessageQueue@Bink@Rendering@OpenSHC@@A EQU 00EE10A0h
+?DAT_VideoBikQueue@OpenSHC@@3VAIMessageQueue@Bink@Rendering@1@A EQU 00EE10A0h
 
-?instance@?$Extern@VWallAndPitchState@Map@OpenSHC@@$0OOBJNA@@StructResolver@@2VWallAndPitchState@Map@OpenSHC@@A EQU 00EE19D0h
+?DAT_WallAndPitchState@OpenSHC@@3VWallAndPitchState@Map@1@A EQU 00EE19D0h
 
-?instance@?$Extern@$$BY0BB@H$0OOCDFA@@StructResolver@@2PAHA EQU 00EE2350h
+?FLAG_JokeAIMessageArray@OpenSHC@@3PAHA EQU 00EE2350h
 
-?instance@?$Extern@I$0OOCDJE@@StructResolver@@2IA EQU 00EE2394h
+?TIME_ReceivedMessage_1@OpenSHC@@3IA EQU 00EE2394h
 
-?instance@?$Extern@I$0OOCDJI@@StructResolver@@2IA EQU 00EE2398h
+?TIME_ReceivedMessage_2@OpenSHC@@3IA EQU 00EE2398h
 
-?instance@?$Extern@VInsertKeyState@Input@OpenSHC@@$0OOCDJM@@StructResolver@@2VInsertKeyState@Input@OpenSHC@@A EQU 00EE239Ch
+?DAT_InsertKeyState@OpenSHC@@3VInsertKeyState@Input@1@A EQU 00EE239Ch
 
-?instance@?$Extern@VDirectionAlgorithmState@Navigation@Map@OpenSHC@@$0OOCDLM@@StructResolver@@2VDirectionAlgorithmState@Navigation@Map@OpenSHC@@A EQU 00EE23BCh
+?DAT_DirectionAlgorithmState@OpenSHC@@3VDirectionAlgorithmState@Navigation@Map@1@A EQU 00EE23BCh
 
-?instance@?$Extern@VWildlifeState@Map@OpenSHC@@$0OOCDNI@@StructResolver@@2VWildlifeState@Map@OpenSHC@@A EQU 00EE23D8h
+?DAT_WildlifeState@OpenSHC@@3VWildlifeState@Map@1@A EQU 00EE23D8h
 
-?instance@?$Extern@VModifierKeyState@Input@OpenSHC@@$0PCCEOI@@StructResolver@@2VModifierKeyState@Input@OpenSHC@@A EQU 00F224E8h
+?DAT_ModifierKeyState@OpenSHC@@3VModifierKeyState@Input@1@A EQU 00F224E8h
 
-?instance@?$Extern@VSFXState@SFX@Audio@OpenSHC@@$0PCCFAA@@StructResolver@@2VSFXState@SFX@Audio@OpenSHC@@A EQU 00F22500h
+?DAT_SFXState@OpenSHC@@3VSFXState@SFX@Audio@1@A EQU 00F22500h
 
-?instance@?$Extern@VMenuHandlerState@UI@OpenSHC@@$0PCLDJA@@StructResolver@@2VMenuHandlerState@UI@OpenSHC@@A EQU 00F2B390h
+?DAT_MenuHandlerState@OpenSHC@@3VMenuHandlerState@UI@1@A EQU 00F2B390h
 
-?instance@?$Extern@VFilePackager@IO@OpenSHC@@$0PCLDNA@@StructResolver@@2VFilePackager@IO@OpenSHC@@A EQU 00F2B3D0h
+?FilePackagerObj@OpenSHC@@3VFilePackager@IO@1@A EQU 00F2B3D0h
 
-?instance@?$Extern@VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@A EQU 00F2C7BCh
+?AlphaAndButtonSurfaceObj@OpenSHC@@3VAlphaAndButtonSurface@Drawing@UI@1@A EQU 00F2C7BCh
 
-?instance@?$Extern@VHoveredState@UI@OpenSHC@@$0PCMHNA@@StructResolver@@2VHoveredState@UI@OpenSHC@@A EQU 00F2C7D0h
+?DAT_HoveredState@OpenSHC@@3VHoveredState@UI@1@A EQU 00F2C7D0h
 
-?instance@?$Extern@VMouseState@Input@OpenSHC@@$0PCMJLA@@StructResolver@@2VMouseState@Input@OpenSHC@@A EQU 00F2C9B0h
+?DAT_MouseState@OpenSHC@@3VMouseState@Input@1@A EQU 00F2C9B0h
 
-?instance@?$Extern@VDecoderState@IO@OpenSHC@@$0PCMMCE@@StructResolver@@2VDecoderState@IO@OpenSHC@@A EQU 00F2CC24h
+?DAT_DecoderState@OpenSHC@@3VDecoderState@IO@1@A EQU 00F2CC24h
 
-?instance@?$Extern@VLandscapeState@Map@OpenSHC@@$0PCMMDI@@StructResolver@@2VLandscapeState@Map@OpenSHC@@A EQU 00F2CC38h
+?DAT_LandscapeState@OpenSHC@@3VLandscapeState@Map@1@A EQU 00F2CC38h
 
-?instance@?$Extern@VWindowAndDirectDraw@Drawing@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Drawing@UI@OpenSHC@@A EQU 00F98338h
+?DAT_WindowAndDirectDraw@OpenSHC@@3VWindowAndDirectDraw@Drawing@UI@1@A EQU 00F98338h
 
-?instance@?$Extern@VBuildingsState@Buildings@Map@OpenSHC@@$0PJIFCA@@StructResolver@@2VBuildingsState@Buildings@Map@OpenSHC@@A EQU 00F98520h
+?DAT_BuildingsState@OpenSHC@@3VBuildingsState@Buildings@Map@1@A EQU 00F98520h
 
-?instance@?$Extern@VMenuTextInputState@UI@OpenSHC@@$0BBCGFKI@@StructResolver@@2VMenuTextInputState@UI@OpenSHC@@A EQU 011265A8h
+?DAT_MenuTextInputState@OpenSHC@@3VMenuTextInputState@UI@1@A EQU 011265A8h
 
-?instance@?$Extern@VSoundSystem@MSS@Audio@OpenSHC@@$0BBCHNNA@@StructResolver@@2VSoundSystem@MSS@Audio@OpenSHC@@A EQU 01127DD0h
+?DAT_SoundSystemState@OpenSHC@@3VSoundSystem@MSS@Audio@1@A EQU 01127DD0h
 
-?instance@?$Extern@VStopwatch@Timing@Util@OpenSHC@@$0BBCLAFM@@StructResolver@@2VStopwatch@Timing@Util@OpenSHC@@A EQU 0112B05Ch
+?DAT_UnknownStopwatch@OpenSHC@@3VStopwatch@Timing@Util@1@A EQU 0112B05Ch
 
-?instance@?$Extern@VScrollingHandler@UI@OpenSHC@@$0BBCLAHA@@StructResolver@@2VScrollingHandler@UI@OpenSHC@@A EQU 0112B070h
+?DAT_ScrollingHandler@OpenSHC@@3VScrollingHandler@UI@1@A EQU 0112B070h
 
-?instance@?$Extern@VGameStateStructures@Game@OpenSHC@@$0BBCLALI@@StructResolver@@2VGameStateStructures@Game@OpenSHC@@A EQU 0112B0B8h
+?DAT_GameState@OpenSHC@@3VGameStateStructures@Game@1@A EQU 0112B0B8h
 
-?instance@?$Extern@VBitMapState@IO@OpenSHC@@$0BBLOMLA@@StructResolver@@2VBitMapState@IO@OpenSHC@@A EQU 011BECB0h
+?DAT_BitMapState@OpenSHC@@3VBitMapState@IO@1@A EQU 011BECB0h
 
-?instance@?$Extern@VResourceManager@IO@OpenSHC@@$0BBLPBDA@@StructResolver@@2VResourceManager@IO@OpenSHC@@A EQU 011BF130h
+?DAT_ResourceManager@OpenSHC@@3VResourceManager@IO@1@A EQU 011BF130h
 
-?instance@?$Extern@VPathFindingState@Navigation@Map@OpenSHC@@$0BCLLIMI@@StructResolver@@2VPathFindingState@Navigation@Map@OpenSHC@@A EQU 012BB8C8h
+?DAT_PathFindingState@OpenSHC@@3VPathFindingState@Navigation@Map@1@A EQU 012BB8C8h
 
-?instance@?$Extern@VUnitsState@Units@Map@OpenSHC@@$0BDIHPDI@@StructResolver@@2VUnitsState@Units@Map@OpenSHC@@A EQU 01387F38h
+?DAT_UnitsState@OpenSHC@@3VUnitsState@Units@Map@1@A EQU 01387F38h
 
-?instance@?$Extern@VStopwatch@Timing@Util@OpenSHC@@$0BGFCHBM@@StructResolver@@2VStopwatch@Timing@Util@OpenSHC@@A EQU 0165271Ch
+?DAT_GameLoopStopwatch@OpenSHC@@3VStopwatch@Timing@Util@1@A EQU 0165271Ch
 
-?instance@?$Extern@VLowLevelMemory@IO@OpenSHC@@$0BGFCHCM@@StructResolver@@2VLowLevelMemory@IO@OpenSHC@@A EQU 0165272Ch
+?DAT_LowLevelMemory@OpenSHC@@3VLowLevelMemory@IO@1@A EQU 0165272Ch
 
-?instance@?$Extern@VUserTextHandler@Text@OpenSHC@@$0BGFCHEA@@StructResolver@@2VUserTextHandler@Text@OpenSHC@@A EQU 01652740h
+?DAT_UserTextHandlerState@OpenSHC@@3VUserTextHandler@Text@1@A EQU 01652740h
 
-?instance@?$Extern@VMapPropertiesState@Map@OpenSHC@@$0BGFDIFI@@StructResolver@@2VMapPropertiesState@Map@OpenSHC@@A EQU 01653858h
+?DAT_MapPropertiesState@OpenSHC@@3VMapPropertiesState@Map@1@A EQU 01653858h
 
-?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0BGGHOPI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A EQU 01667EF8h
+?DAT_MenuModalComposition3@OpenSHC@@3VMenuModalComposition@UI@1@A EQU 01667EF8h
 
-?instance@?$Extern@VTribesState@Units@Map@OpenSHC@@$0BGGHPHI@@StructResolver@@2VTribesState@Units@Map@OpenSHC@@A EQU 01667F78h
+?DAT_TribesState@OpenSHC@@3VTribesState@Units@Map@1@A EQU 01667F78h
 
-?instance@?$Extern@VTroopValueState@Units@Map@OpenSHC@@$0BHGDDEI@@StructResolver@@2VTroopValueState@Units@Map@OpenSHC@@A EQU 01763348h
+?DAT_TroopValueState@OpenSHC@@3VTroopValueState@Units@Map@1@A EQU 01763348h
 
-?instance@?$Extern@VAIVState@AI@OpenSHC@@$0BIGGKLA@@StructResolver@@2VAIVState@AI@OpenSHC@@A EQU 01866AB0h
+?DAT_AIVState@OpenSHC@@3VAIVState@AI@1@A EQU 01866AB0h
 
-?instance@?$Extern@VPencilRenderCore@Drawing@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Drawing@UI@OpenSHC@@A EQU 0191D720h
+?DAT_PencilRenderCore@OpenSHC@@3VPencilRenderCore@Drawing@UI@1@A EQU 0191D720h
 
-?instance@?$Extern@VGameSynchronyState@Synchrony@OpenSHC@@$0BJBNHGI@@StructResolver@@2VGameSynchronyState@Synchrony@OpenSHC@@A EQU 0191D768h
+?DAT_GameSynchronyState@OpenSHC@@3VGameSynchronyState@Synchrony@1@A EQU 0191D768h
 
-?instance@?$Extern@VWindowInformation@Rendering@OpenSHC@@$0BKCHJIA@@StructResolver@@2VWindowInformation@Rendering@OpenSHC@@A EQU 01A27980h
+?DAT_WindowInformation@OpenSHC@@3VWindowInformation@Rendering@1@A EQU 01A27980h
 
-?instance@?$Extern@VRNG@Random@OpenSHC@@$0BKCHJMA@@StructResolver@@2VRNG@Random@OpenSHC@@A EQU 01A279C0h
+?SEC_RNG@OpenSHC@@3VRNG@Random@1@A EQU 01A279C0h
 
-?instance@?$Extern@VMinimapViewState@UI@OpenSHC@@$0BKDBGBA@@StructResolver@@2VMinimapViewState@UI@OpenSHC@@A EQU 01A31610h
+?DAT_MinimapViewState@OpenSHC@@3VMinimapViewState@UI@1@A EQU 01A31610h
 
-?instance@?$Extern@VTileMapState@Map@OpenSHC@@$0BKJDCAI@@StructResolver@@2VTileMapState@Map@OpenSHC@@A EQU 01A93208h
+?DAT_TileMapState@OpenSHC@@3VTileMapState@Map@1@A EQU 01A93208h
 
-?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0BPOHMJA@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A EQU 01FE7C90h
+?DAT_MenuModalComposition1@OpenSHC@@3VMenuModalComposition@UI@1@A EQU 01FE7C90h
 
-?instance@?$Extern@VGameCore@Game@OpenSHC@@$0BPOHNBA@@StructResolver@@2VGameCore@Game@OpenSHC@@A EQU 01FE7D10h
+?DAT_GameCore@OpenSHC@@3VGameCore@Game@1@A EQU 01FE7D10h
 
-?instance@?$Extern@VTextureRenderCore@Drawing@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Drawing@UI@OpenSHC@@A EQU 01FEA090h
+?DAT_TextureRenderCoreObject@OpenSHC@@3VTextureRenderCore@Drawing@UI@1@A EQU 01FEA090h
 
-?instance@?$Extern@VBinkControlClass@Bink@Rendering@OpenSHC@@$0CBFHFBI@@StructResolver@@2VBinkControlClass@Bink@Rendering@OpenSHC@@A EQU 02157518h
+?DAT_BinkControlState@OpenSHC@@3VBinkControlClass@Bink@Rendering@1@A EQU 02157518h
 
-?instance@?$Extern@VTextManager@Text@OpenSHC@@$0CBFHFHI@@StructResolver@@2VTextManager@Text@OpenSHC@@A EQU 02157578h
+?DAT_TextManagerObject@OpenSHC@@3VTextManager@Text@1@A EQU 02157578h
 
-?instance@?$Extern@$$BY0DOM@E$0CBKOHOM@@StructResolver@@2PAEA EQU 021AE7ECh
+?UNK_UnusedTextLocation1@OpenSHC@@3PAEA EQU 021AE7ECh
 
-?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A EQU 021AEBD8h
+?DAT_ViewportRenderState@OpenSHC@@3VViewportRenderState@Rendering@1@A EQU 021AEBD8h
 
-?instance@?$Extern@UUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2UUnusedClass1@Global@OpenSHC@@A EQU 0234DBE0h
+?UNK_UnusedClass1Location@OpenSHC@@3UUnusedClass1@Global@1@A EQU 0234DBE0h
 
-?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A EQU 02350300h
+?DAT_EntityState@OpenSHC@@3VEntityState@Entities@Map@1@A EQU 02350300h
 
-?instance@?$Extern@VAICState@AI@OpenSHC@@$0CDPMIOI@@StructResolver@@2VAICState@AI@OpenSHC@@A EQU 023FC8E8h
+?DAT_AICState@OpenSHC@@3VAICState@AI@1@A EQU 023FC8E8h
 
-?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A EQU 02403678h
+?DAT_MenuModalComposition2@OpenSHC@@3VMenuModalComposition@UI@1@A EQU 02403678h
 
-?instance@?$Extern@UUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2UUnknownClass1@Global@OpenSHC@@A EQU 024036F8h
+?UNK_UnknownClassLocation2@OpenSHC@@3UUnknownClass1@Global@1@A EQU 024036F8h
 
-?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A EQU 02403AF8h
+?DAT_TextEditorState@OpenSHC@@3VTextEditorState@Text@1@A EQU 02403AF8h
 
-?instance@?$Extern@H$0CECHEHE@@StructResolver@@2HA EQU 02427474h
+?DAT_RenderMiniMapOrBinkFlag@OpenSHC@@3HA EQU 02427474h
 
-?instance@?$Extern@PAX$0FLHJGI@@StructResolver@@2PAXA EQU 005B7968h
+?PTR_005b7968@OpenSHC@@3PAXA EQU 005B7968h
 
-?instance@?$Extern@PAX$0FLHJHA@@StructResolver@@2PAXA EQU 005B7970h
+?PTR_005b7970@OpenSHC@@3PAXA EQU 005B7970h
 
-?instance@?$Extern@PAX$0FMCKGI@@StructResolver@@2PAXA EQU 005C2A68h
+?PTR_005c2a68@OpenSHC@@3PAXA EQU 005C2A68h
 
-?instance@?$Extern@H$0GBICEM@@StructResolver@@2HA EQU 0061824Ch
+?INT_0061824c@OpenSHC@@3HA EQU 0061824Ch
 
-?instance@?$Extern@PAX$0KLFHBI@@StructResolver@@2PAXA EQU 00AB5718h
+?PTR_00ab5718@OpenSHC@@3PAXA EQU 00AB5718h
 
-?instance@?$Extern@PAX$0KLIOBA@@StructResolver@@2PAXA EQU 00AB8E10h
+?PTR_00ab8e10@OpenSHC@@3PAXA EQU 00AB8E10h
 
-?instance@?$Extern@PAX$0KLJBGI@@StructResolver@@2PAXA EQU 00AB9168h
+?PTR_00ab9168@OpenSHC@@3PAXA EQU 00AB9168h
 
-?instance@?$Extern@PAX$0LDDDKI@@StructResolver@@2PAXA EQU 00B333A8h
+?PTR_00b333a8@OpenSHC@@3PAXA EQU 00B333A8h
 
-?instance@?$Extern@PAX$0LDHMLI@@StructResolver@@2PAXA EQU 00B37CB8h
+?PTR_00b37cb8@OpenSHC@@3PAXA EQU 00B37CB8h
 
-?instance@?$Extern@PAX$0LDILHI@@StructResolver@@2PAXA EQU 00B38B78h
+?PTR_00b38b78@OpenSHC@@3PAXA EQU 00B38B78h
 
-?instance@?$Extern@PAX$0LDJAHE@@StructResolver@@2PAXA EQU 00B39074h
+?PTR_00b39074@OpenSHC@@3PAXA EQU 00B39074h
 
-?instance@?$Extern@PAX$0LDJAHI@@StructResolver@@2PAXA EQU 00B39078h
+?PTR_00b39078@OpenSHC@@3PAXA EQU 00B39078h
 
-?instance@?$Extern@PAX$0LDJDDI@@StructResolver@@2PAXA EQU 00B39338h
+?PTR_00b39338@OpenSHC@@3PAXA EQU 00B39338h
 
-?instance@?$Extern@PAX$0LDJDEA@@StructResolver@@2PAXA EQU 00B39340h
+?PTR_00b39340@OpenSHC@@3PAXA EQU 00B39340h
 
-?instance@?$Extern@PAX$0LDJDGA@@StructResolver@@2PAXA EQU 00B39360h
+?PTR_00b39360@OpenSHC@@3PAXA EQU 00B39360h
 
-?instance@?$Extern@PAX$0LDJGCI@@StructResolver@@2PAXA EQU 00B39628h
+?PTR_00b39628@OpenSHC@@3PAXA EQU 00B39628h
 
-?instance@?$Extern@PAX$0LDOLDA@@StructResolver@@2PAXA EQU 00B3EB30h
+?PTR_00b3eb30@OpenSHC@@3PAXA EQU 00B3EB30h
 
-?instance@?$Extern@PAX$0LECLFA@@StructResolver@@2PAXA EQU 00B42B50h
+?PTR_00b42b50@OpenSHC@@3PAXA EQU 00B42B50h
 
-?instance@?$Extern@PAX$0LEECBI@@StructResolver@@2PAXA EQU 00B44218h
+?PTR_00b44218@OpenSHC@@3PAXA EQU 00B44218h
 
-?instance@?$Extern@PAX$0LEGBCA@@StructResolver@@2PAXA EQU 00B46120h
+?PTR_00b46120@OpenSHC@@3PAXA EQU 00B46120h
 
-?instance@?$Extern@PAX$0LEHOBA@@StructResolver@@2PAXA EQU 00B47E10h
+?PTR_00b47e10@OpenSHC@@3PAXA EQU 00B47E10h
 
-?instance@?$Extern@PAX$0LEIOOA@@StructResolver@@2PAXA EQU 00B48EE0h
+?PTR_00b48ee0@OpenSHC@@3PAXA EQU 00B48EE0h
 
-?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA EQU 00B48F50h
+?PTR_00b48f50@OpenSHC@@3PAXA EQU 00B48F50h
 
-?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA EQU 00B4C700h
+?PTR_00b4c700@OpenSHC@@3PAXA EQU 00B4C700h
 
-?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA EQU 00B4D0F0h
+?INT_ARRAY_00b4d0f0@OpenSHC@@3PAHA EQU 00B4D0F0h
 
-?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA EQU 00B4D138h
+?PTR_00b4d138@OpenSHC@@3PAXA EQU 00B4D138h
 
-?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA EQU 00B4DF40h
+?PTR_00b4df40@OpenSHC@@3PAXA EQU 00B4DF40h
 
-?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA EQU 00B4DF48h
+?PTR_00b4df48@OpenSHC@@3PAXA EQU 00B4DF48h
 
-?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA EQU 00B601B8h
+?PTR_00b601b8@OpenSHC@@3PAXA EQU 00B601B8h
 
-?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA EQU 00B941C0h
+?DOUBLE_00b941c0@OpenSHC@@3NA EQU 00B941C0h
 
-?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA EQU 00B95950h
+?INT_00b95950@OpenSHC@@3HA EQU 00B95950h
 
-?instance@?$Extern@H$0LJFJFE@@StructResolver@@2HA EQU 00B95954h
+?INT_00b95954@OpenSHC@@3HA EQU 00B95954h
 
-?instance@?$Extern@H$0LJFJFI@@StructResolver@@2HA EQU 00B95958h
+?INT_00b95958@OpenSHC@@3HA EQU 00B95958h
 
-?instance@?$Extern@H$0LJFJGA@@StructResolver@@2HA EQU 00B95960h
+?INT_00b95960@OpenSHC@@3HA EQU 00B95960h
 
-?instance@?$Extern@H$0LJFKLI@@StructResolver@@2HA EQU 00B95AB8h
+?INT_00b95ab8@OpenSHC@@3HA EQU 00B95AB8h
 
-?instance@?$Extern@H$0LJFKLM@@StructResolver@@2HA EQU 00B95ABCh
+?INT_00b95abc@OpenSHC@@3HA EQU 00B95ABCh
 
-?instance@?$Extern@K$0LJFLBM@@StructResolver@@2KA EQU 00B95B1Ch
+?DWORD_00b95b1c@OpenSHC@@3KA EQU 00B95B1Ch
 
-?instance@?$Extern@H$0LJFLCM@@StructResolver@@2HA EQU 00B95B2Ch
+?INT_00b95b2c@OpenSHC@@3HA EQU 00B95B2Ch
 
-?instance@?$Extern@H$0LJFLDE@@StructResolver@@2HA EQU 00B95B34h
+?INT_00b95b34@OpenSHC@@3HA EQU 00B95B34h
 
-?instance@?$Extern@I$0LJFLDM@@StructResolver@@2IA EQU 00B95B3Ch
+?DAT_00b95b3c@OpenSHC@@3IA EQU 00B95B3Ch
 
-?instance@?$Extern@H$0LJFLGE@@StructResolver@@2HA EQU 00B95B64h
+?INT_00b95b64@OpenSHC@@3HA EQU 00B95B64h
 
-?instance@?$Extern@I$0LJFLGI@@StructResolver@@2IA EQU 00B95B68h
+?DAT_00b95b68@OpenSHC@@3IA EQU 00B95B68h
 
-?instance@?$Extern@I$0LJFLGM@@StructResolver@@2IA EQU 00B95B6Ch
+?DAT_00b95b6c@OpenSHC@@3IA EQU 00B95B6Ch
 
-?instance@?$Extern@I$0LJFLHA@@StructResolver@@2IA EQU 00B95B70h
+?DAT_00b95b70@OpenSHC@@3IA EQU 00B95B70h
 
-?instance@?$Extern@H$0LJFLHE@@StructResolver@@2HA EQU 00B95B74h
+?INT_00b95b74@OpenSHC@@3HA EQU 00B95B74h
 
-?instance@?$Extern@H$0LJFPGE@@StructResolver@@2HA EQU 00B95F64h
+?INT_00b95f64@OpenSHC@@3HA EQU 00B95F64h
 
-?instance@?$Extern@H$0LJFPGI@@StructResolver@@2HA EQU 00B95F68h
+?INT_00b95f68@OpenSHC@@3HA EQU 00B95F68h
 
-?instance@?$Extern@H$0LJFPGM@@StructResolver@@2HA EQU 00B95F6Ch
+?INT_00b95f6c@OpenSHC@@3HA EQU 00B95F6Ch
 
-?instance@?$Extern@H$0LJGALA@@StructResolver@@2HA EQU 00B960B0h
+?INT_00b960b0@OpenSHC@@3HA EQU 00B960B0h
 
-?instance@?$Extern@$$BY03H$0LJGALI@@StructResolver@@2PAHA EQU 00B960B8h
+?INT_ARRAY_00b960b8@OpenSHC@@3PAHA EQU 00B960B8h
 
-?instance@?$Extern@H$0LJGAMM@@StructResolver@@2HA EQU 00B960CCh
+?INT_00b960cc@OpenSHC@@3HA EQU 00B960CCh
 
-?instance@?$Extern@H$0LJGANA@@StructResolver@@2HA EQU 00B960D0h
+?INT_00b960d0@OpenSHC@@3HA EQU 00B960D0h
 
-?instance@?$Extern@H$0LJGANE@@StructResolver@@2HA EQU 00B960D4h
+?INT_00b960d4@OpenSHC@@3HA EQU 00B960D4h
 
-?instance@?$Extern@I$0LJGANM@@StructResolver@@2IA EQU 00B960DCh
+?DAT_00b960dc@OpenSHC@@3IA EQU 00B960DCh
 
-?instance@?$Extern@H$0LJGAOA@@StructResolver@@2HA EQU 00B960E0h
+?INT_00b960e0@OpenSHC@@3HA EQU 00B960E0h
 
-?instance@?$Extern@H$0LJGAOE@@StructResolver@@2HA EQU 00B960E4h
+?INT_00b960e4@OpenSHC@@3HA EQU 00B960E4h
 
-?instance@?$Extern@H$0LJGAOM@@StructResolver@@2HA EQU 00B960ECh
+?INT_00b960ec@OpenSHC@@3HA EQU 00B960ECh
 
-?instance@?$Extern@H$0LJGAPA@@StructResolver@@2HA EQU 00B960F0h
+?INT_00b960f0@OpenSHC@@3HA EQU 00B960F0h
 
-?instance@?$Extern@I$0LJGAPI@@StructResolver@@2IA EQU 00B960F8h
+?DAT_00b960f8@OpenSHC@@3IA EQU 00B960F8h
 
-?instance@?$Extern@H$0LJGAPM@@StructResolver@@2HA EQU 00B960FCh
+?INT_00b960fc@OpenSHC@@3HA EQU 00B960FCh
 
-?instance@?$Extern@H$0LJGBAA@@StructResolver@@2HA EQU 00B96100h
+?INT_00b96100@OpenSHC@@3HA EQU 00B96100h
 
-?instance@?$Extern@I$0LJGBAI@@StructResolver@@2IA EQU 00B96108h
+?DAT_00b96108@OpenSHC@@3IA EQU 00B96108h
 
-?instance@?$Extern@I$0LJGBAM@@StructResolver@@2IA EQU 00B9610Ch
+?DAT_00b9610c@OpenSHC@@3IA EQU 00B9610Ch
 
-?instance@?$Extern@I$0LJGBBA@@StructResolver@@2IA EQU 00B96110h
+?DAT_00b96110@OpenSHC@@3IA EQU 00B96110h
 
-?instance@?$Extern@H$0LJGBCA@@StructResolver@@2HA EQU 00B96120h
+?INT_00b96120@OpenSHC@@3HA EQU 00B96120h
 
-?instance@?$Extern@H$0LJGBCE@@StructResolver@@2HA EQU 00B96124h
+?INT_00b96124@OpenSHC@@3HA EQU 00B96124h
 
-?instance@?$Extern@VMenuView@UI@OpenSHC@@$0LJHELM@@StructResolver@@2VMenuView@UI@OpenSHC@@A EQU 00B974BCh
+?DAT_00b974bc@OpenSHC@@3VMenuView@UI@1@A EQU 00B974BCh
 
-?instance@?$Extern@H$0LJIEAE@@StructResolver@@2HA EQU 00B98404h
+?BOOLEnum_00b98404@OpenSHC@@3HA EQU 00B98404h
 
-?instance@?$Extern@H$0LJIEAM@@StructResolver@@2HA EQU 00B9840Ch
+?INT_00b9840c@OpenSHC@@3HA EQU 00B9840Ch
 
-?instance@?$Extern@K$0LJIEBA@@StructResolver@@2KA EQU 00B98410h
+?DWORD_00b98410@OpenSHC@@3KA EQU 00B98410h
 
-?instance@?$Extern@H$0LJIEBE@@StructResolver@@2HA EQU 00B98414h
+?BOOLEnum_00b98414@OpenSHC@@3HA EQU 00B98414h
 
-?instance@?$Extern@I$0LJIEBM@@StructResolver@@2IA EQU 00B9841Ch
+?DAT_00b9841c@OpenSHC@@3IA EQU 00B9841Ch
 
-?instance@?$Extern@I$0LJIECA@@StructResolver@@2IA EQU 00B98420h
+?DAT_00b98420@OpenSHC@@3IA EQU 00B98420h
 
-?instance@?$Extern@I$0LJIECE@@StructResolver@@2IA EQU 00B98424h
+?DAT_00b98424@OpenSHC@@3IA EQU 00B98424h
 
-?instance@?$Extern@I$0LJIEDM@@StructResolver@@2IA EQU 00B9843Ch
+?DAT_00b9843c@OpenSHC@@3IA EQU 00B9843Ch
 
-?instance@?$Extern@H$0LJIEEM@@StructResolver@@2HA EQU 00B9844Ch
+?INT_00b9844c@OpenSHC@@3HA EQU 00B9844Ch
 
-?instance@?$Extern@I$0LJIEFA@@StructResolver@@2IA EQU 00B98450h
+?DAT_00b98450@OpenSHC@@3IA EQU 00B98450h
 
-?instance@?$Extern@I$0LJIEFE@@StructResolver@@2IA EQU 00B98454h
+?DAT_00b98454@OpenSHC@@3IA EQU 00B98454h
 
-?instance@?$Extern@H$0LJIEFI@@StructResolver@@2HA EQU 00B98458h
+?INT_00b98458@OpenSHC@@3HA EQU 00B98458h
 
 ?INT_00b98484@OpenSHC@@3HA EQU 00B98484h
 
@@ -2974,359 +2974,359 @@ _TEXT SEGMENT
 
 ?DAT_00b9869c@OpenSHC@@3IA EQU 00B9869Ch
 
-?instance@?$Extern@M$0LJIGOI@@StructResolver@@2MA EQU 00B986E8h
+?FLOAT_00b986e8@OpenSHC@@3MA EQU 00B986E8h
 
-?instance@?$Extern@M$0LJIGOM@@StructResolver@@2MA EQU 00B986ECh
+?FLOAT_00b986ec@OpenSHC@@3MA EQU 00B986ECh
 
-?instance@?$Extern@I$0LJIGPA@@StructResolver@@2IA EQU 00B986F0h
+?DAT_00b986f0@OpenSHC@@3IA EQU 00B986F0h
 
-?instance@?$Extern@M$0LJIGPI@@StructResolver@@2MA EQU 00B986F8h
+?FLOAT_00b986f8@OpenSHC@@3MA EQU 00B986F8h
 
-?instance@?$Extern@M$0LJIHAE@@StructResolver@@2MA EQU 00B98704h
+?FLOAT_00b98704@OpenSHC@@3MA EQU 00B98704h
 
-?instance@?$Extern@M$0LJIHAI@@StructResolver@@2MA EQU 00B98708h
+?FLOAT_00b98708@OpenSHC@@3MA EQU 00B98708h
 
-?instance@?$Extern@H$0LJIHAM@@StructResolver@@2HA EQU 00B9870Ch
+?BOOLEnum_00b9870c@OpenSHC@@3HA EQU 00B9870Ch
 
-?instance@?$Extern@$$BY0CA@PAX$0MJKEJA@@StructResolver@@2PAPAXA EQU 00C9A490h
+?PTR_ARRAY_00c9a490@OpenSHC@@3PAPAXA EQU 00C9A490h
 
-?instance@?$Extern@I$0NPCJGE@@StructResolver@@2IA EQU 00DF2964h
+?DAT_00df2964@OpenSHC@@3IA EQU 00DF2964h
 
-?instance@?$Extern@H$0NPCJGI@@StructResolver@@2HA EQU 00DF2968h
+?INT_00df2968@OpenSHC@@3HA EQU 00DF2968h
 
-?instance@?$Extern@I$0NPCJGM@@StructResolver@@2IA EQU 00DF296Ch
+?DAT_00df296c@OpenSHC@@3IA EQU 00DF296Ch
 
-?instance@?$Extern@H$0NPCJHA@@StructResolver@@2HA EQU 00DF2970h
+?INT_00df2970@OpenSHC@@3HA EQU 00DF2970h
 
-?instance@?$Extern@$$BY0DOI@_W$0NPCLHI@@StructResolver@@2PA_WA EQU 00DF2B78h
+?DAT_ARRAY_00df2b78@OpenSHC@@3PA_WA EQU 00DF2B78h
 
-?instance@?$Extern@I$0NPDDEI@@StructResolver@@2IA EQU 00DF3348h
+?DAT_00df3348@OpenSHC@@3IA EQU 00DF3348h
 
-?instance@?$Extern@I$0NPDDEM@@StructResolver@@2IA EQU 00DF334Ch
+?DAT_00df334c@OpenSHC@@3IA EQU 00DF334Ch
 
-?instance@?$Extern@H$0NPDDFA@@StructResolver@@2HA EQU 00DF3350h
+?INT_00df3350@OpenSHC@@3HA EQU 00DF3350h
 
-?instance@?$Extern@H$0NPDDFM@@StructResolver@@2HA EQU 00DF335Ch
+?INT_00df335c@OpenSHC@@3HA EQU 00DF335Ch
 
-?instance@?$Extern@H$0NPDDGA@@StructResolver@@2HA EQU 00DF3360h
+?INT_00df3360@OpenSHC@@3HA EQU 00DF3360h
 
-?instance@?$Extern@K$0NPDDGE@@StructResolver@@2KA EQU 00DF3364h
+?DWORD_00df3364@OpenSHC@@3KA EQU 00DF3364h
 
-?instance@?$Extern@H$0NPDDGI@@StructResolver@@2HA EQU 00DF3368h
+?INT_00df3368@OpenSHC@@3HA EQU 00DF3368h
 
-?instance@?$Extern@K$0NPDDGM@@StructResolver@@2KA EQU 00DF336Ch
+?DWORD_00df336c@OpenSHC@@3KA EQU 00DF336Ch
 
-?instance@?$Extern@K$0NPDDHA@@StructResolver@@2KA EQU 00DF3370h
+?DWORD_00df3370@OpenSHC@@3KA EQU 00DF3370h
 
-?instance@?$Extern@I$0NPDDHE@@StructResolver@@2IA EQU 00DF3374h
+?DAT_00df3374@OpenSHC@@3IA EQU 00DF3374h
 
-?instance@?$Extern@K$0NPDDHI@@StructResolver@@2KA EQU 00DF3378h
+?DWORD_00df3378@OpenSHC@@3KA EQU 00DF3378h
 
-?instance@?$Extern@I$0NPDDKM@@StructResolver@@2IA EQU 00DF33ACh
+?DAT_00df33ac@OpenSHC@@3IA EQU 00DF33ACh
 
-?instance@?$Extern@I$0NPECDM@@StructResolver@@2IA EQU 00DF423Ch
+?DAT_00df423c@OpenSHC@@3IA EQU 00DF423Ch
 
-?instance@?$Extern@I$0NPECEA@@StructResolver@@2IA EQU 00DF4240h
+?DAT_00df4240@OpenSHC@@3IA EQU 00DF4240h
 
-?instance@?$Extern@H$0NPECEE@@StructResolver@@2HA EQU 00DF4244h
+?INT_00df4244@OpenSHC@@3HA EQU 00DF4244h
 
-?instance@?$Extern@I$0NPECIE@@StructResolver@@2IA EQU 00DF4284h
+?DAT_00df4284@OpenSHC@@3IA EQU 00DF4284h
 
-?instance@?$Extern@I$0NPECII@@StructResolver@@2IA EQU 00DF4288h
+?DAT_00df4288@OpenSHC@@3IA EQU 00DF4288h
 
-?instance@?$Extern@I$0NPECJA@@StructResolver@@2IA EQU 00DF4290h
+?DAT_00df4290@OpenSHC@@3IA EQU 00DF4290h
 
-?instance@?$Extern@I$0NPECJI@@StructResolver@@2IA EQU 00DF4298h
+?DAT_00df4298@OpenSHC@@3IA EQU 00DF4298h
 
-?instance@?$Extern@I$0NPECLA@@StructResolver@@2IA EQU 00DF42B0h
+?DAT_00df42b0@OpenSHC@@3IA EQU 00DF42B0h
 
-?instance@?$Extern@I$0NPFBPA@@StructResolver@@2IA EQU 00DF51F0h
+?DAT_00df51f0@OpenSHC@@3IA EQU 00DF51F0h
 
-?instance@?$Extern@I$0NPFBPE@@StructResolver@@2IA EQU 00DF51F4h
+?DAT_00df51f4@OpenSHC@@3IA EQU 00DF51F4h
 
-?instance@?$Extern@I$0NPFBPI@@StructResolver@@2IA EQU 00DF51F8h
+?DAT_00df51f8@OpenSHC@@3IA EQU 00DF51F8h
 
-?instance@?$Extern@I$0NPFBPM@@StructResolver@@2IA EQU 00DF51FCh
+?DAT_00df51fc@OpenSHC@@3IA EQU 00DF51FCh
 
-?instance@?$Extern@I$0NPFCAA@@StructResolver@@2IA EQU 00DF5200h
+?DAT_00df5200@OpenSHC@@3IA EQU 00DF5200h
 
-?instance@?$Extern@H$0NPFFCM@@StructResolver@@2HA EQU 00DF552Ch
+?INT_00df552c@OpenSHC@@3HA EQU 00DF552Ch
 
-?instance@?$Extern@I$0NPFFDA@@StructResolver@@2IA EQU 00DF5530h
+?DAT_00df5530@OpenSHC@@3IA EQU 00DF5530h
 
-?instance@?$Extern@K$0NPFFDE@@StructResolver@@2KA EQU 00DF5534h
+?DWORD_00df5534@OpenSHC@@3KA EQU 00DF5534h
 
-?instance@?$Extern@I$0NPFFDI@@StructResolver@@2IA EQU 00DF5538h
+?DAT_00df5538@OpenSHC@@3IA EQU 00DF5538h
 
-?instance@?$Extern@I$0NPFFEA@@StructResolver@@2IA EQU 00DF5540h
+?DAT_00df5540@OpenSHC@@3IA EQU 00DF5540h
 
-?instance@?$Extern@I$0NPFFEE@@StructResolver@@2IA EQU 00DF5544h
+?DAT_00df5544@OpenSHC@@3IA EQU 00DF5544h
 
-?instance@?$Extern@K$0NPFFEI@@StructResolver@@2KA EQU 00DF5548h
+?DWORD_00df5548@OpenSHC@@3KA EQU 00DF5548h
 
-?instance@?$Extern@H$0NPFFFE@@StructResolver@@2HA EQU 00DF5554h
+?INT_00df5554@OpenSHC@@3HA EQU 00DF5554h
 
-?instance@?$Extern@I$0NPFFGA@@StructResolver@@2IA EQU 00DF5560h
+?DAT_00df5560@OpenSHC@@3IA EQU 00DF5560h
 
-?instance@?$Extern@H$0NPFFGE@@StructResolver@@2HA EQU 00DF5564h
+?INT_00df5564@OpenSHC@@3HA EQU 00DF5564h
 
-?instance@?$Extern@K$0NPFFGI@@StructResolver@@2KA EQU 00DF5568h
+?DWORD_00df5568@OpenSHC@@3KA EQU 00DF5568h
 
-?instance@?$Extern@H$0NPFFHE@@StructResolver@@2HA EQU 00DF5574h
+?INT_00df5574@OpenSHC@@3HA EQU 00DF5574h
 
-?instance@?$Extern@H$0NPFFHM@@StructResolver@@2HA EQU 00DF557Ch
+?INT_00df557c@OpenSHC@@3HA EQU 00DF557Ch
 
-?instance@?$Extern@H$0NPFFIA@@StructResolver@@2HA EQU 00DF5580h
+?INT_00df5580@OpenSHC@@3HA EQU 00DF5580h
 
-?instance@?$Extern@H$0NPFFIE@@StructResolver@@2HA EQU 00DF5584h
+?INT_00df5584@OpenSHC@@3HA EQU 00DF5584h
 
-?instance@?$Extern@I$0NPFFII@@StructResolver@@2IA EQU 00DF5588h
+?DAT_00df5588@OpenSHC@@3IA EQU 00DF5588h
 
-?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA EQU 00DF558Ch
+?DAT_00df558c@OpenSHC@@3IA EQU 00DF558Ch
 
-?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA EQU 00DF5590h
+?INT_00df5590@OpenSHC@@3HA EQU 00DF5590h
 
-?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA EQU 00DF5598h
+?INT_ARRAY_00df5598@OpenSHC@@3PAHA EQU 00DF5598h
 
-?instance@?$Extern@H$0NPFGDM@@StructResolver@@2HA EQU 00DF563Ch
+?INT_00df563c@OpenSHC@@3HA EQU 00DF563Ch
 
-?instance@?$Extern@H$0NPFGEA@@StructResolver@@2HA EQU 00DF5640h
+?INT_00df5640@OpenSHC@@3HA EQU 00DF5640h
 
-?instance@?$Extern@H$0NPFGEE@@StructResolver@@2HA EQU 00DF5644h
+?INT_00df5644@OpenSHC@@3HA EQU 00DF5644h
 
-?instance@?$Extern@H$0NPFGEI@@StructResolver@@2HA EQU 00DF5648h
+?INT_00df5648@OpenSHC@@3HA EQU 00DF5648h
 
-?instance@?$Extern@K$0NPFGEM@@StructResolver@@2KA EQU 00DF564Ch
+?DWORD_00df564c@OpenSHC@@3KA EQU 00DF564Ch
 
-?instance@?$Extern@H$0NPFGFA@@StructResolver@@2HA EQU 00DF5650h
+?INT_00df5650@OpenSHC@@3HA EQU 00DF5650h
 
-?instance@?$Extern@H$0NPFGFE@@StructResolver@@2HA EQU 00DF5654h
+?INT_00df5654@OpenSHC@@3HA EQU 00DF5654h
 
-?instance@?$Extern@$$BY08H$0OLAKPA@@StructResolver@@2PAHA EQU 00EB0AF0h
+?INT_ARRAY_00eb0af0@OpenSHC@@3PAHA EQU 00EB0AF0h
 
-?instance@?$Extern@I$0OLALCA@@StructResolver@@2IA EQU 00EB0B20h
+?DAT_00eb0b20@OpenSHC@@3IA EQU 00EB0B20h
 
-?instance@?$Extern@H$0OLALCE@@StructResolver@@2HA EQU 00EB0B24h
+?INT_00eb0b24@OpenSHC@@3HA EQU 00EB0B24h
 
-?instance@?$Extern@$$BY1DA@3H$0OLALCI@@StructResolver@@2PAY03HA EQU 00EB0B28h
+?INT_ARRAY_00eb0b28@OpenSHC@@3PAY03HA EQU 00EB0B28h
 
-?instance@?$Extern@H$0OLAOCI@@StructResolver@@2HA EQU 00EB0E28h
+?INT_00eb0e28@OpenSHC@@3HA EQU 00EB0E28h
 
-?instance@?$Extern@M$0OLAOCM@@StructResolver@@2MA EQU 00EB0E2Ch
+?FLOAT_00eb0e2c@OpenSHC@@3MA EQU 00EB0E2Ch
 
-?instance@?$Extern@H$0OLAODA@@StructResolver@@2HA EQU 00EB0E30h
+?INT_00eb0e30@OpenSHC@@3HA EQU 00EB0E30h
 
-?instance@?$Extern@D$0OLAOEE@@StructResolver@@2DA EQU 00EB0E44h
+?CHAR_00eb0e44@OpenSHC@@3DA EQU 00EB0E44h
 
-?instance@?$Extern@$$BY0PK@H$0OLAOEI@@StructResolver@@2PAHA EQU 00EB0E48h
+?INT_ARRAY_00eb0e48@OpenSHC@@3PAHA EQU 00EB0E48h
 
-?instance@?$Extern@H$0OLBCDA@@StructResolver@@2HA EQU 00EB1230h
+?INT_00eb1230@OpenSHC@@3HA EQU 00EB1230h
 
-?instance@?$Extern@I$0OLBCDE@@StructResolver@@2IA EQU 00EB1234h
+?DAT_00eb1234@OpenSHC@@3IA EQU 00EB1234h
 
-?instance@?$Extern@$$BY0CI@H$0OLBCDI@@StructResolver@@2PAHA EQU 00EB1238h
+?INT_ARRAY_00eb1238@OpenSHC@@3PAHA EQU 00EB1238h
 
-?instance@?$Extern@$$BY0PK@H$0OLJGNI@@StructResolver@@2PAHA EQU 00EB96D8h
+?INT_ARRAY_00eb96d8@OpenSHC@@3PAHA EQU 00EB96D8h
 
-?instance@?$Extern@H$0OLJKMA@@StructResolver@@2HA EQU 00EB9AC0h
+?INT_00eb9ac0@OpenSHC@@3HA EQU 00EB9AC0h
 
-?instance@?$Extern@I$0OLJKME@@StructResolver@@2IA EQU 00EB9AC4h
+?DWORD_00eb9ac4@OpenSHC@@3IA EQU 00EB9AC4h
 
-?instance@?$Extern@H$0OLJKOI@@StructResolver@@2HA EQU 00EB9AE8h
+?INT_00eb9ae8@OpenSHC@@3HA EQU 00EB9AE8h
 
-?instance@?$Extern@I$0OLJKPE@@StructResolver@@2IA EQU 00EB9AF4h
+?DAT_00eb9af4@OpenSHC@@3IA EQU 00EB9AF4h
 
-?instance@?$Extern@I$0OLJKPI@@StructResolver@@2IA EQU 00EB9AF8h
+?DAT_00eb9af8@OpenSHC@@3IA EQU 00EB9AF8h
 
-?instance@?$Extern@$$BY03H$0OLJKPM@@StructResolver@@2PAHA EQU 00EB9AFCh
+?INT_ARRAY_00eb9afc@OpenSHC@@3PAHA EQU 00EB9AFCh
 
-?instance@?$Extern@I$0OLJLAM@@StructResolver@@2IA EQU 00EB9B0Ch
+?DAT_00eb9b0c@OpenSHC@@3IA EQU 00EB9B0Ch
 
-?instance@?$Extern@M$0OLJLBM@@StructResolver@@2MA EQU 00EB9B1Ch
+?FLOAT_00eb9b1c@OpenSHC@@3MA EQU 00EB9B1Ch
 
-?instance@?$Extern@H$0OLJLCA@@StructResolver@@2HA EQU 00EB9B20h
+?INT_00eb9b20@OpenSHC@@3HA EQU 00EB9B20h
 
-?instance@?$Extern@H$0OLJLCE@@StructResolver@@2HA EQU 00EB9B24h
+?INT_00eb9b24@OpenSHC@@3HA EQU 00EB9B24h
 
-?instance@?$Extern@I$0OLJLCI@@StructResolver@@2IA EQU 00EB9B28h
+?DAT_00eb9b28@OpenSHC@@3IA EQU 00EB9B28h
 
-?instance@?$Extern@I$0OLJLCM@@StructResolver@@2IA EQU 00EB9B2Ch
+?DAT_00eb9b2c@OpenSHC@@3IA EQU 00EB9B2Ch
 
-?instance@?$Extern@I$0OLJLDA@@StructResolver@@2IA EQU 00EB9B30h
+?DAT_00eb9b30@OpenSHC@@3IA EQU 00EB9B30h
 
-?instance@?$Extern@I$0OLJLDE@@StructResolver@@2IA EQU 00EB9B34h
+?DAT_00eb9b34@OpenSHC@@3IA EQU 00EB9B34h
 
-?instance@?$Extern@I$0OLJLDI@@StructResolver@@2IA EQU 00EB9B38h
+?DAT_00eb9b38@OpenSHC@@3IA EQU 00EB9B38h
 
-?instance@?$Extern@I$0OLJLDM@@StructResolver@@2IA EQU 00EB9B3Ch
+?DAT_00eb9b3c@OpenSHC@@3IA EQU 00EB9B3Ch
 
-?instance@?$Extern@I$0OLJLEA@@StructResolver@@2IA EQU 00EB9B40h
+?DAT_00eb9b40@OpenSHC@@3IA EQU 00EB9B40h
 
-?instance@?$Extern@H$0OLJLEE@@StructResolver@@2HA EQU 00EB9B44h
+?INT_00eb9b44@OpenSHC@@3HA EQU 00EB9B44h
 
-?instance@?$Extern@H$0OLJLEI@@StructResolver@@2HA EQU 00EB9B48h
+?INT_00eb9b48@OpenSHC@@3HA EQU 00EB9B48h
 
-?instance@?$Extern@H$0OLJLEM@@StructResolver@@2HA EQU 00EB9B4Ch
+?INT_00eb9b4c@OpenSHC@@3HA EQU 00EB9B4Ch
 
-?instance@?$Extern@H$0OLJLGA@@StructResolver@@2HA EQU 00EB9B60h
+?INT_00eb9b60@OpenSHC@@3HA EQU 00EB9B60h
 
-?instance@?$Extern@$$BY0BCA@UCreditsRelatedStructure2@Credits@UI@OpenSHC@@$0OLJLGI@@StructResolver@@2PAUCreditsRelatedStructure2@Credits@UI@OpenSHC@@A EQU 00EB9B68h
+?DAT_ARRAY_00eb9b68@OpenSHC@@3PAUCreditsRelatedStructure2@Credits@UI@1@A EQU 00EB9B68h
 
-?instance@?$Extern@H$0OMACOI@@StructResolver@@2HA EQU 00EC02E8h
+?INT_00ec02e8@OpenSHC@@3HA EQU 00EC02E8h
 
-?instance@?$Extern@UCampaignInfoSubStructure1@Game@OpenSHC@@$0OMACPE@@StructResolver@@2UCampaignInfoSubStructure1@Game@OpenSHC@@A EQU 00EC02F4h
+?DAT_00ec02f4@OpenSHC@@3UCampaignInfoSubStructure1@Game@1@A EQU 00EC02F4h
 
-?instance@?$Extern@$$BY0BI@UCreditsRelatedStructure@Credits@UI@OpenSHC@@$0OMADEI@@StructResolver@@2PAUCreditsRelatedStructure@Credits@UI@OpenSHC@@A EQU 00EC0348h
+?DAT_ARRAY_00ec0348@OpenSHC@@3PAUCreditsRelatedStructure@Credits@UI@1@A EQU 00EC0348h
 
-?instance@?$Extern@H$0OMAICI@@StructResolver@@2HA EQU 00EC0828h
+?INT_00ec0828@OpenSHC@@3HA EQU 00EC0828h
 
-?instance@?$Extern@H$0OMAICM@@StructResolver@@2HA EQU 00EC082Ch
+?INT_00ec082c@OpenSHC@@3HA EQU 00EC082Ch
 
-?instance@?$Extern@M$0OMAIDE@@StructResolver@@2MA EQU 00EC0834h
+?FLOAT_00ec0834@OpenSHC@@3MA EQU 00EC0834h
 
-?instance@?$Extern@H$0OMAIDI@@StructResolver@@2HA EQU 00EC0838h
+?INT_00ec0838@OpenSHC@@3HA EQU 00EC0838h
 
-?instance@?$Extern@M$0OMAIDM@@StructResolver@@2MA EQU 00EC083Ch
+?FLOAT_00ec083c@OpenSHC@@3MA EQU 00EC083Ch
 
-?instance@?$Extern@$$BY0CFI@UGFXRelatedBuffer1@Graphics@IO@OpenSHC@@$0OMAIEA@@StructResolver@@2PAUGFXRelatedBuffer1@Graphics@IO@OpenSHC@@A EQU 00EC0840h
+?DAT_ARRAY_00ec0840@OpenSHC@@3PAUGFXRelatedBuffer1@Graphics@IO@1@A EQU 00EC0840h
 
-?instance@?$Extern@$$BY0CI@H$0ONCGDA@@StructResolver@@2PAHA EQU 00ED2630h
+?INT_ARRAY_00ed2630@OpenSHC@@3PAHA EQU 00ED2630h
 
-?instance@?$Extern@$$BY0BF@UXYPair@Algorithms@Navigation@Map@OpenSHC@@$0ONCGNA@@StructResolver@@2PAUXYPair@Algorithms@Navigation@Map@OpenSHC@@A EQU 00ED26D0h
+?DAT_ARRAY_00ed26d0@OpenSHC@@3PAUXYPair@Algorithms@Navigation@Map@1@A EQU 00ED26D0h
 
-?instance@?$Extern@H$0ONCHHI@@StructResolver@@2HA EQU 00ED2778h
+?INT_00ed2778@OpenSHC@@3HA EQU 00ED2778h
 
-?instance@?$Extern@H$0ONCHHM@@StructResolver@@2HA EQU 00ED277Ch
+?INT_00ed277c@OpenSHC@@3HA EQU 00ED277Ch
 
-?instance@?$Extern@I$0ONCHIA@@StructResolver@@2IA EQU 00ED2780h
+?DAT_00ed2780@OpenSHC@@3IA EQU 00ED2780h
 
-?instance@?$Extern@I$0ONCHII@@StructResolver@@2IA EQU 00ED2788h
+?DAT_00ed2788@OpenSHC@@3IA EQU 00ED2788h
 
-?instance@?$Extern@I$0ONCHIM@@StructResolver@@2IA EQU 00ED278Ch
+?DAT_00ed278c@OpenSHC@@3IA EQU 00ED278Ch
 
-?instance@?$Extern@H$0ONCHJA@@StructResolver@@2HA EQU 00ED2790h
+?INT_00ed2790@OpenSHC@@3HA EQU 00ED2790h
 
-?instance@?$Extern@I$0ONCHJE@@StructResolver@@2IA EQU 00ED2794h
+?DAT_00ed2794@OpenSHC@@3IA EQU 00ED2794h
 
-?instance@?$Extern@H$0ONCHJM@@StructResolver@@2HA EQU 00ED279Ch
+?BOOLEnum_00ed279c@OpenSHC@@3HA EQU 00ED279Ch
 
-?instance@?$Extern@I$0ONCHKA@@StructResolver@@2IA EQU 00ED27A0h
+?DAT_00ed27a0@OpenSHC@@3IA EQU 00ED27A0h
 
-?instance@?$Extern@H$0ONCHKE@@StructResolver@@2HA EQU 00ED27A4h
+?INT_00ed27a4@OpenSHC@@3HA EQU 00ED27A4h
 
-?instance@?$Extern@I$0ONCHKI@@StructResolver@@2IA EQU 00ED27A8h
+?DWORD_00ed27a8@OpenSHC@@3IA EQU 00ED27A8h
 
-?instance@?$Extern@H$0ONCHLA@@StructResolver@@2HA EQU 00ED27B0h
+?INT_00ed27b0@OpenSHC@@3HA EQU 00ED27B0h
 
-?instance@?$Extern@K$0ONCHLE@@StructResolver@@2KA EQU 00ED27B4h
+?DWORD_00ed27b4@OpenSHC@@3KA EQU 00ED27B4h
 
-?instance@?$Extern@H$0ONCHLI@@StructResolver@@2HA EQU 00ED27B8h
+?INT_00ed27b8@OpenSHC@@3HA EQU 00ED27B8h
 
-?instance@?$Extern@H$0ONCHLM@@StructResolver@@2HA EQU 00ED27BCh
+?INT_00ed27bc@OpenSHC@@3HA EQU 00ED27BCh
 
-?instance@?$Extern@H$0ONCHME@@StructResolver@@2HA EQU 00ED27C4h
+?INT_00ed27c4@OpenSHC@@3HA EQU 00ED27C4h
 
-?instance@?$Extern@$$BY0PK@H$0ONCHPA@@StructResolver@@2PAHA EQU 00ED27F0h
+?INT_ARRAY_00ed27f0@OpenSHC@@3PAHA EQU 00ED27F0h
 
-?instance@?$Extern@I$0ONCLNI@@StructResolver@@2IA EQU 00ED2BD8h
+?DAT_00ed2bd8@OpenSHC@@3IA EQU 00ED2BD8h
 
-?instance@?$Extern@H$0ONCLNM@@StructResolver@@2HA EQU 00ED2BDCh
+?INT_00ed2bdc@OpenSHC@@3HA EQU 00ED2BDCh
 
-?instance@?$Extern@$$BY0PK@H$0ONCLOA@@StructResolver@@2PAHA EQU 00ED2BE0h
+?INT_ARRAY_00ed2be0@OpenSHC@@3PAHA EQU 00ED2BE0h
 
-?instance@?$Extern@$$BY0CI@H$0ONCPMI@@StructResolver@@2PAHA EQU 00ED2FC8h
+?INT_ARRAY_00ed2fc8@OpenSHC@@3PAHA EQU 00ED2FC8h
 
-?instance@?$Extern@H$0ONDAGI@@StructResolver@@2HA EQU 00ED3068h
+?INT_00ed3068@OpenSHC@@3HA EQU 00ED3068h
 
-?instance@?$Extern@$$BY0CI@H$0ONDAHA@@StructResolver@@2PAHA EQU 00ED3070h
+?INT_ARRAY_00ed3070@OpenSHC@@3PAHA EQU 00ED3070h
 
-?instance@?$Extern@H$0ONDBBA@@StructResolver@@2HA EQU 00ED3110h
+?INT_00ed3110@OpenSHC@@3HA EQU 00ED3110h
 
-?instance@?$Extern@H$0ONDBBE@@StructResolver@@2HA EQU 00ED3114h
+?INT_00ed3114@OpenSHC@@3HA EQU 00ED3114h
 
-?instance@?$Extern@I$0ONDBBI@@StructResolver@@2IA EQU 00ED3118h
+?DAT_00ed3118@OpenSHC@@3IA EQU 00ED3118h
 
-?instance@?$Extern@I$0ONDBBM@@StructResolver@@2IA EQU 00ED311Ch
+?DWORD_00ed311c@OpenSHC@@3IA EQU 00ED311Ch
 
-?instance@?$Extern@H$0ONDBCA@@StructResolver@@2HA EQU 00ED3120h
+?INT_00ed3120@OpenSHC@@3HA EQU 00ED3120h
 
-?instance@?$Extern@I$0ONDBCE@@StructResolver@@2IA EQU 00ED3124h
+?DAT_00ed3124@OpenSHC@@3IA EQU 00ED3124h
 
-?instance@?$Extern@M$0ONDBCM@@StructResolver@@2MA EQU 00ED312Ch
+?FLOAT_00ed312c@OpenSHC@@3MA EQU 00ED312Ch
 
-?instance@?$Extern@H$0ONDBDA@@StructResolver@@2HA EQU 00ED3130h
+?INT_00ed3130@OpenSHC@@3HA EQU 00ED3130h
 
-?instance@?$Extern@H$0ONDBDE@@StructResolver@@2HA EQU 00ED3134h
+?INT_00ed3134@OpenSHC@@3HA EQU 00ED3134h
 
-?instance@?$Extern@I$0ONDBDI@@StructResolver@@2IA EQU 00ED3138h
+?DWORD_00ed3138@OpenSHC@@3IA EQU 00ED3138h
 
-?instance@?$Extern@H$0ONDBDM@@StructResolver@@2HA EQU 00ED313Ch
+?BOOLEnum_00ed313c@OpenSHC@@3HA EQU 00ED313Ch
 
-?instance@?$Extern@H$0ONDBEA@@StructResolver@@2HA EQU 00ED3140h
+?INT_00ed3140@OpenSHC@@3HA EQU 00ED3140h
 
-?instance@?$Extern@H$0ONDBEE@@StructResolver@@2HA EQU 00ED3144h
+?INT_00ed3144@OpenSHC@@3HA EQU 00ED3144h
 
-?instance@?$Extern@I$0ONDBEI@@StructResolver@@2IA EQU 00ED3148h
+?DAT_00ed3148@OpenSHC@@3IA EQU 00ED3148h
 
-?instance@?$Extern@H$0ONDBEM@@StructResolver@@2HA EQU 00ED314Ch
+?INT_00ed314c@OpenSHC@@3HA EQU 00ED314Ch
 
-?instance@?$Extern@H$0ONDBFE@@StructResolver@@2HA EQU 00ED3154h
+?INT_00ed3154@OpenSHC@@3HA EQU 00ED3154h
 
-?instance@?$Extern@H$0ONDBFM@@StructResolver@@2HA EQU 00ED315Ch
+?INT_00ed315c@OpenSHC@@3HA EQU 00ED315Ch
 
-?instance@?$Extern@I$0ONDBKA@@StructResolver@@2IA EQU 00ED31A0h
+?DAT_00ed31a0@OpenSHC@@3IA EQU 00ED31A0h
 
-?instance@?$Extern@I$0ONDBNA@@StructResolver@@2IA EQU 00ED31D0h
+?DAT_00ed31d0@OpenSHC@@3IA EQU 00ED31D0h
 
-?instance@?$Extern@I$0OOAPLE@@StructResolver@@2IA EQU 00EE0FB4h
+?DAT_00ee0fb4@OpenSHC@@3IA EQU 00EE0FB4h
 
-?instance@?$Extern@K$0OOAPMM@@StructResolver@@2KA EQU 00EE0FCCh
+?DWORD_00ee0fcc@OpenSHC@@3KA EQU 00EE0FCCh
 
-?instance@?$Extern@H$0OOAPNA@@StructResolver@@2HA EQU 00EE0FD0h
+?BOOLEnum_00ee0fd0@OpenSHC@@3HA EQU 00EE0FD0h
 
-?instance@?$Extern@K$0OOAPNE@@StructResolver@@2KA EQU 00EE0FD4h
+?DWORD_00ee0fd4@OpenSHC@@3KA EQU 00EE0FD4h
 
-?instance@?$Extern@H$0OOAPNI@@StructResolver@@2HA EQU 00EE0FD8h
+?BOOLEnum_00ee0fd8@OpenSHC@@3HA EQU 00EE0FD8h
 
-?instance@?$Extern@K$0OOAPNM@@StructResolver@@2KA EQU 00EE0FDCh
+?DWORD_00ee0fdc@OpenSHC@@3KA EQU 00EE0FDCh
 
-?instance@?$Extern@H$0OOAPOA@@StructResolver@@2HA EQU 00EE0FE0h
+?BOOLEnum_00ee0fe0@OpenSHC@@3HA EQU 00EE0FE0h
 
-?instance@?$Extern@I$0OOBACI@@StructResolver@@2IA EQU 00EE1028h
+?DAT_00ee1028@OpenSHC@@3IA EQU 00EE1028h
 
-?instance@?$Extern@I$0OOBACM@@StructResolver@@2IA EQU 00EE102Ch
+?DAT_00ee102c@OpenSHC@@3IA EQU 00EE102Ch
 
-?instance@?$Extern@I$0OOBADA@@StructResolver@@2IA EQU 00EE1030h
+?DAT_00ee1030@OpenSHC@@3IA EQU 00EE1030h
 
-?instance@?$Extern@I$0OOBADE@@StructResolver@@2IA EQU 00EE1034h
+?DAT_00ee1034@OpenSHC@@3IA EQU 00EE1034h
 
-?instance@?$Extern@H$0OOBADI@@StructResolver@@2HA EQU 00EE1038h
+?INT_00ee1038@OpenSHC@@3HA EQU 00EE1038h
 
-?instance@?$Extern@K$0OOBAEE@@StructResolver@@2KA EQU 00EE1044h
+?DWORD_00ee1044@OpenSHC@@3KA EQU 00EE1044h
 
-?instance@?$Extern@K$0OOBAEI@@StructResolver@@2KA EQU 00EE1048h
+?DWORD_00ee1048@OpenSHC@@3KA EQU 00EE1048h
 
-?instance@?$Extern@K$0OOBAEM@@StructResolver@@2KA EQU 00EE104Ch
+?DWORD_00ee104c@OpenSHC@@3KA EQU 00EE104Ch
 
-?instance@?$Extern@K$0OOBAFA@@StructResolver@@2KA EQU 00EE1050h
+?DWORD_00ee1050@OpenSHC@@3KA EQU 00EE1050h
 
-?instance@?$Extern@K$0OOBAFE@@StructResolver@@2KA EQU 00EE1054h
+?DWORD_00ee1054@OpenSHC@@3KA EQU 00EE1054h
 
-?instance@?$Extern@K$0OOBAFI@@StructResolver@@2KA EQU 00EE1058h
+?DWORD_00ee1058@OpenSHC@@3KA EQU 00EE1058h
 
-?instance@?$Extern@K$0OOBAFM@@StructResolver@@2KA EQU 00EE105Ch
+?DWORD_00ee105c@OpenSHC@@3KA EQU 00EE105Ch
 
-?instance@?$Extern@K$0OOBAGA@@StructResolver@@2KA EQU 00EE1060h
+?DWORD_00ee1060@OpenSHC@@3KA EQU 00EE1060h
 
-?instance@?$Extern@K$0OOBAGE@@StructResolver@@2KA EQU 00EE1064h
+?DWORD_00ee1064@OpenSHC@@3KA EQU 00EE1064h
 
-?instance@?$Extern@I$0OOBAJA@@StructResolver@@2IA EQU 00EE1090h
+?DAT_00ee1090@OpenSHC@@3IA EQU 00EE1090h
 
-?instance@?$Extern@I$0OOBAJE@@StructResolver@@2IA EQU 00EE1094h
+?DAT_00ee1094@OpenSHC@@3IA EQU 00EE1094h
 
-?instance@?$Extern@K$0CECHEGM@@StructResolver@@2KA EQU 0242746Ch
+?DWORD_0242746c@OpenSHC@@3KA EQU 0242746Ch
 
-?instance@?$Extern@H$0CECHEHA@@StructResolver@@2HA EQU 02427470h
+?BOOLEnum_02427470@OpenSHC@@3HA EQU 02427470h
 
 
 _TEXT ENDS
