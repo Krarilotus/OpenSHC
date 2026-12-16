@@ -1,48 +1,51 @@
-"""Generate cmake/data-visibility.txt: which translation unit defines each global, from the image evidence.
+"""Generate cmake/data-visibility.txt: per function, the globals it sees beyond a declaration.
 
     python cmake/generate-data-visibility.py            write cmake/data-visibility.txt
     python cmake/generate-data-visibility.py --check    exit 1 if the committed file differs from what would be
                                                         generated (nothing is written)
-    options: --hand FILE   read the hand-written entries from FILE instead of the current manifest
+    options: --hand FILE   read the kept sections (necessary, hand-written) from FILE instead of the current manifest
              --out FILE    write (or check) FILE instead of cmake/data-visibility.txt
 
-Reads
-  tools/compiler-internals/unit-data/data-map.tsv   one row per typed global (src/OpenSHC/Globals): its section,
-                                                    the owner the image evidence gives it (`owner`, `owner_function`,
-                                                    `evidence`) and its dynamic initializer (`init`); written by
-                                                    tools/compiler-internals/data_design.py
-  tools/compiler-internals/unit-data/unit-map.tsv   to name an owner whose first function has no .cpp
-  src/OpenSHC/**/*.cpp                              the FUNCTION markers (names as function-visibility.txt has them)
-  cmake/data-visibility.txt                         the hand-written section (on main the whole file)
+Every global is a plain variable: `extern T NAME;` in src/OpenSHC/Globals/NAME.hpp, which every user includes, and
+one definition. The manifest says, per function, what that function's translation unit needs beyond the declaration.
 
-Syntax of data-visibility.txt (one name per line; `#` starts a comment line; blank lines are ignored):
+Syntax (one entry per function; `#` starts a comment line; blank lines are ignored):
 
-    OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters      owner: a function
-        DAT_CurrentPlayerUnitLosses                                                   a global it defines
-    const NAME                                                                        a header constant
+    OpenSHC::Global::WinMain                    a function (fully qualified, as function-visibility.txt names it)
+        DAT_GameState                           its unit defines DAT_GameState
+        early DAT_MouseState                    its unit declares DAT_MouseState before any of its functions
+    const NAME                                  (unindented) a constant whose initializer every user must see
 
-- An unindented function name starts an entry. The global is defined in the translation unit that compiles that
-  function: the wrapper of its function-visibility unit, or a wrapper of its own. A proven span is named by the same
-  function as in function-visibility.txt (its first function with a .cpp), so the two manifests name units alike.
-- The indented names below it are the globals that unit defines, in definition order (initialized data in address
-  order, then the globals with a dynamic initializer in the order of their initializers). Every other file sees
-  only the declaration in the global's header. A global is defined exactly once, so a name may appear in one entry
-  only. That is why the manifest goes per variable (owner -> globals) and not per function: which functions *use*
-  a global follows from the sources and needs no listing, because a declaration and a definition give the same code
-  (probe q2, data-units write-up) - except for one case:
-- `const NAME`, unindented: a constant whose initializer every user must see, because the original folded its
-  value; it is defined in its header (internal linkage) and no unit defines it. The image cannot show such a
-  constant (it has no address once folded), so the generator writes none; the line kind exists for hand entries.
-Names are the Globals header names (src/OpenSHC/Globals/NAME.hpp).
+- `NAME` (indented, no keyword): the function sees NAME's definition - its translation unit defines NAME. A global
+  is defined exactly once, so a name appears in one such line in the whole file. The function that lists a unit's
+  definitions is the unit's owner function: for a proven span its first function with a .cpp (the function
+  function-visibility.txt starts the span's entry with), for a piece of code outside the spans the function that
+  references the most of its globals (`WinMain` for the last one). Owners are proposed units, not spans (decision
+  2 on #570): the image cannot split a unit's pieces. The definition goes at the end of the unit's wrapper, after its
+  members, where it changes no code; for a global constructed with arguments it is its Global/Init file.
+- `early NAME`: the function's unit declares NAME (includes its Globals header) before its members. The position of
+  a declaration changes register allocation (data-units probes), so this is what a function lists when it needs the
+  declaration earlier than its own includes give it.
+- `const NAME`: a constant the original folded; defined in its header, by no unit. The image cannot show one (a
+  folded constant has no address), so the generator writes none.
+A function may head several entries (one per section); what they list adds up. A function that needs nothing beyond
+the declarations its sources include is not listed at all - which is almost every function: a declaration and a
+definition compile alike (probe q2), so "which functions see a global" is otherwise just "who includes the header".
 
-The file has three sections:
-  1. evidence    one entry per owner the evidence names (data-map.tsv `owner` non-empty), owners in address order
-  2. unplaced    comment lines only: the globals the evidence cannot place (`aggregate`: a typed struct that covers
-                 several objects' data; `boundary`: between two units' blocks), with the evidence, for the hand
-                 section to settle
-  3. hand-written entries and `const` lines; a global listed here is left out of section 1 (the hand overrides)
-Comment lines directly above a hand-written entry stay with it. The output depends only on the inputs, so two runs
-give a byte-identical file. The summary prints the globals placed by evidence, by hand, and unplaced.
+Sections:
+  1. definitions             generated from tools/compiler-internals/unit-data/data-map.tsv (data_design.py): the
+                             owner functions and the globals their units define, placed by the image evidence
+                             (`own`, `own-unit`, `between`, `init-order`), in definition order (initialized data and
+                             plain globals by address, then the constructed ones in initializer order)
+  2. definitions by fallback generated too: the globals the evidence cannot place, given a home by the fallback rule
+                             of data_design.py (`fallback-aggregate`, `-boundary`, `-outlier`); a comment line per
+                             global gives the rule
+  3. necessary               kept as written: the entries measured to be needed to keep the match of the struct
+                             resolver build ("the absolutely necessary list"), each with a comment saying what it
+                             restores
+  4. hand-written            kept as written; a global defined here is left out of sections 1 and 2
+Comment lines directly above an entry of sections 3 and 4 stay with it. The output depends only on the inputs, so two
+runs give a byte-identical file. The summary prints the counts per section.
 """
 import csv
 import importlib.util
@@ -55,10 +58,12 @@ DATA_MAP = os.path.join(ROOT, 'tools', 'compiler-internals', 'unit-data', 'data-
 UNIT_MAP = os.path.join(ROOT, 'tools', 'compiler-internals', 'unit-data', 'unit-map.tsv')
 MANIFEST = os.path.join(ROOT, 'cmake', 'data-visibility.txt')
 
-TITLE = '# Generated by cmake/generate-data-visibility.py - edit only the hand-written section, then run it again.'
-EVIDENCE = '# == evidence'
-UNPLACED = '# == unplaced'
-HAND = '# == hand-written entries'
+TITLE = '# Generated by cmake/generate-data-visibility.py - edit only the necessary and hand-written sections.'
+DEFS = '# == definitions'
+FALLBACK = '# == definitions by fallback'
+NECESSARY = '# == necessary'
+HAND = '# == hand-written'
+KEEP = (NECESSARY, HAND)
 
 
 def load_units_module():
@@ -81,30 +86,34 @@ def tree_functions(fvu):
     return out
 
 
-def read_hand(path):
-    """[(comment lines, head line, [indented names])] of the hand-written part of PATH."""
+def read_kept(path):
+    """{section header: [(comment lines, head line, [indented lines])]} of the sections kept as written."""
+    out = dict((k, []) for k in KEEP)
     if not os.path.exists(path):
-        return []
+        return out
     lines = io.open(path, encoding='utf-8').read().splitlines()
-    if lines and lines[0] == TITLE:
-        start = [i for i, l in enumerate(lines) if l.startswith(HAND)]
-        lines = lines[start[0] + 1:] if start else []
-    entries, comments = [], []
+    generated = bool(lines) and lines[0] == TITLE
+    cur = HAND if not generated else None
+    comments = []
     for line in lines:
         text = line.strip()
-        if not text:
+        if text.startswith('# =='):
+            cur = next((k for k in KEEP if text.startswith(k)), None)
+            comments = []
+            continue
+        if cur is None or not text:
             continue
         if text.startswith('#'):
             comments.append(line.rstrip())
             continue
         if line.startswith((' ', '\t')):
-            if not entries or entries[-1][1].startswith('const '):
-                sys.exit('%s: an indented global must follow an owner function: %s' % (path, text))
-            entries[-1][2].append(text)
+            if not out[cur] or out[cur][-1][1].startswith('const '):
+                sys.exit('%s: an indented line must follow a function: %s' % (path, text))
+            out[cur][-1][2].append(text)
         else:
-            entries.append((comments, text, []))
+            out[cur].append((comments, text, []))
             comments = []
-    return entries
+    return out
 
 
 def main(argv):
@@ -119,12 +128,13 @@ def main(argv):
         if r['proven_span'] != '0':
             span_members.setdefault(r['proven_span'], []).append(int(r['address'], 16))
     rows = list(csv.DictReader(io.open(DATA_MAP, encoding='utf-8'), delimiter='\t'))
-    hand = read_hand(hand_path)
-    hand_globals = set(n for _, head, names in hand for n in names)
-    hand_globals.update(head.split()[1] for _, head, _ in hand if head.startswith('const '))
+    kept = read_kept(hand_path)
+    known = set(r['name'] for r in rows)
+    hand_defined = set(n for _, head, names in kept[HAND] for n in names if ' ' not in n)
+    hand_defined.update(head.split()[1] for _, head, _ in kept[HAND] if head.startswith('const '))
 
     def owner_name(row):
-        a = int(row['owner_function'], 16)
+        a = int(row['owner_function'], 16) if row['owner_function'] else None
         if a in functions:
             return functions[a]
         if row['owner'].startswith('span '):  # the span's first function with a .cpp, as function-visibility.txt
@@ -133,61 +143,70 @@ def main(argv):
                     return functions[m]
         return None
 
-    entries = {}  # owner function address -> rows
-    unplaced, no_cpp = [], []
+    sections = {DEFS: {}, FALLBACK: {}}
+    homeless = []
     for r in rows:
-        if r['name'] in hand_globals:
+        if r['name'] in hand_defined:
             continue
-        if not r['owner']:
-            unplaced.append(r)
+        name = owner_name(r) if r['owner'] else None
+        if name is None:
+            homeless.append(r)
             continue
-        if owner_name(r) is None:
-            no_cpp.append(r)
-            continue
-        entries.setdefault((int(r['owner_function'], 16), owner_name(r), r['owner']), []).append(r)
+        sec = FALLBACK if r['evidence'].startswith('fallback') else DEFS
+        sections[sec].setdefault((int(r['owner_function'] or '0', 16), name, r['owner']), []).append(r)
 
     out = [TITLE,
            '# Inputs: tools/compiler-internals/unit-data/data-map.tsv (data_design.py: the image\'s .data/.bss layout',
-           '# fitted to the code units), the FUNCTION markers of src/OpenSHC. Syntax: see this generator\'s docstring.',
-           '',
-           EVIDENCE + ' (owner function: the globals its translation unit defines, in definition order)']
-    by_evidence = 0
-    for (address, name, owner), rs in sorted(entries.items()):
-        plain = sorted((r for r in rs if not r['init']), key=lambda r: int(r['address'], 16))
-        init = sorted((r for r in rs if r['init']), key=lambda r: int(r['init'], 16))
-        kinds = {}
-        for r in rs:
-            kinds[r['evidence']] = kinds.get(r['evidence'], 0) + 1
-        out.append('# %s: %d globals (%s)' % (owner, len(rs), ', '.join('%s %d' % kv for kv in sorted(kinds.items()))))
-        out.append(name)
-        out.extend('    ' + r['name'] for r in plain + init)
-        by_evidence += len(rs)
-    out += ['', UNPLACED + ' (the evidence cannot decide; settle them in the hand-written section)']
-    for r in sorted(unplaced, key=lambda r: int(r['address'], 16)):
-        out.append('#   %-44s 0x%s %-5s %s' % (r['name'], r['address'].upper(), r['section'], r['evidence']))
-    for r in no_cpp:
-        out.append('#   %-44s 0x%s %-5s owner %s has no .cpp' % (r['name'], r['address'].upper(), r['section'],
-                                                                 r['owner']))
-    out += ['', HAND + ' (owner function, then its globals indented; `const NAME` lines; edit here)']
-    for comments, head, names in hand:
-        out.extend(comments)
-        out.append(head)
-        out.extend('    ' + n for n in names)
+           '# fitted to the code units), the FUNCTION markers of src/OpenSHC. Syntax: see this generator\'s docstring.']
+    counts = {}
+    for sec, title in ((DEFS, ' (owner function, indented the globals its unit defines, in definition order)'),
+                       (FALLBACK, ' (globals the evidence cannot place; the comment gives the fallback rule)')):
+        out += ['', sec + title]
+        n = 0
+        for (address, name, owner), rs in sorted(sections[sec].items()):
+            plain = sorted((r for r in rs if not r['init']), key=lambda r: int(r['address'], 16))
+            init = sorted((r for r in rs if r['init']), key=lambda r: int(r['init'], 16))
+            if sec == DEFS:
+                kinds = {}
+                for r in rs:
+                    kinds[r['evidence']] = kinds.get(r['evidence'], 0) + 1
+                out.append('# %s: %d globals (%s)' % (owner, len(rs),
+                                                      ', '.join('%s %d' % kv for kv in sorted(kinds.items()))))
+            else:
+                out.extend('# %s 0x%s %s: %s' % (r['name'], r['address'].upper(), r['section'], r['evidence'])
+                           for r in plain + init)
+            out.append(name)
+            out.extend('    ' + r['name'] for r in plain + init)
+            n += len(rs)
+        counts[sec] = n
+    if homeless:
+        out += ['', '# == no home (no owner function has a .cpp; settle in the hand-written section)']
+        out.extend('#   %s 0x%s %s' % (r['name'], r['address'].upper(), r['evidence']) for r in homeless)
+    for sec, title in ((NECESSARY, ' (measured: what keeps the match of the struct resolver build; edit here)'),
+                       (HAND, ' (overrides the generated sections; edit here)')):
+        out += ['', sec + title]
+        for comments, head, names in kept[sec]:
+            out.extend(comments)
+            out.append(head)
+            out.extend('    ' + n for n in names)
     text = '\n'.join(out) + '\n'
 
-    known = set(r['name'] for r in rows)
-    unknown = sorted(n for n in hand_globals if n not in known)
-    seen, dup = set(), []
-    for _, head, names in hand:
-        for n in names:
-            if n in seen:
-                dup.append(n)
-            seen.add(n)
-    print('generate-data-visibility: %d globals: %d placed by evidence in %d units, %d by hand, %d unplaced%s'
-          % (len(rows), by_evidence, len(entries), len(hand_globals & known), len(unplaced) + len(no_cpp),
-             '' if not unknown else '; hand names without a Globals header: ' + ', '.join(unknown)))
-    if dup:
-        sys.exit('generate-data-visibility: hand-written globals listed twice: ' + ', '.join(dup))
+    defined = {}
+    for sec in (NECESSARY, HAND):
+        for _, head, names in kept[sec]:
+            for n in names:
+                if ' ' not in n:
+                    defined[n] = defined.get(n, 0) + 1
+    unknown = sorted(set(n.split()[-1] for sec in KEEP for _, head, names in kept[sec] for n in names) - known)
+    if unknown:
+        sys.exit('generate-data-visibility: names without a Globals header: ' + ', '.join(unknown))
+    twice = sorted(n for n, c in defined.items() if c > 1)
+    if twice:
+        sys.exit('generate-data-visibility: globals defined twice in the kept sections: ' + ', '.join(twice))
+    early = sum(1 for sec in KEEP for _, _, names in kept[sec] for n in names if n.startswith('early '))
+    print('generate-data-visibility: %d globals: %d defined by evidence, %d by fallback, %d by hand, %d without a home; '
+          '%d necessary entries (%d early)' % (len(rows), counts[DEFS], counts[FALLBACK], len(hand_defined & known),
+                                               len(homeless), len(kept[NECESSARY]), early))
     if check:
         current = io.open(out_path, encoding='utf-8').read() if os.path.exists(out_path) else ''
         if current != text:
