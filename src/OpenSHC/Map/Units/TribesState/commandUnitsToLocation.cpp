@@ -59,7 +59,7 @@ namespace Map {
                         continue;
                     }
                     short const shootTarget = DAT_UnitsState.units[unitID].shootTargetedUnit;
-                    if (shootTarget != 0 && this->tribes[DAT_CurrentTribeID].countdown2 > 0
+                    if (shootTarget != 0 && this->tribes[OpenSHC::DAT_CurrentTribeID].countdown2 > 0
                         && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_A_HARCHER
                         && DAT_UnitsState.units[unitID].targetUID
                             == DAT_UnitsState.units[shootTarget].uid) {

@@ -24,7 +24,7 @@ namespace Map {
                 || unitType == Map::Units::UT_S_TREBUCHET || unitType == Map::Units::UT_S_MANGONEL
                 || unitType == Map::Units::UT_S_BALLISTA || unitType == Map::Units::UT_S_FBALLISTA) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech, this)(
-                    DAT_TribesState.DAT_CurrentTribeID);
+                    DAT_TribesState.OpenSHC::DAT_CurrentTribeID);
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectionSound, this)(selectionTribeID);
             } else {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, (&DAT_SFXState))(unitType, 21);

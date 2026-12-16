@@ -13,8 +13,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522EF0
         void TribesState::trimTribeToSize(int tribeID, int smallerSize)
         {
-            // fixme: the original ignores tribeID and trims the tribe in DAT_CurrentTribeID
-            int const currentTribeID = DAT_CurrentTribeID;
+            // fixme: the original ignores tribeID and trims the tribe in OpenSHC::DAT_CurrentTribeID
+            int const currentTribeID = OpenSHC::DAT_CurrentTribeID;
             int unitSelectionIndex = 0;
             if (this->tribes[currentTribeID].tribeState == Map::Enums::TS_UNUSED) {
                 return;

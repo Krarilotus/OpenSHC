@@ -20,10 +20,10 @@ namespace Map {
         int TribesState::createTribe(int playerID, int setAsCurrentTribeID)
         {
             int tribeID = 0;
-            for (DAT_CurrentTribeID = 1; DAT_CurrentTribeID < countof(this->tribes);
-                ++DAT_CurrentTribeID) {
-                if (this->tribes[DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED) {
-                    tribeID = DAT_CurrentTribeID;
+            for (OpenSHC::DAT_CurrentTribeID = 1; OpenSHC::DAT_CurrentTribeID < countof(this->tribes);
+                ++OpenSHC::DAT_CurrentTribeID) {
+                if (this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED) {
+                    tribeID = OpenSHC::DAT_CurrentTribeID;
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                         sizeof(Tribe), 0, &this->tribes[tribeID]);
                     break;
@@ -33,7 +33,7 @@ namespace Map {
                 return 0;
             }
             if (playerID == DAT_GameSynchronyState.currentPlayerSlotID && setAsCurrentTribeID) {
-                this->DAT_CurrentTribeID = tribeID;
+                this->OpenSHC::DAT_CurrentTribeID = tribeID;
             }
             this->tribes[tribeID].owner = playerID;
             this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
