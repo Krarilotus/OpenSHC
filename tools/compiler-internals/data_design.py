@@ -62,6 +62,7 @@ RES = re.compile(r'MACRO_STRUCT_RESOLVER\((.+),\s*(?:true|false),\s*Address::SHC
 PLAIN_MARK = re.compile(r'^// GLOBAL: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// \w+::\w+$', re.M)
 PLAIN_DECL = re.compile(r'^extern (?!__declspec)(.+);$', re.M)
 SYNTH = re.compile(r'// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// `dynamic initializer for .*?,(\d+)>::instance')
+SYNTH_PLAIN = re.compile(r"// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// `dynamic initializer for '\w+::(\w+)''")
 
 
 def sections(exe):
@@ -261,10 +262,15 @@ def main(argv):
     outlier_addrs = sorted(outliers)
 
     inits = {}
+    address_of = dict((r['name'], r['address']) for r in rows)
     idir = os.path.join(ROOT, 'src', 'OpenSHC', 'Global', 'Init')
     for f in os.listdir(idir):
-        for m in SYNTH.finditer(io.open(os.path.join(idir, f), encoding='utf-8', errors='replace').read()):
+        text = io.open(os.path.join(idir, f), encoding='utf-8', errors='replace').read()
+        for m in SYNTH.finditer(text):
             inits[int(m.group(2))] = int(m.group(1), 16)
+        for m in SYNTH_PLAIN.finditer(text):  # a global already converted to a plain variable
+            if m.group(2) in address_of:
+                inits[address_of[m.group(2)]] = int(m.group(1), 16)
 
     def label(s):
         if s == tail:
