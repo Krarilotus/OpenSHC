@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_MainMenuOptions(
         OpenSHC::UI::Enums::MMT_MAIN_MENU_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::OptionsMenu_Func::MenuModalRenderFunction_OptionsMenu::get(),
-        OpenSHC::(&Menu_MainMenuOptions));
+        (&OpenSHC::Menu_MainMenuOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B5E0
 // `dynamic initializer for 'OpenSHC::MenuModal_MainMenuOptions''

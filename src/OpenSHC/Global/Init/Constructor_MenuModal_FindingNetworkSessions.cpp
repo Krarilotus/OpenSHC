@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_FindingNetworkSessions(
         OpenSHC::UI::Enums::MMT_FINDING_NETWORK_SESSIONS, -1, -1, 500, 360, 512,
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::FindingNetworkSessions_Func::MenuModalRenderFunction_FindingNetworkSessions::get(),
-        OpenSHC::(&Menu_FindingNetworkSessions));
+        (&OpenSHC::Menu_FindingNetworkSessions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B820
 // `dynamic initializer for 'OpenSHC::MenuModal_FindingNetworkSessions''

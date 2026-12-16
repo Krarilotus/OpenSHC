@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_NetworkOptions(
         OpenSHC::UI::Enums::MMT_NETWORK_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::NetworkOptions_Func::MenuModalRenderFunction_NetworkOptions::get(),
-        OpenSHC::(&Menu_NetworkOptions));
+        (&OpenSHC::Menu_NetworkOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B460
 // `dynamic initializer for 'OpenSHC::MenuModal_NetworkOptions''

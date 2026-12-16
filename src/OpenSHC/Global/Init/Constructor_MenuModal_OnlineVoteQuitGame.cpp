@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_OnlineVoteQuitGame(
         OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, -1, 10, 400, 200, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::OnlineVoteQuitGame_Func::MenuModalRenderFunction_OnlineVoteQuitGame::get(),
-        OpenSHC::(&Menu_OnlineVoteQuitGame));
+        (&OpenSHC::Menu_OnlineVoteQuitGame));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BEE0
 // `dynamic initializer for 'OpenSHC::MenuModal_OnlineVoteQuitGame''

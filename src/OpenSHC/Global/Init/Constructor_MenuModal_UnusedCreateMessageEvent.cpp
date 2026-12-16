@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedCreateMessageEvent(
         OpenSHC::UI::Enums::MMT_UNUSED_CREATE_MESSAGE_EVENT, -1, -1, 700, 460, 512, 6,
         OpenSHC::UI::MenuModals::UnusedCreateMessageEvent_Func::MenuModalRenderFunction_UnusedCreateMessageEvent::get(),
-        OpenSHC::(&Menu_UnusedCreateMessageEvent));
+        (&OpenSHC::Menu_UnusedCreateMessageEvent));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BB60
 // `dynamic initializer for 'OpenSHC::MenuModal_UnusedCreateMessageEvent''

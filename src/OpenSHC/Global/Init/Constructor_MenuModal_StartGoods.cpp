@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_StartGoods(
         OpenSHC::UI::Enums::MMT_START_GOODS, -1, -1, 600, 390, 512, 6,
         OpenSHC::UI::MenuModals::StartGoods_Func::MenuModalRenderFunction_StartGoods::get(),
-        OpenSHC::(&Menu_StartGoods));
+        (&OpenSHC::Menu_StartGoods));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B9A0
 // `dynamic initializer for 'OpenSHC::MenuModal_StartGoods''

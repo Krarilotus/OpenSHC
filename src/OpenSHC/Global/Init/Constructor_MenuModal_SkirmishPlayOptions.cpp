@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishPlayOptions(
         OpenSHC::UI::Enums::MMT_SKIRMISH_PLAY_OPTIONS, -1, -1, 408, 370, 512, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::SkirmishPlayOptions_Func::MenuModalRenderFunction_SkirmishPlayOptions::get(),
-        OpenSHC::(&Menu_SkirmishPlayOptions));
+        (&OpenSHC::Menu_SkirmishPlayOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE60
 // `dynamic initializer for 'OpenSHC::MenuModal_SkirmishPlayOptions''

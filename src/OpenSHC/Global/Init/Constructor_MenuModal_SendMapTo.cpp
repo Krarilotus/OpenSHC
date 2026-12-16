@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_SendMapTo(
         OpenSHC::UI::Enums::MMT_SEND_MAP_TO, -1, 50, 504, 348, 512, 6,
         OpenSHC::UI::MenuModals::SendMapTo_Func::MenuModalRenderFunction_SendMapTo::get(),
-        OpenSHC::(&Menu_SendMapTo));
+        (&OpenSHC::Menu_SendMapTo));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C020
 // `dynamic initializer for 'OpenSHC::MenuModal_SendMapTo''

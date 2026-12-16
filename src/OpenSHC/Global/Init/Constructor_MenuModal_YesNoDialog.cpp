@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_YesNoDialog(
         OpenSHC::UI::Enums::MMT_YES_NO_DIALOG, -1, -1, 450, 150, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::YesNoDialog_Func::MenuModalRenderFunction_YesNoDialog::get(),
-        OpenSHC::(&Menu_YesNoDialog));
+        (&OpenSHC::Menu_YesNoDialog));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B520
 // `dynamic initializer for 'OpenSHC::MenuModal_YesNoDialog''

@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisplayAiLordMessage(
         OpenSHC::UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE, 0, 0, 0, 0, 64, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DisplayAiLordMessage_Func::MenuModalRenderFunction_DisplayAiLordMessage::get(),
-        OpenSHC::(&Menu_DisplayAiLordMessage));
+        (&OpenSHC::Menu_DisplayAiLordMessage));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B860
 // `dynamic initializer for 'OpenSHC::MenuModal_DisplayAiLordMessage''

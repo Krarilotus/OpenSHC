@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataUnitData(
         OpenSHC::UI::Enums::MMT_DEBUG_DATA_UNIT_DATA, 267, 3, 400, 142, 14, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DebugDataUnitData_Func::MenuModalRenderFunction_DebugDataUnitData::get(),
-        OpenSHC::(&Menu_DebugModals));
+        (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B220
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataUnitData''

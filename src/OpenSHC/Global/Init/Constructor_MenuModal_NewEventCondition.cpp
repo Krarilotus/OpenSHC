@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_NewEventCondition(
         OpenSHC::UI::Enums::MMT_NEW_EVENT_CONDITION, -1, -1, 700, 540, 512, 6,
         OpenSHC::UI::MenuModals::NewEventCondition_Func::MenuModalRenderFunction_NewEventCondition::get(),
-        OpenSHC::(&Menu_NewEventCondition));
+        (&OpenSHC::Menu_NewEventCondition));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BAE0
 // `dynamic initializer for 'OpenSHC::MenuModal_NewEventCondition''

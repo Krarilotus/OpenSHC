@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableArabTroops(
         OpenSHC::UI::Enums::MMT_DISABLE_ARAB_TROOPS, -1, -1, 400, 240, 512, 6,
         OpenSHC::UI::MenuModals::DisableTroops_Func::MenuModalRenderFunction_DisableTroops::get(),
-        OpenSHC::(&Menu_DisableArabTroops));
+        (&OpenSHC::Menu_DisableArabTroops));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BC20
 // `dynamic initializer for 'OpenSHC::MenuModal_DisableArabTroops''

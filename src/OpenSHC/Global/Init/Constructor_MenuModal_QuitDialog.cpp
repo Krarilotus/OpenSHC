@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_QuitDialog(
         OpenSHC::UI::Enums::MMT_QUIT_DIALOG, -1, -1, 500, 150, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::YesNoDialog_Func::MenuModalRenderFunction_YesNoDialog::get(),
-        OpenSHC::(&Menu_QuitDialog));
+        (&OpenSHC::Menu_QuitDialog));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B560
 // `dynamic initializer for 'OpenSHC::MenuModal_QuitDialog''

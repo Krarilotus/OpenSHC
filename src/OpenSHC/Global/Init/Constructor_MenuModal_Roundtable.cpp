@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_Roundtable(
         OpenSHC::UI::Enums::MMT_ROUNDTABLE, 4, 4, 792, 432, 4608, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::Roundtable_Func::MenuModalRenderFunction_Roundtable::get(),
-        OpenSHC::(&Menu_Roundtable));
+        (&OpenSHC::Menu_Roundtable));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C140
 // `dynamic initializer for 'OpenSHC::MenuModal_Roundtable''

@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_ExtendedAiLordSelect(
         OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT, 200, 200, 648, 364, 4160,
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::AiLordSelect_Func::MenuModalRenderFunction_AiLordSelect::get(),
-        OpenSHC::(&Menu_ExtendedAiLordSelect));
+        (&OpenSHC::Menu_ExtendedAiLordSelect));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C0F0
 // `dynamic initializer for 'OpenSHC::MenuModal_ExtendedAiLordSelect''

@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_MapDescriptionEditor(
         OpenSHC::UI::Enums::MMT_MAP_DESCRIPTION_EDITOR, -1, -1, 400, 230, 32, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::TextEditor_Func::MenuModalRenderFunction_TextEditor::get(),
-        OpenSHC::(&Menu_MapDescriptionEditor));
+        (&OpenSHC::Menu_MapDescriptionEditor));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7A0
 // `dynamic initializer for 'OpenSHC::MenuModal_MapDescriptionEditor''

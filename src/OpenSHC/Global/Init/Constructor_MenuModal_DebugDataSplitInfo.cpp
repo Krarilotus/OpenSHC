@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataSplitInfo(
         OpenSHC::UI::Enums::MMT_DEBUG_DATA_SPLIT_INFO, 267, 3, 500, 302, 14, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DebugDataSplitInfo_Func::MenuModalRenderFunction_DebugDataSplitInfo::get(),
-        OpenSHC::(&Menu_DebugModals));
+        (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B320
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataSplitInfo''

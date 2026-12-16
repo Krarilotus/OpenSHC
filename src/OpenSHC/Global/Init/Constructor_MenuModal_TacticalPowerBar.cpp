@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModa_TacticalPowerBar(
         OpenSHC::UI::Enums::MMT_TACTICAL_POWER_BAR, 745, 50, 55, 320, 4096, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::TacticalPowerBar_Func::MenuModalRenderFunction_TacticalPowerBar::get(),
-        OpenSHC::(&Menu_TacticalPowerBar));
+        (&OpenSHC::Menu_TacticalPowerBar));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C340
 // `dynamic initializer for 'OpenSHC::MenuModa_TacticalPowerBar''

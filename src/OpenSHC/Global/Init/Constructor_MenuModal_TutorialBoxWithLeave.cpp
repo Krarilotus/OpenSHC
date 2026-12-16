@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_TutorialBoxWithLeave(
         OpenSHC::UI::Enums::MMT_TUTORIAL_BOX_WITH_LEAVE, -1, 20, 600, 150, 2112,
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::Tutorial_Func::MenuModalRenderFunction_TutorialBox_Thunk::get(),
-        OpenSHC::(&Menu_TutorialBoxWithLeave));
+        (&OpenSHC::Menu_TutorialBoxWithLeave));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BCE0
 // `dynamic initializer for 'OpenSHC::MenuModal_TutorialBoxWithLeave''

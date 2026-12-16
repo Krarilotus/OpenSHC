@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataMousePointing(
         OpenSHC::UI::Enums::MMT_DEBUG_DATA_MOUSE_POINTING, 267, 3, 400, 142, 14,
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DebugDataMousePointing_Func::MenuModalRenderFunction_DebugDataMousePointing::get(),
-        OpenSHC::(&Menu_DebugModals));
+        (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B2E0
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataMousePointing''

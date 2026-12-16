@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_TriggerEvent(
         OpenSHC::UI::Enums::MMT_TRIGGER_EVENT, -1, -1, 408, 442, 512, 6,
         OpenSHC::UI::MenuModals::TriggerEvent_Func::MenuModalRenderFunction_TriggerEvent::get(),
-        OpenSHC::(&Menu_TriggerEvent));
+        (&OpenSHC::Menu_TriggerEvent));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BF60
 // `dynamic initializer for 'OpenSHC::MenuModal_TriggerEvent''

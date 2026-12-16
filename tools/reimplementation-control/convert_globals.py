@@ -43,7 +43,8 @@ INST = re.compile(r'^MACRO_STRUCT_INSTANCE\(Address::SHC_3BB0A8C1_0x[0-9A-Fa-f]+
 SPEC = re.compile(r'\n// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance\.\n'
                   r'template <>\nstruct StructResolver::Instance<.*?\{\};\n', re.S)
 MARK = re.compile(r'^// GLOBAL: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// .*\n', re.M)
-USE = re.compile(r'\b(\w+)::(instance|ptr)\b(\s*->)?')
+# a qualifier in front (OpenSHC::NAME::ptr) and a line break after `::` (clang-format) are part of the match
+USE = re.compile(r'\b((?:\w+::)*?)(\w+)::\s*(instance|ptr)\b(\s*->)?')
 TEMPLATE_ARGS = r'(?:[^<>]|<(?:[^<>]|<[^<>]*>)*>)*?'
 INIT_EXPLICIT = re.compile(r'template\s+(\S[^;]*?)\s+StructResolver::Instance<' + TEMPLATE_ARGS +
                            r',\s*Address::SHC_3BB0A8C1_0x([0-9A-Fa-f]+)>::instance;')
@@ -199,15 +200,15 @@ def main(argv):
                 continue
 
             def sub(mm):
-                n, member, arr = mm.group(1), mm.group(2), mm.group(3)
+                q, n, member, arr = mm.group(1), mm.group(2), mm.group(3), mm.group(4)
                 if n not in items:
                     return mm.group(0)
                 if member == 'instance':
-                    return n + (arr or '')
+                    return q + n + (arr or '')
                 if arr:
                     arrow.add(n)
-                    return n + '_ptr' + arr
-                return '(&%s)' % n
+                    return q + n + '_ptr' + arr
+                return '(&%s%s)' % (q, n)
             new = USE.sub(sub, t)
             if new != t:
                 edits[p] = new

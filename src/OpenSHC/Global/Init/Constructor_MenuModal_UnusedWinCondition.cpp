@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedWinCondition(
         OpenSHC::UI::Enums::MMT_UNUSED_WIN_CONDITION, 0, 0, 240, 0, 0, 0,
         (OpenSHC::UI::MenuModalRenderFunction*)OpenSHC::Global_Func::DoNothing::get(),
-        OpenSHC::(&Menu_UnusedWinCondition));
+        (&OpenSHC::Menu_UnusedWinCondition));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B160
 // `dynamic initializer for 'OpenSHC::MenuModal_UnusedWinCondition''

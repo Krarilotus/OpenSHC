@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_EnterTitleOnGameStart(
         OpenSHC::UI::Enums::MMT_ENTER_TITLE_ON_GAME_START, -1, 100, 500, 200, 512,
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::EnterTitleOnGameStart_Func::MenuModalRenderFunction_EnterTitleOnGameStart::get(),
-        OpenSHC::(&Menu_EnterTitleOnGameStart));
+        (&OpenSHC::Menu_EnterTitleOnGameStart));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B6A0
 // `dynamic initializer for 'OpenSHC::MenuModal_EnterTitleOnGameStart''

@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableWeapon(
         OpenSHC::UI::Enums::MMT_DISABLE_WEAPON, -1, -1, 400, 240, 512, 6,
         OpenSHC::UI::MenuModals::DisableWeapon_Func::MenuModalRenderFunction_DisableWeapon::get(),
-        OpenSHC::(&Menu_DisableWeapon));
+        (&OpenSHC::Menu_DisableWeapon));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BC60
 // `dynamic initializer for 'OpenSHC::MenuModal_DisableWeapon''

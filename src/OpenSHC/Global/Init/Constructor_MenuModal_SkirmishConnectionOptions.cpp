@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishConnectionOptions(OpenSHC::UI::Enums::MMT_SKIRMISH_CONNECTION_OPTIONS, -1, -1, 408, 200,
     512, OpenSHC::COL_BLACK.shortValue,
     OpenSHC::UI::MenuModals::SkirmishConnectionOptions_Func::MenuModalRenderFunction_SkirmishConnectionOptions::get(),
-    OpenSHC::(&Menu_SkirmishConnectionOptions));
+    (&OpenSHC::Menu_SkirmishConnectionOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE20
 // `dynamic initializer for 'OpenSHC::MenuModal_SkirmishConnectionOptions''

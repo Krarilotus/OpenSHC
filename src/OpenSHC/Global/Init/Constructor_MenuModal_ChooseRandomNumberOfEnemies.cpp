@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_ChooseRandomNumberOfEnemies(
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::ChooseRandomNumberOfEnemies_Func::MenuModalRenderFunction_ChooseRandomNumberOfEnemies::
             get(),
-        OpenSHC::(&Menu_ChooseRandomNumberOfEnemies));
+        (&OpenSHC::Menu_ChooseRandomNumberOfEnemies));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C2C0
 // `dynamic initializer for 'OpenSHC::MenuModal_ChooseRandomNumberOfEnemies''

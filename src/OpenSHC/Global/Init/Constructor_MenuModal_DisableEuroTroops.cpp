@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableEuroTroops(
         OpenSHC::UI::Enums::MMT_DISABLE_EURO_TROOPS, -1, -1, 400, 240, 512, 6,
         OpenSHC::UI::MenuModals::DisableTroops_Func::MenuModalRenderFunction_DisableTroops::get(),
-        OpenSHC::(&Menu_DisableEuroTroops));
+        (&OpenSHC::Menu_DisableEuroTroops));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BBE0
 // `dynamic initializer for 'OpenSHC::MenuModal_DisableEuroTroops''

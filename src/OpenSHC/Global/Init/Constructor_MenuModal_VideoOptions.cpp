@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_VideoOptions(
         OpenSHC::UI::Enums::MMT_VIDEO_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::VideoOptions_Func::MenuModalRenderFunction_VideoOptions::get(),
-        OpenSHC::(&Menu_VideoOptions));
+        (&OpenSHC::Menu_VideoOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B3E0
 // `dynamic initializer for 'OpenSHC::MenuModal_VideoOptions''

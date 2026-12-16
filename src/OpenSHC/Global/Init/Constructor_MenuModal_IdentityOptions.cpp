@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_IdentityOptions(
         OpenSHC::UI::Enums::MMT_IDENTITY_OPTIONS, -1, -1, 500, 400, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::IdentityOptions_Func::MenuModalRenderFunction_IdentityOptions::get(),
-        OpenSHC::(&Menu_IdentityOptions));
+        (&OpenSHC::Menu_IdentityOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B660
 // `dynamic initializer for 'OpenSHC::MenuModal_IdentityOptions''

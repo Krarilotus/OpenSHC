@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_OverlaySlider(
         OpenSHC::UI::Enums::MMT_OVERLAY_SLIDER, 0, 0, 204, 17, 0, 0,
         OpenSHC::UI::MenuModals::OverlaySlider_Func::MenuModalRenderFunction_OverlaySlider::get(),
-        OpenSHC::(&Menu_OverlaySlider));
+        (&OpenSHC::Menu_OverlaySlider));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B120
 // `dynamic initializer for 'OpenSHC::MenuModal_OverlaySlider''

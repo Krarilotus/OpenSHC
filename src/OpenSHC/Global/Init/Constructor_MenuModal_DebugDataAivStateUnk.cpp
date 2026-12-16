@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataAivStateUnk(
         OpenSHC::UI::Enums::MMT_DEBUG_DATA_AIV_STATEUnk, 267, 3, 400, 242, 14, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DebugDataAivStateUnk_Func::MenuModalRenderFunction_DebugDataAivStateUnk::get(),
-        OpenSHC::(&Menu_DebugModals));
+        (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C380
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataAivStateUnk''

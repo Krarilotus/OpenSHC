@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesSendGoods(
         OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS, -1, -1, 600, 408, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::AlliesSendGoods_Func::MenuModalRenderFunction_AlliesSendGoods::get(),
-        OpenSHC::(&Menu_AlliesSendGoods));
+        (&OpenSHC::Menu_AlliesSendGoods));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C280
 // `dynamic initializer for 'OpenSHC::MenuModal_AlliesSendGoods''

@@ -10,7 +10,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedSiegeAttackingForceUnk(
         OpenSHC::UI::Enums::MMT_UNUSED_SIEGE_ATTACKING_FORCEUnk, -1, -1, 600, 440, 512, 6,
         OpenSHC::UI::MenuModals::UnusedSiegeAttackingForceUnk_Func::
             MenuModalRenderFunction_UnusedSiegeAttackingForceUnk::get(),
-        OpenSHC::(&Menu_UnusedSiegeAttackingForceUnk));
+        (&OpenSHC::Menu_UnusedSiegeAttackingForceUnk));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B9E0
 // `dynamic initializer for 'OpenSHC::MenuModal_UnusedSiegeAttackingForceUnk''

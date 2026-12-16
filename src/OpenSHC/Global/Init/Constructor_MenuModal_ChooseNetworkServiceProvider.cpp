@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_ChooseNetworkServiceProvider(
         OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::ChooseNetworkServiceProvider_Func::
             MenuModalRenderFunction_ChooseNetworkServiceProvider::get(),
-        OpenSHC::(&Menu_ChooseNetworkServiceProvider));
+        (&OpenSHC::Menu_ChooseNetworkServiceProvider));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7E0
 // `dynamic initializer for 'OpenSHC::MenuModal_ChooseNetworkServiceProvider''

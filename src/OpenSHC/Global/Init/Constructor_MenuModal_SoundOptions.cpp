@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_SoundOptions(
         OpenSHC::UI::Enums::MMT_SOUND_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::SoundOptions_Func::MenuModalRenderFunction_SoundOptions::get(),
-        OpenSHC::(&Menu_SoundOptions));
+        (&OpenSHC::Menu_SoundOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B420
 // `dynamic initializer for 'OpenSHC::MenuModal_SoundOptions''

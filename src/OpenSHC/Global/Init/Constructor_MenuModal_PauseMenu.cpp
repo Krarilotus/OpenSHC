@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_PauseMenu(
         OpenSHC::UI::Enums::MMT_PAUSE_MENU, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::OptionsMenu_Func::MenuModalRenderFunction_OptionsMenu::get(),
-        OpenSHC::(&Menu_PauseMenu));
+        (&OpenSHC::Menu_PauseMenu));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B3A0
 // `dynamic initializer for 'OpenSHC::MenuModal_PauseMenu''

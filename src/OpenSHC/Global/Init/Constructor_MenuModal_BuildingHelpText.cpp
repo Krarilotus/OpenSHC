@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_BuildingHelpText(
         OpenSHC::UI::Enums::MMT_BUILDING_HELP_TEXT, -1, -1, 704, 336, 32, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::TextEditor_Func::MenuModalRenderFunction_TextEditor::get(),
-        OpenSHC::(&Menu_BuildingHelpText));
+        (&OpenSHC::Menu_BuildingHelpText));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B720
 // `dynamic initializer for 'OpenSHC::MenuModal_BuildingHelpText''

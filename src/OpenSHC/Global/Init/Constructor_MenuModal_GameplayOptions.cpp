@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_GameplayOptions(
         OpenSHC::UI::Enums::MMT_GAMEPLAY_OPTIONS, -1, -1, 500, 357, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::GameplayOptions_Func::MenuModalRenderFunction_GameplayOptions::get(),
-        OpenSHC::(&Menu_GameplayOptions));
+        (&OpenSHC::Menu_GameplayOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B620
 // `dynamic initializer for 'OpenSHC::MenuModal_GameplayOptions''

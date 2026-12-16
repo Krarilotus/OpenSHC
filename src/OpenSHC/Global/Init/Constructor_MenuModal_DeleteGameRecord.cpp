@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DeleteGameRecord(
         OpenSHC::UI::Enums::MMT_DELETE_GAME_RECORD, -1, -1, 500, 150, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DeleteGameRecord_Func::MenuModalRenderFunctionMenuModal_DeleteGameRecord::get(),
-        OpenSHC::(&Menu_DeleteGameRecord));
+        (&OpenSHC::Menu_DeleteGameRecord));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C300
 // `dynamic initializer for 'OpenSHC::MenuModal_DeleteGameRecord''

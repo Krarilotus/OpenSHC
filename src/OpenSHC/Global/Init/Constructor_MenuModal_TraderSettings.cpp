@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_TraderSettings(
         OpenSHC::UI::Enums::MMT_TRADER_SETTINGS, -1, -1, 600, 390, 512, 6,
         OpenSHC::UI::MenuModals::TraderSettings_Func::MenuModalRenderFunction_TraderSettings::get(),
-        OpenSHC::(&Menu_TraderSettings));
+        (&OpenSHC::Menu_TraderSettings));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B960
 // `dynamic initializer for 'OpenSHC::MenuModal_TraderSettings''

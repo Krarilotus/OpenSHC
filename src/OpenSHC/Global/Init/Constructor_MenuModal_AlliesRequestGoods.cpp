@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesRequestGoods(
         OpenSHC::UI::Enums::MMT_ALLIES_REQUEST_GOODS, -1, -1, 600, 408, 512, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::AlliesRequestGoods_Func::MenuModalRenderFunction_AlliesRequestGoods::get(),
-        OpenSHC::(&Menu_AlliesRequestGoods));
+        (&OpenSHC::Menu_AlliesRequestGoods));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C200
 // `dynamic initializer for 'OpenSHC::MenuModal_AlliesRequestGoods''

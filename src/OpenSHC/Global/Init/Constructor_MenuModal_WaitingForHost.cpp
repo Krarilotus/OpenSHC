@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_WaitingForHost(
         OpenSHC::UI::Enums::MMT_WAITING_FOR_HOST, -1, -1, 500, 100, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::WaitingForHost_Func::MenuModalRenderFunction_WaitingForHost::get(),
-        OpenSHC::(&Menu_WaitingForHost));
+        (&OpenSHC::Menu_WaitingForHost));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B8A0
 // `dynamic initializer for 'OpenSHC::MenuModal_WaitingForHost''

@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesOrder(
         OpenSHC::UI::Enums::MMT_ALLIES_ORDER, -1, -1, 768, 240, 512, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::AlliesOrder_Func::MenuModalRenderFunction_AlliesOrder::get(),
-        OpenSHC::(&Menu_AlliesOrder));
+        (&OpenSHC::Menu_AlliesOrder));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C1C0
 // `dynamic initializer for 'OpenSHC::MenuModal_AlliesOrder''

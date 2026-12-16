@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedChooseMessageBox(
         OpenSHC::UI::Enums::MMT_UNUSED_CHOOSE_MESSAGE_BOX, -1, -1, 663, 440, 512, 6,
         OpenSHC::UI::MenuModals::UnusedChooseMessageBox_Func::MenuModalRenderFunction_UnusedChooseMessageBox::get(),
-        OpenSHC::(&Menu_UnusedChooseMessageBox));
+        (&OpenSHC::Menu_UnusedChooseMessageBox));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B920
 // `dynamic initializer for 'OpenSHC::MenuModal_UnusedChooseMessageBox''

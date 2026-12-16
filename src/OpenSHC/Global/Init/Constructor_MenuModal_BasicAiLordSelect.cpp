@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_BasicAiLordSelect(
         OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT, 200, 200, 648, 288, 4160, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::AiLordSelect_Func::MenuModalRenderFunction_AiLordSelect::get(),
-        OpenSHC::(&Menu_BasicAiLordSelect));
+        (&OpenSHC::Menu_BasicAiLordSelect));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C0A0
 // `dynamic initializer for 'OpenSHC::MenuModal_BasicAiLordSelect''

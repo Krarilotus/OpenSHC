@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_BuildingAvailability(
         OpenSHC::UI::Enums::MMT_BUILDING_AVAILABILITY, -1, -1, 700, 540, 512, 6,
         OpenSHC::UI::MenuModals::BuildingAvailability_Func::MenuModalRenderFunction_BuildingAvailability::get(),
-        OpenSHC::(&Menu_BuildingAvailability));
+        (&OpenSHC::Menu_BuildingAvailability));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BBA0
 // `dynamic initializer for 'OpenSHC::MenuModal_BuildingAvailability''

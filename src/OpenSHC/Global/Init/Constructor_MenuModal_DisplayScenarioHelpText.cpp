@@ -11,7 +11,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisplayScenarioHelpText(
         OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT, -1, 30, 696, 408, 4608,
         OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::TextEditor_Func::MenuModalRenderFunction_TextEditor::get(),
-        OpenSHC::(&Menu_DisplayScenarioHelpText));
+        (&OpenSHC::Menu_DisplayScenarioHelpText));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BD20
 // `dynamic initializer for 'OpenSHC::MenuModal_DisplayScenarioHelpText''

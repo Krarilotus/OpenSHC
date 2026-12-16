@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_NewInvasion(
         OpenSHC::UI::Enums::MMT_NEW_INVASION, -1, -1, 700, 440, 512, 6,
         OpenSHC::UI::MenuModals::CreateOrTriggerInvasion_Func::MenuModalRenderFunction_CreateOrTriggerInvasion::get(),
-        OpenSHC::(&Menu_NewInvasion));
+        (&OpenSHC::Menu_NewInvasion));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BA20
 // `dynamic initializer for 'OpenSHC::MenuModal_NewInvasion''

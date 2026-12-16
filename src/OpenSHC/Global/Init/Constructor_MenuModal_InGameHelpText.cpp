@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_InGameHelpText(
         OpenSHC::UI::Enums::MMT_IN_GAME_HELP_TEXT, -1, -1, 768, 432, 32, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::TextEditor_Func::MenuModalRenderFunction_TextEditor::get(),
-        OpenSHC::(&Menu_InGameHelpText));
+        (&OpenSHC::Menu_InGameHelpText));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B760
 // `dynamic initializer for 'OpenSHC::MenuModal_InGameHelpText''

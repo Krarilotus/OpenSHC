@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_GreatestLord(
         OpenSHC::UI::Enums::MMT_GREATEST_LORD, -1, -1, 600, 408, 512, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::GreatestLord_Func::MenuModalRenderFunction_GreatestLord::get(),
-        OpenSHC::(&Menu_GreatestLord));
+        (&OpenSHC::Menu_GreatestLord));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C240
 // `dynamic initializer for 'OpenSHC::MenuModal_GreatestLord''

@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataZoneDataUnk(
         OpenSHC::UI::Enums::MMT_DEBUG_DATA_ZONE_DATAUnk, 267, 3, 400, 200, 14, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::DebugDataZoneDataUnk_Func::MenuModalRenderFunction_DebugDataZoneDataUnk::get(),
-        OpenSHC::(&Menu_DebugModals));
+        (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B260
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataZoneDataUnk''

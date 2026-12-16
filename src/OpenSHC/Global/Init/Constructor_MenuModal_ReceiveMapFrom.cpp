@@ -9,7 +9,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_ReceiveMapFrom(
         OpenSHC::UI::Enums::MMT_RECEIVE_MAP_FROM, -1, -1, 408, 200, 512, 6,
         OpenSHC::UI::MenuModals::ReceiveMapFrom_Func::MenuModalRenderFunction_ReceiveMapFrom::get(),
-        OpenSHC::(&Menu_ReceiveMapFrom));
+        (&OpenSHC::Menu_ReceiveMapFrom));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C060
 // `dynamic initializer for 'OpenSHC::MenuModal_ReceiveMapFrom''

@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataCurrentPlayerData(OpenSHC::UI::Enums::MMT_DEBUG_DATA_CURRENT_PLAYER_DATA, 267, 3, 400,
     242, 14, OpenSHC::COL_WHITE.shortValue,
     OpenSHC::UI::MenuModals::DebugDataCurrentPlayerData_Func::MenuModalRenderFunction_DebugDataCurrentPlayerData::get(),
-    OpenSHC::(&Menu_DebugModals));
+    (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B1A0
 // `dynamic initializer for 'OpenSHC::MenuModal_DebugDataCurrentPlayerData''

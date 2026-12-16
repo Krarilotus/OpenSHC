@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_ProgressBarBox(
         OpenSHC::UI::Enums::MMT_PROGRESS_BAR_BOX, -1, 50, 400, 100, 512, OpenSHC::COL_WHITE.shortValue,
         OpenSHC::UI::MenuModals::ProgressBarBox_Func::MenuModalRenderFunction_ProgressBarBox::get(),
-        OpenSHC::(&Menu_ProgressBarBox));
+        (&OpenSHC::Menu_ProgressBarBox));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B6E0
 // `dynamic initializer for 'OpenSHC::MenuModal_ProgressBarBox''

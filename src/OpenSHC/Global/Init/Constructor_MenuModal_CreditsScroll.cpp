@@ -10,7 +10,7 @@
 OpenSHC::UI::MenuModal OpenSHC::MenuModal_CreditsScroll(
         OpenSHC::UI::Enums::MMT_CREDITS_SCROLL, 400, 0, 400, 600, 64, OpenSHC::COL_BLACK.shortValue,
         OpenSHC::UI::MenuModals::CreditsScroll_Func::MenuModalRenderFunction_CreditsScroll::get(),
-        OpenSHC::(&Menu_Credits));
+        (&OpenSHC::Menu_Credits));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BDA0
 // `dynamic initializer for 'OpenSHC::MenuModal_CreditsScroll''

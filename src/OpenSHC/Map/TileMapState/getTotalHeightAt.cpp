@@ -43,8 +43,7 @@ namespace Map {
             extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                 (&DAT_BuildingsState))(buildingID);
             for (int i = 0; i < CD_UPPER_LIMIT; i++) {
-                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[DAT_ViewportRenderState::
-                                                instance.tileTranslationMatrix_YComponent[tile]][i]
+                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]][i]
                         + tile]
                     != buildingID) {
                     exposed = TRUE;
