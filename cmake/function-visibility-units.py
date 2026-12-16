@@ -228,9 +228,10 @@ def init_definitions(root, converted):
 
 
 def parse_data_manifest(path):
-    """(owner, order, consts, early): {global: function whose unit defines it}, the globals in manifest order,
-    the `const` names, {function: [globals its unit declares before its members]}."""
-    owner, order, consts, early, cur = {}, [], set(), {}, None
+    """(owner, order, consts, early, sees): {global: function whose unit defines it}, the globals in manifest
+    order, the `const` names, {function: [globals its unit declares before its members]}, {function: [globals whose
+    definition its unit sees]}."""
+    owner, order, consts, early, sees, cur = {}, [], set(), {}, {}, None
     for number, line in enumerate(io.open(path, encoding='utf-8'), 1):
         text = line.strip()
         if not text or text.startswith('#'):
@@ -241,6 +242,8 @@ def parse_data_manifest(path):
             words = text.split()
             if len(words) == 2 and words[0] == 'early':
                 early.setdefault(cur, []).append(words[1])
+            elif len(words) == 2 and words[0] == 'sees':
+                sees.setdefault(cur, []).append(words[1])
             elif len(words) == 1:
                 if text in owner:
                     sys.exit('%s:%d: %s is defined by two units (%s and %s)' % (path, number, text, owner[text], cur))
@@ -253,7 +256,7 @@ def parse_data_manifest(path):
             cur = None
         else:
             cur = text
-    return owner, order, consts, early
+    return owner, order, consts, early, sees
 
 
 def declarations_text(names):
@@ -263,11 +266,26 @@ def declarations_text(names):
             ''.join('#include "OpenSHC/Globals/%s.hpp"\n' % n for n in names))
 
 
-def definitions_text(names, converted, init_file, root):
-    """The definitions, in manifest order: the Init file of a constructed global, `namespace NS { DECL; }` else."""
-    text = '// Globals this unit defines (cmake/data-visibility.txt):\n'
+def selectany_definition(n, converted):
+    """`__declspec(selectany) DECL = INIT;`: a COMDAT definition, so that several units may define the global."""
+    ns, decl, _ = converted[n]
+    if '[' in decl:
+        init = '{}'
+    else:
+        init = '%s()' % decl[:decl.rindex(' ')].strip()
+    return 'namespace %s { __declspec(selectany) %s = %s; }\n' % (ns, decl, init)
+
+
+def definitions_text(names, converted, init_file, root, selectany=(), title='this unit defines'):
+    """The definitions, in manifest order: the Init file of a constructed global, `namespace NS { DECL; }` else, or a
+    selectany definition for a global some function `sees`."""
+    text = '// Globals %s (cmake/data-visibility.txt):\n' % title
     for n in names:
-        if n in init_file:
+        if n in selectany:
+            if n in init_file:
+                sys.exit('data-visibility: %s is defined in a Global/Init file; `sees` is not possible for it' % n)
+            text += '#include "OpenSHC/Globals/%s.hpp"\n' % n + selectany_definition(n, converted)
+        elif n in init_file:
             text += '#include "%s"\n' % os.path.join(root, init_file[n]).replace(os.sep, '/')
         else:
             text += '#include "OpenSHC/Globals/%s.hpp"\nnamespace %s { %s; }\n' % (n, converted[n][0], converted[n][1])
@@ -324,8 +342,8 @@ def main(argv):
     if twice:
         sys.exit('data-visibility: two Globals headers name one address: %s' % '; '.join(twice))
     init_file = init_definitions(root, converted) if data_manifest else {}
-    data_owner, data_order, data_consts, data_early = (parse_data_manifest(data_manifest) if data_manifest
-                                                       else ({}, [], set(), {}))
+    data_owner, data_order, data_consts, data_early, data_sees = (parse_data_manifest(data_manifest) if data_manifest
+                                                                  else ({}, [], set(), {}, {}))
     wanted = set()
     if define_list and os.path.exists(define_list):
         for line in io.open(define_list, encoding='utf-8'):
@@ -351,6 +369,13 @@ def main(argv):
             defs_by_file.setdefault(where[owner], []).append(n)
         else:
             orphans.append(n)
+    # `sees NAME`: the function's unit holds a definition of NAME too; then every definition of NAME is a selectany
+    # (COMDAT) one, as the struct resolver's template definition was in every unit that used it.
+    seen = set(n for names in data_sees.values() for n in names if n in defined)
+    sees_by_file = {}
+    for function, names in data_sees.items():
+        if function in where and not no_groups and where[function] not in header_files:
+            sees_by_file.setdefault(where[function], []).extend(n for n in names if n in seen)
     early_by_file = {}
     for function, names in data_early.items():
         if function in where and not no_groups and where[function] not in header_files:
@@ -386,7 +411,7 @@ def main(argv):
     if grouped_headers:
         sys.exit('function-visibility: the .cpp of a header function is also a member of a group (another function '
                  'of that file is listed as a caller or unit-mate): %s' % ', '.join(grouped_headers))
-    for f in list(defs_by_file) + list(early_by_file):
+    for f in list(defs_by_file) + list(early_by_file) + list(sees_by_file):
         find(f)  # a file whose unit defines or declares globals gets a wrapper, alone if no entry joins it to others
     groups = {}
     for f in list(parent):
@@ -428,8 +453,12 @@ def main(argv):
             text += '// Members:\n'
         text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
         if defined_here:
-            text += definitions_text(defined_here, converted, init_file, root)
+            text += definitions_text(defined_here, converted, init_file, root, seen)
             with_defs += 1
+        seen_here = sorted(set(n for f in g for n in sees_by_file.get(f, ())) - set(defined_here),
+                           key=lambda n: (rank.get(n, len(rank)), n))
+        if seen_here:
+            text += definitions_text(seen_here, converted, init_file, root, seen, 'this unit sees (selectany)')
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
@@ -438,7 +467,7 @@ def main(argv):
     if orphans:
         path = os.path.join(out_dir, 'data_definitions.cpp').replace(os.sep, '/')
         text = '// Generated from cmake/data-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
-        text += definitions_text(orphans, converted, init_file, root)
+        text += definitions_text(orphans, converted, init_file, root, seen)
         if not os.path.exists(path) or read(path) != text:
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         data_files.append(path)
