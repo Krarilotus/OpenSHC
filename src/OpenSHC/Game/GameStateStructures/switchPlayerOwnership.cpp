@@ -15,7 +15,7 @@ namespace Game {
                 MACRO_CALL_MEMBER(GameStateStructures_Func::changePlayerOwnership, this)(fromPlayerID, playerID);
             }
         }
-        MACRO_CALL_MEMBER(AI::AICState_Func::recomputeAIZonerLayer, DAT_AICState::ptr)();
+        MACRO_CALL_MEMBER(AI::AICState_Func::recomputeAIZonerLayer, (&DAT_AICState))();
     }
 
 }

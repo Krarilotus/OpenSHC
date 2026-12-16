@@ -9,8 +9,8 @@ namespace Game {
     void GameCore::exitToScenarioDescriptionMenu()
     {
         MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::removeLadyAndJester, this)();
-        DAT_GameCore::instance.gameSuspended = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+        DAT_GameCore.gameSuspended = 0;
+        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
             OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
     }
 

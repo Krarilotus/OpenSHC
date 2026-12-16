@@ -31,8 +31,8 @@ namespace Game {
     void GameStateStructures::processPeasantSpawnAndDespawnCycle()
     {
         // handle peasant (de)spawning
-        if (DAT_GameCore::instance.gameMode_2 == GM_BUILDERUnk
-            && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+        if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk
+            && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
             return;
         }
         for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
@@ -40,21 +40,21 @@ namespace Game {
                 continue;
             }
             if (this->playerDataArray[playerID].playerDeathRelated != 0
-                && DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
+                && DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
                 continue;
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
                 this->playerDataArray[playerID].vclockIncrement
-                    = DAT_TroopDefinedData::instance
+                    = DAT_TroopDefinedData
                           .PeasantSpawnClockIncrementSkirmish[this->playerDataArray[playerID].popularity / 500];
             } else {
                 if (this->playerDataArray[playerID].currentPopulation > 100) {
                     this->playerDataArray[playerID].vclockIncrement
-                        = DAT_TroopDefinedData::instance.PeasantSpawnClockIncrementSolitaryPopMoreThan100
+                        = DAT_TroopDefinedData.PeasantSpawnClockIncrementSolitaryPopMoreThan100
                               [this->playerDataArray[playerID].popularity / 500];
                 } else {
                     this->playerDataArray[playerID].vclockIncrement
-                        = DAT_TroopDefinedData::instance.PeasantSpawnClockIncrementSolitaryPopLessThan101
+                        = DAT_TroopDefinedData.PeasantSpawnClockIncrementSolitaryPopLessThan101
                               [this->playerDataArray[playerID].popularity / 500];
                 }
             }
@@ -81,15 +81,15 @@ namespace Game {
                     int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
                     int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     this->playerDataArray[playerID].vclock = 2000;
-                    int peasantUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
+                    int peasantUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(
                         playerID, playerID, x * 8, y * 8,
-                        DAT_BuildingsState::instance.buildings[campgroundID].terrainHeightUnk, Map::Units::UT_PEASANT);
+                        DAT_BuildingsState.buildings[campgroundID].terrainHeightUnk, Map::Units::UT_PEASANT);
                     if (peasantUnitID != 0) {
                         // Successfully spawned peasant.
-                        DAT_UnitsState::instance.units[peasantUnitID].animationCycleNumber
-                            = DAT_UnitsState::instance.units[peasantUnitID].fixedRng & 0xf;
-                        DAT_UnitsState::instance.units[peasantUnitID].isDisappearingUnk = 1;
-                        if (DAT_GameCore::instance.gameMode_2 == GM_CRUSADER_TUTORIAL) {
+                        DAT_UnitsState.units[peasantUnitID].animationCycleNumber
+                            = DAT_UnitsState.units[peasantUnitID].fixedRng & 0xf;
+                        DAT_UnitsState.units[peasantUnitID].isDisappearingUnk = 1;
+                        if (DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL) {
                             MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(
                                 9, Map::Buildings::BT_HOVEL);
                         }
@@ -97,11 +97,11 @@ namespace Game {
                     // field_0x42 remembers that the last speech was about peasants leaving
                     if (this->playerDataArray[playerID].field_0x42 == 1) {
                         this->playerDataArray[playerID].field_0x42 = 0;
-                        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                             && !MACRO_CALL_MEMBER(
-                                Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
+                                Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, (&DAT_SoundSystemState))()) {
                             // people are coming to the castle
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
+                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(
                                 Audio::SFX::SEID_POP_IMMIGRATE);
                         }
                     }
@@ -115,11 +115,11 @@ namespace Game {
                 MACRO_CALL_MEMBER(GameStateStructures_Func::despawnPeasantOrWorker, this)(playerID);
                 if (this->playerDataArray[playerID].field_0x42 == 0) {
                     this->playerDataArray[playerID].field_0x42 = 1;
-                    if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                    if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                         && !MACRO_CALL_MEMBER(
-                            Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
+                            Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, (&DAT_SoundSystemState))()) {
                         // sound is probably about peasants leaving the castle
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(
                             Audio::SFX::SEID_POP_EMIGRATE);
                     }
                 }

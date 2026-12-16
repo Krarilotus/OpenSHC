@@ -19,15 +19,15 @@ namespace Game {
     void GameStateStructures::swapOwnership(int playerID_1, int playerID_2)
     {
         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::makeCourtMemberUnitsDisappearAndSwapAllOtherUnitsOwnership,
-            DAT_UnitsState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::swapOwnersOfCastle, DAT_BuildingsState::ptr)(
+            (&DAT_UnitsState))(playerID_1, playerID_2);
+        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::swapOwnersOfCastle, (&DAT_BuildingsState))(
             playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::swapTribeOwnership, DAT_TribesState::ptr)(
+        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::swapTribeOwnership, (&DAT_TribesState))(
             playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapWallOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapMoatOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapPitchOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::swapEntityOwnership, DAT_EntityState::ptr)(
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapWallOwnership, (&DAT_TileMapState))(playerID_1, playerID_2);
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapMoatOwnership, (&DAT_TileMapState))(playerID_1, playerID_2);
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapPitchOwnership, (&DAT_TileMapState))(playerID_1, playerID_2);
+        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::swapEntityOwnership, (&DAT_EntityState))(
             playerID_1, playerID_2);
     }
 

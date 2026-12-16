@@ -19,26 +19,26 @@ namespace Game {
         if (!this->unlockAllHistoricalCampaigns && this->missionNumber1to20 > this->furthestMission) {
             this->furthestMission = this->missionNumber1to20;
         }
-        MACRO_CALL_MEMBER(IO::SettingsFileState_Func::writeUserConfig, DAT_SettingsFileState::ptr)();
+        MACRO_CALL_MEMBER(IO::SettingsFileState_Func::writeUserConfig, (&DAT_SettingsFileState))();
 
-        if (!MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::isValueInRangeOneToTwenty, DAT_MapPropertiesState::ptr)(
+        if (!MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::isValueInRangeOneToTwenty, (&DAT_MapPropertiesState))(
                 this->missionNumber1to20)) {
-            DAT_GameCore::instance.gameSuspended = 0;
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            DAT_GameCore.gameSuspended = 0;
+            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                 UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
         } else {
-            DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
-            if (this->missionNumber1to20 != 33 && !DAT_GameCore::instance.field_0x74) {
-                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            DAT_GameSynchronyState.currentPlayerSlotID = 1;
+            if (this->missionNumber1to20 != 33 && !DAT_GameCore.field_0x74) {
+                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
             } else {
-                DAT_GameCore::instance.gameSuspended = 0;
-                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.gameSuspended = 0;
+                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
             }
         }
-        DAT_GameCore::instance.field_0x74 = 0;
-        DAT_GameCore::instance.unknownAlwaysZero = 0;
+        DAT_GameCore.field_0x74 = 0;
+        DAT_GameCore.unknownAlwaysZero = 0;
     }
 
 }

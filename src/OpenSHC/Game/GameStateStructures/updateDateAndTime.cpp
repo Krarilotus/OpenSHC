@@ -30,7 +30,7 @@ namespace Game {
             this->mapAndTime.dayTicks = 0;
         }
         // key "H" in scenario editor mode for example
-        if (DAT_GameCore::instance.isTimeHalted) {
+        if (DAT_GameCore.isTimeHalted) {
             return;
         }
         // we are at the start of Castle Builder mode or in a tutorial

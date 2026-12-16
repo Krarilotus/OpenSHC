@@ -14,8 +14,8 @@ namespace Game {
         if (buildingCount <= 0) {
             return 0;
         }
-        int const buildingIndex = SEC_RNG::instance.currentNumber2 % buildingCount;
-        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+        int const buildingIndex = SEC_RNG.currentNumber2 % buildingCount;
+        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
         return this->first500BuildingsPerPlayer[playerID][buildingIndex];
     }
 

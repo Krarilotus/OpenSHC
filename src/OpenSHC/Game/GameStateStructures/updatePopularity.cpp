@@ -33,10 +33,10 @@ namespace Game {
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            if (DAT_GameCore::instance.gameMode_2 == GM_BUILDERUnk
-                && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+            if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk
+                && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 this->playerDataArray[playerID].popularity
-                    = DAT_GameSynchronyState::instance.currentPlayerSlotID != 2 ? 10000 : 0;
+                    = DAT_GameSynchronyState.currentPlayerSlotID != 2 ? 10000 : 0;
                 continue;
             }
             if (this->playerDataArray[playerID].currentPopulation <= 3
@@ -159,10 +159,10 @@ namespace Game {
             } else {
                 popularityChange = 200;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].ownsChurchUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].ownsChurchUnk != 0) {
                 popularityChange += 25;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].ownsCathedralUnk != 0) {
+            if (DAT_GameState.playerDataArray[playerID].ownsCathedralUnk != 0) {
                 popularityChange += 50;
             }
             if (popularityChange < 0) {
@@ -281,11 +281,11 @@ namespace Game {
                     && this->playerDataArray[playerID].field_0x40 == 0) {
                     this->playerDataArray[playerID].field_0x40 = 1;
                     this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
-                    if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                    if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                         && MACRO_CALL_MEMBER(
-                               Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
+                               Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, (&DAT_SoundSystemState))()
                             == 0) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(
                             Audio::SFX::SEID_POP_FALLING);
                     }
                 }
@@ -296,11 +296,11 @@ namespace Game {
                 && this->playerDataArray[playerID].field_0x40 == 1) {
                 this->playerDataArray[playerID].field_0x40 = 0;
                 this->playerDataArray[playerID].someCount44 = this->playerDataArray[playerID].popularity;
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
                     && MACRO_CALL_MEMBER(
-                           Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
+                           Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, (&DAT_SoundSystemState))()
                         == 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(
                         Audio::SFX::SEID_POP_RISING);
                 }
             }

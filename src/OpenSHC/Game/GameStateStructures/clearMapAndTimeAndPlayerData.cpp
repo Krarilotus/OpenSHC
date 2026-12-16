@@ -12,11 +12,11 @@ namespace Game {
     void GameStateStructures::clearMapAndTimeAndPlayerData()
     {
         for (int playerID = 0; playerID < 9; ++playerID) {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(this->playerDataArray[playerID]), '\0', &this->playerDataArray[playerID]);
         }
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_GameState::instance.mapAndTime), '\0', &DAT_GameState::instance.mapAndTime);
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+            sizeof(DAT_GameState.mapAndTime), '\0', &DAT_GameState.mapAndTime);
     }
 
 }

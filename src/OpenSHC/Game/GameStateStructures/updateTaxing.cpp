@@ -30,7 +30,7 @@ namespace Game {
                     this->playerDataArray[playerID].taxIncomeMonthlyAccumulator /= 10;
                     this->playerDataArray[playerID].currentResources[Resources::RT_GOLD]
                         += this->playerDataArray[playerID].taxIncomeMonthlyAccumulator;
-                    DAT_GameSynchronyState::instance.finalResults.finalGold[playerID]
+                    DAT_GameSynchronyState.finalResults.finalGold[playerID]
                         += this->playerDataArray[playerID].taxIncomeMonthlyAccumulator;
                     this->playerDataArray[playerID].currentResources[Resources::RT_GOLD]
                         -= this->playerDataArray[playerID].taxBribeMonthlyAccumulator;

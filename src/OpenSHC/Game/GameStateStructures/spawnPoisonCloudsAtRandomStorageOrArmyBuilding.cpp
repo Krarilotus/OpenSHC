@@ -21,11 +21,11 @@ namespace Game {
         }
         MACRO_CALL_MEMBER(GameStateStructures_Func::spawnPoisonCloudsAroundBuilding, this)(
             this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id);
-        for (int buildingID = 1; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
-                && DAT_BuildingsState::instance.buildings[buildingID].owner == playerID) {
-                switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+        for (int buildingID = 1; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
+                && DAT_BuildingsState.buildings[buildingID].owner == playerID) {
+                switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case Map::Buildings::BT_MERCENARYPOST:
                 case Map::Buildings::BT_BARRACKS:
                 case Map::Buildings::BT_STOCKPILE:
@@ -41,13 +41,13 @@ namespace Game {
             return;
         }
         for (; count > 0; count = count - 1) {
-            int targetsToSkip = (int)SEC_RNG::instance.currentNumber2 % targetCount;
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            for (int buildingID = 1; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                    && DAT_BuildingsState::instance.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
-                    && DAT_BuildingsState::instance.buildings[buildingID].owner == playerID) {
-                    switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+            int targetsToSkip = (int)SEC_RNG.currentNumber2 % targetCount;
+            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
+            for (int buildingID = 1; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
+                if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                    && DAT_BuildingsState.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
+                    && DAT_BuildingsState.buildings[buildingID].owner == playerID) {
+                    switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                     case Map::Buildings::BT_MERCENARYPOST:
                     case Map::Buildings::BT_BARRACKS:
                     case Map::Buildings::BT_STOCKPILE:
