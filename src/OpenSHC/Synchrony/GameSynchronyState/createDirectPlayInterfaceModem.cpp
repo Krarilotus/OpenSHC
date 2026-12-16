@@ -14,11 +14,11 @@ namespace Synchrony {
         LPDIRECTPLAY directPlay = NULL;
         IDirectPlay4A* directPlay4A = NULL;
         DWORD addressSize = 0;
-        GUID modemGuid = GUID_DPSPGUID_MODEM::instance;
+        GUID modemGuid = GUID_DPSPGUID_MODEM;
         if (FAILED(DirectPlayCreate(&modemGuid, &directPlay, NULL))) {
             return;
         }
-        HRESULT result = directPlay->QueryInterface(GUID_IID_IDirectPlay4A::instance, (LPVOID*)&directPlay4A);
+        HRESULT result = directPlay->QueryInterface(GUID_IID_IDirectPlay4A, (LPVOID*)&directPlay4A);
         if (FAILED(result)) {
             directPlay->Release();
             return;

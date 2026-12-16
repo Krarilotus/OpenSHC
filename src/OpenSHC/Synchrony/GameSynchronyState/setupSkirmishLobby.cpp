@@ -40,15 +40,15 @@ namespace Synchrony {
         }
         this->unknownIncrementBy40_01 = 1;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearChatEvents, this)();
-        DAT_GameCore::instance.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
+        DAT_GameCore.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
+        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, (&DAT_GameState))();
         this->counter = -1;
         this->limit = 5;
         this->laggingPlayerIDUnk = 0;
         this->DAT_SomeTime = 0;
         this->flag_0x7aad8 = FALSE;
         this->DAT_TwoIfNotHost = 2;
-        MACRO_CALL_MEMBER(IO::BitMapState_Func::setBMPFacesToMagenta, DAT_BitMapState::ptr)();
+        MACRO_CALL_MEMBER(IO::BitMapState_Func::setBMPFacesToMagenta, (&DAT_BitMapState))();
         for (int player = 0; player < countof(this->currentPlayerFullIDArray); ++player) {
             this->currentPlayerFullIDArray[player] = -1;
             this->currentAIArray[player] = 0;
@@ -117,7 +117,7 @@ namespace Synchrony {
         this->field_0x1072ec = -1;
         // The faces of player slots 1 to 8
         for (int slot = 1; slot <= 8; ++slot) {
-            DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[slot + 19] = 0;
+            DAT_TextureRenderCoreObject.bitmapFaceSizes[slot + 19] = 0;
         }
         this->skirmishTechLevel = 4;
         this->skirmishGameIntensityType = 1;
@@ -133,9 +133,9 @@ namespace Synchrony {
         this->saveRelated = 0;
         this->lastAutoSaveTime = 0;
         this->commandDelay = 35;
-        DAT_GameState::instance.mapAndTime.gameOver = FALSE;
+        DAT_GameState.mapAndTime.gameOver = FALSE;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::resetGameCommands, this)();
-        DAT_GameCore::instance.mapTimeInTicks = 0;
+        DAT_GameCore.mapTimeInTicks = 0;
         this->syncStatus = 0;
         this->flag_0xbec = 0;
         this->skirmishStrongWalls = 0;
@@ -146,7 +146,7 @@ namespace Synchrony {
         this->skirmishExtremeMode = 1;
         this->skirmishExtremeMode2 = 0;
         this->DAT_MapFileReceivingState = 0;
-        DAT_GameState::instance.mapAndTime.skirmishFogOfWar = 0;
+        DAT_GameState.mapAndTime.skirmishFogOfWar = 0;
         MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
             UI::Enums::DEID_WIN_DEFEAT_WINDOW, 0);
     }

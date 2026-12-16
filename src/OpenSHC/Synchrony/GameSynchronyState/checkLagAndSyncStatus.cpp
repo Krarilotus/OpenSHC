@@ -14,7 +14,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0048DA60
     void GameSynchronyState::checkLagAndSyncStatus()
     {
-        this->syncStatus10Related[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
+        this->syncStatus10Related[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
         for (int _player = 1; _player < 9; ++_player) {
             if ((this->currentPlayerFullIDArray[_player] != -1) && (this->syncStatus10Related[_player] == 0)) {
                 if (this->announcementReceivedBool) {
@@ -24,10 +24,10 @@ namespace Synchrony {
                     for (int _laggard = 1; _laggard < 9; ++_laggard) {
                         if ((this->currentPlayerFullIDArray[_laggard] != -1)
                             && (this->syncStatus10Related[_laggard] == 0)) {
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = _laggard;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 63;
+                            DAT_GameSynchronyState.DAT_GameCommandParam0 = _laggard;
+                            DAT_GameSynchronyState.DAT_GameCommandParam1 = 63;
                             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(Synchrony::GCT_LEAVE_GAME);
+                                (&DAT_GameSynchronyState))(Synchrony::GCT_LEAVE_GAME);
                             this->syncStatus10Related[_laggard] = 1;
                         }
                     }
@@ -36,17 +36,17 @@ namespace Synchrony {
                 if (timeGetTime() - this->announcementReceiveTime <= 60000) {
                     return;
                 }
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
                     Synchrony::GCT_KILL_GAME);
                 return;
             }
         }
         int _hash = 0;
-        DAT_GameSynchronyState::instance.syncStatus = 1;
-        DAT_GameSynchronyState::instance.field_0xbe8 = DAT_GameSynchronyState::instance.resyncStartTime;
-        DAT_GameSynchronyState::instance.announcementReceiveTime = DAT_GameSynchronyState::instance.resyncStartTime;
-        DAT_GameSynchronyState::instance.announcementReceivedBool = FALSE;
+        DAT_GameSynchronyState.syncStatus = 1;
+        DAT_GameSynchronyState.field_0xbe8 = DAT_GameSynchronyState.resyncStartTime;
+        DAT_GameSynchronyState.announcementReceiveTime = DAT_GameSynchronyState.resyncStartTime;
+        DAT_GameSynchronyState.announcementReceivedBool = FALSE;
         // A bug in the original, reproduced on purpose: HashContainerElement is 12 ints wide, so
         // the two domain loops below run 14 domains over a 12-slot-per-player row, and a domain of
         // 12 or 13 reads the next player's first two slots instead of this player's. The desync
@@ -71,7 +71,7 @@ namespace Synchrony {
                 }
             }
         }
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
             Synchrony::GCT_SHARE_SYNC_STATUS);
     }
 

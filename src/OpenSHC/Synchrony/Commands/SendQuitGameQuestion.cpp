@@ -20,29 +20,29 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0048B280
     void Commands::SendQuitGameQuestion()
     {
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 0;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
+        DAT_GameSynchronyState.DAT_CommandSize = 0;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID]
             .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        if (DAT_GameSynchronyState::instance.protocolInvokerPlayerID
-            != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-            DAT_GameSynchronyState::instance.quitGameVoteRelated = 1;
-            DAT_GameSynchronyState::instance.quitGameVoteRequestTime = timeGetTime();
+        if (DAT_GameSynchronyState.protocolInvokerPlayerID
+            != DAT_GameSynchronyState.currentPlayerSlotID) {
+            DAT_GameSynchronyState.quitGameVoteRelated = 1;
+            DAT_GameSynchronyState.quitGameVoteRequestTime = timeGetTime();
             MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, FALSE);
+                (&DAT_MenuModalComposition1))(OpenSHC::UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME, FALSE);
         }
         // "End this game?"
-        strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+        strcpy(DAT_GameSynchronyState.receivedChatMessage,
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59));
+                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59));
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.protocolInvokerPlayerID, 0);
+            (&DAT_GameSynchronyState))(DAT_GameSynchronyState.protocolInvokerPlayerID, 0);
     }
 
 }

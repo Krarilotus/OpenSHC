@@ -28,12 +28,12 @@ namespace Synchrony {
             this->shouldSendAnnouncementUnk = FALSE;
         }
         if ((!this->syncStatus) && (!this->saveRelated)) {
-            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
                 // Only when every other player in the game has reported in.
                 BOOLEnum allReported = TRUE;
                 for (int player = 0; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && player != DAT_GameSynchronyState::instance.currentPlayerSlotID
+                        && player != DAT_GameSynchronyState.currentPlayerSlotID
                         && this->connectionLagInfoArray[player].checkFor0 == 0) {
                         allReported = FALSE;
                     }
@@ -42,7 +42,7 @@ namespace Synchrony {
                     DWORD const now = timeGetTime();
                     for (int player = 0; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && player != DAT_GameSynchronyState::instance.currentPlayerSlotID
+                            && player != DAT_GameSynchronyState.currentPlayerSlotID
                             && this->connectionLagInfoArray[player].time != 0) {
                             if (15000 < (int)(now - this->connectionLagInfoArray[player].time) && this->isHost
                                 && this->laggingPlayerIDUnk == 0) {

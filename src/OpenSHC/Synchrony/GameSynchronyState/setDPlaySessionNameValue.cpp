@@ -24,8 +24,8 @@ namespace Synchrony {
         char sessionName[250];
         // "Stronghold-%s"
         MACRO_CALL(OS_Func::_sprintf)(sessionName, s_Stronghold_s_005a6f30,
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, DAT_WideCharMultiByteState::ptr)(
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(0));
+        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, (&DAT_WideCharMultiByteState))(
             this->DPLAYX_SessionName, sessionName);
     }
 

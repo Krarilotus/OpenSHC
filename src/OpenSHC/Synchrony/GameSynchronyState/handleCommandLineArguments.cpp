@@ -107,13 +107,13 @@ namespace Synchrony {
                             break;
                         }
                     }
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(5);
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(
                         wordCopies[1]);
                     if (this->connectPort != 0) {
-                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                             6);
-                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(
                             wordCopies[1] + colon + 1);
                     }
                 } else if (MACRO_CALL(OS_Func::__stricmp)(s__host_005a74dc, words[0]) == 0) {
@@ -121,9 +121,9 @@ namespace Synchrony {
                     this->willHost = 1;
                     this->connectPort = atol(words[1]);
                     if (this->connectPort != 0) {
-                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                             6);
-                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(
                             wordCopies[1]);
                     }
                 } else if (MACRO_CALL(OS_Func::__stricmp)(s__name_005a74d4, words[0]) == 0) {
@@ -136,39 +136,39 @@ namespace Synchrony {
         if (!this->useTCPIP) {
             return;
         }
-        if (strlen(MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0))
+        if (strlen(MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(0))
             == 0) {
             // Without a player name the default one from the game options texts is used.
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(0);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(0);
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_GAME_OPTIONS, 48));
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(9);
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(9);
         }
         // The original sets isHost and starts the session through the global instance.
-        DAT_GameSynchronyState::instance.isHost = this->willHost;
-        if (DAT_GameSynchronyState::instance.isHost) {
+        DAT_GameSynchronyState.isHost = this->willHost;
+        if (DAT_GameSynchronyState.isHost) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeMultiplayerLobby, this)();
             if (MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeDirectPlayAndCreateOrJoinSession,
-                    DAT_GameSynchronyState::ptr)(FALSE)
+                    (&DAT_GameSynchronyState))(FALSE)
                 >= 0) {
-                DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
-                DAT_GameCore::instance.menuTabToSwitchTo.tabType = 0;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameSynchronyState.field_0x106ee4 = 1;
+                DAT_GameCore.menuTabToSwitchTo.tabType = 0;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     UI::Enums::MVT_LOBBY_MENU, 0);
                 MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
-                Menu_LobbyMenu::instance.thousand = 0;
+                Menu_LobbyMenu.thousand = 0;
                 MACRO_CALL_MEMBER(
-                    Synchrony::GameSynchronyState_Func::waitForMultiplayerHost, DAT_GameSynchronyState::ptr)();
-                MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                    Synchrony::GameSynchronyState_Func::waitForMultiplayerHost, (&DAT_GameSynchronyState))();
+                MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, (&DAT_GameState))();
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
                     Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
             } else {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
             }
         } else {
             this->nextModalDialog = UI::Enums::MMT_WAITING_FOR_HOST;
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                 UI::Enums::MVT_MP_CONNECTION, 0);
             this->multiplayerJoinStep = 0;
         }

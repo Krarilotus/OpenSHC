@@ -34,7 +34,7 @@ namespace Synchrony {
                 this->DAT_GameCommandParam0 = 0;
                 this->DAT_CommandActionPlan = Synchrony::GCS_EXECUTE;
                 this->DAT_CommandParameterOffset = 0;
-                DAT_ProtocolDefinedData::instance
+                DAT_ProtocolDefinedData
                     .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType]();
                 ++_gameCommandID;
                 this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_PROCESSED;

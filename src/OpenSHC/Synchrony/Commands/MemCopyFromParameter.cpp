@@ -15,7 +15,7 @@ namespace Synchrony {
         char message[1000];
         char* const received = (char*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(size);
         MACRO_CALL_MEMBER(
-            Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter, DAT_GameSynchronyState::ptr)(
+            Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter, (&DAT_GameSynchronyState))(
             received, size, Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         for (int i = 0; i < (int)size; ++i) {
             if (received[i] != dest[i]) {

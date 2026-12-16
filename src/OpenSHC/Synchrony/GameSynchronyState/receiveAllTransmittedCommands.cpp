@@ -62,7 +62,7 @@ namespace Synchrony {
                 if (messageType == DPSYS_HOST) {
                     // The host left and this player takes over. Setting isHost and the message through the global
                     // instance is needed for the match.
-                    DAT_GameSynchronyState::instance.isHost = TRUE;
+                    DAT_GameSynchronyState.isHost = TRUE;
                     this->DAT_HashCountdown = 2;
                     this->timeSkirmishGameStart = timeGetTime();
                     for (int player = 0; player < 9; ++player) {
@@ -70,17 +70,17 @@ namespace Synchrony {
                         this->DAT_PlayerMatchTimes[player] = 0;
                     }
                     // "You are now Host"
-                    strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 60));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 60));
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, 0);
-                    if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-                        if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_ROUNDTABLE) {
-                            DAT_MenuModalComposition1::instance.activeModalDialogID = UI::Enums::MMT_NONE;
+                        (&DAT_GameSynchronyState))(DAT_GameSynchronyState.currentPlayerSlotID, 0);
+                    if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
+                        if (DAT_MenuModalComposition1.activeModalDialogID == UI::Enums::MMT_ROUNDTABLE) {
+                            DAT_MenuModalComposition1.activeModalDialogID = UI::Enums::MMT_NONE;
                         }
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions,
-                            DAT_GameSynchronyState::ptr)();
+                            (&DAT_GameSynchronyState))();
                     }
                 } else {
                     // Any other system message is formatted into a debug text that nothing reads.
@@ -102,7 +102,7 @@ namespace Synchrony {
                     this->DPLAY_ReceiveData.prefixedPacket.packet.payload, this->DPLAY_ReceiveData.packet.payload);
             }
             this->receivedCommandMapTimeInTicks = 0;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, (&DAT_LowLevelMemory))(
                 &this->DPLAY_ReceiveData.packet.time, &this->receivedCommandMapTimeInTicks);
             if (this->DPLAY_ReceiveData.packet.commandProtocol >= 126) {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::computeAndSetLatencyInformation, this)();

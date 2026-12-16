@@ -16,29 +16,29 @@ namespace Synchrony {
     void GameSynchronyState::restartDPlaySessionEnumeration(BOOLEnum respectTimeout)
     {
         DWORD const now = timeGetTime();
-        GUID selectedSession = GUID_NULL::instance;
+        GUID selectedSession = GUID_NULL;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::fetchSessionGUID, this)(&selectedSession);
         // With respectTimeout, the sessions are enumerated again at most every 3 seconds. It is compared with TRUE,
         // as in the original: a plain truth test changes the code.
         if (this->unkEnumerationRelatedBool
-            || (respectTimeout == TRUE && (int)(now - TIME_EnumerateSessionsMoment::instance) < 3000)) {
+            || (respectTimeout == TRUE && (int)(now - TIME_EnumerateSessionsMoment) < 3000)) {
             return;
         }
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearSessionsList, this)();
         DPSESSIONDESC2 description;
         MACRO_CALL(OS_Func::_memset)(&description, 0, sizeof(description));
         description.dwSize = sizeof(description);
-        description.guidApplication = GUID_APP::instance;
+        description.guidApplication = GUID_APP;
         this->unkEnumerationRelatedBool = true;
         // The original checks the DirectPlay interface of the global instance here.
-        if (DAT_GameSynchronyState::instance.DPLAYX_4A != NULL) {
+        if (DAT_GameSynchronyState.DPLAYX_4A != NULL) {
             this->DPLAYX_4A->EnumSessions(&description, 0,
                 MACRO_CALL(Synchrony_Func::EnumSessionsCallback_addSession_async), NULL,
                 DirectPlay::ESFE_RETURN_STATUS | DirectPlay::ESFE_ASYNC_ENUMERATION | DirectPlay::ESFE_AVAILABLE);
         }
         this->unkEnumerationRelatedBool = false;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::resolveEqualEntries, this)(&selectedSession);
-        TIME_EnumerateSessionsMoment::instance = timeGetTime();
+        TIME_EnumerateSessionsMoment = timeGetTime();
     }
 
 }

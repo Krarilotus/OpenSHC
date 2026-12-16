@@ -17,8 +17,8 @@ namespace Synchrony {
     void GameSynchronyState::waitForMultiplayerHost()
     {
         this->currentGameMode = Game::GM_MULTIPLAYER;
-        DAT_GameCore::instance.solitaryAllBuildingsAreFree = FALSE;
-        DAT_GameCore::instance.solitaryAltUDungeon = FALSE;
+        DAT_GameCore.solitaryAllBuildingsAreFree = FALSE;
+        DAT_GameCore.solitaryAltUDungeon = FALSE;
         if (this->isHost) {
             this->DAT_HostAnnounced = TRUE;
             return;
@@ -35,9 +35,9 @@ namespace Synchrony {
         if (!this->DAT_HostAnnounced) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeMultiplayerLobby, this)();
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                 UI::Enums::MVT_MP_CONNECTION, 0);
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
                 UI::Enums::MMT_CHOOSE_NETWORK_SERVICE_PROVIDER, FALSE);
         }
     }

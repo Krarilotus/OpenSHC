@@ -16,7 +16,7 @@ namespace Synchrony {
     void GameSynchronyState::initializeFinalResultsForActivePlayers()
     {
         strcpy(this->DAT_PlayerNames[1],
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(0));
         for (int player = 1; player < countof(this->currentAIArray); ++player) {
             // Both tests go through one pointer into currentPlayerFullIDArray: written as two plain array
             // accesses, MSVC bases the loop pointer on currentAIArray and the player ID test moves second.

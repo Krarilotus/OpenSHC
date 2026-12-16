@@ -12,9 +12,9 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0047E800
     void GameSynchronyState::decompressTooLongPacketData(byte* source, byte* destination)
     {
-        size_t const size = MACRO_CALL_MEMBER(OpenSHC::IO::DecoderState_Func::decompressRLE, DAT_DecoderState::ptr)(
+        size_t const size = MACRO_CALL_MEMBER(OpenSHC::IO::DecoderState_Func::decompressRLE, (&DAT_DecoderState))(
             (char*)source, (char*)this->DAT_PacketDecodingDestination);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
             size, this->DAT_PacketDecodingDestination, destination);
     }
 

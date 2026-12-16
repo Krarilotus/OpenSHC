@@ -18,7 +18,7 @@ namespace Synchrony {
         description.dwSize = sizeof(description);
         description.dwFlags = DPSESSION_OPTIMIZELATENCY | DPSESSION_DIRECTPLAYPROTOCOL | DPSESSION_KEEPALIVE
             | DPSESSION_JOINDISABLED | DPSESSION_MIGRATEHOST | DPSESSION_NEWPLAYERSDISABLED;
-        description.guidApplication = GUID_APP::instance;
+        description.guidApplication = GUID_APP;
         description.dwMaxPlayers = 8;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setDPlaySessionNameValue, this)();
         description.lpszSessionName = this->DPLAYX_SessionName;

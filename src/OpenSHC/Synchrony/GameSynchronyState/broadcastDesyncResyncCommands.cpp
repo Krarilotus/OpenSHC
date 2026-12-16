@@ -10,7 +10,7 @@ namespace Synchrony {
     {
         // Reading the player slot, and queuing the leave and kill commands, through the global instance is needed
         // for the match.
-        this->receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
+        this->receivedSyncStatusByPlayerUnk[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
         // Wait for every player's sync status: 45 seconds after the announcement the missing players are dropped,
         // and without an announcement the game is ended after 60 seconds.
         for (int player = 1; player < 9; ++player) {
@@ -24,10 +24,10 @@ namespace Synchrony {
                 for (int other = 1; other < 9; ++other) {
                     if (this->currentPlayerFullIDArray[other] != -1
                         && this->receivedSyncStatusByPlayerUnk[other] == 0) {
-                        DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = other;
-                        DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 63;
+                        DAT_GameSynchronyState.DAT_GameCommandParam0 = other;
+                        DAT_GameSynchronyState.DAT_GameCommandParam1 = 63;
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_LEAVE_GAME);
+                            (&DAT_GameSynchronyState))(Synchrony::GCT_LEAVE_GAME);
                         this->receivedSyncStatusByPlayerUnk[other] = 2;
                     }
                 }
@@ -36,8 +36,8 @@ namespace Synchrony {
             if (timeGetTime() - this->announcementReceiveTime <= 60000) {
                 return;
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
                 Synchrony::GCT_KILL_GAME);
             return;
         }
@@ -50,7 +50,7 @@ namespace Synchrony {
             for (int index = 0; index < 2500; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Units[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Units[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Units[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -64,7 +64,7 @@ namespace Synchrony {
             for (int index = 0; index < 2000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Buildings[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Buildings[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Buildings[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -78,7 +78,7 @@ namespace Synchrony {
             for (int index = 0; index < 2000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Trees[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Trees[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Trees[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -92,7 +92,7 @@ namespace Synchrony {
             for (int index = 0; index < 1250; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Tribes[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Tribes[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Tribes[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -106,7 +106,7 @@ namespace Synchrony {
             for (int index = 0; index < 9; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_PlayerDatas[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_PlayerDatas[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_PlayerDatas[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -120,7 +120,7 @@ namespace Synchrony {
             for (int index = 0; index < 20; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Section1023[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Section1023[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Section1023[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -134,7 +134,7 @@ namespace Synchrony {
             for (int index = 0; index < 3000; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Entities[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Entities[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Entities[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -148,7 +148,7 @@ namespace Synchrony {
             for (int index = 0; index < 160; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Moats[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Moats[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Moats[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -162,7 +162,7 @@ namespace Synchrony {
             for (int index = 0; index < 200; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_ClimbData[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_ClimbData[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_ClimbData[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -176,7 +176,7 @@ namespace Synchrony {
             for (int index = 0; index < 40; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_PitchDitches[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_PitchDitches[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_PitchDitches[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -190,7 +190,7 @@ namespace Synchrony {
             for (int index = 0; index < 40; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_Unknown2[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_Unknown2[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_Unknown2[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -204,7 +204,7 @@ namespace Synchrony {
             for (int index = 0; index < 9; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_AIVS[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_AIVS[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_AIVS[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -218,7 +218,7 @@ namespace Synchrony {
             for (int index = 0; index < 80; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_HeatMaps[DAT_GameSynchronyState::instance.currentPlayerSlotID][index]
+                        && this->HASH_HeatMaps[DAT_GameSynchronyState.currentPlayerSlotID][index]
                             != this->HASH_HeatMaps[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
@@ -234,7 +234,7 @@ namespace Synchrony {
             for (int index = 0; index < 128; ++index) {
                 for (int player = 1; player < 9; ++player) {
                     if (this->currentPlayerFullIDArray[player] != -1
-                        && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .hashDataArray[0]
                                 .componentArray[index]
                             != this->HASH_LogicalTileMap[player].hashDataArray[0].componentArray[index]) {
@@ -250,7 +250,7 @@ namespace Synchrony {
                 for (int entry = 0; entry < 64; ++entry) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .hashDataArray[row]
                                     .componentArray[entry]
                                 != this->HASH_LogicalTileMap[player].hashDataArray[row].componentArray[entry]) {
@@ -268,7 +268,7 @@ namespace Synchrony {
                 for (int entry = 0; entry < 32; ++entry) {
                     for (int player = 1; player < 9; ++player) {
                         if (this->currentPlayerFullIDArray[player] != -1
-                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            && this->HASH_LogicalTileMap[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .hashDataArray[row]
                                     .componentArray[entry]
                                 != this->HASH_LogicalTileMap[player].hashDataArray[row].componentArray[entry]) {

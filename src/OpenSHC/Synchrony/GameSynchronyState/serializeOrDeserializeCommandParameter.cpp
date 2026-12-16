@@ -25,10 +25,10 @@ namespace Synchrony {
                     + this->DAT_CommandParameterOffset;
             }
             if (destSwitch == Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1) {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                     size, destination, _parameter);
             } else {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                     size, _parameter, destination);
             }
             this->DAT_CommandParameterOffset += size;

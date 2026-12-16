@@ -24,14 +24,14 @@ namespace Synchrony {
         // Small commands go as they are; larger ones are compressed behind the prefix 125.
         if (size <= 200 || commandCategory == Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP) {
             this->DAT_Packet.packet.commandProtocol = commandCategory;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, (&DAT_LowLevelMemory))(
                 &time, &this->DAT_Packet.packet.time);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                 size, addressOfFullCommandObjectOrCommandParameters, this->DAT_Packet.packet.payload);
         } else {
             this->DAT_Packet.prefixedPacket.prefix = 125;
             this->DAT_Packet.prefixedPacket.packet.commandProtocol = commandCategory;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, (&DAT_LowLevelMemory))(
                 &time, &this->DAT_Packet.prefixedPacket.packet.time);
             int const uncompressedSize = size;
             size = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::compressOrCreateLengthPrefixedPacketUnk, this)(
@@ -48,7 +48,7 @@ namespace Synchrony {
         }
         this->DAT_CurrentTransmitCommandPacketSize = size;
         if (commandCategory == Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC) {
-            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+            if (MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, idTo,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->DAT_Packet,
                     size + offsetof(Networking::Packet, payload), 65533, 0, NULL, NULL);

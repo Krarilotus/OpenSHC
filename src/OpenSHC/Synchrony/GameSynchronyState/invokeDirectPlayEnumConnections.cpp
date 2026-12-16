@@ -20,11 +20,11 @@ namespace Synchrony {
         IDirectPlayLobby3* lobby = NULL;
         // TCP/IP, IPX and modem have the first three slots reserved. Setting the count through the global instance
         // is needed for the match.
-        DAT_GameSynchronyState::instance.scrollBarItemCount = 3;
-        if (SUCCEEDED(CoCreateInstance(GUID_CLSID_DirectPlay::instance, NULL, CLSCTX_INPROC_SERVER,
-                GUID_IID_IDirectPlay4::instance, (LPVOID*)&directPlay))) {
-            if (FAILED(CoCreateInstance(GUID_CLSID_DirectPlayLobby::instance, NULL, CLSCTX_INPROC_SERVER,
-                    GUID_IID_IDirectPlayLobby3::instance, (LPVOID*)&lobby))) {
+        DAT_GameSynchronyState.scrollBarItemCount = 3;
+        if (SUCCEEDED(CoCreateInstance(GUID_CLSID_DirectPlay, NULL, CLSCTX_INPROC_SERVER,
+                GUID_IID_IDirectPlay4, (LPVOID*)&directPlay))) {
+            if (FAILED(CoCreateInstance(GUID_CLSID_DirectPlayLobby, NULL, CLSCTX_INPROC_SERVER,
+                    GUID_IID_IDirectPlayLobby3, (LPVOID*)&lobby))) {
                 directPlay->Release();
                 return;
             }

@@ -32,10 +32,10 @@ namespace Synchrony {
             return;
         }
         this->connectionLagInfoArray[player].subtractedMapTicks
-            = (int)(DAT_GameCore::instance.mapTimeInTicks - this->connectionLagInfoArray[player].mapTimeInTicks) / 2;
+            = (int)(DAT_GameCore.mapTimeInTicks - this->connectionLagInfoArray[player].mapTimeInTicks) / 2;
         this->connectionLagInfoArray[player].subtractedTime
             = (timeGetTime() - this->connectionLagInfoArray[player].now) / 2;
-        if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+        if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
             return;
         }
         this->connectionLagInfoArray[player].checkFor0 = 1;

@@ -12,8 +12,8 @@ namespace Synchrony {
     int GameSynchronyState::computeSomeHashOnUnitArray()
     {
         return MACRO_CALL_MEMBER(
-            OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-            sizeof(DAT_UnitsState::instance.units), (int*)DAT_UnitsState::instance.units);
+            OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::computeHash, (&DAT_DirectionAlgorithmState))(
+            sizeof(DAT_UnitsState.units), (int*)DAT_UnitsState.units);
     }
 
 }

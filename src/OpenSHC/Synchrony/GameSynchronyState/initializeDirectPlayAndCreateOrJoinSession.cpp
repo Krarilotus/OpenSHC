@@ -40,8 +40,8 @@ namespace Synchrony {
                 this->DPLAYX_4A->Release();
                 this->DPLAYX_4A = NULL;
             }
-            result = CoCreateInstance(GUID_CLSID_DirectPlay::instance, NULL, CLSCTX_INPROC_SERVER,
-                GUID_IID_IDirectPlay4::instance, (LPVOID*)&directPlay);
+            result = CoCreateInstance(GUID_CLSID_DirectPlay, NULL, CLSCTX_INPROC_SERVER,
+                GUID_IID_IDirectPlay4, (LPVOID*)&directPlay);
             if (FAILED(result)) {
                 return result;
             }
@@ -57,15 +57,15 @@ namespace Synchrony {
                 description.dwSize = sizeof(description);
                 description.dwFlags = DPSESSION_OPTIMIZELATENCY | DPSESSION_DIRECTPLAYPROTOCOL | DPSESSION_KEEPALIVE
                     | DPSESSION_MIGRATEHOST;
-                description.guidApplication = GUID_APP::instance;
+                description.guidApplication = GUID_APP;
                 description.dwMaxPlayers = 8;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setDPlaySessionNameValue, this)();
                 description.lpszSessionName = this->DPLAYX_SessionName;
                 result = directPlay->Open(&description, DirectPlay::OFE_CREATE);
             } else {
                 // A client only opens the session once it has picked one from the enumeration.
-                DPLAY_InterfacePointer::instance = directPlay;
-                DPLAY_CurrentSessionGUID::instance = GUID_NULL::instance;
+                DPLAY_InterfacePointer = directPlay;
+                DPLAY_CurrentSessionGUID = GUID_NULL;
                 this->DPLAYX_4A = directPlay;
                 return DP_OK;
             }
@@ -77,8 +77,8 @@ namespace Synchrony {
             DPSESSIONDESC2 description;
             MACRO_CALL(OS_Func::_memset)(&description, 0, sizeof(description));
             description.dwSize = sizeof(description);
-            description.guidApplication = GUID_APP::instance;
-            description.guidInstance = DPLAY_CurrentSessionGUID::instance;
+            description.guidApplication = GUID_APP;
+            description.guidInstance = DPLAY_CurrentSessionGUID;
             result = enumerationDirectPlay->Open(&description, DirectPlay::OFE_JOIN);
         }
         if (FAILED(result)) {
