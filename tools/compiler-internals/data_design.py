@@ -181,12 +181,10 @@ def main(argv):
     # initialized .data every referenced address is its own item, because the project typed several objects'
     # initialized data as one *DefinedData struct there. Referenced addresses outside any typed global are items too.
     item_users = collections.defaultdict(set)
-    global_item = {}
     for v, fs in users.items():
         i = typed(v)
         if i is not None and section(v) != 'data':
             item_users[starts[i]].update(fs)
-            global_item[i] = starts[i]
         else:
             item_users[v].update(fs)
     per = collections.defaultdict(set)  # global index -> users
