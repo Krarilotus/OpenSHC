@@ -11,10 +11,10 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471DF0
     void ResourceManager::resetOpenFileNameStruct()
     {
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->openFileNameA), '\0', &this->openFileNameA);
         this->openFileNameA.lStructSize = sizeof(this->openFileNameA);
-        this->openFileNameA.hwndOwner = DAT_WindowAndDirectDraw::instance.windowHandle;
+        this->openFileNameA.hwndOwner = DAT_WindowAndDirectDraw.windowHandle;
         this->openFileNameA.lpstrFile = this->strFile;
         this->openFileNameA.nMaxFile = 1000;
         this->openFileNameA.lpstrFileTitle = this->strFileTitle;

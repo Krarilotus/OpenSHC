@@ -35,23 +35,23 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00478C60
     void ResourceManager::mapNames_filterMapsIfMapLock()
     {
-        int const currentFileNumber = DAT_ResourceManager::instance.mapFileCounter;
+        int const currentFileNumber = DAT_ResourceManager.mapFileCounter;
 
         int id2 = 0;
         for (int id1 = 0; id1 < currentFileNumber; ++id1) {
             char* mapName = MACRO_CALL_MEMBER(
-                ResourceManager_Func::mapNames_getLoadedMapNameForIndex, DAT_ResourceManager::ptr)(id1);
+                ResourceManager_Func::mapNames_getLoadedMapNameForIndex, (&DAT_ResourceManager))(id1);
 
             char mapFileName[1008];
             strcpy(mapFileName, mapName);
             strcat(mapFileName, s__map_005a2294);
             MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, this)(FRT_MAPS, mapFileName);
-            MACRO_CALL_MEMBER(FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(FALSE);
-            if (DAT_GameCore::instance.savedMapLocked == Map::MLS_EDITABLE) {
+            MACRO_CALL_MEMBER(FilePackager_Func::readMapHeader, (&FilePackagerObj))(FALSE);
+            if (DAT_GameCore.savedMapLocked == Map::MLS_EDITABLE) {
                 MACRO_CALL_MEMBER(ResourceManager_Func::replaceMapNameWith, this)(id1, id2);
                 ++id2;
             } else {
-                --DAT_ResourceManager::instance.mapFileCounter;
+                --DAT_ResourceManager.mapFileCounter;
             }
         }
     }

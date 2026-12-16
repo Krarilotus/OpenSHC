@@ -64,7 +64,7 @@ namespace IO {
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
                     || this->CRASHES_saveUncompressedUnk) {
 
-                    MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                    MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                         this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
@@ -75,7 +75,7 @@ namespace IO {
                     }
                 } else {
 
-                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
+                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, (&DAT_DecoderState))(
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
 

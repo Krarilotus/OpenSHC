@@ -19,7 +19,7 @@ namespace IO {
         this->surface = (unsigned short*)surface;
         this->mbr_0x47c = 0;
         char* _Filename
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         int _fileDescriptor = MACRO_CALL(OS_Func::_ucrt_open)(_Filename, _O_BINARY, 0);
         MACRO_CALL(OS_Func::_ucrt_lseek)(_fileDescriptor, this->bitmapFileHeader.bfOffBits, FILE_BEGIN);
         MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, (void*)this->address, this->size);

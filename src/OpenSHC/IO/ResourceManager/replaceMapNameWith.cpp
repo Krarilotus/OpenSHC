@@ -13,7 +13,7 @@ namespace IO {
         if (id1 == id2) {
             return;
         }
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
             1000, this->loadedMapNames[id1], this->loadedMapNames[id2]);
         this->mapFileTimes[id2] = this->mapFileTimes[id1];
     }

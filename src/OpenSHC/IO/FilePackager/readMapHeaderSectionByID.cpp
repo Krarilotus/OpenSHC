@@ -24,7 +24,7 @@ namespace IO {
         }
 
         char* _Filename
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
 
         int _fileDescriptor = MACRO_CALL(OS_Func::_ucrt_open)(_Filename, _O_BINARY, 0);
         if (_fileDescriptor == -1) {
@@ -82,12 +82,12 @@ namespace IO {
                 && !mapSectionAddrArray->unknown) {
                 if (!this->directory.isCompressed[this->currentlyReadFileSectionIndex]
                     || this->CRASHES_saveUncompressedUnk) {
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                         this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
                 } else {
-                    MACRO_CALL_MEMBER(IO::DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
+                    MACRO_CALL_MEMBER(IO::DecoderState_Func::decodeData, (&DAT_DecoderState))(
                         (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                         this->currentlyReadFileSectionMemory);
                 }

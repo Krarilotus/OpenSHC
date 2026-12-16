@@ -12,9 +12,9 @@ namespace IO {
     BOOLEnum ResourceManager::readNextPartOfCurrentResourceIntoMemory(
         void* destination, int partSize, char* fileExtension)
     {
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             1000, '\0', this->resourceFileNameArray[0]);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::putFileNameAndAppendFileExtension, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::putFileNameAndAppendFileExtension, (&DAT_LowLevelMemory))(
             this->resourceFileNameArray[this->currentActiveResourceType], this->resourceFileNameArray[0],
             fileExtension);
 

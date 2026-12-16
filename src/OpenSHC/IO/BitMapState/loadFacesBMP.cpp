@@ -12,7 +12,7 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x004788A0
     void BitMapState::loadFacesBMP()
     {
-        MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+        MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
             FRT_BMP, s_faces_bmp_005a6500);
         MACRO_CALL_MEMBER(BitMapState_Func::loadBitmapHeader, this)();
 

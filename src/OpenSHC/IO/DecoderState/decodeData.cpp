@@ -11,11 +11,11 @@ namespace IO {
     dword DecoderState::decodeData(void* source, void* destination)
     {
         void* sourcePtr = source;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
             4, sourcePtr, &this->sizeUncompressed);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
             4, (void*)((int)sourcePtr + 4), &this->sizeCompressed);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
             4, (void*)((int)sourcePtr + 8), &source);
         MACRO_CALL_MEMBER(DecoderState_Func::doExplode, this)((int*)&this->crc32, (undefined*)((int)sourcePtr + 12),
             this->sizeCompressed, (undefined*)destination, this->sizeUncompressed);

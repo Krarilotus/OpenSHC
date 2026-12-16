@@ -14,9 +14,9 @@ namespace IO {
     {
         // Why do these not use the complete size? Or it the array not 1001 bytes? But what about the instructions that
         // basically use this number?
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             1000, '\0', this->resourceFileNameArray[0]);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::putFileNameAndAppendFileExtension, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::putFileNameAndAppendFileExtension, (&DAT_LowLevelMemory))(
             this->resourceFileNameArray[this->currentActiveResourceType], this->resourceFileNameArray[0],
             fileExtension);
 

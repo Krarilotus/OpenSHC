@@ -14,7 +14,7 @@ namespace IO {
         MACRO_CALL_MEMBER(ResourceManager_Func::resetOpenFileNameStruct, this)();
         MACRO_CALL_MEMBER(ResourceManager_Func::setSoundFileFilter, this)();
         this->openFileNameA.lpstrTitle = s_Select_sound_file_to_import_005a62a0;
-        MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+        MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, (&DAT_MouseState))();
         return GetOpenFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }
 

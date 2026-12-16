@@ -12,7 +12,7 @@ namespace IO {
     void BitMapState::loadBitmapHeader()
     {
         char* fileName
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         int fileHandle = MACRO_CALL(OS_Func::_ucrt_open)(fileName, _O_BINARY, 0);
         MACRO_CALL(OS_Func::_ucrt_read)(fileHandle, &this->bitmapFileHeader, 0xe);
         MACRO_CALL(OS_Func::_ucrt_read)(fileHandle, &this->bitmapInfoHeader, 0x28);
@@ -49,7 +49,7 @@ namespace IO {
         }
         this->paletteStart = this->bitmapFileHeader.bfOffBits - this->paletteSize;
         char* fileNameForReOpen
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         int fileHandleReOpen = MACRO_CALL(OS_Func::_ucrt_open)(fileNameForReOpen, _O_BINARY, 0);
         MACRO_CALL(OS_Func::_ucrt_lseek)(fileHandleReOpen, this->paletteStart, FILE_BEGIN);
         MACRO_CALL(OS_Func::_ucrt_read)(fileHandleReOpen, this->palette, this->paletteSize);

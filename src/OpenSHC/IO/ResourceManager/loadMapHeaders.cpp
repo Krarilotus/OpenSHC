@@ -30,26 +30,26 @@ namespace IO {
             char resourceFileName[1008];
             strcpy(resourceFileName, mapName);
             strcat(resourceFileName, s__map_005a2294);
-            MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+            MACRO_CALL_MEMBER(ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
                 FRT_MAPS, resourceFileName);
-            MACRO_CALL_MEMBER(FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(FALSE);
+            MACRO_CALL_MEMBER(FilePackager_Func::readMapHeader, (&FilePackagerObj))(FALSE);
 
             this->mapMetaInfoArray[mapIndex].loadedMapsChecksumArray
-                = MACRO_CALL_MEMBER(ResourceManager_Func::fileHashFunctionByteByByte, DAT_ResourceManager::ptr)();
-            this->mapMetaInfoArray[mapIndex].mapType = DAT_GameCore::instance.mapType;
-            this->mapMetaInfoArray[mapIndex].mapLocked = DAT_GameCore::instance.savedMapLocked;
-            this->mapMetaInfoArray[mapIndex].mapBalance = DAT_GameCore::instance.savedMapBalance;
-            this->mapMetaInfoArray[mapIndex].mapEndInt2 = DAT_GameCore::instance.savedMapEndInt2;
-            this->mapMetaInfoArray[mapIndex].mapPlayerCount = DAT_GameCore::instance.mapPlayerCount;
-            this->mapMetaInfoArray[mapIndex].int0 = DAT_MapPropertiesState::instance.scenarionMissionType;
-            this->mapMetaInfoArray[mapIndex].mapType2 = DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion;
+                = MACRO_CALL_MEMBER(ResourceManager_Func::fileHashFunctionByteByByte, (&DAT_ResourceManager))();
+            this->mapMetaInfoArray[mapIndex].mapType = DAT_GameCore.mapType;
+            this->mapMetaInfoArray[mapIndex].mapLocked = DAT_GameCore.savedMapLocked;
+            this->mapMetaInfoArray[mapIndex].mapBalance = DAT_GameCore.savedMapBalance;
+            this->mapMetaInfoArray[mapIndex].mapEndInt2 = DAT_GameCore.savedMapEndInt2;
+            this->mapMetaInfoArray[mapIndex].mapPlayerCount = DAT_GameCore.mapPlayerCount;
+            this->mapMetaInfoArray[mapIndex].int0 = DAT_MapPropertiesState.scenarionMissionType;
+            this->mapMetaInfoArray[mapIndex].mapType2 = DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion;
 
             int _progress = mapIndex * 100;
             if (drawLoadingBar == TRUE) {
                 MACRO_CALL_MEMBER(
-                    UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk, DAT_TextureRenderCoreObject::ptr)(
-                    (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress::instance),
-                    DAT_LoadingBarProgress::instance + 180);
+                    UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk, (&DAT_TextureRenderCoreObject))(
+                    (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress),
+                    DAT_LoadingBarProgress + 180);
             }
         }
     }

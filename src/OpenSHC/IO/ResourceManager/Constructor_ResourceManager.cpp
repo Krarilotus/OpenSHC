@@ -13,7 +13,7 @@ namespace IO {
         this->mapFileCounter = 0;
 
         // FIXME?: Assuming the loadedMapNames is [500][1001], then this fill does not null the entire array.
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             500000, 0, this->loadedMapNames);
     }
 

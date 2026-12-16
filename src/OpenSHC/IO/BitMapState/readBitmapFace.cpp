@@ -31,9 +31,9 @@ namespace IO {
                 }
             }
         }
-        DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[faceIndex] = BC_FACE_SIZE;
+        DAT_TextureRenderCoreObject.bitmapFaceSizes[faceIndex] = BC_FACE_SIZE;
         MACRO_CALL(OS_Func::_memcpy)(
-            (void*)((int)DAT_TextureRenderCoreObject::instance.bitmapsFaces_0x94 + faceIndex * BC_FACE_SIZE),
+            (void*)((int)DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + faceIndex * BC_FACE_SIZE),
             copySurfaceOrigin, BC_FACE_SIZE);
         MACRO_CALL(OS_Func::_free_base)(copySurfaceOrigin);
     }

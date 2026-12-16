@@ -51,7 +51,7 @@ namespace IO {
         filetimeBias.ft_scalar *= 600000000; // transform into filetime ticks
 
         this->mapFileCounter = 0;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             500000, 0, this->loadedMapNames);
 
         HANDLE _handle;
@@ -63,7 +63,7 @@ namespace IO {
         }
 
         while (this->mapFileCounter < 500) {
-            MACRO_CALL_MEMBER(LowLevelMemory_Func::copyStringUntilFirstDot, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(LowLevelMemory_Func::copyStringUntilFirstDot, (&DAT_LowLevelMemory))(
                 _win32FindData.cFileName, this->loadedMapNames[this->mapFileCounter]);
 
             {
@@ -118,7 +118,7 @@ namespace IO {
                     }
                 }
 
-                MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                     1000, '\0', this->loadedMapNames[this->mapFileCounter]);
                 --this->mapFileCounter;
 

@@ -26,24 +26,24 @@ namespace IO {
                 return;
             }
             MACRO_CALL(OS_Func::_memset)(
-                DAT_MinimapViewState::instance.loadedMiniMap, 0, sizeof(DAT_MinimapViewState::instance.loadedMiniMap));
+                DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
         }
 
-        DAT_GameCore::instance.mapDescription[0] = '\0';
-        DAT_GameCore::instance.mapType = 0;
-        DAT_GameCore::instance.savedMapLocked = Map::MLS_EDITABLE;
-        DAT_GameCore::instance.mapU4Int0_2 = 0;
-        DAT_GameCore::instance.mapU4Int1_2 = 0;
-        DAT_GameCore::instance.savedMapBalance = 0;
-        DAT_GameCore::instance.savedMapEndInt2 = 0;
+        DAT_GameCore.mapDescription[0] = '\0';
+        DAT_GameCore.mapType = 0;
+        DAT_GameCore.savedMapLocked = Map::MLS_EDITABLE;
+        DAT_GameCore.mapU4Int0_2 = 0;
+        DAT_GameCore.mapU4Int1_2 = 0;
+        DAT_GameCore.savedMapBalance = 0;
+        DAT_GameCore.savedMapEndInt2 = 0;
 
         for (int i = 0; i < 8; i++) {
-            DAT_GameCore::instance.keepPositions[i].x = -1;
-            DAT_GameCore::instance.keepPositions[i].y = -1;
+            DAT_GameCore.keepPositions[i].x = -1;
+            DAT_GameCore.keepPositions[i].y = -1;
         }
 
         char* _nameOfActiveResource
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         int _fileHandle = MACRO_CALL(OS_Func::_ucrt_open)(_nameOfActiveResource, _O_BINARY, 0);
         if (_fileHandle == -1) {
             if (_dynamicHeaderBuffer) {
@@ -65,73 +65,73 @@ namespace IO {
 
                 if (loadPreviewUnk) {
                     MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, _dynamicHeaderBuffer, _dataLength);
-                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
-                        _dynamicHeaderBuffer, DAT_MinimapViewState::instance.loadedMiniMap);
+                    MACRO_CALL_MEMBER(DecoderState_Func::decodeData, (&DAT_DecoderState))(
+                        _dynamicHeaderBuffer, DAT_MinimapViewState.loadedMiniMap);
                     MACRO_CALL_MEMBER(
-                        UI::MinimapViewState_Func::convertLoadedMinimapColors, DAT_MinimapViewState::ptr)();
+                        UI::MinimapViewState_Func::convertLoadedMinimapColors, (&DAT_MinimapViewState))();
                 } else {
                     MACRO_CALL(OS_Func::_ucrt_lseek)(_fileHandle, _dataLength, FILE_CURRENT);
                 }
 
                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &_dataLength, sizeof(_dataLength));
                 if (_dataLength) {
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore::instance.mapDescUseStringTable,
-                        sizeof(DAT_GameCore::instance.mapDescUseStringTable));
-                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore::instance.mapDescUseStringTableIndex,
-                        sizeof(DAT_GameCore::instance.mapDescUseStringTableIndex));
+                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore.mapDescUseStringTable,
+                        sizeof(DAT_GameCore.mapDescUseStringTable));
+                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore.mapDescUseStringTableIndex,
+                        sizeof(DAT_GameCore.mapDescUseStringTableIndex));
 
                     char _compressedDescriptionBuffer[1100];
                     MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, _compressedDescriptionBuffer,
-                        _dataLength - sizeof(DAT_GameCore::instance.mapDescUseStringTable)
-                            - sizeof(DAT_GameCore::instance.mapDescUseStringTableIndex));
+                        _dataLength - sizeof(DAT_GameCore.mapDescUseStringTable)
+                            - sizeof(DAT_GameCore.mapDescUseStringTableIndex));
                     if (loadPreviewUnk) {
-                        MACRO_CALL_MEMBER(DecoderState_Func::decodeData, DAT_DecoderState::ptr)(
-                            _compressedDescriptionBuffer, DAT_GameCore::instance.mapDescription);
+                        MACRO_CALL_MEMBER(DecoderState_Func::decodeData, (&DAT_DecoderState))(
+                            _compressedDescriptionBuffer, DAT_GameCore.mapDescription);
                     }
 
                     MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &_dataLength, sizeof(_dataLength));
                     if (_dataLength) {
                         MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                            &DAT_GameSynchronyState::instance.savedMapTimeInTicks,
-                            sizeof(DAT_GameSynchronyState::instance.savedMapTimeInTicks));
+                            &DAT_GameSynchronyState.savedMapTimeInTicks,
+                            sizeof(DAT_GameSynchronyState.savedMapTimeInTicks));
                         MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                            &DAT_GameSynchronyState::instance.savedUnitsCRC32Hash,
-                            sizeof(DAT_GameSynchronyState::instance.savedUnitsCRC32Hash));
+                            &DAT_GameSynchronyState.savedUnitsCRC32Hash,
+                            sizeof(DAT_GameSynchronyState.savedUnitsCRC32Hash));
 
                         MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &_dataLength, sizeof(_dataLength));
                         if (_dataLength) {
                             MACRO_CALL(OS_Func::_ucrt_read)(
-                                _fileHandle, &DAT_GameCore::instance.mapType, sizeof(DAT_GameCore::instance.mapType));
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, DAT_GameCore::instance.sh1MapKeeps,
-                                sizeof(DAT_GameCore::instance.sh1MapKeeps));
-                            MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore::instance.mapPlayerCount,
-                                sizeof(DAT_GameCore::instance.mapPlayerCount));
+                                _fileHandle, &DAT_GameCore.mapType, sizeof(DAT_GameCore.mapType));
+                            MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, DAT_GameCore.sh1MapKeeps,
+                                sizeof(DAT_GameCore.sh1MapKeeps));
+                            MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore.mapPlayerCount,
+                                sizeof(DAT_GameCore.mapPlayerCount));
 
                             MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &_dataLength, sizeof(_dataLength));
                             if (_dataLength) {
                                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                    &DAT_MapPropertiesState::instance.scenarionMissionType,
-                                    sizeof(DAT_MapPropertiesState::instance.scenarionMissionType));
+                                    &DAT_MapPropertiesState.scenarionMissionType,
+                                    sizeof(DAT_MapPropertiesState.scenarionMissionType));
 
                                 if (_dataLength > 4) {
                                     MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                        &DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion,
-                                        sizeof(DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion));
+                                        &DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion,
+                                        sizeof(DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion));
 
                                     if (_dataLength > 8) {
                                         MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                            &DAT_GameCore::instance.savedMapLocked,
-                                            sizeof(DAT_GameCore::instance.savedMapLocked));
+                                            &DAT_GameCore.savedMapLocked,
+                                            sizeof(DAT_GameCore.savedMapLocked));
 
                                         if (_dataLength > 12) {
                                             MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                                DAT_GameCore::instance.standaloneFilename, _dataLength - 16);
+                                                DAT_GameCore.standaloneFilename, _dataLength - 16);
 
                                             // different then similar structure in readMapOrSavFile (_size >= 93)
                                             if (_dataLength > 93) {
                                                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                                    &DAT_GameCore::instance.savedMapEndInt2,
-                                                    sizeof(DAT_GameCore::instance.savedMapEndInt2));
+                                                    &DAT_GameCore.savedMapEndInt2,
+                                                    sizeof(DAT_GameCore.savedMapEndInt2));
                                             }
                                         }
                                     }
@@ -139,27 +139,27 @@ namespace IO {
 
                                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &_dataLength, sizeof(_dataLength));
                                 if (_dataLength) {
-                                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore::instance.mapU4Int0_2,
-                                        sizeof(DAT_GameCore::instance.mapU4Int0_2));
+                                    MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle, &DAT_GameCore.mapU4Int0_2,
+                                        sizeof(DAT_GameCore.mapU4Int0_2));
 
                                     if (_dataLength > 4) {
                                         MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                            &DAT_GameCore::instance.mapU4Int1_2,
-                                            sizeof(DAT_GameCore::instance.mapU4Int1_2));
+                                            &DAT_GameCore.mapU4Int1_2,
+                                            sizeof(DAT_GameCore.mapU4Int1_2));
 
                                         if (_dataLength > 8) {
                                             MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                                &DAT_GameSynchronyState::instance.DAT_MapU4Int2_2,
-                                                sizeof(DAT_GameSynchronyState::instance.DAT_MapU4Int2_2));
+                                                &DAT_GameSynchronyState.DAT_MapU4Int2_2,
+                                                sizeof(DAT_GameSynchronyState.DAT_MapU4Int2_2));
 
                                             if (_dataLength > 12) {
                                                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                                    &DAT_GameCore::instance.savedMapBalance,
-                                                    sizeof(DAT_GameCore::instance.savedMapBalance));
+                                                    &DAT_GameCore.savedMapBalance,
+                                                    sizeof(DAT_GameCore.savedMapBalance));
 
                                                 MACRO_CALL(OS_Func::_ucrt_read)(_fileHandle,
-                                                    &DAT_GameCore::instance.keepPositions,
-                                                    sizeof(DAT_GameCore::instance.keepPositions));
+                                                    &DAT_GameCore.keepPositions,
+                                                    sizeof(DAT_GameCore.keepPositions));
                                             }
                                         }
                                     }
@@ -173,12 +173,12 @@ namespace IO {
             }
         }
         MACRO_CALL(OS_Func::_ucrt_close)(_fileHandle);
-        DAT_GameCore::instance.mapDescUseStringTable = 0;
+        DAT_GameCore.mapDescUseStringTable = 0;
 
         {
             int _hardcodedMapTextAddressUnk;
             MACRO_CALL(Global_Func::GetStringBasedOnHardcodedMaps)(
-                MACRO_CALL_MEMBER(ResourceManager_Func::getCurrentResourceCoreNameUnk, DAT_ResourceManager::ptr)(),
+                MACRO_CALL_MEMBER(ResourceManager_Func::getCurrentResourceCoreNameUnk, (&DAT_ResourceManager))(),
                 &_hardcodedMapTextAddressUnk);
         }
 
