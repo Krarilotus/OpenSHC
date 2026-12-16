@@ -177,29 +177,29 @@ namespace Audio {
             }
 
             if (actionID < 0 || _soundSet >= 18 || actionID >= 42
-                || !DAT_SpeechDefinedData::instance.UnitSpeech[actionID].numberOfVariations) {
+                || !DAT_SpeechDefinedData.UnitSpeech[actionID].numberOfVariations) {
                 return;
             }
 
-            int const numberOfVariations = DAT_SpeechDefinedData::instance.UnitSpeech[actionID].numberOfVariations;
+            int const numberOfVariations = DAT_SpeechDefinedData.UnitSpeech[actionID].numberOfVariations;
             if (1 < numberOfVariations) {
                 /* Calculate action speech variation. */
-                variationIndex = DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet]++;
-                if (DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet]
+                variationIndex = DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet]++;
+                if (DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet]
                     >= numberOfVariations) {
-                    DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet] = 0;
+                    DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet] = 0;
                 }
             }
             char _filename[64];
             MACRO_CALL(OS_Func::_sprintf)(_filename, s_fx_speech_s_005a4d68,
-                DAT_SpeechDefinedData::instance.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
+                DAT_SpeechDefinedData.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
             if (MACRO_CALL(OS_Func::__stricmp)(_filename, DAT_LastSpeechSFXFilename)
-                || (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+                || (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                         MSS::enums::SND_STR_SPEECH_1)
-                    && !MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+                    && !MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                         MSS::enums::SND_STR_SPEECH_2))) {
                 strcpy(DAT_LastSpeechSFXFilename, _filename);
-                MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(_filename);
+                MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, (&DAT_SoundSystemState))(_filename);
             }
         }
 

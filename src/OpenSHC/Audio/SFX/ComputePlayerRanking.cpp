@@ -21,11 +21,11 @@ namespace Audio {
         }
         int count = 0;
         for (int player = 1; player < 9; player++) {
-            if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
+            if (DAT_GameSynchronyState.finalResults.active[player] == 0) {
                 continue;
             }
             playerPoints[count][0] = player;
-            if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(player)) {
+            if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(player)) {
                 if (player == playerID) {
                     return 0;
                 }

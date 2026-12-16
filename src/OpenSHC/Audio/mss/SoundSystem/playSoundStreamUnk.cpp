@@ -22,8 +22,8 @@ namespace Audio {
             }
             MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(sndStreamIndex);
 
-            if (!this->soundActiveUnk_0x0 || DAT_WindowAndDirectDraw::ptr->isNotProcessingInputEvents
-                || !DAT_WindowAndDirectDraw::ptr->gameFocused || this->streamActiveUnk_0x20[sndStreamIndex]) {
+            if (!this->soundActiveUnk_0x0 || DAT_WindowAndDirectDraw_ptr->isNotProcessingInputEvents
+                || !DAT_WindowAndDirectDraw_ptr->gameFocused || this->streamActiveUnk_0x20[sndStreamIndex]) {
                 return;
             }
 

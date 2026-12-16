@@ -10,11 +10,11 @@ namespace Audio {
         void SoundSystem::setupLossMusic()
         {
             MACRO_CALL_MEMBER(SoundSystem_Func::setupVolumeAndSoundIDWithMultiplier, this)(
-                (eMusicIDs)(DAT_SoundEffectsHelperData1::ptr->DAT_LossMusicVariation + DE::SHCDE::MUSIC_TUNE_LOSE1),
+                (eMusicIDs)(DAT_SoundEffectsHelperData1_ptr->DAT_LossMusicVariation + DE::SHCDE::MUSIC_TUNE_LOSE1),
                 100);
-            ++DAT_SoundEffectsHelperData1::ptr->DAT_LossMusicVariation;
-            if (DAT_SoundEffectsHelperData1::ptr->DAT_LossMusicVariation > 1) {
-                DAT_SoundEffectsHelperData1::ptr->DAT_LossMusicVariation = 0;
+            ++DAT_SoundEffectsHelperData1_ptr->DAT_LossMusicVariation;
+            if (DAT_SoundEffectsHelperData1_ptr->DAT_LossMusicVariation > 1) {
+                DAT_SoundEffectsHelperData1_ptr->DAT_LossMusicVariation = 0;
             }
         }
 

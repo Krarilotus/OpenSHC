@@ -21,14 +21,14 @@ namespace Audio {
             AIL_set_redist_directory(s_miles_005a6cfc);
             MACRO_CALL(MSS_Func::RegisterMilesAILShutdown)();
             AIL_startup();
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.wFormatTag = WAVE_FORMAT_PCM;
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.nChannels = 2;
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.nSamplesPerSec = 44100;
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.nAvgBytesPerSec = 176400;
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.nBlockAlign = 4;
-            DAT_SoundEffectsHelperData1::instance.SND_Waveformat.wBitsPerSample = 16;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.wFormatTag = WAVE_FORMAT_PCM;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.nChannels = 2;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.nSamplesPerSec = 44100;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.nAvgBytesPerSec = 176400;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.nBlockAlign = 4;
+            DAT_SoundEffectsHelperData1.SND_Waveformat.wBitsPerSample = 16;
             BOOL const _waveOpenErrorUnk = AIL_waveOutOpen(
-                &this->digSndDriver_0x4, 0, -1, &DAT_SoundEffectsHelperData1::instance.SND_Waveformat);
+                &this->digSndDriver_0x4, 0, -1, &DAT_SoundEffectsHelperData1.SND_Waveformat);
             if (_waveOpenErrorUnk == AIL_NO_ERROR) {
                 this->waveOutOpenUnk_0x8 = TRUE;
             } else {
@@ -39,7 +39,7 @@ namespace Audio {
             }
 
             MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::zeroBinkPtrAndLoadBinkSoundSystem,
-                DAT_BinkControlState::ptr)(this->digSndDriver_0x4);
+                (&DAT_BinkControlState))(this->digSndDriver_0x4);
             this->streamActiveUnk_0x20[0] = 0;
             this->streamActiveUnk_0x20[1] = 0;
             this->streamActiveUnk_0x20[2] = 0;
@@ -75,9 +75,9 @@ namespace Audio {
                 return;
             }
             unsigned int const uPeriod = min(max(_timeCaps.wPeriodMin, 10), _timeCaps.wPeriodMax);
-            DAT_SoundEffectsHelperData1::instance.SND_SomeTimerResolution = uPeriod;
+            DAT_SoundEffectsHelperData1.SND_SomeTimerResolution = uPeriod;
             timeBeginPeriod(uPeriod);
-            DAT_SFXDefinedData::instance.SomeTimerIdentifier
+            DAT_SFXDefinedData.SomeTimerIdentifier
                 = timeSetEvent(50, uPeriod, MSS_Func::SndSystemTimeCallback::get(), 0, 1);
         }
 

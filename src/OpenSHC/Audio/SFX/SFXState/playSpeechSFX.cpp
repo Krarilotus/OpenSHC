@@ -21,25 +21,25 @@ namespace Audio {
         void SFXState::playSpeechSFX(SpeechEffectID speechID)
         {
             if (speechID < SEID_GENERAL_STARTGAME || SEID_GENERAL_MESSAGE3 < speechID
-                || (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                    && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE
+                || (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                    && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE
                     && SEID_POP_FALLING <= speechID && speechID <= SEID_TAXES_RATE8)) {
                 return;
             }
 
             char fullSoundPath[64];
             MACRO_CALL(OS_Func::_sprintf)(
-                fullSoundPath, s_fx_speech_s_005a4d68, DAT_SpeechDefinedData::instance.SpeechEffectFileArray[speechID]);
+                fullSoundPath, s_fx_speech_s_005a4d68, DAT_SpeechDefinedData.SpeechEffectFileArray[speechID]);
             if (!MACRO_CALL(OS_Func::__stricmp)(fullSoundPath, DAT_LastSpeechSFXFilename)) {
-                if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+                if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                         MSS::enums::SND_STR_SPEECH_1)
-                    || MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+                    || MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                         MSS::enums::SND_STR_SPEECH_2)) {
                     return;
                 }
             }
             strcpy(DAT_LastSpeechSFXFilename, fullSoundPath);
-            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(fullSoundPath);
+            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, (&DAT_SoundSystemState))(fullSoundPath);
         }
 
     }

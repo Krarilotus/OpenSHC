@@ -12,7 +12,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479AB0
         BOOLEnum SoundSystem::shouldSoundXNotBePlaying()
         {
-            if (DAT_GameState::ptr->playerDataArray[DAT_GameSynchronyState::ptr->currentPlayerSlotID]
+            if (DAT_GameState_ptr->playerDataArray[DAT_GameSynchronyState_ptr->currentPlayerSlotID]
                     .playerDeathRelated) {
                 return FALSE;
             }

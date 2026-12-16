@@ -19,7 +19,7 @@ namespace Audio {
             }
             strcpy(this->currIdSoundFilenameUnk_0x84, filename);
             int const _volume
-                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(filename);
+                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, (&DAT_SFXState))(filename);
             this->currIdSoundFileVolumeUnk_0x150 = _volume;
             this->streamFileVolumeNextUnk_0x48[0] = (this->musicVolumePercent * _volume) / 100;
             MACRO_CALL_MEMBER(SoundSystem_Func::playSoundStreamUnk, this)(enums::SND_STR_MUSIC, filename, flagsAndLoop);

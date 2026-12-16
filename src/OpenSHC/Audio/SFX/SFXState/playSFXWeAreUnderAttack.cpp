@@ -13,11 +13,11 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A6E0
         void SFXState::playSFXWeAreUnderAttack()
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                 return;
             }
             if (60000 <= timeGetTime() - DAT_SFX_Cooldown_WeAreUnderAttack) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, (&DAT_SFXState))(
                     s_General_Warning10_wav_005a4dd8);
             }
             DAT_SFX_Cooldown_WeAreUnderAttack = timeGetTime();

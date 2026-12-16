@@ -17,11 +17,11 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A5A0
         void SFXState::playSpeechSFXFile(char* filename)
         {
-            if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+            if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                     MSS::enums::SND_STR_SPEECH_1)) {
                 return;
             }
-            if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+            if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, (&DAT_SoundSystemState))(
                     MSS::enums::SND_STR_SPEECH_2)) {
                 return;
             }
@@ -29,7 +29,7 @@ namespace Audio {
 
             char _filePath[64];
             MACRO_CALL(OS_Func::_sprintf)(_filePath, s_fx_speech_s_005a4d68, filename);
-            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(_filePath);
+            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, (&DAT_SoundSystemState))(_filePath);
         }
 
     }

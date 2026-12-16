@@ -15,21 +15,21 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A620
         void SFXState::playVictoryMusic678()
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_EDITOR) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_EDITOR) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_SIEGE_THAT) {
                 return;
             }
             if ((DAT_VictoryMusicVariation == 0 || DAT_VictoryMusicVariation == 2)
-                && (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                && (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                             .id
                         <= 0
-                    || DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .lordID
                         <= 0)) {
                 DAT_VictoryMusicVariation = 1;

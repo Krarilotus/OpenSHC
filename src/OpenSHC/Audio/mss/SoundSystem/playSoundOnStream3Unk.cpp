@@ -16,12 +16,12 @@ namespace Audio {
                 return;
             }
             int const volume
-                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(filename);
+                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, (&DAT_SFXState))(filename);
             this->streamFileVolumeNextUnk_0x48[3] = volume;
             this->streamFileVolumeNextUnk_0x48[4] = volume;
             MACRO_CALL_MEMBER(SoundSystem_Func::playSoundStreamUnk, this)(
                 enums::SND_STR_SPEECH_1, filename, flagsAndLoopCount);
-            DAT_SoundSystemState::instance.lastUsedSpeechStreamUnk_0x3284 = 3;
+            DAT_SoundSystemState.lastUsedSpeechStreamUnk_0x3284 = 3;
         }
     }
 

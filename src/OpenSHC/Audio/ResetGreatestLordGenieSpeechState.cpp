@@ -35,7 +35,7 @@ namespace Audio {
 
         DAT_CurrentPlayerUnitLosses = 0;
         for (int i = 0; i < 9; i++) {
-            DAT_UnitValueLossesPerEnemyPlayer::instance[i] = 0;
+            DAT_UnitValueLossesPerEnemyPlayer[i] = 0;
         }
         memset(DAT_CurrentPlayerUnitLossesHistory, 0, sizeof(DAT_CurrentPlayerUnitLossesHistory));
         memset(

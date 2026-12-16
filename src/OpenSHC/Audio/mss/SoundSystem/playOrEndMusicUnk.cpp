@@ -19,7 +19,7 @@ namespace Audio {
             }
             strcpy(this->currIdSoundFilenameUnk_0x84, filename);
             this->currIdSoundFileVolumeUnk_0x150
-                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(filename);
+                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, (&DAT_SFXState))(filename);
             if (this->musicFadeState == 1) {
                 this->streamFileVolumeNextUnk_0x48[0] = 0;
             } else {

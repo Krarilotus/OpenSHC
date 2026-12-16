@@ -35,58 +35,58 @@ namespace Audio {
             if (this->sampleBufferSizeUnk_0x184 != readFileBytes) {
                 MACRO_CALL_MEMBER(SoundSystem_Func::playRandomBackgroundMusicUnk, this)();
 
-                if (DAT_GameCore::ptr->currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_PICTURE
-                    || DAT_GameCore::ptr->currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_INTRO
-                    || DAT_GameCore::ptr->currentMenuViewType == UI::Enums::MVT_SCENARIO_DESCRIPTION) {
+                if (DAT_GameCore_ptr->currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_PICTURE
+                    || DAT_GameCore_ptr->currentMenuViewType == UI::Enums::MVT_HISTORIC_MISSION_INTRO
+                    || DAT_GameCore_ptr->currentMenuViewType == UI::Enums::MVT_SCENARIO_DESCRIPTION) {
                     if (this->sec_Section1055_0x3274 == 50) {
                         MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(
-                            DAT_SFXDefinedData::ptr->Pointers[72].musicFile);
+                            DAT_SFXDefinedData_ptr->Pointers[72].musicFile);
                     } else if (this->sec_Section1055_0x3274 == 72) {
                         MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(
-                            DAT_SFXDefinedData::ptr->Pointers[50].musicFile);
+                            DAT_SFXDefinedData_ptr->Pointers[50].musicFile);
                     }
                 }
 
-                if (DAT_GameCore::ptr->currentMenuViewType == UI::Enums::MVT_CREDITS) {
+                if (DAT_GameCore_ptr->currentMenuViewType == UI::Enums::MVT_CREDITS) {
                     MACRO_CALL_MEMBER(SoundSystem_Func::playDarMehqOrGlory, this)();
                 }
 
                 if (this->sec_Section1055_0x3274 >= 73) {
                     if (this->sec_Section1055_0x3274 >= 97) {
-                        if (0 < DAT_SoundEffectsHelperData1::ptr->field_0x50) {
+                        if (0 < DAT_SoundEffectsHelperData1_ptr->field_0x50) {
                             int _selection;
                             for (int i = 0; i < 16; ++i) {
                                 /* this call is in a different thread! */
-                                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                                _selection = SEC_RNG::ptr->currentNumber1 % 19;
+                                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, (&SEC_RNG))();
+                                _selection = SEC_RNG_ptr->currentNumber1 % 19;
                                 if (_selection
-                                    != DAT_SoundEffectsHelperData1::ptr->DAT_RandomVariationCurrentPlayingMusic_02)
+                                    != DAT_SoundEffectsHelperData1_ptr->DAT_RandomVariationCurrentPlayingMusic_02)
                                     break;
                             }
-                            DAT_SoundEffectsHelperData1::ptr->DAT_RandomVariationCurrentPlayingMusic_02 = _selection;
+                            DAT_SoundEffectsHelperData1_ptr->DAT_RandomVariationCurrentPlayingMusic_02 = _selection;
                             MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(
-                                DAT_SFXDefinedData::ptr->Pointers[_selection + 97].musicFile);
-                            --DAT_SoundEffectsHelperData1::ptr->field_0x50;
-                            if (DAT_SoundEffectsHelperData1::ptr->field_0x50 > 3) {
-                                DAT_SoundEffectsHelperData1::ptr->field_0x50 = 0;
+                                DAT_SFXDefinedData_ptr->Pointers[_selection + 97].musicFile);
+                            --DAT_SoundEffectsHelperData1_ptr->field_0x50;
+                            if (DAT_SoundEffectsHelperData1_ptr->field_0x50 > 3) {
+                                DAT_SoundEffectsHelperData1_ptr->field_0x50 = 0;
                             }
                         }
                     } else {
-                        if (0 < DAT_SoundEffectsHelperData1::ptr->DAT_NegativeCountdownMin1ToMin4Becomes0) {
+                        if (0 < DAT_SoundEffectsHelperData1_ptr->DAT_NegativeCountdownMin1ToMin4Becomes0) {
                             int _selection;
                             for (int i = 0; i < 16; ++i) {
-                                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                                _selection = SEC_RNG::ptr->currentNumber1 % 24;
+                                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, (&SEC_RNG))();
+                                _selection = SEC_RNG_ptr->currentNumber1 % 24;
                                 if (_selection
-                                    != DAT_SoundEffectsHelperData1::ptr->DAT_RandomVariationCurrentPlayingMusic_01)
+                                    != DAT_SoundEffectsHelperData1_ptr->DAT_RandomVariationCurrentPlayingMusic_01)
                                     break;
                             }
-                            DAT_SoundEffectsHelperData1::ptr->DAT_RandomVariationCurrentPlayingMusic_01 = _selection;
+                            DAT_SoundEffectsHelperData1_ptr->DAT_RandomVariationCurrentPlayingMusic_01 = _selection;
                             MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(
-                                DAT_SFXDefinedData::ptr->Pointers[_selection + 73].musicFile);
-                            DAT_SoundEffectsHelperData1::ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 += -1;
-                            if (DAT_SoundEffectsHelperData1::ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 > 3) {
-                                DAT_SoundEffectsHelperData1::ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
+                                DAT_SFXDefinedData_ptr->Pointers[_selection + 73].musicFile);
+                            DAT_SoundEffectsHelperData1_ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 += -1;
+                            if (DAT_SoundEffectsHelperData1_ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 > 3) {
+                                DAT_SoundEffectsHelperData1_ptr->DAT_NegativeCountdownMin1ToMin4Becomes0 = 0;
                             }
                         }
                     }
