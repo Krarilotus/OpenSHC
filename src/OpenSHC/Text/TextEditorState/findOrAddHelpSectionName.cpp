@@ -21,7 +21,7 @@ namespace Text {
         // FIXME:: This should overflow the buffer if filled to much. The counter can reach 500, which is one over the
         // buffer, ignoring that it will just overwrite this again and again.
         helpSectionId = this->counter;
-        strcpy(DAT_UserHelpDefinedData::instance.HelpSections[helpSectionId], param_1);
+        strcpy(DAT_UserHelpDefinedData.HelpSections[helpSectionId], param_1);
         if (this->counter < 500) {
             ++this->counter;
         }

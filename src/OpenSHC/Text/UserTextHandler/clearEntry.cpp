@@ -10,7 +10,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472BE0
     void UserTextHandler::clearEntry(int textIndex)
     {
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->textArray[textIndex]), 0, this->textArray[textIndex]);
         this->textContentLengthArray[textIndex] = 0;
         this->textCursorIndexArray[textIndex] = 0;

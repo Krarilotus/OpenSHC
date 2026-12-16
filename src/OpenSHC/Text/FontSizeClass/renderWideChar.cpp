@@ -12,7 +12,7 @@ namespace Text {
     {
         return MACRO_CALL_MEMBER(FontSizeClass_Func::renderCharUnk, this)(
             MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::singleWideCharToMultiByte,
-                DAT_WideCharMultiByteState::ptr)(wideChar),
+                (&DAT_WideCharMultiByteState))(wideChar),
             xPos, yPos, bgr24, blendStrengthUnk);
     }
 

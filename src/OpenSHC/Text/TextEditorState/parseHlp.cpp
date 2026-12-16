@@ -32,10 +32,10 @@ namespace Text {
 
         int loadedGraphics[4] = { 0, 0, 0, 0 };
         this->customHelpTextLength = 0;
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             40000, NULL, this->DAT_PointerToTemporaryTextMemory);
         filePointer[0] = MACRO_CALL_MEMBER(TextEditorState_Func::readCrusaderHelpHlp, this)(
-            DAT_UserHelpDefinedData::instance.HelpSections[currentHelpSectionID]);
+            DAT_UserHelpDefinedData.HelpSections[currentHelpSectionID]);
         if (!filePointer[0]) {
             return;
         }
@@ -76,11 +76,11 @@ namespace Text {
                                 if (resourceName) {
                                     char resourceNameChars[1000];
                                     MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                                        DAT_WideCharMultiByteState::ptr)(resourceNameChars, resourceName);
+                                        (&DAT_WideCharMultiByteState))(resourceNameChars, resourceName);
 
                                     bool validPic = true;
                                     if (!MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::checkGfxResourceExists,
-                                            DAT_TextureRenderCoreObject::ptr)(resourceNameChars)) {
+                                            (&DAT_TextureRenderCoreObject))(resourceNameChars)) {
                                         validPic = false;
                                     } else if (!MACRO_CALL(OS_Func::__stricmp)(
                                                    resourceNameChars, s_st99_dog_cage_tgx_005a5728)) {
@@ -188,7 +188,7 @@ namespace Text {
                                 if (linkName) {
                                     char linkNameChars[1000];
                                     MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                                        DAT_WideCharMultiByteState::ptr)(linkNameChars, linkName);
+                                        (&DAT_WideCharMultiByteState))(linkNameChars, linkName);
                                     int const helpSectionIndex = MACRO_CALL_MEMBER(
                                         TextEditorState_Func::findOrAddHelpSectionName, this)(linkNameChars);
                                     this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_LINK;
@@ -229,7 +229,7 @@ namespace Text {
                                 if (soundName) {
                                     char soundNameChars[1000];
                                     MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                                        DAT_WideCharMultiByteState::ptr)(soundNameChars, soundName);
+                                        (&DAT_WideCharMultiByteState))(soundNameChars, soundName);
                                     int const soundIndex = MACRO_CALL_MEMBER(
                                         TextEditorState_Func::findOrAddSoundName, this)(soundNameChars);
                                     this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_SOUND;
@@ -241,14 +241,14 @@ namespace Text {
 
                         } else if (!MACRO_CALL(OS_Func::__wcsicmp)(u_include_005a5658, hlpTag)) {
                             if (bodyActive) {
-                                if (DAT_TextEditorState::instance.useAlternateHelpTab) {
+                                if (DAT_TextEditorState.useAlternateHelpTab) {
                                     wchar_t* includeName = MACRO_CALL_MEMBER(TextEditorState_Func::parseHLPPart, this)(
                                         filePointer[_filePointerIndex]);
                                     if (includeName) {
                                         char includeNameChars[1000];
                                         MACRO_CALL_MEMBER(
                                             Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                                            DAT_WideCharMultiByteState::ptr)(includeNameChars, includeName);
+                                            (&DAT_WideCharMultiByteState))(includeNameChars, includeName);
                                         int const helpSectionIndex = MACRO_CALL_MEMBER(
                                             TextEditorState_Func::findOrAddHelpSectionName, this)(includeNameChars);
                                         this->DAT_PointerToTemporaryTextMemory[textMemIndex++] = Enums::HTT_INCLUDE;
@@ -263,7 +263,7 @@ namespace Text {
                                         char includeNameChars[1000];
                                         MACRO_CALL_MEMBER(
                                             Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                                            DAT_WideCharMultiByteState::ptr)(includeNameChars, includeName);
+                                            (&DAT_WideCharMultiByteState))(includeNameChars, includeName);
                                         int sectionId = MACRO_CALL_MEMBER(
                                             TextEditorState_Func::findOrAddHelpSectionName, this)(includeNameChars);
                                         ++_filePointerIndex;
@@ -272,7 +272,7 @@ namespace Text {
                                         loadedGraphics[_filePointerIndex] = 0;
                                         filePointer[_filePointerIndex]
                                             = MACRO_CALL_MEMBER(TextEditorState_Func::readCrusaderHelpHlp, this)(
-                                                DAT_UserHelpDefinedData::instance.HelpSections[sectionId]);
+                                                DAT_UserHelpDefinedData.HelpSections[sectionId]);
                                         continue;
                                     }
                                 }

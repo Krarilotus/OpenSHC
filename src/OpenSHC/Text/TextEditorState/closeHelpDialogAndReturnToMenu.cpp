@@ -23,7 +23,7 @@ namespace Text {
         this->isDialogStateInitialized = 0;
 
         if (this->isCustomTextMode) {
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
                 UI::Enums::MMT_NONE, FALSE);
             for (int i = 0; i < 20; ++i) {
                 this->intArray1[i] = 0;
@@ -31,40 +31,40 @@ namespace Text {
             if (this->customHelpTextPointer) {
                 if (!this->isCustomHelpTextWide) {
                     MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                        DAT_WideCharMultiByteState::ptr)(this->customHelpTextPointer,
+                        (&DAT_WideCharMultiByteState))(this->customHelpTextPointer,
                         this->DAT_PointerToTemporaryTextMemory, this->customHelpTextBufferSize);
                 } else {
                     MACRO_CALL(OS_Func::_wcsncpy)((wchar_t*)this->customHelpTextPointer,
                         this->DAT_PointerToTemporaryTextMemory, this->customHelpTextBufferSize);
                 }
             }
-            DAT_MenuView_TriggerPrepare::instance = TRUE;
+            DAT_MenuView_TriggerPrepare = TRUE;
 
         } else if (this->helpDialogVariant == 0) {
 
             if (this->savedMenuViewType == UI::Enums::MVT_BUILD_MENU) {
-                DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = this->savedActiveMenuTab;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = this->savedActiveMenuTab;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     (UI::Enums::MenuViewType)this->savedMenuViewType, 0);
 
             } else if (this->savedMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab = this->savedActiveMenuTab;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.landscapingmenuMenuTabToSwitchTo.buildMenuTab = this->savedActiveMenuTab;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     (UI::Enums::MenuViewType)this->savedMenuViewType, 0);
 
             } else if (this->savedMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
-                DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = this->savedActiveMenuTab;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = this->savedActiveMenuTab;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     (UI::Enums::MenuViewType)this->savedMenuViewType, 0);
 
             } else {
-                DAT_GameCore::instance.menuTabToSwitchTo.tabType = this->savedActiveMenuTab;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.menuTabToSwitchTo.tabType = this->savedActiveMenuTab;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     (UI::Enums::MenuViewType)this->savedMenuViewType, 0);
             }
 
         } else {
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
                 UI::Enums::MMT_NONE, FALSE);
             for (int i = 0; i < 20; ++i) {
                 this->intArray1[i] = 0;

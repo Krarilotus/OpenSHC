@@ -31,7 +31,7 @@ namespace Text {
         LPWSTR wideText = (LPWSTR)MACRO_CALL(OS_Func::_malloc)(702000);
         MACRO_CALL(OS_Func::_ucrt_read)(file, wideText, 702000);
         MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(this->textStart, wideText, 351000);
+            (&DAT_WideCharMultiByteState))(this->textStart, wideText, 351000);
         this->alternativeCodePageUsedUnk = FALSE;
         this->gameLanguage = GL_ENGLISH;
         if (MACRO_CALL(OS_Func::__stricmp)(s_polish_005a632c,
@@ -40,7 +40,7 @@ namespace Text {
             this->codePage = WindowsHelper::Enums::CP_WINDOWS_1250;
             this->alternativeCodePageUsedUnk = TRUE;
             MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                DAT_WideCharMultiByteState::ptr)(this->textStart, wideText, 351000);
+                (&DAT_WideCharMultiByteState))(this->textStart, wideText, 351000);
             this->gameLanguage = GL_POLISH;
         } else if (MACRO_CALL(OS_Func::__stricmp)(s_english_005a6324,
                        MACRO_CALL_MEMBER(TextManager_Func::getTextStringInGroupAtOffset, this)(
@@ -77,7 +77,7 @@ namespace Text {
         this->field_0x1348 = 1;
         this->field_0x24 = 0;
         this->field_0x28 = 0;
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->field_0x1334), 0, this->field_0x1334);
         MACRO_CALL_MEMBER(TextManager_Func::resetTextClipRange, this)();
         this->field_0x34 = 0;

@@ -15,10 +15,10 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045DB40
     void TextEditorState::saveHelpFileToResource()
     {
-        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-            IO::FRT_HELP, DAT_UserHelpDefinedData::instance.HelpSections[this->currentHelpSectionID]);
+        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
+            IO::FRT_HELP, DAT_UserHelpDefinedData.HelpSections[this->currentHelpSectionID]);
         char const* const _Filename = MACRO_CALL_MEMBER(
-            IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         FILE* _File = MACRO_CALL(OS_Func::_fopen)(_Filename, s_wb_005a5510);
         if (!_File) {
             return;
@@ -75,12 +75,12 @@ namespace Text {
                 break;
             case Enums::HTT_LINK:
                 MACRO_CALL(OS_Func::_fwprintf)(_File, u__LINK__S__005a5404,
-                    DAT_UserHelpDefinedData::instance.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
+                    DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
                 i += 2;
                 break;
             case Enums::HTT_INCLUDE:
                 MACRO_CALL(OS_Func::_fwprintf)(_File, u__INCLUDE__S__005a53e4,
-                    DAT_UserHelpDefinedData::instance.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
+                    DAT_UserHelpDefinedData.HelpSections[this->DAT_PointerToTemporaryTextMemory[i]]);
                 i += 2;
                 break;
             case Enums::HTT_ENDLINK:

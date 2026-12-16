@@ -18,13 +18,13 @@ namespace Text {
         this->helpSectionParseSucceeded = FALSE;
 
         WCHAR searchedPartWide[200];
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, DAT_WideCharMultiByteState::ptr)(
+        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, (&DAT_WideCharMultiByteState))(
             searchedPartWide, searchedPart);
-        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
             IO::FRT_HELP, s_crusader_help_hlp_005a5620);
 
         char const* const _Filename = MACRO_CALL_MEMBER(
-            IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, (&DAT_ResourceManager))();
         FILE* _File = MACRO_CALL(OS_Func::_fopen)(_Filename, s_rb_005a4e18);
         if (_File) {
             MACRO_CALL(OS_Func::_fseek)(_File, 2, FILE_BEGIN); // Skip BOM?

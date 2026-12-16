@@ -12,7 +12,7 @@ namespace Text {
     {
         CHAR _charStringBuffer[3000];
         MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(_charStringBuffer, wideText, numberOfChars);
+            (&DAT_WideCharMultiByteState))(_charStringBuffer, wideText, numberOfChars);
         return MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText, this)(_charStringBuffer, numberOfChars);
     }
 

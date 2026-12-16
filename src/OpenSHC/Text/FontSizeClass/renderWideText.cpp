@@ -13,7 +13,7 @@ namespace Text {
     {
         CHAR _text[3000];
         MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-            DAT_WideCharMultiByteState::ptr)(_text, wideText, textLength);
+            (&DAT_WideCharMultiByteState))(_text, wideText, textLength);
         return MACRO_CALL_MEMBER(OpenSHC::Text::FontSizeClass_Func::renderText, this)(
             _text, textLength, xPos, yPos, color, blendStrength);
     }

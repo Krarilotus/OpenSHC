@@ -22,7 +22,7 @@ namespace Text {
             this->helpDialogSubMode = 0;
             this->useAlternateHelpTab = FALSE;
             this->isCustomTextMode = FALSE;
-            DAT_UserTextHandlerState::instance.inputBufferIndex = 0;
+            DAT_UserTextHandlerState.inputBufferIndex = 0;
             this->helpContentScrollX = 0;
             this->helpContentScrollY = 0;
         }
@@ -32,29 +32,29 @@ namespace Text {
             return;
         }
         this->isTextHelpDialogMode = TRUE;
-        MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
             OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT, FALSE);
 
         int modalX;
         int modalY;
         int modalWidth;
         int modalHeight;
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::fillWithMenuModalDimensions, DAT_MenuModalComposition1::ptr)(
+        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::fillWithMenuModalDimensions, (&DAT_MenuModalComposition1))(
             &modalX, &modalY, &modalWidth, &modalHeight);
 
-        DAT_00df2964::instance = 10;
-        DAT_00df296c::instance = 10;
-        INT_00df2968::instance = 45;
-        INT_00df2970::instance = 20;
+        DAT_00df2964 = 10;
+        DAT_00df296c = 10;
+        INT_00df2968 = 45;
+        INT_00df2970 = 20;
         this->dialogX = modalX;
         this->dialogY = modalY;
         this->dialogWidth = modalWidth;
         this->dialogHeight = modalHeight;
 
-        int const dialogContentX = this->dialogX + DAT_00df2964::instance;
-        int const dialogContentY = this->dialogY + DAT_00df296c::instance;
-        int const dialogContentHeight = this->dialogHeight - INT_00df2970::instance;
-        int const dialogContentWidth = this->dialogWidth - INT_00df2968::instance;
+        int const dialogContentX = this->dialogX + DAT_00df2964;
+        int const dialogContentY = this->dialogY + DAT_00df296c;
+        int const dialogContentHeight = this->dialogHeight - INT_00df2970;
+        int const dialogContentWidth = this->dialogWidth - INT_00df2968;
         this->dialogContentX = dialogContentX;
         this->dialogContentY = dialogContentY;
         this->dialogContentWidth = dialogContentWidth;

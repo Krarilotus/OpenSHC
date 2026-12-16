@@ -14,10 +14,10 @@ namespace Text {
         int finishedParsing = FALSE;
         int quoteActive = FALSE;
         int reachedWEOF = FALSE;
-        wchar_t* bufferPtr = HLP_WCHAR_Buffer::instance;
+        wchar_t* bufferPtr = HLP_WCHAR_Buffer;
         while (!reachedWEOF) {
             if (finishedParsing) {
-                return HLP_WCHAR_Buffer::instance;
+                return HLP_WCHAR_Buffer;
             }
 
             int readWChar = MACRO_CALL(OS_Func::_fgetwc)(filePointer);

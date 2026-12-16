@@ -29,8 +29,8 @@ namespace Text {
             } else {
                 pictureOffset = 43;
             }
-            return DAT_GMImageHeaders::instance
-                       .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + pictureOffset]
+            return DAT_GMImageHeaders
+                       .imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + pictureOffset]
                        .width
                 - 2;
         }
@@ -48,8 +48,8 @@ namespace Text {
             } else if (fontSet == SFS_SMALL_ALT) {
                 numberPicOffset += 33;
             }
-            fullWidth += DAT_GMImageHeaders::instance
-                             .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
+            fullWidth += DAT_GMImageHeaders
+                             .imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
                              .width
                 - 2;
         }
@@ -62,8 +62,8 @@ namespace Text {
             numberPicOffset += 33;
         }
         return fullWidth
-            + DAT_GMImageHeaders::instance
-                  .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
+            + DAT_GMImageHeaders
+                  .imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
                   .width
             - 2;
     }

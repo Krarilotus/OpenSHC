@@ -26,7 +26,7 @@ namespace Text {
 
         // FIXME:: Requires a finishing zero case, or it will not set the counter
         for (int counter = 0; counter < 500; ++counter) {
-            if (strlen(DAT_UserHelpDefinedData::instance.HelpSections[counter])) {
+            if (strlen(DAT_UserHelpDefinedData.HelpSections[counter])) {
                 continue;
             }
             this->counter = counter;

@@ -22,7 +22,7 @@ namespace Text {
     {
         int imageOffset = 0;
         Rendering::Colors::RGB15 const fillColor = MACRO_CALL_MEMBER(
-            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(bgr24);
+            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, (&DAT_TextureRenderCoreObject))(bgr24);
         if (useCurrentXOffsetUnk == FALSE) {
             this->currentXOffset_0x0 = 0;
         }
@@ -80,14 +80,14 @@ namespace Text {
             imageOffset += 33;
             glyphHeight = 12;
         }
-        RenderTargetInt const previousDrawBuffer = DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
-        int const imageID = imageOffset + GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED];
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar, DAT_TextureRenderCoreObject::ptr)(
+        RenderTargetInt const previousDrawBuffer = DAT_TextureRenderCoreObject.drawBufferChoiceValue;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = DAT_TextManagerObject.textSurfaceTarget;
+        int const imageID = imageOffset + GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED];
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar, (&DAT_TextureRenderCoreObject))(
             this->currentXOffset_0x0 + xPosUnk, glyphHeight + yPosUnk, imageID, FRT_BLENDED_COLOR, glyphHeight,
             fillColor, 0);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = previousDrawBuffer;
-        this->currentXOffset_0x0 += DAT_GMImageHeaders::instance.imh[imageID].width - 2;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = previousDrawBuffer;
+        this->currentXOffset_0x0 += DAT_GMImageHeaders.imh[imageID].width - 2;
     }
 
 }
