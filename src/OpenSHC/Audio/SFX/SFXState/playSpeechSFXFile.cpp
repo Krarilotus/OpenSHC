@@ -25,7 +25,7 @@ namespace Audio {
                     MSS::enums::SND_STR_SPEECH_2)) {
                 return;
             }
-            strcpy(DAT_LastSpeechSFXFilename::instance, filename);
+            strcpy(DAT_LastSpeechSFXFilename, filename);
 
             char _filePath[64];
             MACRO_CALL(OS_Func::_sprintf)(_filePath, s_fx_speech_s_005a4d68, filename);

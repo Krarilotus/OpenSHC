@@ -193,12 +193,12 @@ namespace Audio {
             char _filename[64];
             MACRO_CALL(OS_Func::_sprintf)(_filename, s_fx_speech_s_005a4d68,
                 DAT_SpeechDefinedData::instance.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
-            if (MACRO_CALL(OS_Func::__stricmp)(_filename, DAT_LastSpeechSFXFilename::instance)
+            if (MACRO_CALL(OS_Func::__stricmp)(_filename, DAT_LastSpeechSFXFilename)
                 || (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
                         MSS::enums::SND_STR_SPEECH_1)
                     && !MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
                         MSS::enums::SND_STR_SPEECH_2))) {
-                strcpy(DAT_LastSpeechSFXFilename::instance, _filename);
+                strcpy(DAT_LastSpeechSFXFilename, _filename);
                 MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(_filename);
             }
         }

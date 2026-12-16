@@ -24,7 +24,7 @@ namespace Audio {
             if (DAT_GameCore::instance.gameMode_2 == Game::GM_SIEGE_THAT) {
                 return;
             }
-            if ((DAT_VictoryMusicVariation::instance == 0 || DAT_VictoryMusicVariation::instance == 2)
+            if ((DAT_VictoryMusicVariation == 0 || DAT_VictoryMusicVariation == 2)
                 && (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                             .id
@@ -32,23 +32,23 @@ namespace Audio {
                     || DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .lordID
                         <= 0)) {
-                DAT_VictoryMusicVariation::instance = 1;
+                DAT_VictoryMusicVariation = 1;
             }
-            if (DAT_VictoryMusicVariation::instance == 0) {
+            if (DAT_VictoryMusicVariation == 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, this)(
                     s_general_victory6_wav_005a4dc0);
             }
-            if (DAT_VictoryMusicVariation::instance == 1) {
+            if (DAT_VictoryMusicVariation == 1) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, this)(
                     s_general_victory7_wav_005a4da8);
             }
-            if (DAT_VictoryMusicVariation::instance == 2) {
+            if (DAT_VictoryMusicVariation == 2) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, this)(
                     s_general_victory8_wav_005a4d90);
             }
-            ++DAT_VictoryMusicVariation::instance;
-            if (2 < DAT_VictoryMusicVariation::instance) {
-                DAT_VictoryMusicVariation::instance = 0;
+            ++DAT_VictoryMusicVariation;
+            if (2 < DAT_VictoryMusicVariation) {
+                DAT_VictoryMusicVariation = 0;
             }
         }
 

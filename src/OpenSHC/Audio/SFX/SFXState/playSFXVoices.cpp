@@ -41,12 +41,12 @@ namespace Audio {
                     && DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                     return;
                 }
-                DAT_00b9869c::instance = 0;
+                DAT_00b9869c = 0;
                 return;
             }
 
-            if (!DAT_00b9869c::instance) {
-                DAT_00b9869c::instance = 1;
+            if (!DAT_00b9869c) {
+                DAT_00b9869c = 1;
                 MACRO_CALL(Audio_Func::ResetGreatestLordGenieSpeechState)();
             }
 
@@ -59,24 +59,24 @@ namespace Audio {
                 return;
             }
 
-            if (1000 < _currentTime - DAT_KeepEnclosementCooldown::instance) {
+            if (1000 < _currentTime - DAT_KeepEnclosementCooldown) {
                 if (MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkKeepEnclosed, DAT_GameState::ptr)(
                         DAT_GameSynchronyState::instance.currentPlayerSlotID)) {
-                    if (!DAT_IsKeepEnclosed::instance) {
+                    if (!DAT_IsKeepEnclosed) {
                         if (DAT_GameCore::instance.genieVoiceActive) {
                             MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_45_wav_005a4f94);
                         }
-                        DAT_IsKeepEnclosed::instance = 1;
-                        DAT_KeepEnclosementCooldown::instance = _currentTime;
+                        DAT_IsKeepEnclosed = 1;
+                        DAT_KeepEnclosementCooldown = _currentTime;
                         return;
                     }
-                } else if (DAT_IsKeepEnclosed::instance) {
-                    DAT_IsKeepEnclosed::instance = 0;
+                } else if (DAT_IsKeepEnclosed) {
+                    DAT_IsKeepEnclosed = 0;
                 }
-                DAT_KeepEnclosementCooldown::instance = _currentTime;
+                DAT_KeepEnclosementCooldown = _currentTime;
             }
 
-            if (_currentTime - DWORD_LatestPLayerStatusMessageTime::instance < 300000) {
+            if (_currentTime - DWORD_LatestPLayerStatusMessageTime < 300000) {
                 return;
             }
 
@@ -88,17 +88,17 @@ namespace Audio {
 
             // NOTE: Structure produced fitting bytecode, unlike early returns. Variable name is guessed.
             bool detailedRanking = false;
-            if (DAT_CurrentPlayerRanking::instance == -1) {
-                DAT_CurrentPlayerRanking::instance = _ranking;
+            if (DAT_CurrentPlayerRanking == -1) {
+                DAT_CurrentPlayerRanking = _ranking;
                 detailedRanking = true;
-            } else if (_ranking == DAT_CurrentPlayerRanking::instance && _ranking == 1) {
+            } else if (_ranking == DAT_CurrentPlayerRanking && _ranking == 1) {
                 if (DAT_GameCore::instance.genieVoiceActive) {
                     MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(SFX_FeelThePower);
                 }
                 detailedRanking = true;
             } else if (_ranking <= 0) {
                 detailedRanking = true;
-            } else if (_ranking < DAT_CurrentPlayerRanking::instance - 2) {
+            } else if (_ranking < DAT_CurrentPlayerRanking - 2) {
                 if (DAT_GameCore::instance.genieVoiceActive) {
                     MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_25_wav_005a4f74);
                 }
@@ -125,7 +125,7 @@ namespace Audio {
                         MACRO_CALL_MEMBER(SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Genie_22_wav_005a4ef4);
                     }
                 }
-                DAT_CurrentPlayerRanking::instance = _ranking;
+                DAT_CurrentPlayerRanking = _ranking;
 
                 int nextTeamStatusStateUnk = 1;
 
@@ -148,7 +148,7 @@ namespace Audio {
                         if (_teamMate
                             && MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(_teamMate)) {
-                            if (INT_00b98664::instance) {
+                            if (INT_00b98664) {
                                 MACRO_CALL_MEMBER(AI::AICState_Func::playTeamWinningBikFromPlayer, DAT_AICState::ptr)(
                                     _teamMate);
                             }
@@ -173,7 +173,7 @@ namespace Audio {
                             && MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(_teamMate)) {
                             nextTeamStatusStateUnk = 2;
-                            if (INT_00b98664::instance != 2) {
+                            if (INT_00b98664 != 2) {
                                 MACRO_CALL_MEMBER(AI::AICState_Func::playNoHelpBikFromPlayer, DAT_AICState::ptr)(
                                     _teamMate);
                             }
@@ -181,9 +181,9 @@ namespace Audio {
                     }
                 }
 
-                INT_00b98664::instance = nextTeamStatusStateUnk;
+                INT_00b98664 = nextTeamStatusStateUnk;
             }
-            DWORD_LatestPLayerStatusMessageTime::instance = _currentTime;
+            DWORD_LatestPLayerStatusMessageTime = _currentTime;
         }
 
     }

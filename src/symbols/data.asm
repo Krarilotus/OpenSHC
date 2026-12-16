@@ -503,33 +503,33 @@ PUBLIC ?instance@?$Extern@H$0LJIEFM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY08H$0LJIEGA@@StructResolver@@2PAHA
 
-PUBLIC ?instance@?$Extern@$$BY189H$0LJIEII@@StructResolver@@2PAY09HA
+PUBLIC ?Dat_UnitValueLossesHistoryPerEnemyPlayer@OpenSHC@@3PAY09HA
 
-PUBLIC ?instance@?$Extern@$$BY09H$0LJIFPA@@StructResolver@@2PAHA
+PUBLIC ?DAT_SFXAmbientEventCountersRescaled@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@I$0LJIGBI@@StructResolver@@2IA
+PUBLIC ?DWORD_KeepEnclosementTimer@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY04H$0LJIGBM@@StructResolver@@2PAHA
+PUBLIC ?DAT_DestroyedBuildingsCountHistory@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY09H$0LJIGDA@@StructResolver@@2PAHA
+PUBLIC ?DAT_CurrentPlayerUnitLossesHistory@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@H$0LJIGFI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentPlayerUnitLosses@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIGFM@@StructResolver@@2IA
+PUBLIC ?DAT_IsKeepEnclosed@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@I$0LJIGGA@@StructResolver@@2IA
+PUBLIC ?DAT_KeepEnclosementCooldown@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@H$0LJIGGI@@StructResolver@@2HA
+PUBLIC ?DAT_CurrentPlayerRanking@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIGGM@@StructResolver@@2IA
+PUBLIC ?DWORD_LatestPLayerStatusMessageTime@OpenSHC@@3IA
 
-PUBLIC ?instance@?$Extern@$$BY09H$0LJIGHA@@StructResolver@@2PAHA
+PUBLIC ?DAT_TotalUnitValueLossesEnemyHistory@OpenSHC@@3PAHA
 
-PUBLIC ?instance@?$Extern@$$BY0EA@D$0LJIGKA@@StructResolver@@2PADA
+PUBLIC ?DAT_LastSpeechSFXFilename@OpenSHC@@3PADA
 
-PUBLIC ?instance@?$Extern@H$0LJIGOA@@StructResolver@@2HA
+PUBLIC ?DAT_VictoryMusicVariation@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@K$0LJIGOE@@StructResolver@@2KA
+PUBLIC ?DAT_SFX_Cooldown_WeAreUnderAttack@OpenSHC@@3KA
 
 PUBLIC ?instance@?$Extern@H$0LJIGPE@@StructResolver@@2HA
 
@@ -1301,13 +1301,13 @@ PUBLIC ?instance@?$Extern@I$0LJIEFE@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@H$0LJIEFI@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@H$0LJIEIE@@StructResolver@@2HA
+PUBLIC ?INT_00b98484@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIGGE@@StructResolver@@2HA
+PUBLIC ?INT_00b98664@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@H$0LJIGJI@@StructResolver@@2HA
+PUBLIC ?INT_00b98698@OpenSHC@@3HA
 
-PUBLIC ?instance@?$Extern@I$0LJIGJM@@StructResolver@@2IA
+PUBLIC ?DAT_00b9869c@OpenSHC@@3IA
 
 PUBLIC ?instance@?$Extern@M$0LJIGOI@@StructResolver@@2MA
 
@@ -2168,33 +2168,33 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@$$BY08H$0LJIEGA@@StructResolver@@2PAHA EQU 00B98460h
 
-?instance@?$Extern@$$BY189H$0LJIEII@@StructResolver@@2PAY09HA EQU 00B98488h
+?Dat_UnitValueLossesHistoryPerEnemyPlayer@OpenSHC@@3PAY09HA EQU 00B98488h
 
-?instance@?$Extern@$$BY09H$0LJIFPA@@StructResolver@@2PAHA EQU 00B985F0h
+?DAT_SFXAmbientEventCountersRescaled@OpenSHC@@3PAHA EQU 00B985F0h
 
-?instance@?$Extern@I$0LJIGBI@@StructResolver@@2IA EQU 00B98618h
+?DWORD_KeepEnclosementTimer@OpenSHC@@3IA EQU 00B98618h
 
-?instance@?$Extern@$$BY04H$0LJIGBM@@StructResolver@@2PAHA EQU 00B9861Ch
+?DAT_DestroyedBuildingsCountHistory@OpenSHC@@3PAHA EQU 00B9861Ch
 
-?instance@?$Extern@$$BY09H$0LJIGDA@@StructResolver@@2PAHA EQU 00B98630h
+?DAT_CurrentPlayerUnitLossesHistory@OpenSHC@@3PAHA EQU 00B98630h
 
-?instance@?$Extern@H$0LJIGFI@@StructResolver@@2HA EQU 00B98658h
+?DAT_CurrentPlayerUnitLosses@OpenSHC@@3HA EQU 00B98658h
 
-?instance@?$Extern@I$0LJIGFM@@StructResolver@@2IA EQU 00B9865Ch
+?DAT_IsKeepEnclosed@OpenSHC@@3IA EQU 00B9865Ch
 
-?instance@?$Extern@I$0LJIGGA@@StructResolver@@2IA EQU 00B98660h
+?DAT_KeepEnclosementCooldown@OpenSHC@@3IA EQU 00B98660h
 
-?instance@?$Extern@H$0LJIGGI@@StructResolver@@2HA EQU 00B98668h
+?DAT_CurrentPlayerRanking@OpenSHC@@3HA EQU 00B98668h
 
-?instance@?$Extern@I$0LJIGGM@@StructResolver@@2IA EQU 00B9866Ch
+?DWORD_LatestPLayerStatusMessageTime@OpenSHC@@3IA EQU 00B9866Ch
 
-?instance@?$Extern@$$BY09H$0LJIGHA@@StructResolver@@2PAHA EQU 00B98670h
+?DAT_TotalUnitValueLossesEnemyHistory@OpenSHC@@3PAHA EQU 00B98670h
 
-?instance@?$Extern@$$BY0EA@D$0LJIGKA@@StructResolver@@2PADA EQU 00B986A0h
+?DAT_LastSpeechSFXFilename@OpenSHC@@3PADA EQU 00B986A0h
 
-?instance@?$Extern@H$0LJIGOA@@StructResolver@@2HA EQU 00B986E0h
+?DAT_VictoryMusicVariation@OpenSHC@@3HA EQU 00B986E0h
 
-?instance@?$Extern@K$0LJIGOE@@StructResolver@@2KA EQU 00B986E4h
+?DAT_SFX_Cooldown_WeAreUnderAttack@OpenSHC@@3KA EQU 00B986E4h
 
 ?instance@?$Extern@H$0LJIGPE@@StructResolver@@2HA EQU 00B986F4h
 
@@ -2966,13 +2966,13 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0LJIEFI@@StructResolver@@2HA EQU 00B98458h
 
-?instance@?$Extern@H$0LJIEIE@@StructResolver@@2HA EQU 00B98484h
+?INT_00b98484@OpenSHC@@3HA EQU 00B98484h
 
-?instance@?$Extern@H$0LJIGGE@@StructResolver@@2HA EQU 00B98664h
+?INT_00b98664@OpenSHC@@3HA EQU 00B98664h
 
-?instance@?$Extern@H$0LJIGJI@@StructResolver@@2HA EQU 00B98698h
+?INT_00b98698@OpenSHC@@3HA EQU 00B98698h
 
-?instance@?$Extern@I$0LJIGJM@@StructResolver@@2IA EQU 00B9869Ch
+?DAT_00b9869c@OpenSHC@@3IA EQU 00B9869Ch
 
 ?instance@?$Extern@M$0LJIGOI@@StructResolver@@2MA EQU 00B986E8h
 

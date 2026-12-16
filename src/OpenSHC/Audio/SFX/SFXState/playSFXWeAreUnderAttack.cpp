@@ -16,11 +16,11 @@ namespace Audio {
             if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
                 return;
             }
-            if (60000 <= timeGetTime() - DAT_SFX_Cooldown_WeAreUnderAttack::instance) {
+            if (60000 <= timeGetTime() - DAT_SFX_Cooldown_WeAreUnderAttack) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                     s_General_Warning10_wav_005a4dd8);
             }
-            DAT_SFX_Cooldown_WeAreUnderAttack::instance = timeGetTime();
+            DAT_SFX_Cooldown_WeAreUnderAttack = timeGetTime();
         }
 
     }

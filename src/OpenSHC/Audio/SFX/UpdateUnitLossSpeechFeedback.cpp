@@ -40,51 +40,51 @@ namespace Audio {
             }
             ++DAT_GL_Counter::instance;
             for (int _offset = 8; _offset >= 0; --_offset) {
-                DAT_CurrentPlayerUnitLossesHistory::instance[_offset + 1]
-                    = DAT_CurrentPlayerUnitLossesHistory::instance[_offset];
-                DAT_TotalUnitValueLossesEnemyHistory::instance[_offset + 1]
-                    = DAT_TotalUnitValueLossesEnemyHistory::instance[_offset];
+                DAT_CurrentPlayerUnitLossesHistory[_offset + 1]
+                    = DAT_CurrentPlayerUnitLossesHistory[_offset];
+                DAT_TotalUnitValueLossesEnemyHistory[_offset + 1]
+                    = DAT_TotalUnitValueLossesEnemyHistory[_offset];
                 for (int i = 0; i < 9; ++i) {
-                    Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][_offset + 1]
-                        = Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][_offset];
+                    Dat_UnitValueLossesHistoryPerEnemyPlayer[i][_offset + 1]
+                        = Dat_UnitValueLossesHistoryPerEnemyPlayer[i][_offset];
                 }
             }
-            DAT_CurrentPlayerUnitLossesHistory::instance[0] = DAT_CurrentPlayerUnitLosses::instance;
-            DAT_TotalUnitValueLossesEnemyHistory::instance[0] = 0;
+            DAT_CurrentPlayerUnitLossesHistory[0] = DAT_CurrentPlayerUnitLosses;
+            DAT_TotalUnitValueLossesEnemyHistory[0] = 0;
             for (int i = 1; i < 9; ++i) {
-                DAT_TotalUnitValueLossesEnemyHistory::instance[0] += DAT_UnitValueLossesPerEnemyPlayer::instance[i];
-                Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][0]
+                DAT_TotalUnitValueLossesEnemyHistory[0] += DAT_UnitValueLossesPerEnemyPlayer::instance[i];
+                Dat_UnitValueLossesHistoryPerEnemyPlayer[i][0]
                     = DAT_UnitValueLossesPerEnemyPlayer::instance[i];
             }
             int currentRoundLossesSum
-                = DAT_CurrentPlayerUnitLossesHistory::instance[0] + DAT_TotalUnitValueLossesEnemyHistory::instance[0];
-            int previousRoundsLossesSum = DAT_CurrentPlayerUnitLossesHistory::instance[1]
-                + DAT_TotalUnitValueLossesEnemyHistory::instance[1] + DAT_CurrentPlayerUnitLossesHistory::instance[2]
-                + DAT_TotalUnitValueLossesEnemyHistory::instance[2];
+                = DAT_CurrentPlayerUnitLossesHistory[0] + DAT_TotalUnitValueLossesEnemyHistory[0];
+            int previousRoundsLossesSum = DAT_CurrentPlayerUnitLossesHistory[1]
+                + DAT_TotalUnitValueLossesEnemyHistory[1] + DAT_CurrentPlayerUnitLossesHistory[2]
+                + DAT_TotalUnitValueLossesEnemyHistory[2];
             if (DAT_GL_Counter::instance >= 2 && 50 > currentRoundLossesSum && previousRoundsLossesSum > 150) {
 
                 int smallPlayerUnitLossesSum
-                    = DAT_CurrentPlayerUnitLossesHistory::instance[1] + DAT_CurrentPlayerUnitLossesHistory::instance[2];
-                int smallTotalEnemyUnitLossesSum = DAT_TotalUnitValueLossesEnemyHistory::instance[1]
-                    + DAT_TotalUnitValueLossesEnemyHistory::instance[2];
+                    = DAT_CurrentPlayerUnitLossesHistory[1] + DAT_CurrentPlayerUnitLossesHistory[2];
+                int smallTotalEnemyUnitLossesSum = DAT_TotalUnitValueLossesEnemyHistory[1]
+                    + DAT_TotalUnitValueLossesEnemyHistory[2];
                 int _relative1 = MACRO_CALL(SFX_Func::UpdateUnitLossSpeechFeedback_RelativeValueForGenie)(
                     smallPlayerUnitLossesSum, smallTotalEnemyUnitLossesSum);
 
                 int playerUnitLossesSum = 0;
                 for (int i = 1; i < 10; ++i) {
-                    playerUnitLossesSum += DAT_CurrentPlayerUnitLossesHistory::instance[i];
+                    playerUnitLossesSum += DAT_CurrentPlayerUnitLossesHistory[i];
                 }
                 // grouped so the additions run in the original's order, [4] + [5], [6] .. [9], [3], [2], [1];
                 // as a loop like the player's sum above, they start with [3] + [4]
-                int totalEnemyUnitLossesSum = (DAT_TotalUnitValueLossesEnemyHistory::instance[1]
-                                                  + DAT_TotalUnitValueLossesEnemyHistory::instance[2]
-                                                  + DAT_TotalUnitValueLossesEnemyHistory::instance[3])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[9]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[8])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[7]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[6])
-                    + (DAT_TotalUnitValueLossesEnemyHistory::instance[4]
-                        + DAT_TotalUnitValueLossesEnemyHistory::instance[5]);
+                int totalEnemyUnitLossesSum = (DAT_TotalUnitValueLossesEnemyHistory[1]
+                                                  + DAT_TotalUnitValueLossesEnemyHistory[2]
+                                                  + DAT_TotalUnitValueLossesEnemyHistory[3])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[9]
+                        + DAT_TotalUnitValueLossesEnemyHistory[8])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[7]
+                        + DAT_TotalUnitValueLossesEnemyHistory[6])
+                    + (DAT_TotalUnitValueLossesEnemyHistory[4]
+                        + DAT_TotalUnitValueLossesEnemyHistory[5]);
                 int _relative2 = MACRO_CALL(SFX_Func::UpdateUnitLossSpeechFeedback_RelativeValueForGenie)(
                     playerUnitLossesSum, totalEnemyUnitLossesSum);
 
@@ -144,7 +144,7 @@ namespace Audio {
                         for (int i = 1; i < 9; ++i) {
                             int summaryEnemyUnitLosses = 0;
                             for (int j = 1; j < 10; ++j) {
-                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer::instance[i][j];
+                                summaryEnemyUnitLosses += Dat_UnitValueLossesHistoryPerEnemyPlayer[i][j];
                             }
                             if (summaryEnemyUnitLosses > maxLossesOfEnemy) {
                                 maxLossesOfEnemy = summaryEnemyUnitLosses;
@@ -162,15 +162,15 @@ namespace Audio {
                     DAT_GL_Counter::instance = 0;
                 }
             }
-            DAT_CurrentPlayerUnitLosses::instance = 0;
+            DAT_CurrentPlayerUnitLosses = 0;
             for (int i = 0; i < 9; ++i) {
                 DAT_UnitValueLossesPerEnemyPlayer::instance[i] = 0;
             }
             // the sum, the reset and the shift as loops: written out, the compiler gives them other registers
-            if (DAT_DestroyedBuildingsCountHistory::instance[0] > 1) {
+            if (DAT_DestroyedBuildingsCountHistory[0] > 1) {
                 int destroyedSum = 0;
-                for (int i = 0; i < countof(DAT_DestroyedBuildingsCountHistory::instance); ++i) {
-                    destroyedSum += DAT_DestroyedBuildingsCountHistory::instance[i];
+                for (int i = 0; i < countof(DAT_DestroyedBuildingsCountHistory); ++i) {
+                    destroyedSum += DAT_DestroyedBuildingsCountHistory[i];
                 }
                 if (destroyedSum > 5) {
                     if (DAT_GameCore::instance.genieVoiceActive) {
@@ -179,14 +179,14 @@ namespace Audio {
                     }
                     // all but the last entry: the shift below gives [4] the zero from [3]
                     for (int i = 0; i < 4; ++i) {
-                        DAT_DestroyedBuildingsCountHistory::instance[i] = 0;
+                        DAT_DestroyedBuildingsCountHistory[i] = 0;
                     }
                 }
             }
             for (int i = 4; i > 0; --i) {
-                DAT_DestroyedBuildingsCountHistory::instance[i] = DAT_DestroyedBuildingsCountHistory::instance[i - 1];
+                DAT_DestroyedBuildingsCountHistory[i] = DAT_DestroyedBuildingsCountHistory[i - 1];
             }
-            DAT_DestroyedBuildingsCountHistory::instance[0] = 0;
+            DAT_DestroyedBuildingsCountHistory[0] = 0;
         }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044AAB0
