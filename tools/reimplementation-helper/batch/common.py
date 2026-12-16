@@ -304,6 +304,8 @@ def _normalize(line):
             or s.startswith("jmp OpenSHC") or re.match(r"jmp -?0x[0-9a-f]{3,}$", s)):
         return "tailjmp"
     s = re.sub(r"StructResolver::Instance<[^>]*>::(instance|ptr)( \(DATA\))?", "G", s)
+    # a plain global (cmake/data-visibility.txt) is named like its resolver was: fold it the same way
+    s = re.sub(r"\bOpenSHC::\w+( \(DATA\))?", "G", s)
     s = re.sub(r"0x1[0-9a-f]{7}|0x[0-9a-f]{6,}", "G", s)
     s = re.sub(r"<OFFSET\d+>", "G", s)
     return s
