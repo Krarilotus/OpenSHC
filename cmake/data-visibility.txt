@@ -13,7 +13,7 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     DAT_CurrentBuildingID
     UNK_Unused_00b9578c
     DAT_SFX_Interval_Campfire
-# piece 4: 213 globals (between 161, own 46, own-unit 6)
+# piece 4: 215 globals (between 161, init-order 2, own 46, own-unit 6)
 OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData
     INT_00b95950
     INT_00b95954
@@ -146,6 +146,7 @@ OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData
     Menu_BasicAiLordSelect
     Menu_ExtendedAiLordSelect
     Menu_Roundtable
+    Menu_OverlaySlider
     Menu_UnusedWinCondition
     Menu_SingleplayerMapChoice
     Menu_MapEditorProperties
@@ -199,6 +200,7 @@ OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData
     Menu_DisplayAiLordMessage
     Menu_TutorialBox
     Menu_TutorialBoxWithLeave
+    Menu_UnusedHelpTextEditor
     Menu_BuildingHelpText
     Menu_InGameHelpText
     Menu_DisplayScenarioHelpText
@@ -757,7 +759,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     DWORD_00ee105c
     DWORD_00ee1060
     DWORD_00ee1064
-# piece 49: 66 globals (between 58, own 8)
+# piece 49: 67 globals (between 58, init-order 1, own 8)
 OpenSHC::Global::WinMain
     DAT_MapDefinedData
     TIME_Sum_1
@@ -779,6 +781,7 @@ OpenSHC::Global::WinMain
     DAT_RenderMiniMapOrBinkFlag
     UNK_UnknownClassLocation2
     DAT_WindowAndDirectDraw
+    DAT_WindowInformation
     DAT_MouseState
     DAT_ModifierKeyState
     DAT_ScrollingHandler
@@ -862,8 +865,6 @@ OpenSHC::Global::WinMain
 #   DOUBLE_00b941c0                              0x00B941C0 data  outlier
 #   MSVC_SecurityCookie                          0x00B94220 data  boundary piece 49|-
 #   MSVC_SecurityCookie_Inverse                  0x00B94224 data  boundary piece 49|-
-#   Menu_UnusedHelpTextEditor                    0x00B980A8 bss   outlier
-#   Menu_OverlaySlider                           0x00B98288 bss   outlier
 #   PTR_ARRAY_Unknown_UnitGMHeights              0x00B98710 bss   boundary piece 9|span 5
 #   DAT_GMImageHeaders                           0x00B98790 bss   boundary piece 9|span 5
 #   DAT_RotateMapOrPullDownTerrain               0x00DF295C bss   boundary span 5|span 6
@@ -900,6 +901,5 @@ OpenSHC::Global::WinMain
 #   DAT_00ed31d0                                 0x00ED31D0 bss   boundary span 15|piece 39
 #   BOOL_CurrentMenuClickState                   0x00ED31D4 bss   boundary span 15|piece 39
 #   DAT_CurrentTribeID                           0x00EE0FB0 bss   boundary span 16|piece 45
-#   DAT_WindowInformation                        0x01A27980 bss   outlier
 
 # == hand-written entries (owner function, then its globals indented; `const NAME` lines; edit here)

@@ -290,7 +290,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00b98000	68	bss	Menu_DisplayScenarioHelpText	Menu	1	0059af70	0			piece 4	004274f0	between
 00b98044	24	bss	MenuView_EditScenario	MenuView	1	0059a6d0	0			piece 4	004274f0	between
 00b98060	68	bss	Menu_Empty10	Menu	1	0059afc0	0			piece 4	004274f0	between
-00b980a8	68	bss	Menu_UnusedHelpTextEditor	Menu	1	0059af40	1	5:1	7:1			outlier
+00b980a8	68	bss	Menu_UnusedHelpTextEditor	Menu	1	0059af40	1	5:1	7:1	piece 4	004274f0	init-order
 00b980f0	68	bss	Menu_ReceiveMapFrom	Menu	1	0059ab70	0			piece 4	004274f0	between
 00b98134	24	bss	MenuView_MapEditorProperties	MenuView	1	0059a490	0			piece 4	004274f0	between
 00b9814c	24	bss	MenuView_CrusadeMissionIntro	MenuView	1	0059a9a0	0			piece 4	004274f0	between
@@ -298,7 +298,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00b981b0	68	bss	Menu_UnusedSomeMissionStartUnk	Menu	1	0059aae0	0			piece 4	004274f0	between
 00b981f8	68	bss	Menu_Unknown26CampaignRelatedUnk	Menu	1	0059ac70	0			piece 4	004274f0	between
 00b98240	68	bss	Menu_CrusadeMissionIntro	Menu	1	0059acd0	0			piece 4	004274f0	between
-00b98288	68	bss	Menu_OverlaySlider	Menu	1	0059abe0	3	10:3				outlier
+00b98288	68	bss	Menu_OverlaySlider	Menu	1	0059abe0	3	10:3		piece 4	004274f0	init-order
 00b982d0	68	bss	Menu_EditScenario	Menu	1	0059aff0	0			piece 4	004274f0	between
 00b98318	68	bss	Menu_DisableEuroTroops	Menu	1	0059b0b0	0			piece 4	004274f0	between
 00b98360	68	bss	Menu_HistoricCampaignIntroAndMissionPicture	Menu	1	0059aca0	0			piece 4	004274f0	between
@@ -809,7 +809,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 01866ab0	748656	bss	DAT_AIVState	AIVState	0	0059cbc0	25	2:4,4:1,8:7,11:4,12:1,13:5,15:2,18:1	3:1,10:7,12:1,14:2,16:2	piece 49	0057be10	between
 0191d720	66	bss	DAT_PencilRenderCore	PencilRenderCore	0	0059c7e0	185	1:1,2:55,3:3,4:2,5:4,6:6,7:5,8:9,9:22,10:40,11:14,12:1,13:19,14:2,17:1,18:1	3:4,5:1,7:4,8:1,9:5,10:2,11:9,13:1	piece 49	0057be10	between
 0191d768	1090072	bss	DAT_GameSynchronyState	GameSynchronyState	0	0059ccd0	751	1:5,2:165,3:15,4:24,6:41,7:10,8:178,9:21,10:37,11:21,12:25,13:26,14:2,15:43,16:8,17:14,18:116	1:2,2:59,3:56,4:2,6:14,8:36,9:10,10:149,11:12,12:4,13:5,15:1,16:29,17:5,18:3,19:106	piece 49	0057be10	between
-01a27980	64	bss	DAT_WindowInformation	WindowInformation	0	0059c740	1	7:1	9:1			outlier
+01a27980	64	bss	DAT_WindowInformation	WindowInformation	0	0059c740	1	7:1	9:1	piece 49	0057be10	init-order
 01a279c0	40016	bss	SEC_RNG	RNG	0	0059c860	118	1:10,2:20,3:2,4:6,7:1,8:9,9:3,10:2,11:7,12:7,13:2,14:4,15:7,17:6,18:32	1:8,2:13,3:4,6:4,9:1,10:3,11:1,12:3,15:3,16:3,17:3,18:2,19:28	piece 49	0057be10	between
 01a31610	400376	bss	DAT_MinimapViewState	MinimapViewState	0	0059ca40	58	2:20,4:2,7:3,8:8,9:4,10:3,11:2,13:2,15:11,18:3	2:1,3:2,6:1,9:3,10:8,13:1,16:10,19:2	piece 49	0057be10	between
 01a93208	5589640	bss	DAT_TileMapState	TileMapState	0	0059cac0	566	1:21,2:139,3:5,4:16,6:3,7:2,8:26,9:102,10:10,11:20,12:10,13:28,14:12,15:71,16:2,17:15,18:84	1:13,2:101,3:18,6:3,8:1,9:2,10:26,11:1,12:4,13:13,14:7,15:10,16:44,17:12,18:1,19:78	piece 49	0057be10	between

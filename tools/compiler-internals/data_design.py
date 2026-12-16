@@ -4,7 +4,8 @@ usage:   python tools/compiler-internals/data_design.py [--sizes FILE]     (from
 
 Inputs:  _original/Stronghold Crusader.exe       the image (capstone reads every game function of unit-map.tsv)
          tools/compiler-internals/unit-data/unit-map.tsv   every game function, its proposed unit and proven span
-         src/OpenSHC/Globals/*.hpp               the 830 typed globals (address, name, type, ConstructedInstance)
+         src/OpenSHC/Globals/*.hpp               the 830 typed globals (address, name, type, ConstructedInstance),
+                                                 as struct resolvers or already converted to plain declarations
          src/OpenSHC/Global/Init/*.cpp           SYNTHETIC markers: the dynamic initializer of each constructed global
          MSVC1400-SP1                            the bundled cl.exe, for sizeof() of every global (one probe compile);
                                                  --sizes FILE reuses a table of `address<TAB>size` lines instead
@@ -58,6 +59,8 @@ UNIT_MAP = os.path.join(ROOT, 'tools', 'compiler-internals', 'unit-data', 'unit-
 OUT = os.path.join(ROOT, 'tools', 'compiler-internals', 'unit-data', 'data-map.tsv')
 EXE = os.path.join(ROOT, '_original', 'Stronghold Crusader.exe')
 RES = re.compile(r'MACRO_STRUCT_RESOLVER\((.+),\s*(?:true|false),\s*Address::SHC_3BB0A8C1_0x([0-9A-Fa-f]+)\)\s*(\w+);')
+PLAIN_MARK = re.compile(r'^// GLOBAL: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// \w+::\w+$', re.M)
+PLAIN_DECL = re.compile(r'^extern (?!__declspec)(.+);$', re.M)
 SYNTH = re.compile(r'// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// `dynamic initializer for .*?,(\d+)>::instance')
 
 
@@ -80,10 +83,20 @@ def globals_table():
         if f.endswith('.hpp'):
             t = io.open(os.path.join(d, f), encoding='utf-8').read()
             m = RES.search(t)
+            ns = re.search(r'^namespace (\w+) \{', t, re.M)
+            ns = ns.group(1) if ns else ''
             if m:
-                ns = re.search(r'^namespace (\w+) \{', t, re.M)
                 out.append(dict(file=f, type=m.group(1).strip(), address=int(m.group(2), 16), name=m.group(3),
-                                ns=ns.group(1) if ns else '', constructed='ConstructedInstance' in t))
+                                ns=ns, constructed='ConstructedInstance' in t, expr='%s::%s::instance' % (ns, m.group(3))))
+                continue
+            # a global already converted to a plain variable (tools/reimplementation-control/convert_globals.py)
+            mark = PLAIN_MARK.search(t)
+            decl = PLAIN_DECL.search(t)
+            if mark and decl:
+                name = f[:-4]
+                out.append(dict(file=f, type=decl.group(1).replace(' ' + name, '', 1).strip(),
+                                address=int(mark.group(1), 16), name=name, ns=ns, constructed=False,
+                                expr='%s::%s' % (ns, name)))
     return sorted(out, key=lambda g: g['address'])
 
 
@@ -94,7 +107,7 @@ def probe_sizes(rows):
     work = tempfile.mkdtemp(dir=os.path.join(ROOT, 'build-RelWithDebInfo') if os.path.isdir(
         os.path.join(ROOT, 'build-RelWithDebInfo')) else None)
     src = ['#include "precomp/pch.h"'] + ['#include "OpenSHC/Globals/%s"' % r['file'] for r in rows]
-    src += ['extern "C" const unsigned probe_sizes[] = {'] + ['    sizeof(%s::%s::instance),' % (r['ns'], r['name'])
+    src += ['extern "C" const unsigned probe_sizes[] = {'] + ['    sizeof(%s),' % r['expr']
                                                             for r in rows] + ['};']
     io.open(os.path.join(work, 'sizes.cpp'), 'w').write('\n'.join(src) + '\n')
     env = dict(os.environ)
@@ -291,7 +304,20 @@ def main(argv):
                 s, ev = None, 'boundary %s|%s' % (label(before)[0] if before is not None else '-',
                                                   label(after)[0] if after is not None else '-')
         decided.append((s, ev))
-        summary[(sec, ev.split()[0])] += 1
+
+    # Second source: the dynamic initializers (.text$yc) run in link order, and inside an object in definition
+    # order. A constructed global the layout left unplaced, whose initializer sits between two initializers of
+    # globals placed in one piece, belongs to that piece.
+    by_init = sorted((inits[r['address']], i) for i, r in enumerate(rows) if r['address'] in inits)
+    for k, (_, i) in enumerate(by_init):
+        if decided[i][0] is not None:
+            continue
+        prev = [decided[j][0] for _, j in reversed(by_init[:k]) if decided[j][0] is not None][:1]
+        nxt = [decided[j][0] for _, j in by_init[k + 1:] if decided[j][0] is not None][:1]
+        if prev and nxt and prev == nxt:
+            decided[i] = (prev[0], 'init-order')
+    for (r, (s, ev)) in zip(rows, decided):
+        summary[(section(r['address']), ev.split()[0])] += 1
 
     # The function that names an owner: for a proven span its first function (the key function-visibility.txt uses
     # for the span); for a piece outside the spans the function of that piece that references the most of the
