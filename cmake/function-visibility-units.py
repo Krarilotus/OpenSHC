@@ -1,6 +1,7 @@
 """Generate the translation units that cmake/function-visibility.txt asks for.
 
     python cmake/function-visibility-units.py ROOT MANIFEST SOURCES_LIST OUT_DIR
+        [--data DATA_MANIFEST --asm DATA_ASM [--define DEFINE_LIST]] [--no-groups]
 
 Called by CMakeLists.txt when OPENSHC_FUNCTION_VISIBILITY_UNITS is ON. The manifest lists, per caller, the callees
 whose bodies the caller must see when it is compiled. A function can be defined only once, so every caller and callee
@@ -50,6 +51,24 @@ Two things would break a wrapper:
   body). The header functions a wrapper includes take part in the check.
 
 Names in the manifest that no .cpp in the build defines are skipped, and their count and names are printed.
+
+Global data (--data, --asm, --define): cmake/data-visibility.txt names, per global, the function whose translation
+unit defines it (syntax: see cmake/generate-data-visibility.py). It applies to the globals already converted to plain
+variables - a Globals header with `// GLOBAL: ...`, `// NS::NAME` and `extern DECL;` instead of a struct resolver
+(tools/reimplementation-control/convert_globals.py). DEFINE_LIST (cmake/data-definitions.txt.local, never committed)
+says which converted globals this build defines, one name per line or `*` for all; it is the switch the resolver
+flags were: a global the build does not define is the original game's memory, bound by its EQU line in DATA_ASM.
+- A defined global goes into the wrapper of the unit that compiles its owner function, after the header functions
+  and before the members: its header is included and `namespace NS { DECL; }` is written, in manifest order. A
+  file holding an owner but in no group gets a wrapper of its own. A global whose owner is not in the build, is
+  not in the manifest, or whose unit cannot be wrapped (internal names clash) goes into data_definitions.cpp.
+- DATA_ASM is copied to OUT_DIR/data.asm without the PUBLIC and EQU lines of the defined globals (a definition and
+  an absolute symbol of the same name would clash at link time); units.cmake sets OPENSHC_DATA_SYMBOLS_FILE to it.
+- Two Globals headers with one address stop the generator. This replaces the run-time check of
+  StructResolver::initialize ("resolved more than once") for converted globals.
+- `const NAME` lines define nothing: such a constant is defined in its header.
+--no-groups ignores the function entries (debug builds keep one file per function) and puts every definition into
+data_definitions.cpp.
 """
 import io
 import os
@@ -154,7 +173,72 @@ def parse_manifest(manifest):
     return entries, headers
 
 
+GLOBAL_MARK = re.compile(r'^// GLOBAL: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// ([\w:<>, \[\]]+)$', re.M)
+PLAIN_DECL = re.compile(r'^extern (?!__declspec)(.+);$', re.M)
+
+
+def globals_headers(root):
+    """({name: (namespace, declarator, address)} for the converted globals, {address: [header names]} for all)."""
+    converted, by_address = {}, {}
+    d = os.path.join(root, 'src', 'OpenSHC', 'Globals')
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.hpp'):
+            continue
+        text = read(os.path.join(d, f))
+        m = GLOBAL_MARK.search(text)
+        if not m:
+            continue
+        address = int(m.group(1), 16)
+        by_address.setdefault(address, []).append(f[:-4])
+        decl = PLAIN_DECL.search(text)
+        if decl and 'MACRO_STRUCT_RESOLVER' not in text:
+            ns = re.search(r'^namespace (\w+) \{', text, re.M)
+            converted[f[:-4]] = (ns.group(1) if ns else '', decl.group(1), address)
+    return converted, by_address
+
+
+def parse_data_manifest(path):
+    """({global: owner function}, [global] in manifest order, set of `const` names)."""
+    owner, order, consts, cur = {}, [], set(), None
+    for number, line in enumerate(io.open(path, encoding='utf-8'), 1):
+        text = line.strip()
+        if not text or text.startswith('#'):
+            continue
+        if line.startswith((' ', '\t')):
+            if cur is None:
+                sys.exit('%s:%d: an indented global before any owner function' % (path, number))
+            if text in owner:
+                sys.exit('%s:%d: %s is defined by two units (%s and %s)' % (path, number, text, owner[text], cur))
+            owner[text] = cur
+            order.append(text)
+        elif text.startswith('const '):
+            consts.add(text.split()[1])
+            cur = None
+        else:
+            cur = text
+    return owner, order, consts
+
+
+def definitions_text(names, converted):
+    text = '// Globals this unit defines (cmake/data-visibility.txt):\n'
+    text += ''.join('#include "OpenSHC/Globals/%s.hpp"\n' % n for n in names)
+    text += ''.join('namespace %s { %s; }\n' % (converted[n][0], converted[n][1]) for n in names)
+    return text
+
+
 def main(argv):
+    def option(flag):
+        if flag in argv:
+            i = argv.index(flag)
+            value = argv[i + 1]
+            del argv[i:i + 2]
+            return value
+        return None
+    argv = list(argv)
+    data_manifest, data_asm, define_list = option('--data'), option('--asm'), option('--define')
+    no_groups = '--no-groups' in argv
+    if no_groups:
+        argv.remove('--no-groups')
     root, manifest, sources_list, out_dir = argv
     root = os.path.abspath(root)
     sources = [l.strip() for l in io.open(sources_list, encoding='utf-8') if l.strip()]
@@ -186,6 +270,35 @@ def main(argv):
                  % ', '.join(bad_callers))
     header_files = set(where[h] for h in headers if h in where)
 
+    # Global data: which converted globals this build defines, and in which file's unit.
+    converted, by_address = globals_headers(root) if data_manifest else ({}, {})
+    twice = sorted('0x%08X (%s)' % (a, ', '.join(n)) for a, n in by_address.items() if len(n) > 1)
+    if twice:
+        sys.exit('data-visibility: two Globals headers name one address: %s' % '; '.join(twice))
+    data_owner, data_order, data_consts = parse_data_manifest(data_manifest) if data_manifest else ({}, [], set())
+    wanted = set()
+    if define_list and os.path.exists(define_list):
+        for line in io.open(define_list, encoding='utf-8'):
+            text = line.split('#', 1)[0].strip()
+            if text == '*':
+                wanted.update(converted)
+            elif text:
+                wanted.add(text)
+    unknown = sorted(n for n in wanted if n not in converted)
+    if unknown:
+        print('data-visibility: %d names in %s are not converted globals and are skipped: %s'
+              % (len(unknown), define_list, ', '.join(unknown)))
+    rank = dict((n, i) for i, n in enumerate(data_order))
+    defined = sorted((n for n in wanted if n in converted and n not in data_consts),
+                     key=lambda n: (rank.get(n, len(rank)), n))
+    defs_by_file, orphans = {}, []
+    for n in defined:
+        owner = data_owner.get(n)
+        if owner in where and not no_groups and where[owner] not in header_files:
+            defs_by_file.setdefault(where[owner], []).append(n)
+        else:
+            orphans.append(n)
+
     parent = {}
 
     def find(x):
@@ -196,7 +309,7 @@ def main(argv):
         return x
     missing = set()
     sees = {}  # member file -> set of header files it sees
-    for caller, callees in entries:
+    for caller, callees in ([] if no_groups else entries):
         names = [caller] + [n for n, _ in callees]
         missing.update(n for n in names if n not in where)
         if caller not in where:
@@ -216,6 +329,8 @@ def main(argv):
     if grouped_headers:
         sys.exit('function-visibility: the .cpp of a header function is also a member of a group (another function '
                  'of that file is listed as a caller or unit-mate): %s' % ', '.join(grouped_headers))
+    for f in defs_by_file:
+        find(f)  # a file whose unit defines globals gets a wrapper, alone if no entry joins it to others
     groups = {}
     for f in list(parent):
         groups.setdefault(find(f), []).append(f)
@@ -224,7 +339,7 @@ def main(argv):
         os.makedirs(out_dir)
     units, members = [], []
     order = dict((s, i) for i, s in enumerate(sources))
-    with_headers = 0
+    with_headers = with_defs = 0
     for g in sorted((sorted(g, key=order.get) for g in groups.values()), key=lambda g: order[g[0]]):
         included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
         seen, clash = {}, []
@@ -235,26 +350,60 @@ def main(argv):
                 seen.setdefault(n, f)
         if clash:
             print('function-visibility: not grouping %d files, internal names clash: %s' % (len(g), '; '.join(clash)))
+            for f in g:
+                orphans.extend(defs_by_file.get(f, ()))
             continue
         path = os.path.join(out_dir, 'unit_%03d.cpp' % len(units)).replace(os.sep, '/')
         text = '// Generated from cmake/function-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
         if included:
             text += '// Header functions (defined inline), seen by members of this unit:\n'
             text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
-            text += '// Members:\n'
             with_headers += 1
+        defined_here = [n for f in g for n in defs_by_file.get(f, ())]
+        if defined_here:
+            text += definitions_text(defined_here, converted)
+            with_defs += 1
+        if included or defined_here:
+            text += '// Members:\n'
         text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
         members.extend(g)
+    data_files = []
+    if orphans:
+        path = os.path.join(out_dir, 'data_definitions.cpp').replace(os.sep, '/')
+        text = '// Generated from cmake/data-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
+        text += definitions_text(orphans, converted)
+        if not os.path.exists(path) or read(path) != text:
+            io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
+        data_files.append(path)
+    symbols_file = ''
+    if data_asm:
+        defined_addresses = set(converted[n][2] for n in defined)
+        lines = io.open(data_asm, encoding='utf-8').read().split('\n')
+        drop = set()
+        for line in lines:
+            m = re.match(r'^(\S+) EQU 0*([0-9A-Fa-f]+)h$', line)
+            if m and int(m.group(2), 16) in defined_addresses:
+                drop.add(m.group(1))
+        kept = [l for l in lines if not (l.split(' ', 1)[0] in drop or l.startswith('PUBLIC ') and l[7:] in drop)]
+        symbols_file = os.path.join(out_dir, 'data.asm').replace(os.sep, '/')
+        text = '\n'.join(kept)
+        if not os.path.exists(symbols_file) or read(symbols_file) != text:
+            io.open(symbols_file, 'w', encoding='utf-8', newline='\n').write(text)
     with io.open(os.path.join(out_dir, 'units.cmake'), 'w', encoding='utf-8', newline='\n') as o:
-        o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
+        o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units + data_files))
         o.write('set(OPENSHC_VISIBILITY_MEMBER_FILES\n%s)\n' % ''.join('    "%s"\n' % m for m in members))
+        o.write('set(OPENSHC_DATA_SYMBOLS_FILE "%s")\n' % symbols_file)
     print('function-visibility: %d units holding %d source files' % (len(units), len(members)))
     if headers:
         print('function-visibility: %d header functions (%d in this build), included by %d units'
               % (len(headers), len(header_files), with_headers))
+    if data_manifest:
+        print('data-visibility: %d converted globals, %d defined by this build: %d in %d unit wrappers, %d in '
+              'data_definitions.cpp' % (len(converted), len(defined), len(defined) - len(orphans), with_defs,
+                                         len(orphans)))
     return 0
 
 

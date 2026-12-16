@@ -145,35 +145,49 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # the listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
 # members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
+#
+# The same generator places the global data: cmake/data-visibility.txt says which unit defines each global that has
+# been converted from a struct resolver to a plain variable, and cmake/data-definitions.txt.local (never committed,
+# like the resolver flags it replaces) which of them this build defines; the others stay bound to the original
+# game's memory through src/symbols/data.asm. Without the groups (debug builds, option off) the definitions go into
+# one generated file of their own.
 option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
-if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
-    find_package(Python3 REQUIRED COMPONENTS Interpreter)
-    set(VISIBILITY_DIR "${CMAKE_BINARY_DIR}/function-visibility-units")
-    file(MAKE_DIRECTORY "${VISIBILITY_DIR}")
-    string(REPLACE ";" "\n" VISIBILITY_SOURCES_TEXT "${OPENSHC_SOURCES}")
-    file(WRITE "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_SOURCES_TEXT}\n")
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
-    file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
-    execute_process(
-        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
-            "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
-            "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}"
-        RESULT_VARIABLE VISIBILITY_RESULT
-    )
-    if(NOT VISIBILITY_RESULT EQUAL 0)
-        message(FATAL_ERROR "cmake/function-visibility-units.py failed")
-    endif()
-    include("${VISIBILITY_DIR}/units.cmake")
-    if(OPENSHC_VISIBILITY_MEMBER_FILES)
-        list(REMOVE_ITEM OPENSHC_SOURCES ${OPENSHC_VISIBILITY_MEMBER_FILES})
-        list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
-    endif()
-    list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
-    # A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
-    # object file format, not the code.
-    if(OPENSHC_VISIBILITY_UNIT_FILES)
-        set_source_files_properties(${OPENSHC_VISIBILITY_UNIT_FILES} PROPERTIES COMPILE_OPTIONS /bigobj)
-    endif()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(VISIBILITY_DIR "${CMAKE_BINARY_DIR}/function-visibility-units")
+file(MAKE_DIRECTORY "${VISIBILITY_DIR}")
+string(REPLACE ";" "\n" VISIBILITY_SOURCES_TEXT "${OPENSHC_SOURCES}")
+file(WRITE "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_SOURCES_TEXT}\n")
+file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt")
+file_add_depends("${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py")
+file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt")
+file_add_depends("${CMAKE_SOURCE_DIR}/cmake/data-definitions.txt.local")
+file_add_depends("${CMAKE_SOURCE_DIR}/src/symbols/data.asm")
+set(VISIBILITY_ARGS
+    --data "${CMAKE_SOURCE_DIR}/cmake/data-visibility.txt"
+    --asm "${CMAKE_SOURCE_DIR}/src/symbols/data.asm"
+    --define "${CMAKE_SOURCE_DIR}/cmake/data-definitions.txt.local")
+if(NOT (OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$"))
+    list(APPEND VISIBILITY_ARGS --no-groups)
+endif()
+execute_process(
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility-units.py"
+        "${CMAKE_SOURCE_DIR}" "${CMAKE_SOURCE_DIR}/cmake/function-visibility.txt"
+        "${VISIBILITY_DIR}/sources.txt" "${VISIBILITY_DIR}" ${VISIBILITY_ARGS}
+    RESULT_VARIABLE VISIBILITY_RESULT
+)
+if(NOT VISIBILITY_RESULT EQUAL 0)
+    message(FATAL_ERROR "cmake/function-visibility-units.py failed")
+endif()
+include("${VISIBILITY_DIR}/units.cmake")
+if(OPENSHC_VISIBILITY_MEMBER_FILES)
+    list(REMOVE_ITEM OPENSHC_SOURCES ${OPENSHC_VISIBILITY_MEMBER_FILES})
+    list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
+endif()
+list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
+# A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
+# object file format, not the code.
+if(OPENSHC_VISIBILITY_UNIT_FILES)
+    set_source_files_properties(${OPENSHC_VISIBILITY_UNIT_FILES} PROPERTIES COMPILE_OPTIONS /bigobj)
 endif()
 
 if(COMPILER_FLAG_GL_FILES)
@@ -210,8 +224,11 @@ target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/shfolder.dll
 
 
 
-# Add the asm file containing the game globals symbols as reference
+# Add the asm file containing the game globals symbols as reference (less the globals this build defines)
 set(GAME_SYMBOLS_FILE ${CMAKE_SOURCE_DIR}/src/symbols/data.asm)
+if(OPENSHC_DATA_SYMBOLS_FILE)
+    set(GAME_SYMBOLS_FILE ${OPENSHC_DATA_SYMBOLS_FILE})
+endif()
 
 # Create the OpenSHC.dll target, should not require the game
 add_library(OpenSHC.dll SHARED src/entry.cpp ${CORE_SOURCES} ${OPENSHC_SOURCES} ${GAME_SYMBOLS_FILE})
