@@ -18,12 +18,12 @@ namespace Map {
             for (int i = 0; i < size;) {
                 int const unitID = MACRO_CALL_MEMBER(TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
                 ++i;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0) {
-                    if (DAT_UnitsState::instance.units[unitID].unitType == UT_A_ARCHER) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].dying == 0) {
+                    if (DAT_UnitsState.units[unitID].unitType == UT_A_ARCHER) {
                         ++arabArcherCount;
                     }
-                    if (DAT_UnitsState::instance.units[unitID].unitType == UT_E_ARCHER) {
+                    if (DAT_UnitsState.units[unitID].unitType == UT_E_ARCHER) {
                         ++europeanArcherCount;
                     }
                 }

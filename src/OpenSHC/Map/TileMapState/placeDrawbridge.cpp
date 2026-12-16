@@ -20,23 +20,23 @@ namespace Map {
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, orientation);
         int const orientationIndex = orientation / 2;
         this->placedBuildingID = buildingID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             this->BuildingLayer[tile] = buildingID;
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
-            if (DAT_TerrainDefinedData::instance.DrawbridgeTileMoatProperty[index] != 0) {
+            if (DAT_TerrainDefinedData.DrawbridgeTileMoatProperty[index] != 0) {
                 this->LogicLayer[tile] |= L_BUILDING;
             }
-            if (DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[orientationIndex][index] != 0) {
+            if (DAT_TerrainDefinedData.DrawbridgeOrientationMapping[orientationIndex][index] != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
                     playerID, this->buildingX + x, this->buildingY + y, TRUE);
                 this->LogicLayer[tile] &= ~L_MOAT;

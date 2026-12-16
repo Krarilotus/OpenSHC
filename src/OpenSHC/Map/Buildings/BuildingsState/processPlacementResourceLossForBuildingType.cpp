@@ -25,12 +25,12 @@ namespace Map {
         void BuildingsState::processPlacementResourceLossForBuildingType(
             int playerID, BuildingType buildingType, BOOLEnum dryRun)
         {
-            if (DAT_GameCore::instance.solitaryAllBuildingsAreFree
-                || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
+            if (DAT_GameCore.solitaryAllBuildingsAreFree
+                || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
                 return;
             }
             // Keeps are free in solitary mode
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
                 && (buildingType == BT_MANORHOUSE || buildingType == BT_STONEKEEP || buildingType == BT_STRONGHOLD
                     || buildingType == BT_KEEPFOUR || buildingType == BT_KEEPFIVE)) {
                 return;
@@ -42,37 +42,37 @@ namespace Map {
                 return;
             }
 
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 if (buildingType == BT_PITCHDITCH) {
                     return;
                 }
             } else if (buildingType == BT_PITCHDITCH) {
                 // Only every fourth pitch ditch tile costs pitch
-                if (DAT_GameState::instance.playerDataArray[playerID].pitchDitchCounterTo4 == 0) {
+                if (DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss, this)(
                         playerID, OpenSHC::Game::Resources::RT_PITCH, 1, dryRun);
                     if (dryRun != 0) {
                         return;
                     }
-                    DAT_GameState::instance.playerDataArray[playerID].pitchDitchCounterTo4 = 1;
+                    DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 = 1;
                     return;
                 }
                 if (dryRun != 0) {
                     return;
                 }
-                ++DAT_GameState::instance.playerDataArray[playerID].pitchDitchCounterTo4;
-                if (DAT_GameState::instance.playerDataArray[playerID].pitchDitchCounterTo4 == 4) {
-                    DAT_GameState::instance.playerDataArray[playerID].pitchDitchCounterTo4 = 0;
+                ++DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4;
+                if (DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 == 4) {
+                    DAT_GameState.playerDataArray[playerID].pitchDitchCounterTo4 = 0;
                 }
                 return;
             }
 
-            int const wood = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredWood;
-            int stone = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredStone_0x4;
-            int iron = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredIron_0x8;
-            int pitch = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredPitch_0xc;
-            int gold = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredGold;
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+            int const wood = DAT_BuildingsState.buildingCosts[buildingType].requiredWood;
+            int stone = DAT_BuildingsState.buildingCosts[buildingType].requiredStone_0x4;
+            int iron = DAT_BuildingsState.buildingCosts[buildingType].requiredIron_0x8;
+            int pitch = DAT_BuildingsState.buildingCosts[buildingType].requiredPitch_0xc;
+            int gold = DAT_BuildingsState.buildingCosts[buildingType].requiredGold;
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 iron = 0;
                 pitch = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::resourceGainForKillingPitAndPitchDitch,

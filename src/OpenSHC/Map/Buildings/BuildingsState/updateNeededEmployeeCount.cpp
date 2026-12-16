@@ -36,7 +36,7 @@ namespace Map {
             this->buildings[buildingID].currentlyNeededEmployeeCount
                 = this->buildings[buildingID].buildingTypeBasedEmployeeCount
                 - this->buildings[buildingID].currentEmployeeCount;
-            DAT_GameState::instance.playerDataArray[owner].countEconomyBuilding_fixme
+            DAT_GameState.playerDataArray[owner].countEconomyBuilding_fixme
                 += this->buildings[buildingID].currentlyNeededEmployeeCount;
         }
 

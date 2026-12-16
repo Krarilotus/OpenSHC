@@ -17,13 +17,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00500EE0
     void WallAndPitchState::destroyPitch(int playerID, int count, int amount, int param_4)
     {
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceGain, DAT_BuildingsState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceGain, (&DAT_BuildingsState))(
             playerID, OpenSHC::Game::Resources::RT_PITCH, amount / 4);
         for (int i = 0; i < count; i++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::destroyPitchDitch, DAT_TileMapState::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::destroyPitchDitch, (&DAT_TileMapState))(
                 this->receivedWallPlacementInfoArray[i].tile_OR_pitchID);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, (&DAT_MinimapViewState))(1);
     }
 
 }

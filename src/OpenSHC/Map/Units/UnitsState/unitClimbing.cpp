@@ -22,10 +22,10 @@ namespace Map {
                0x8B2(0x29E): unknown
                0x972(0x35E): climbingDirection */
             int _climbDataID = this->units[unitID].climbDataID;
-            if (DAT_PathFindingState::instance.climbData[_climbDataID].canBeUsed != 0
-                && DAT_PathFindingState::instance.climbData[_climbDataID].climbDataRelated
+            if (DAT_PathFindingState.climbData[_climbDataID].canBeUsed != 0
+                && DAT_PathFindingState.climbData[_climbDataID].climbDataRelated
                     == this->units[unitID].climbDataRelated) {
-                if (DAT_PathFindingState::instance.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
+                if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
                     ++this->units[unitID].field_0x35c;
                     if (this->units[unitID].field_0x35c >= 96) {
                         this->units[unitID].climbingState += 1;
@@ -37,8 +37,8 @@ namespace Map {
                             /* Climbing down */
                             this->units[unitID].terrainOrClimbHeight += 15;
                         }
-                        if (this->units[unitID].terrainOrClimbHeight > DAT_TileMapState::instance
-                                .HeightLayer[DAT_ViewportRenderState::instance
+                        if (this->units[unitID].terrainOrClimbHeight > DAT_TileMapState
+                                .HeightLayer[DAT_ViewportRenderState
                                                  .translationMatrix[this->units[unitID].mimicCurrentYPosition]
                                                  .addXgetTile
                                     + this->units[unitID].mimicCurrentXPosition]) {
@@ -71,12 +71,12 @@ namespace Map {
                     if (this->units[unitID].climbingDirection == 1) {
                         /* Climbing up */
                         this->units[unitID].animationFrame
-                            = DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp
+                            = DAT_UnitPropertiesDefinedData.Frames_Shared_UnitClimbingUp
                                   .ANIM_Frames_Shared_UnitClimbingUp[this->units[unitID].field_0x35c / 8];
                     } else {
                         /* Climbing down */
                         this->units[unitID].animationFrame
-                            = DAT_UnitPropertiesDefinedData::instance
+                            = DAT_UnitPropertiesDefinedData
                                   .Frames_Shared_UnitClimbingDown[this->units[unitID].field_0x35c / 8];
                     }
                     this->units[unitID].gfxNumber = this->units[unitID].animationSheetFrameOffset
@@ -100,14 +100,14 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
                     return;
                 }
-                if (DAT_PathFindingState::instance.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_6Unk
-                    && DAT_PathFindingState::instance.climbData[_climbDataID].type
+                if (DAT_PathFindingState.climbData[_climbDataID].type != OpenSHC::Map::Enums::CDT_6Unk
+                    && DAT_PathFindingState.climbData[_climbDataID].type
                         != OpenSHC::Map::Enums::CDT_BUILDING_5Unk
-                    && DAT_PathFindingState::instance.climbData[_climbDataID].type
+                    && DAT_PathFindingState.climbData[_climbDataID].type
                         != OpenSHC::Map::Enums::CDT_BUILDING_4Unk
-                    && DAT_PathFindingState::instance.climbData[_climbDataID].type
+                    && DAT_PathFindingState.climbData[_climbDataID].type
                         != OpenSHC::Map::Enums::CDT_BUILDING_3Unk
-                    && DAT_PathFindingState::instance.climbData[_climbDataID].type
+                    && DAT_PathFindingState.climbData[_climbDataID].type
                         != OpenSHC::Map::Enums::CDT_BUILDING_7Unk) {
                     return;
                 }

@@ -22,9 +22,9 @@ namespace Map {
                 OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
                 y, tile);
             for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                int _nextTile = DAT_TileMapState::instance.directionTranslationMatrix[y][_direction] + tile;
+                int _nextTile = DAT_TileMapState.directionTranslationMatrix[y][_direction] + tile;
                 int _nextY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
                 BOOLEnum _tileIsKeepUnk = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
                     _nextY, _nextTile);
@@ -34,7 +34,7 @@ namespace Map {
             }
 
             if (_someLinkageResult) {
-                DAT_BuildingsState::instance.pathLinkageKeepWasUpdatedUnk = 1;
+                DAT_BuildingsState.pathLinkageKeepWasUpdatedUnk = 1;
             }
         }
 

@@ -30,21 +30,21 @@ namespace Map {
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
+            (&DAT_BuildingsState))(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 10);
 
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.AppleFarmOffsets); i++) {
-            DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i]
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.AppleFarmOffsets[i].y + y]
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.AppleFarmOffsets); i++) {
+            DAT_BuildingsState.buildings[buildingID].tileRefs[i]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.AppleFarmOffsets[i].y + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.AppleFarmOffsets[i].x + x;
+                + DAT_TerrainDefinedData.AppleFarmOffsets[i].x + x;
         }
 
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 3);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x
                 + this->buildingX;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
@@ -56,26 +56,26 @@ namespace Map {
             this->ChangedLayer[tile] = 2;
         } while (index < this->constructionTileCount);
 
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.AppleFarmOffsets); i++) {
-            int tile = DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i];
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.AppleFarmOffsets); i++) {
+            int tile = DAT_BuildingsState.buildings[buildingID].tileRefs[i];
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
             this->LogicLayer[tile] |= L_FARM_FIELD_APPLE;
             this->ChangedLayer[tile] = 2;
-            MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::placeAppleTree, DAT_LandscapeState::ptr)(buildingID,
-                DAT_TerrainDefinedData::instance.AppleFarmOffsets[i].x + x,
-                DAT_TerrainDefinedData::instance.AppleFarmOffsets[i].y + y);
+            MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::placeAppleTree, (&DAT_LandscapeState))(buildingID,
+                DAT_TerrainDefinedData.AppleFarmOffsets[i].x + x,
+                DAT_TerrainDefinedData.AppleFarmOffsets[i].y + y);
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
 
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
-                > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire
-            && (DAT_GameState::instance.playerDataArray[playerID].populationCap
-                    <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
-                || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+            && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
+                > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
+            && (DAT_GameState.playerDataArray[playerID].populationCap
+                    <= DAT_GameState.playerDataArray[playerID].currentPopulation
+                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
             MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
+                (&DAT_BottomLeftTextDisplayState))(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }
     }
 

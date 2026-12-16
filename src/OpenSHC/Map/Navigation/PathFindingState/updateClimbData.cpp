@@ -15,20 +15,20 @@ namespace Map {
             this->numberOfClimbTeleports = 0;
             this->debugGreatestClimbLoading = 0;
             this->maxClimbDataCount = 0;
-            for (DAT_CurrentClimbDataID::instance = 1; DAT_CurrentClimbDataID::instance < countof(this->climbData);
-                DAT_CurrentClimbDataID::instance += 1) {
-                if (this->climbData[DAT_CurrentClimbDataID::instance].canBeUsed) {
-                    this->maxClimbDataCount = DAT_CurrentClimbDataID::instance + 1;
-                    (*DAT_ClimbLogicDefinedData::instance
-                            .updateFunctions[this->climbData[DAT_CurrentClimbDataID::instance].type])();
+            for (DAT_CurrentClimbDataID = 1; DAT_CurrentClimbDataID < countof(this->climbData);
+                DAT_CurrentClimbDataID += 1) {
+                if (this->climbData[DAT_CurrentClimbDataID].canBeUsed) {
+                    this->maxClimbDataCount = DAT_CurrentClimbDataID + 1;
+                    (*DAT_ClimbLogicDefinedData
+                            .updateFunctions[this->climbData[DAT_CurrentClimbDataID].type])();
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::recountUnitsUsingClimbData,
-                        this)(DAT_CurrentClimbDataID::instance);
-                    if (!this->climbData[DAT_CurrentClimbDataID::instance].canBeUsed) {
+                        this)(DAT_CurrentClimbDataID);
+                    if (!this->climbData[DAT_CurrentClimbDataID].canBeUsed) {
                         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::clearClimbData, this)(
-                            DAT_CurrentClimbDataID::instance);
+                            DAT_CurrentClimbDataID);
                     } else {
                         this->numberOfClimbTeleports += 1;
-                        int numberOfUnitsUsing = this->climbData[DAT_CurrentClimbDataID::instance].numberOfUnitsUsing;
+                        int numberOfUnitsUsing = this->climbData[DAT_CurrentClimbDataID].numberOfUnitsUsing;
                         if (numberOfUnitsUsing > this->debugGreatestClimbLoading) {
                             this->debugGreatestClimbLoading = numberOfUnitsUsing;
                         }

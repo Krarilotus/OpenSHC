@@ -23,10 +23,10 @@ namespace Map {
             for (int i = 0; i < this->DAT_CountOfBuildingsNeedPeasants; ++i) {
                 int buildingID = this->DAT_BuildingIDsNeedPeasantsQueue[i];
                 if (this->buildings[buildingID].buildingTypeBasedEmployeeCount == 1) {
-                    UnitType workerType = (UnitType)DAT_BuildingDefinedData::instance
+                    UnitType workerType = (UnitType)DAT_BuildingDefinedData
                                               .WorkerTypeForBuildingType[this->buildings[buildingID].buildingType];
                     int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                        DAT_UnitsState::ptr)(workerType, buildingID, playerID, 0);
+                        (&DAT_UnitsState))(workerType, buildingID, playerID, 0);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                         buildingID, unitID, 0);
                     continue;
@@ -36,7 +36,7 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 0)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 0);
+                            (&DAT_UnitsState))(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 0);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 0);
                     }
@@ -44,7 +44,7 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 1)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 1);
+                            (&DAT_UnitsState))(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 1);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 1);
                     }
@@ -52,7 +52,7 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 2)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 2);
+                            (&DAT_UnitsState))(OpenSHC::Map::Units::UT_QUARRYMASON, buildingID, playerID, 2);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 2);
                     }
@@ -61,14 +61,14 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 0)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(OpenSHC::Map::Units::UT_MINER, buildingID, playerID, 0);
+                            (&DAT_UnitsState))(OpenSHC::Map::Units::UT_MINER, buildingID, playerID, 0);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 0);
                     }
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 1)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(OpenSHC::Map::Units::UT_TRANSPORTMINER, buildingID, playerID, 1);
+                            (&DAT_UnitsState))(OpenSHC::Map::Units::UT_TRANSPORTMINER, buildingID, playerID, 1);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 1);
                     }
@@ -76,17 +76,17 @@ namespace Map {
                     // The mill, water pot and cathedral share the code for their three workers
                     UnitType workerType;
                     if (this->buildings[buildingID].buildingType == BT_MILL) {
-                        workerType = (UnitType)DAT_BuildingDefinedData::instance.WorkerTypeForBuildingType[BT_MILL];
+                        workerType = (UnitType)DAT_BuildingDefinedData.WorkerTypeForBuildingType[BT_MILL];
                     } else if (this->buildings[buildingID].buildingType == BT_WATERPOT) {
-                        workerType = (UnitType)DAT_BuildingDefinedData::instance.WorkerTypeForBuildingType[BT_WATERPOT];
+                        workerType = (UnitType)DAT_BuildingDefinedData.WorkerTypeForBuildingType[BT_WATERPOT];
                     } else if (this->buildings[buildingID].buildingType == BT_CHURCH) {
-                        workerType = (UnitType)DAT_BuildingDefinedData::instance.WorkerTypeForBuildingType[BT_CHURCH];
+                        workerType = (UnitType)DAT_BuildingDefinedData.WorkerTypeForBuildingType[BT_CHURCH];
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(
                                 buildingID, 0)
                             == FALSE) {
                             int unitID
                                 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                                    DAT_UnitsState::ptr)(workerType, buildingID, playerID, 0);
+                                    (&DAT_UnitsState))(workerType, buildingID, playerID, 0);
                             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding,
                                 this)(buildingID, unitID, 0);
                         }
@@ -96,7 +96,7 @@ namespace Map {
                             == FALSE) {
                             int unitID
                                 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                                    DAT_UnitsState::ptr)(workerType, buildingID, playerID, 1);
+                                    (&DAT_UnitsState))(workerType, buildingID, playerID, 1);
                             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding,
                                 this)(buildingID, unitID, 1);
                         }
@@ -104,14 +104,14 @@ namespace Map {
                         continue;
                     } else if (this->buildings[buildingID].buildingType == BT_CATHEDRAL) {
                         workerType
-                            = (UnitType)DAT_BuildingDefinedData::instance.WorkerTypeForBuildingType[BT_CATHEDRAL];
+                            = (UnitType)DAT_BuildingDefinedData.WorkerTypeForBuildingType[BT_CATHEDRAL];
                     } else {
                         continue;
                     }
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 0)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(workerType, buildingID, playerID, 0);
+                            (&DAT_UnitsState))(workerType, buildingID, playerID, 0);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 0);
                     }
@@ -119,7 +119,7 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 1)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(workerType, buildingID, playerID, 1);
+                            (&DAT_UnitsState))(workerType, buildingID, playerID, 1);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 1);
                     }
@@ -127,7 +127,7 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasWorker, this)(buildingID, 2)
                         == FALSE) {
                         int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::assignPeasantToBuilding,
-                            DAT_UnitsState::ptr)(workerType, buildingID, playerID, 2);
+                            (&DAT_UnitsState))(workerType, buildingID, playerID, 2);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::assignWorkerToBuilding, this)(
                             buildingID, unitID, 2);
                     }

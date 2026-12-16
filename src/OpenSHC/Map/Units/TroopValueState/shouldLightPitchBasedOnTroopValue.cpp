@@ -13,11 +13,11 @@ namespace Map {
         BOOLEnum TroopValueState::shouldLightPitchBasedOnTroopValue(int tile, int playerID, int param_3)
         {
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeTotalUnitsWithinDistance,
-                DAT_PathFindingState::ptr)(playerID, 1, 1, tile, 10);
-            int const nearbyTroopValue = DAT_PathFindingState::instance.ALGO_TotalTroopValue;
+                (&DAT_PathFindingState))(playerID, 1, 1, tile, 10);
+            int const nearbyTroopValue = DAT_PathFindingState.ALGO_TotalTroopValue;
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeTotalUnitsWithinDistance,
-                DAT_PathFindingState::ptr)(playerID, 0, 1, tile, 6);
-            return DAT_PathFindingState::instance.ALGO_TotalTroopValue > nearbyTroopValue * 2;
+                (&DAT_PathFindingState))(playerID, 0, 1, tile, 6);
+            return DAT_PathFindingState.ALGO_TotalTroopValue > nearbyTroopValue * 2;
         }
 
     }

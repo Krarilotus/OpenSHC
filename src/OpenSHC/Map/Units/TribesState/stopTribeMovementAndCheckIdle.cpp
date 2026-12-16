@@ -22,14 +22,14 @@ namespace Map {
                 int const unitID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0) {
-                    if (DAT_UnitsState::instance.units[unitID].usingTeleport != 0
-                        || DAT_UnitsState::instance.units[unitID].field_0x413 != 0) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].dying == 0) {
+                    if (DAT_UnitsState.units[unitID].usingTeleport != 0
+                        || DAT_UnitsState.units[unitID].field_0x413 != 0) {
                         ++busyUnitCount;
-                    } else if (DAT_UnitsState::instance.units[unitID].state.generic == States::US_MOVE_TO_DESTINATION) {
+                    } else if (DAT_UnitsState.units[unitID].state.generic == States::US_MOVE_TO_DESTINATION) {
                         MACRO_CALL_MEMBER(UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
-                            DAT_UnitsState::ptr)(unitID);
+                            (&DAT_UnitsState))(unitID);
                         ++busyUnitCount;
                     }
                 }

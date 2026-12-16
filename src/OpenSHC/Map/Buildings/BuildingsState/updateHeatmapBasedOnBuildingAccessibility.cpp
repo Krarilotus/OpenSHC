@@ -18,18 +18,18 @@ namespace Map {
                 if (this->buildings[buildingID].logicalState != 0
                     && this->buildings[buildingID].logicalState != BLS_REMOVE
                     && this->buildings[buildingID].owner == playerID
-                    && DAT_BuildingDefinedData::instance
+                    && DAT_BuildingDefinedData
                             .ABuildingTypeValueArray[this->buildings[buildingID].buildingType]
                         == 0) {
                     int const accessible = MACRO_CALL_MEMBER(
-                        BuildingsState_Func::buildingIsAccessible, DAT_BuildingsState::ptr)(buildingID, 0);
+                        BuildingsState_Func::buildingIsAccessible, (&DAT_BuildingsState))(buildingID, 0);
                     if (accessible == 0) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;
                     } else if (accessible == 2) {
                         this->buildings[buildingID].logicalState = BLS_REMOVE;
                     }
                     if (this->buildings[buildingID].logicalState == BLS_REMOVE) {
-                        MACRO_CALL_MEMBER(OpenSHC::AI::AIVState_Func::resetCountdownInHeatMap, DAT_AIVState::ptr)(
+                        MACRO_CALL_MEMBER(OpenSHC::AI::AIVState_Func::resetCountdownInHeatMap, (&DAT_AIVState))(
                             this->buildings[buildingID].x, this->buildings[buildingID].y);
                     }
                 }

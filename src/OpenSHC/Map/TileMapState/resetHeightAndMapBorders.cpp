@@ -89,7 +89,7 @@ namespace Map {
         if (mapSize != MC_MAP_XY_LIMIT) {
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Navigation::PathFindingState_Func::setWalkabilityBorderLogicLayerForSmallerMapSizes,
-                DAT_PathFindingState::ptr)();
+                (&DAT_PathFindingState))();
         }
 
         for (int borderTile = 0; borderTile < countof(this->LogicLayer); borderTile++) {

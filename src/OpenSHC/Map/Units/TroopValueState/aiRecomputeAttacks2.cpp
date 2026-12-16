@@ -24,48 +24,48 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005200A0
         void TroopValueState::aiRecomputeAttacks2(BOOLEnum scanTentPoints, int attackID)
         {
-            int const playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
+            int const playerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID];
             BOOLEnum canKeepReachSignpost = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::canKeepReachSignpostZone,
-                DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, playerID, attackID);
-            MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::start, DAT_UnknownStopwatch::ptr)();
-            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
-                = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.AIZoneLayer), 0, DAT_TileMapState::instance.AIZoneLayer);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.AIInfoLayer), 0, DAT_TileMapState::instance.AIInfoLayer);
+                (&DAT_GameState))(DAT_GameSynchronyState.currentPlayerSlotID, playerID, attackID);
+            MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::start, (&DAT_UnknownStopwatch))();
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
+                = DAT_GameSynchronyState.currentPlayerSlotID;
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_TileMapState.AIZoneLayer), 0, DAT_TileMapState.AIZoneLayer);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_TileMapState.AIInfoLayer), 0, DAT_TileMapState.AIInfoLayer);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recountAttackTroopValue, this)(TRUE);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::computeAttackWaveTroopComposition, this)();
-            int const _defaultSignpostTile = DAT_GameState::instance.mapAndTime.signpostEntryData[0].tile;
-            DAT_TroopValueState::instance.attackInfo.field127625_0x42744 = 0;
+            int const _defaultSignpostTile = DAT_GameState.mapAndTime.signpostEntryData[0].tile;
+            DAT_TroopValueState.attackInfo.field127625_0x42744 = 0;
             int _signpostTile
-                = DAT_GameState::instance.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID]]
+                = DAT_GameState.mapAndTime
+                      .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID]]
                       .tile;
             if (_signpostTile <= 0) {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
+                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
                 _signpostTile = _defaultSignpostTile;
             }
-            int const zone = DAT_TileMapState::instance.PathConnectionLayer[_signpostTile];
+            int const zone = DAT_TileMapState.PathConnectionLayer[_signpostTile];
             if (canKeepReachSignpost) {
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
-                    DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, 1, zone);
+                    (&DAT_PathFindingState))(DAT_GameSynchronyState.currentPlayerSlotID, 1, zone);
             } else {
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
-                    DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, 0, zone);
+                    (&DAT_PathFindingState))(DAT_GameSynchronyState.currentPlayerSlotID, 0, zone);
             }
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateWalkLayerAndAIPathCostLayer,
-                DAT_PathFindingState::ptr)(90, 0, 0, playerID);
+                (&DAT_PathFindingState))(90, 0, 0, playerID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(attackID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeTargetedBuildingTilesArray, this)(
-                DAT_TroopValueState::instance.attackInfo.attacker);
+                DAT_TroopValueState.attackInfo.attacker);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeAttackInfo, this)(
-                DAT_TroopValueState::instance.attackInfo.attacker,
-                DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                DAT_TroopValueState.attackInfo.attacker,
+                DAT_TroopValueState.attackInfo.playerInfo[playerID - 1]
                     .currentPlayerID_OR_attackedPlayerID_OR_one);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::computeSiegeSpotScores, this)(
-                DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                DAT_TroopValueState::instance.attackInfo.attacker);
+                DAT_GameSynchronyState.currentPlayerSlotID,
+                DAT_TroopValueState.attackInfo.attacker);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::setScale3, this)(TRUE, playerID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::setTown2, this)(TRUE, playerID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::countAvailablePeopleValueSlots, this)(TRUE);
@@ -75,14 +75,14 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::setMoat3, this)(TRUE, playerID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::countAvailableHighValueSlots, this)(TRUE);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::countAvailableArcherValueSlots, this)(TRUE);
-            if (DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle <= 0) {
+            if (DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle <= 0) {
                 MACRO_CALL_MEMBER(Game::GameStateStructures_Func::calculateAttackVectorsToCampFireOfPlayer,
-                    DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 1;
+                    (&DAT_GameState))(DAT_GameSynchronyState.currentPlayerSlotID);
+                DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle = 1;
             }
-            DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle++;
-            if (1 < DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle) {
-                DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 0;
+            DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle++;
+            if (1 < DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle) {
+                DAT_TroopValueState.attackInfo.attackVectorRecomputeThrottle = 0;
             }
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::expandAIZoneLayerStage1, this)();
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::expandAIZoneLayerStage2, this)();
@@ -96,7 +96,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::scanForSiegeTentPoints, this)();
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::pruneStaleTentPoints, this)();
             }
-            MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::stop, DAT_UnknownStopwatch::ptr)();
+            MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::stop, (&DAT_UnknownStopwatch))();
         }
 
     }

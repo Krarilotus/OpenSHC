@@ -12,8 +12,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536C70
         void UnitsState::queueEscapeCommand()
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
                 OpenSHC::Synchrony::GCT_ESCAPE);
         }
 

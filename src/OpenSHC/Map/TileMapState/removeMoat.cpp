@@ -20,17 +20,17 @@ namespace Map {
             this->HeightLayer[this->moats[moatID].tile] = 8;
             this->LogicLayer[this->moats[moatID].tile] &= ~L_MOAT;
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                DAT_PathFindingState::ptr)(2, this->moats[moatID].x, this->moats[moatID].y);
+                (&DAT_PathFindingState))(2, this->moats[moatID].x, this->moats[moatID].y);
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(this->moats[moatID].y, this->moats[moatID].tile);
-            DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+                (&DAT_PathFindingState))(this->moats[moatID].y, this->moats[moatID].tile);
+            DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
             int tile = this->moats[moatID].tile;
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatData, this)(moatID);
             if (this->BuildingLayer[tile] != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, this)(
                     this->BuildingLayer[tile]);
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+            MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, (&DAT_MinimapViewState))(1);
             return TRUE;
         }
         return FALSE;

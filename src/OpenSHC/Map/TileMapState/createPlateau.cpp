@@ -26,7 +26,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00501F50
     void TileMapState::createPlateau(int tile, int y, int brush, Logic2 plateauType)
     {
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
         int maxHeightInBrush = 0;
         int const baseTile = tile;
         int const baseY = y;
@@ -79,7 +79,7 @@ namespace Map {
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(brushY, brushTile);
+                (&DAT_PathFindingState))(brushY, brushTile);
         }
     }
 

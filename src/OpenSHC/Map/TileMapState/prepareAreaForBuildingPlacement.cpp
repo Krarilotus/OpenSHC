@@ -44,10 +44,10 @@ namespace Map {
             if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
                 return FALSE;
             }
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return FALSE;
@@ -64,54 +64,54 @@ namespace Map {
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingWidthOrHeight);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x
                 + this->buildingX;
-            int buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
+            int buildingID = DAT_TileMapState.BuildingLayer[tile];
             if (buildingID != 0) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                if (DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_OXTETHER
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_QUARRY
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_IRONMINE
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_WHEATFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_HOPFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_APPLEFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-                        DAT_BuildingsState::ptr)(buildingID, playerID, 50);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, DAT_TileMapState::ptr)(
+                        (&DAT_BuildingsState))(buildingID, playerID, 50);
+                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, (&DAT_TileMapState))(
                         buildingID);
                     MACRO_CALL_MEMBER(
                         OpenSHC::Game::GameStateStructures_Func::updatePrimaryBuildingPlayerDataReferences,
-                        DAT_GameState::ptr)(buildingID);
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_BuildingsState::instance.buildings[buildingID]), 0,
-                        &DAT_BuildingsState::instance.buildings[buildingID]);
+                        (&DAT_GameState))(buildingID);
+                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                        sizeof(DAT_BuildingsState.buildings[buildingID]), 0,
+                        &DAT_BuildingsState.buildings[buildingID]);
                     result = TRUE;
                 }
-            } else if ((DAT_TileMapState::instance.LogicLayer[tile] & L_FARM_FIELD_APPLE) != 0) {
+            } else if ((DAT_TileMapState.LogicLayer[tile] & L_FARM_FIELD_APPLE) != 0) {
                 buildingID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::getFarmThatHasTile, DAT_BuildingsState::ptr)(tile);
+                    OpenSHC::Map::Buildings::BuildingsState_Func::getFarmThatHasTile, (&DAT_BuildingsState))(tile);
                 if (buildingID != 0) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-                        DAT_BuildingsState::ptr)(buildingID, playerID, 50);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, DAT_TileMapState::ptr)(
+                        (&DAT_BuildingsState))(buildingID, playerID, 50);
+                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, (&DAT_TileMapState))(
                         buildingID);
                     MACRO_CALL_MEMBER(
                         OpenSHC::Game::GameStateStructures_Func::updatePrimaryBuildingPlayerDataReferences,
-                        DAT_GameState::ptr)(buildingID);
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_BuildingsState::instance.buildings[buildingID]), 0,
-                        &DAT_BuildingsState::instance.buildings[buildingID]);
+                        (&DAT_GameState))(buildingID);
+                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                        sizeof(DAT_BuildingsState.buildings[buildingID]), 0,
+                        &DAT_BuildingsState.buildings[buildingID]);
                     result = TRUE;
                 }
             }

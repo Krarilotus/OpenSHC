@@ -20,11 +20,11 @@ namespace Map {
         int TribesState::createTribe(int playerID, int setAsCurrentTribeID)
         {
             int tribeID = 0;
-            for (DAT_CurrentTribeID::instance = 1; DAT_CurrentTribeID::instance < countof(this->tribes);
-                ++DAT_CurrentTribeID::instance) {
-                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Enums::TS_UNUSED) {
-                    tribeID = DAT_CurrentTribeID::instance;
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            for (DAT_CurrentTribeID = 1; DAT_CurrentTribeID < countof(this->tribes);
+                ++DAT_CurrentTribeID) {
+                if (this->tribes[DAT_CurrentTribeID].tribeState == Map::Enums::TS_UNUSED) {
+                    tribeID = DAT_CurrentTribeID;
+                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                         sizeof(Tribe), 0, &this->tribes[tribeID]);
                     break;
                 }
@@ -32,13 +32,13 @@ namespace Map {
             if (tribeID <= 0) {
                 return 0;
             }
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID && setAsCurrentTribeID) {
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID && setAsCurrentTribeID) {
                 this->DAT_CurrentTribeID = tribeID;
             }
             this->tribes[tribeID].owner = playerID;
             this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
-            this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            ++DAT_GameCore::instance.uniqueGameObjectTracker;
+            this->tribes[tribeID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            ++DAT_GameCore.uniqueGameObjectTracker;
             this->tribes[tribeID].tribeType = 0;
             this->tribes[tribeID].field_0x1c = 0;
             this->tribes[tribeID].field_0x1e = 0;

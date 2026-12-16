@@ -65,10 +65,10 @@ namespace Map {
                         entityID);
                 }
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateEntityMicroMovement, this)(entityID);
-                if (DAT_EntityDefinedData::instance
+                if (DAT_EntityDefinedData
                             .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 9
-                    && DAT_EntityDefinedData::instance
+                    && DAT_EntityDefinedData
                             .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 10) {
                     height += heightStep;
@@ -86,7 +86,7 @@ namespace Map {
                 }
             }
             this->entityArray[entityID].travelledDistance = dx;
-            if (DAT_EntityDefinedData::instance
+            if (DAT_EntityDefinedData
                     .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 9) {
                 if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
@@ -101,12 +101,12 @@ namespace Map {
                         this->entityArray[entityID].height = 0;
                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
                             0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, (&DAT_SFXState))(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL_DIVE);
                     }
                 }
-            } else if (DAT_EntityDefinedData::instance
+            } else if (DAT_EntityDefinedData
                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 10) {
                 this->entityArray[entityID].height++;

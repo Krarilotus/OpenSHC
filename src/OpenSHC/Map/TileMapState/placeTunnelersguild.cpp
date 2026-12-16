@@ -21,7 +21,7 @@ namespace Map {
     void TileMapState::placeTunnelersguild(int playerID, uint x, uint y, BuildingTypeShort buildingType,
         uint buildingSize, int orientation, int averageHeight)
     {
-        int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
+        int const uniqueID = DAT_GameCore.uniqueGameObjectTracker;
         int index = 0;
         int partIndex;
         if (orientation == MO_NONE) {
@@ -30,17 +30,17 @@ namespace Map {
             partIndex = orientation / 2;
         }
         short placedID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = placedID;
         this->placedBuildingID = buildingID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
             this->BuildingLayer[tile] = placedID;
@@ -51,19 +51,19 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
 
-        x += DAT_TerrainDefinedData::instance.BuildingPartsOffsets[partIndex][1].x;
-        y += DAT_TerrainDefinedData::instance.BuildingPartsOffsets[partIndex][1].y;
+        x += DAT_TerrainDefinedData.BuildingPartsOffsets[partIndex][1].x;
+        y += DAT_TerrainDefinedData.BuildingPartsOffsets[partIndex][1].y;
         placedID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_PARADEGROUND5, 5, playerID, 15);
         buildingID = placedID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
-        DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         int campIndex = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                campIndex, DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                campIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
             this->HeightLayer[tile] = averageHeight;
@@ -75,9 +75,9 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(8, x, y);
+            (&DAT_PathFindingState))(8, x, y);
         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupTunnelersGuildCampgroundPositions,
-            DAT_BuildingsState::ptr)(playerID);
+            (&DAT_BuildingsState))(playerID);
     }
 
 }

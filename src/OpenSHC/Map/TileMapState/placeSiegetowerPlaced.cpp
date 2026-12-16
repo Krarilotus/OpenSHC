@@ -16,16 +16,16 @@ namespace Map {
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            if (index < countof(DAT_BuildingsState::instance.buildings[buildingID].tileRefs)) {
-                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            if (index < countof(DAT_BuildingsState.buildings[buildingID].tileRefs)) {
+                DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             }
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_KEEP_NON_MANOR_HOUSE;

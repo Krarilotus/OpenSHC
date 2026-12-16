@@ -21,7 +21,7 @@ namespace Map {
             // Sets count random buildings of player playerID on fire. Very flammable buildings are 5 times as likely.
             int weight = 0;
             if (count < 1
-                || DAT_GameState::instance.playerDataArray[playerID]
+                || DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .id
                     <= 0) {
@@ -49,8 +49,8 @@ namespace Map {
             }
 
             for (; count > 0 && weight > 0; --count) {
-                int pick = SEC_RNG::instance.currentNumber2 % weight;
-                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                int pick = SEC_RNG.currentNumber2 % weight;
+                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
                 for (int i = 1; i < this->maxBuildingsCount; ++i) {
                     if (this->buildings[i].logicalState == 0 || this->buildings[i].logicalState == BLS_REMOVE
                         || this->buildings[i].owner != playerID || this->buildings[i].fireDuration != 0
@@ -73,7 +73,7 @@ namespace Map {
                         continue;
                     }
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::lightUpBuilding, this)(i, 0, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, (&DAT_MinimapViewState))(
                         this->buildings[i].x, this->buildings[i].y);
                     --weight;
                     // Note: the original checks building 2000 instead of the building set on fire

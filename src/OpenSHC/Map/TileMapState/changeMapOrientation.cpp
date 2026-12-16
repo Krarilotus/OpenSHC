@@ -15,14 +15,14 @@ namespace Map {
     void TileMapState::changeMapOrientation(MapOrientation mapOrientation)
     {
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::saveFocusTileAndCenterPreview,
-            DAT_ViewportRenderState::ptr)();
-        DAT_TileMapState::instance.mapOrientation = mapOrientation;
+            (&DAT_ViewportRenderState))();
+        DAT_TileMapState.mapOrientation = mapOrientation;
         MACRO_CALL_MEMBER(
-            OpenSHC::Rendering::ViewportRenderState_Func::restoreFocusTile, DAT_ViewportRenderState::ptr)();
+            OpenSHC::Rendering::ViewportRenderState_Func::restoreFocusTile, (&DAT_ViewportRenderState))();
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::forceFullTileMapRedraw, this)();
         MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::refreshAllBuildingTileDisplays, DAT_BuildingsState::ptr)();
-        DAT_BuildingsState::instance.field_0x10 = 5;
+            OpenSHC::Map::Buildings::BuildingsState_Func::refreshAllBuildingTileDisplays, (&DAT_BuildingsState))();
+        DAT_BuildingsState.field_0x10 = 5;
         switch (this->mapOrientation) {
         case OpenSHC::Map::Enums::MO_NORTH:
             this->screenSouthEastDirection = OpenSHC::Map::Enums::CD_SOUTHEAST;

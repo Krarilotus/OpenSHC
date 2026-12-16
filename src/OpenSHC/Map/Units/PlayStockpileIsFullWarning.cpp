@@ -15,17 +15,17 @@ namespace Map {
     void Units::PlayStockpileIsFullWarning()
     {
         // guard of the function-local static holding the last warning time
-        if (!(BOOLEnum_00ee0fd8::instance & TRUE)) {
-            BOOLEnum_00ee0fd8::instance |= TRUE;
-            DWORD_00ee0fd4::instance = timeGetTime() - 60000;
+        if (!(BOOLEnum_00ee0fd8 & TRUE)) {
+            BOOLEnum_00ee0fd8 |= TRUE;
+            DWORD_00ee0fd4 = timeGetTime() - 60000;
         }
-        if (timeGetTime() - DWORD_00ee0fd4::instance <= 60000) {
+        if (timeGetTime() - DWORD_00ee0fd4 <= 60000) {
             return;
         }
         // "The stockpile is full my lord"
-        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, (&DAT_SFXState))(
             s_placement_warning11_wav_005abbf0);
-        DWORD_00ee0fd4::instance = timeGetTime() - SEC_RNG::instance.currentNumber2 % 5000;
+        DWORD_00ee0fd4 = timeGetTime() - SEC_RNG.currentNumber2 % 5000;
     }
 
 }

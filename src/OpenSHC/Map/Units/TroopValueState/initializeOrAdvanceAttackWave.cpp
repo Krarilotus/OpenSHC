@@ -23,12 +23,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FF90
         void TroopValueState::initializeOrAdvanceAttackWave(int attackWave)
         {
-            if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] == 0) {
-                DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = 1;
-                DAT_TroopValueState::instance.attackInfo.pendingAttackWaveCount++;
-                DAT_TroopValueState::instance.attackInfo.someCounter1 = 1;
-                DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed = FALSE;
-                DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount = 0;
+            if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] == 0) {
+                DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 1;
+                DAT_TroopValueState.attackInfo.pendingAttackWaveCount++;
+                DAT_TroopValueState.attackInfo.someCounter1 = 1;
+                DAT_TroopValueState.attackInfo.attackAlarmPlayed = FALSE;
+                DAT_TroopValueState.attackInfo.attackWaveRetargetCount = 0;
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recountAttackTroopValue, this)(TRUE);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::computeAttackWaveTroopComposition, this)();
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(attackWave);
@@ -37,26 +37,26 @@ namespace Map {
                     attackWave, 2, 100000, Map::Units::STBT_0x3fb);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
                     Map::Units::STBT_0x3fe, Map::Units::STBT_1, 0, 50);
-                DAT_TroopValueState::instance.attackInfo.casDis = MACRO_CALL_MEMBER(
-                    Map::WildlifeState_Func::getDistanceFromAttackSignpostToZoneProximity, DAT_WildlifeState::ptr)();
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyTribeBehaviorType, DAT_TribesState::ptr)(
+                DAT_TroopValueState.attackInfo.casDis = MACRO_CALL_MEMBER(
+                    Map::WildlifeState_Func::getDistanceFromAttackSignpostToZoneProximity, (&DAT_WildlifeState))();
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyTribeBehaviorType, (&DAT_TribesState))(
                     attackWave, Map::Units::STBT_3);
             }
-            if (DAT_TroopValueState::instance.attackInfo.unknownByteArray02[attackWave]
-                >= DAT_TroopValueState::instance.attackInfo.nof_tribes[attackWave] - 5) {
-                DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave]++;
-                if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave]
-                    >= DAT_AttackInfoDefinedData::instance
-                        .AIAttackWaveAdvanceDelay[DAT_TroopValueState::instance.attackInfo.attacker]) {
-                    if (DAT_TroopValueState::instance.attackInfo.attacker == 8) {
+            if (DAT_TroopValueState.attackInfo.unknownByteArray02[attackWave]
+                >= DAT_TroopValueState.attackInfo.nof_tribes[attackWave] - 5) {
+                DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]++;
+                if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]
+                    >= DAT_AttackInfoDefinedData
+                        .AIAttackWaveAdvanceDelay[DAT_TroopValueState.attackInfo.attacker]) {
+                    if (DAT_TroopValueState.attackInfo.attacker == 8) {
                         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::playAttackAlarmSound, this)();
-                        DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = 10000;
-                        DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave]
+                        DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 10000;
+                        DAT_TroopValueState.attackInfo.value3Array01[attackWave]
                             = Map::Enums::AWS_ASSIGNING_TARGETS;
-                        DAT_TroopValueState::instance.attackInfo.value10 = 0;
+                        DAT_TroopValueState.attackInfo.value10 = 0;
                     } else {
-                        DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave] = Map::Enums::AWS_ADVANCING;
-                        DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = 0;
+                        DAT_TroopValueState.attackInfo.value3Array01[attackWave] = Map::Enums::AWS_ADVANCING;
+                        DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 0;
                     }
                 }
             }

@@ -41,7 +41,7 @@ namespace Map {
             return;
         }
 
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         short command = mapper;
         this->DamageLayer[tile] = 0;
         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
@@ -90,8 +90,8 @@ namespace Map {
         }
         if ((this->LogicLayer[tile] & L_TREE) != 0) {
             int organism = this->OrganismLayer[tile];
-            if (organism < countof(DAT_LandscapeState::instance.trees)) {
-                DAT_LandscapeState::instance.trees[organism].state = 3;
+            if (organism < countof(DAT_LandscapeState.trees)) {
+                DAT_LandscapeState.trees[organism].state = 3;
             }
         }
         if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
@@ -99,18 +99,18 @@ namespace Map {
         }
         this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(y, tile);
+            (&DAT_PathFindingState))(y, tile);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tile);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(7, x, y);
+            (&DAT_PathFindingState))(7, x, y);
         if (command != OpenSHC::Map::M_MAPPER_STAIR1 && command != OpenSHC::Map::M_MAPPER_STAIR2
             && command != OpenSHC::Map::M_MAPPER_STAIR3 && command != OpenSHC::Map::M_MAPPER_STAIR4
             && command != OpenSHC::Map::M_MAPPER_STAIR5 && command != OpenSHC::Map::M_MAPPER_STAIR6) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
-                DAT_BuildingsState::ptr)(playerID, 1, 0, 0);
+                (&DAT_BuildingsState))(playerID, 1, 0, 0);
         }
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, (&DAT_MinimapViewState))(1);
     }
 
 }

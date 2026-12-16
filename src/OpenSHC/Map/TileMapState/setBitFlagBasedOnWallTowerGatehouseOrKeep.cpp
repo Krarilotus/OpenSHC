@@ -16,7 +16,7 @@ namespace Map {
     {
         this->DAT_SomeY = y;
         this->DAT_SomeTile = MACRO_CALL_MEMBER(
-            OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile, &DAT_ViewportRenderState::instance)(x, y);
+            OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile, &DAT_ViewportRenderState)(x, y);
 
         MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(1, L_WALL_OR_GATEHOUSE OR L_KEEP_NON_MANOR_HOUSE)
 

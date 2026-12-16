@@ -48,7 +48,7 @@ namespace Map {
                 return 0;
             }
             /* Check if player has enough gold, then convert peasant to new unit */
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+            if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
                 < _unitCost) {
                 this->euroUnitAcquisitionFailReason = 1;
                 return 0;
@@ -90,10 +90,10 @@ namespace Map {
                 this->units[unitID].isDisappearingUnk = 1;
                 this->units[unitID].workplaceBuildingID_1 = recruitmentBuildingID;
                 this->units[unitID].resourceToDeposit = 0;
-                DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+                DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                     -= _unitCost;
-                DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[playerID] += 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::aiAssignNewUnitToTribe, DAT_TribesState::ptr)(
+                DAT_GameSynchronyState.finalResults.finalTroopsProduced[playerID] += 1;
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::aiAssignNewUnitToTribe, (&DAT_TribesState))(
                     playerID, unitType, unitID);
                 return unitID;
             }

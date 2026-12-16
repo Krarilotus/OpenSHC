@@ -62,7 +62,7 @@ namespace Map {
                     = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaX;
             }
             Enums::ProjectileCurveTypeInt const curveType
-                = DAT_EntityDefinedData::instance
+                = DAT_EntityDefinedData
                       .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType];
             if (curveType == Enums::PCT_SOLVE_ANGLE) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,

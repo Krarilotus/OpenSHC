@@ -55,10 +55,10 @@ namespace Map {
         int moatEnemyDistance;
         int moatOpponentRange;
 
-        numTiles = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];
+        numTiles = DAT_TerrainDefinedData.BrushSizeArray[brushType];
         int const baseTile = tile;
         uint const baseY = yParam;
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             moatEnemyDistance = 15;
             moatOpponentRange = 7;
         } else {
@@ -66,7 +66,7 @@ namespace Map {
             moatOpponentRange = 30;
         }
 
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
             && (flags2 == L2_EARTH_AND_STONES || flags2 == L2_OASIS_GRASS || flags2 == L2_BEACH
                 || flags2 == L2_STONES_OR_DRIVEN_SANDUnk || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB)) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setLand, this)(tile, yParam, brushType);
@@ -156,7 +156,7 @@ namespace Map {
                 }
                 if (flags2 == L2_BEACH) {
                     this->Logic2Layer[tile] = L2_BEACH;
-                    this->WallGFXLayer[tile] = (DAT_GameCore::instance.mapTimeInTicks & 8)
+                    this->WallGFXLayer[tile] = (DAT_GameCore.mapTimeInTicks & 8)
                         + this->WallGFXLayer[tile] * 32 + (this->RandomLayer[tile] & 7) * 1024;
                 }
                 this->LogicLayer[tile] |= flags1;
@@ -363,17 +363,17 @@ namespace Map {
                     continue;
                 }
                 x = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeTileXOffset,
-                    &DAT_ViewportRenderState::instance)(tile, yParam);
-                if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                    && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+                    &DAT_ViewportRenderState)(tile, yParam);
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
                     && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
-                           &DAT_PathFindingState::instance)(playerID, x, yParam, moatEnemyDistance)
+                           &DAT_PathFindingState)(playerID, x, yParam, moatEnemyDistance)
                         != FALSE) {
                     continue;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                            &DAT_PathFindingState::instance)(playerID, x, yParam, moatOpponentRange, -1, -1,
+                            &DAT_PathFindingState)(playerID, x, yParam, moatOpponentRange, -1, -1,
                             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getCastleBuildRangeForMapSize, this)()
                                 + 5)
                         != 0) {
@@ -535,7 +535,7 @@ namespace Map {
             if (flags1 != L_NONE) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                    &DAT_PathFindingState::instance)(yParam, tile);
+                    &DAT_PathFindingState)(yParam, tile);
             }
         }
     }

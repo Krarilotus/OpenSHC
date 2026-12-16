@@ -50,11 +50,11 @@ namespace Map {
             return;
         }
         this->forceUpdateLogicalAndMiscDisplayLayers = 0;
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[DAT_PathFindingState::instance.mappingYRelated]
+        int tile = DAT_ViewportRenderState.translationMatrix[DAT_PathFindingState.mappingYRelated]
                        .firstTileOfRow;
-        DAT_BuildingsState::instance.field_0x18e074 = 1;
-        for (int row = DAT_PathFindingState::instance.mappingYRelated;
-            row < MC_MAP_XY_LIMIT && row <= DAT_PathFindingState::instance.yLimit; row++) {
+        DAT_BuildingsState.field_0x18e074 = 1;
+        for (int row = DAT_PathFindingState.mappingYRelated;
+            row < MC_MAP_XY_LIMIT && row <= DAT_PathFindingState.yLimit; row++) {
             int const columns = this->yArray1[row];
             for (int column = 0; column < columns; column++, tile++) {
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0 || this->ChangedLayer[tile] == 0) {
@@ -101,7 +101,7 @@ namespace Map {
                 }
                 int const building = this->BuildingLayer[tile];
                 if (building != 0
-                    && DAT_BuildingsState::instance.buildings[building].buildingType
+                    && DAT_BuildingsState.buildings[building].buildingType
                         == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
                     this->MiscDisplayLayer[tile] |= MD_BATCHED_SPRITES;
                 }
@@ -174,14 +174,14 @@ namespace Map {
                     occluded = TRUE;
                 }
                 if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[shadowTile]].flag2 != 0) {
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[shadowTile]].flag2 != 0) {
                         occluded = TRUE;
                     }
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[shadowTile]].buildingType
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[shadowTile]].buildingType
                         == OpenSHC::Map::Buildings::BT_STOCKPILE) {
                         occluded = TRUE;
                     }
-                    if (DAT_BuildingsState::instance
+                    if (DAT_BuildingsState
                             .buildings[this->BuildingLayer[this->directionTranslationMatrix[this->orientedRowStep
                                                                + row][this->screenSouthEastDirection]
                                 + shadowTile]]
@@ -192,14 +192,14 @@ namespace Map {
                 } else {
                     if ((this->LogicLayer[shadowTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                         && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                               DAT_BuildingsState::ptr)(this->BuildingLayer[shadowTile])
+                               (&DAT_BuildingsState))(this->BuildingLayer[shadowTile])
                             != 0) {
                         occluded = TRUE;
                     }
                     int const southTile = this->directionTranslationMatrix[row][this->screenSouthDirection] + tile;
                     if (((this->LogicLayer[southTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[southTile])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[southTile])
                                 != 0)
                         || ((this->LogicLayer[southTile] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[southTile] & L_STOCKPILEUnk) == 0)) {
@@ -208,7 +208,7 @@ namespace Map {
                     int const eastTile = this->directionTranslationMatrix[row][this->screenEastDirection] + tile;
                     if (((this->LogicLayer[eastTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[eastTile])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[eastTile])
                                 != 0)
                         || ((this->LogicLayer[eastTile] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[eastTile] & L_STOCKPILEUnk) == 0)) {
@@ -219,7 +219,7 @@ namespace Map {
                         + shadowTile;
                     if (((this->LogicLayer[southTile2] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[southTile2])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[southTile2])
                                 != 0)
                         || ((this->LogicLayer[southTile2] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[southTile2] & L_STOCKPILEUnk) == 0)) {
@@ -230,7 +230,7 @@ namespace Map {
                         + shadowTile;
                     if (((this->LogicLayer[eastTile2] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[eastTile2])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[eastTile2])
                                 != 0)
                         || ((this->LogicLayer[eastTile2] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[eastTile2] & L_STOCKPILEUnk) == 0)) {
@@ -240,7 +240,7 @@ namespace Map {
                                                                   [this->screenSouthEastDirection];
                     if ((this->LogicLayer[shadowTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                         && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                               DAT_BuildingsState::ptr)(this->BuildingLayer[shadowTile])
+                               (&DAT_BuildingsState))(this->BuildingLayer[shadowTile])
                             != 0) {
                         occluded = TRUE;
                     }
@@ -249,7 +249,7 @@ namespace Map {
                         + shadowTile;
                     if (((this->LogicLayer[southTile3] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[southTile3])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[southTile3])
                                 != 0)
                         || ((this->LogicLayer[southTile3] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[southTile3] & L_STOCKPILEUnk) == 0)) {
@@ -260,7 +260,7 @@ namespace Map {
                         + shadowTile;
                     if (((this->LogicLayer[eastTile3] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                                   DAT_BuildingsState::ptr)(this->BuildingLayer[eastTile3])
+                                   (&DAT_BuildingsState))(this->BuildingLayer[eastTile3])
                                 != 0)
                         || ((this->LogicLayer[eastTile3] & L_WALL_OR_GATEHOUSE) != 0
                             && (this->LogicLayer[eastTile3] & L_STOCKPILEUnk) == 0)) {
@@ -270,7 +270,7 @@ namespace Map {
                                                                   [this->screenSouthEastDirection];
                     if ((this->LogicLayer[shadowTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                         && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                               DAT_BuildingsState::ptr)(this->BuildingLayer[shadowTile])
+                               (&DAT_BuildingsState))(this->BuildingLayer[shadowTile])
                             != 0) {
                         occluded = TRUE;
                     }
@@ -287,17 +287,17 @@ namespace Map {
                     }
                 }
                 if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[southTile]].flag2 != 0) {
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[southTile]].flag2 != 0) {
                         occluded = TRUE;
                     }
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[southTile]].buildingType
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[southTile]].buildingType
                         == OpenSHC::Map::Buildings::BT_STOCKPILE) {
                         occluded = TRUE;
                     }
                 } else {
                     if ((this->LogicLayer[southTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                         && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                               DAT_BuildingsState::ptr)(this->BuildingLayer[southTile])
+                               (&DAT_BuildingsState))(this->BuildingLayer[southTile])
                             != 0) {
                         occluded = TRUE;
                     }
@@ -314,17 +314,17 @@ namespace Map {
                     }
                 }
                 if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[eastTile]].flag2 != 0) {
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[eastTile]].flag2 != 0) {
                         occluded = TRUE;
                     }
-                    if (DAT_BuildingsState::instance.buildings[this->BuildingLayer[eastTile]].buildingType
+                    if (DAT_BuildingsState.buildings[this->BuildingLayer[eastTile]].buildingType
                         == OpenSHC::Map::Buildings::BT_STOCKPILE) {
                         occluded = TRUE;
                     }
                 } else if ((this->LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) == 0
                     && (this->LogicLayer[eastTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0
                     && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag1,
-                           DAT_BuildingsState::ptr)(this->BuildingLayer[eastTile])
+                           (&DAT_BuildingsState))(this->BuildingLayer[eastTile])
                         != 0) {
                     occluded = TRUE;
                 }

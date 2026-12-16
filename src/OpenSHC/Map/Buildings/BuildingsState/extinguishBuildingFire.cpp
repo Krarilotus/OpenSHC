@@ -25,31 +25,31 @@ namespace Map {
             int size = this->buildings[buildingID].widthOrHeight;
             this->buildings[buildingID].fireDuration = 0;
             this->buildings[buildingID].cooldownTimer = 2000;
-            if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_WHEATFARM) {
+            if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_WHEATFARM) {
                 size = 9;
-            } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_HOPFARM) {
+            } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_HOPFARM) {
                 size = 9;
-            } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_DAIRYFARM) {
+            } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_DAIRYFARM) {
                 size = 10;
-            } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_APPLEFARM) {
+            } else if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_APPLEFARM) {
                 size = 11;
             }
             int tile = 0;
             do {
-                MACRO_CALL_MEMBER(TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(
+                MACRO_CALL_MEMBER(TileMapState_Func::getBuildingSizeIndexMappingData, (&DAT_TileMapState))(
                     tile, size);
-                MACRO_CALL_MEMBER(Entities::EntityState_Func::updateAllFireEntitiesAtTile, DAT_EntityState::ptr)(
-                    DAT_ViewportRenderState::instance.translationMatrix[y + DAT_TileMapState::instance.buildingY]
+                MACRO_CALL_MEMBER(Entities::EntityState_Func::updateAllFireEntitiesAtTile, (&DAT_EntityState))(
+                    DAT_ViewportRenderState.translationMatrix[y + DAT_TileMapState.buildingY]
                         .addXgetTile
-                    + DAT_TileMapState::instance.buildingX + x);
+                    + DAT_TileMapState.buildingX + x);
                 ++tile;
-            } while (tile < DAT_TileMapState::instance.constructionTileCount);
-            int const tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
+            } while (tile < DAT_TileMapState.constructionTileCount);
+            int const tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[size];
             for (int try_ = 0; try_ < tileCount; ++try_) {
                 MACRO_CALL_MEMBER(BuildingsState_Func::setupBuildingEntrancesOffset, this)(size, 1, try_, 0);
                 int const rowTile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->DAT_TempYOffset + y].addXgetTile + x;
-                MACRO_CALL_MEMBER(Entities::EntityState_Func::updateAllFireEntitiesAtTile, DAT_EntityState::ptr)(
+                    = DAT_ViewportRenderState.translationMatrix[this->DAT_TempYOffset + y].addXgetTile + x;
+                MACRO_CALL_MEMBER(Entities::EntityState_Func::updateAllFireEntitiesAtTile, (&DAT_EntityState))(
                     rowTile + this->DAT_TempXOffset);
             }
         }

@@ -17,10 +17,10 @@ namespace Map {
             }
 
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::useEraserBrush, this)(tile
-                    - DAT_ViewportRenderState::instance
-                        .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
+                    - DAT_ViewportRenderState
+                        .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
                         .addXgetTile,
-                DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile], 1);
+                DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile], 1);
             this->GfxLayer[tile] = 0;
             this->AlphaGFXLayer[tile] = 0;
             this->ConstructionGFXLayer[tile] = 0;

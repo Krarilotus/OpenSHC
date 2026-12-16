@@ -17,28 +17,28 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AFF0
         int TroopValueState::claimArcherAttackPoint(int tribeID)
         {
-            int const unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
+            int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int pointIndex = MACRO_CALL_MEMBER(
-                Map::Units::TribesState_Func::tribeHasActiveLaddermanUnit, DAT_TribesState::ptr)(tribeID);
+                Map::Units::TribesState_Func::tribeHasActiveLaddermanUnit, (&DAT_TribesState))(tribeID);
             if (!pointIndex) {
                 pointIndex = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findArcherRelatedAttackInfoIndex,
-                    DAT_PathFindingState::ptr)(
-                    200, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, tribeID);
+                    (&DAT_PathFindingState))(
+                    200, DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, tribeID);
                 if (!pointIndex) {
                     return 0;
                 }
-                short const oldPointIndex = DAT_TribesState::instance.tribes[tribeID].archerRelated;
-                int const tribeUID = DAT_TribesState::instance.tribes[tribeID].uid;
-                DAT_TribesState::instance.tribes[tribeID].archerRelated2 = oldPointIndex;
-                DAT_TroopValueState::instance.attackInfo.archerPointArray[oldPointIndex].tribeID = 0;
-                DAT_TroopValueState::instance.attackInfo.archerPointArray[oldPointIndex].tribeUID = 0;
-                int const pointY = DAT_TroopValueState::instance.attackInfo.archerPointArray[pointIndex].y;
-                DAT_TroopValueState::instance.attackInfo.archerPointArray[pointIndex].tribeUID = tribeUID;
-                int const pointX = DAT_TroopValueState::instance.attackInfo.archerPointArray[pointIndex].x;
-                DAT_TribesState::instance.tribes[tribeID].archerRelated = pointIndex;
-                DAT_TroopValueState::instance.attackInfo.archerPointArray[pointIndex].tribeID = tribeID;
-                DAT_TroopValueState::instance.attackInfo.archerPointArray[pointIndex].claimCooldown = 3;
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
+                short const oldPointIndex = DAT_TribesState.tribes[tribeID].archerRelated;
+                int const tribeUID = DAT_TribesState.tribes[tribeID].uid;
+                DAT_TribesState.tribes[tribeID].archerRelated2 = oldPointIndex;
+                DAT_TroopValueState.attackInfo.archerPointArray[oldPointIndex].tribeID = 0;
+                DAT_TroopValueState.attackInfo.archerPointArray[oldPointIndex].tribeUID = 0;
+                int const pointY = DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].y;
+                DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].tribeUID = tribeUID;
+                int const pointX = DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].x;
+                DAT_TribesState.tribes[tribeID].archerRelated = pointIndex;
+                DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].tribeID = tribeID;
+                DAT_TroopValueState.attackInfo.archerPointArray[pointIndex].claimCooldown = 3;
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, (&DAT_TribesState))(
                     tribeID, pointX, pointY, 0, 0, Map::Units::Instructions::UMSE_0);
                 return pointIndex;
             }

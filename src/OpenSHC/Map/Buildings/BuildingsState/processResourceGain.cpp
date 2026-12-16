@@ -34,7 +34,7 @@ namespace Map {
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingStorageTypeForResourceType,
                     this)(resourceType);
             if (storageType == BT_MANORHOUSE) {
-                DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] += amount;
+                DAT_GameState.playerDataArray[playerID].currentResources[resourceType] += amount;
                 return TRUE;
             }
             if (storageType == BT_ARMORY) {
@@ -63,13 +63,13 @@ namespace Map {
                         continue;
                     }
                     if (this->buildings[i].resources[resourceType]
-                        < DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType]) {
-                        int const space = DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType]
+                        < DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType]) {
+                        int const space = DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType]
                             - this->buildings[i].resources[resourceType];
                         for (n = 0; n < space; ++n) {
                             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::addResourceToStockpile,
-                                DAT_BuildingsState::ptr)(i, this->buildings[i].uid, resourceType, 1,
-                                DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType], 1);
+                                (&DAT_BuildingsState))(i, this->buildings[i].uid, resourceType, 1,
+                                DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType], 1);
                             --amount;
                             if (amount <= 0) {
                                 return TRUE;
@@ -85,12 +85,12 @@ namespace Map {
                     || this->buildings[i].currentNumberOfResource != 0) {
                     continue;
                 }
-                int const space = DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType]
+                int const space = DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType]
                     - this->buildings[i].resources[resourceType];
                 for (n = 0; n < space; ++n) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::addResourceToStockpile,
-                        DAT_BuildingsState::ptr)(i, this->buildings[i].uid, resourceType, 1,
-                        DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType], 1);
+                        (&DAT_BuildingsState))(i, this->buildings[i].uid, resourceType, 1,
+                        DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType], 1);
                     --amount;
                     if (amount <= 0) {
                         return TRUE;

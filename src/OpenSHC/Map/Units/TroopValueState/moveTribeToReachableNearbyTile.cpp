@@ -19,31 +19,31 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D1C0
         void TroopValueState::moveTribeToReachableNearbyTile(int tribeID)
         {
-            int const unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(
+            int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
+            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, (&DAT_BuildingsState))(
                 1);
             int tile = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathfindingRelated49ff20,
-                DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                DAT_UnitsState::instance.units[unitID].y, DAT_UnitsState::instance.units[unitID].owner, 12, 0);
+                (&DAT_PathFindingState))(DAT_UnitsState.units[unitID].x,
+                DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 12, 0);
             if (tile <= 0) {
                 tile = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathfindingRelated49ff20,
-                    DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                    DAT_UnitsState::instance.units[unitID].y, DAT_UnitsState::instance.units[unitID].owner, 30, 0);
+                    (&DAT_PathFindingState))(DAT_UnitsState.units[unitID].x,
+                    DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 30, 0);
                 if (tile <= 0) {
                     tile = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathfindingRelated49ff20,
-                        DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                        DAT_UnitsState::instance.units[unitID].y, DAT_UnitsState::instance.units[unitID].owner, 50, 0);
+                        (&DAT_PathFindingState))(DAT_UnitsState.units[unitID].x,
+                        DAT_UnitsState.units[unitID].y, DAT_UnitsState.units[unitID].owner, 50, 0);
                 }
             }
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(
+            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, (&DAT_BuildingsState))(
                 0);
             if (0 < tile) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, (&DAT_TribesState))(tribeID,
                     tile
-                        - DAT_ViewportRenderState::instance
-                            .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
+                        - DAT_ViewportRenderState
+                            .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
                             .addXgetTile,
-                    DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile], 0, 0,
+                    DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile], 0, 0,
                     Map::Units::Instructions::UMSE_0);
             }
         }

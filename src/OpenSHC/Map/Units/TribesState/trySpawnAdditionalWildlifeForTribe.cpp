@@ -20,7 +20,7 @@ namespace Map {
         BOOLEnum TribesState::trySpawnAdditionalWildlifeForTribe(
             int tribeID, int spawnIntervalTicks, int maxUnitsOfType, int unitType)
         {
-            if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 return FALSE;
             }
             if (tribeID <= 0) {
@@ -30,7 +30,7 @@ namespace Map {
             if (this->tribes[tribeID].predatorNearby != 0) {
                 return FALSE;
             }
-            if (DAT_GameCore::instance.missionNumber1to20 == 38 && unitType == Map::Units::UT_CAMELSHBEAR) {
+            if (DAT_GameCore.missionNumber1to20 == 38 && unitType == Map::Units::UT_CAMELSHBEAR) {
                 return FALSE;
             }
             int const _targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
@@ -41,10 +41,10 @@ namespace Map {
                     _unitID = _targetUnitID;
                 }
             }
-            int const _spawnRoll = SEC_RNG::instance.currentNumber2 & 127;
-            int const _spawnX = DAT_UnitsState::instance.units[_unitID].x;
-            int const _spawnY = DAT_UnitsState::instance.units[_unitID].y;
-            int const _spawnHeight = DAT_UnitsState::instance.units[_unitID].terrainOrClimbHeight;
+            int const _spawnRoll = SEC_RNG.currentNumber2 & 127;
+            int const _spawnX = DAT_UnitsState.units[_unitID].x;
+            int const _spawnY = DAT_UnitsState.units[_unitID].y;
+            int const _spawnHeight = DAT_UnitsState.units[_unitID].terrainOrClimbHeight;
             ++this->tribes[tribeID].field_0x288;
             if (this->tribes[tribeID].field_0x288 < spawnIntervalTicks) {
                 return FALSE;
@@ -54,7 +54,7 @@ namespace Map {
                 return FALSE;
             }
             _unitID = MACRO_CALL_MEMBER(
-                Map::Units::UnitsState_Func::countLivingNondyingUnitsForPlayer, DAT_UnitsState::ptr)(unitType);
+                Map::Units::UnitsState_Func::countLivingNondyingUnitsForPlayer, (&DAT_UnitsState))(unitType);
             if (_unitID >= maxUnitsOfType) {
                 return FALSE;
             }

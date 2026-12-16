@@ -17,7 +17,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00525F20
         BOOLEnum TribesState::spawnDeerLionOrRabbit(int tribeID, int spawnInterval, UnitType unitType)
         {
-            if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 return FALSE;
             }
             if (tribeID <= 0) {
@@ -34,12 +34,12 @@ namespace Map {
                     unitID = targetUnitID;
                 }
             }
-            int const x = DAT_UnitsState::instance.units[unitID].x;
-            int const y = DAT_UnitsState::instance.units[unitID].y;
-            int const terrainHeight = DAT_UnitsState::instance.units[unitID].terrainOrClimbHeight;
+            int const x = DAT_UnitsState.units[unitID].x;
+            int const y = DAT_UnitsState.units[unitID].y;
+            int const terrainHeight = DAT_UnitsState.units[unitID].terrainOrClimbHeight;
             short const herdMinSize = this->tribes[tribeID].herdMinSize;
             short const size = this->tribes[tribeID].size;
-            int const roll = SEC_RNG::instance.currentNumber2 & 0x7f;
+            int const roll = SEC_RNG.currentNumber2 & 0x7f;
             if (size <= herdMinSize) {
                 spawnInterval /= 4;
             }
@@ -53,7 +53,7 @@ namespace Map {
             }
             int chance;
             if (unitType == Map::Units::UT_RABBIT
-                && DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation) {
+                && DAT_GameState.mapAndTime.eventCountdownRabbitInfestation) {
                 chance = 110;
             } else if (size < herdMinSize) {
                 chance = 25;
@@ -63,18 +63,18 @@ namespace Map {
             if (chance > roll) {
                 return FALSE;
             }
-            int const spawnedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
+            int const spawnedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(
                 0, 0, x * 8, y * 8, terrainHeight, unitType);
             if (spawnedUnitID == 0) {
                 return FALSE;
             }
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(spawnedUnitID, tribeID);
-            DAT_UnitsState::instance.units[spawnedUnitID].substate
-                = DAT_UnitsState::instance.units[spawnedUnitID].fixedRng & 3;
+            DAT_UnitsState.units[spawnedUnitID].substate
+                = DAT_UnitsState.units[spawnedUnitID].fixedRng & 3;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
-                DAT_UnitsState::instance.units[spawnedUnitID].antelopeBasedRngValue = 2;
+                DAT_UnitsState.units[spawnedUnitID].antelopeBasedRngValue = 2;
             }
-            DAT_UnitsState::instance.units[spawnedUnitID].disappearFadeAlphaCountdown = 32;
+            DAT_UnitsState.units[spawnedUnitID].disappearFadeAlphaCountdown = 32;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::updateAnimalHerdBehaviorState, this)(tribeID);
             }

@@ -22,19 +22,19 @@ namespace Map {
         void TroopValueState::updateInProgressAttackWave(int attackID)
         {
             // The original reads the wave's player here, before any of the calls below.
-            int const playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
+            int const playerID = (char)DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackID];
             BOOLEnum isAttackMostlyAlive = MACRO_CALL_MEMBER(
                 Map::Units::TroopValueState_Func::isLessThanPercentageOfTribesInAttackDying, this)(attackID, (int)(50));
-            if (isAttackMostlyAlive && !DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed) {
+            if (isAttackMostlyAlive && !DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::playAttackAlarmSound, this)();
             }
-            if (!DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed) {
+            if (!DAT_TroopValueState.attackInfo.attackAlarmPlayed) {
                 return;
             }
-            if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] == 0) {
-                DAT_TroopValueState::instance.attackInfo.someCounter1++;
+            if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] == 0) {
+                DAT_TroopValueState.attackInfo.someCounter1++;
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::aiRecomputeAttacks2, this)(TRUE, attackID);
-                if (0 < DAT_TroopValueState::instance.attackInfo.tentPoints) {
+                if (0 < DAT_TroopValueState.attackInfo.tentPoints) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentsAndAssignEngineers, this)(
                         attackID, TRUE);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeTunnelForEveryTunneler, this)(attackID);
@@ -42,33 +42,33 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentsAndAssignEngineers, this)(
                         attackID, FALSE);
                 }
-                int tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].town3;
+                int tribeSizeSumLimit = DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].town3;
                 if (tribeSizeSumLimit) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         attackID, 2, tribeSizeSumLimit, Map::Units::STBT_0x3f5);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
                         Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 20);
                 }
-                if (DAT_TroopValueState::instance.attackInfo.people3) {
+                if (DAT_TroopValueState.attackInfo.people3) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
-                        attackID, 2, DAT_TroopValueState::instance.attackInfo.people3, Map::Units::STBT_0x3fb);
+                        attackID, 2, DAT_TroopValueState.attackInfo.people3, Map::Units::STBT_0x3fb);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
                         Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 30);
                 }
             }
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]++;
-            if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]
-                >= DAT_AttackInfoDefinedData::instance
-                    .AttackWaveDurationPerAttacker[DAT_TroopValueState::instance.attackInfo.attacker]) {
-                BOOLEnum isMission39 = DAT_GameCore::instance.missionNumber1to20 == 39;
-                DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 10000;
-                DAT_TroopValueState::instance.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
-                DAT_TroopValueState::instance.attackInfo.value10 = 0;
-                if ((isMission39) && (DAT_TroopValueState::instance.attackInfo.attacker == 4)) {
+            DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]++;
+            if (DAT_TroopValueState.attackInfo.attackWaveTicker[attackID]
+                >= DAT_AttackInfoDefinedData
+                    .AttackWaveDurationPerAttacker[DAT_TroopValueState.attackInfo.attacker]) {
+                BOOLEnum isMission39 = DAT_GameCore.missionNumber1to20 == 39;
+                DAT_TroopValueState.attackInfo.attackWaveTicker[attackID] = 10000;
+                DAT_TroopValueState.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                DAT_TroopValueState.attackInfo.value10 = 0;
+                if ((isMission39) && (DAT_TroopValueState.attackInfo.attacker == 4)) {
                     /*
                       "we are the macemen"
                      */
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("Mace_s4.wav");
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, (&DAT_SFXState))("Mace_s4.wav");
                 }
             }
         }

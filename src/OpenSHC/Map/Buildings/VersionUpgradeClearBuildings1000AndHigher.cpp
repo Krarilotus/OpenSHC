@@ -15,9 +15,9 @@ namespace Map {
     void Buildings::VersionUpgradeClearBuildings1000AndHigher()
     {
         for (int buildingID = 1000; buildingID < 2000; ++buildingID) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_BuildingsState::instance.buildings[buildingID]), 0,
-                &DAT_BuildingsState::instance.buildings[buildingID]);
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_BuildingsState.buildings[buildingID]), 0,
+                &DAT_BuildingsState.buildings[buildingID]);
         }
     }
 

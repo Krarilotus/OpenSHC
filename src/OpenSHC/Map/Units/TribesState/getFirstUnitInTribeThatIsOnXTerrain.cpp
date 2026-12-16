@@ -19,9 +19,9 @@ namespace Map {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     selectionID, _unitSelectionIndex);
                 _unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[_unitID].dying
-                    && (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[_unitID].tile]
+                if (DAT_UnitsState.units[_unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[_unitID].dying
+                    && (DAT_TileMapState.LogicLayer[DAT_UnitsState.units[_unitID].tile]
                         & LogicHelpers::L_MOAT)) {
                     return _unitID;
                 }

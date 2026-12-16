@@ -30,20 +30,20 @@ namespace Map {
                 continue;
             }
 
-            MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile, DAT_EntityState::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile, (&DAT_EntityState))(
                 tile);
             this->LogicLayer[tile]
                 &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
             this->DamageLayer[tile] = 0;
-            int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-            DAT_TileMapState::instance.field_0x554a30 = 1;
-            int x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+            int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+            DAT_TileMapState.field_0x554a30 = 1;
+            int x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(y, tile);
+                (&DAT_PathFindingState))(y, tile);
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                DAT_PathFindingState::ptr)(7, x, y);
+                (&DAT_PathFindingState))(7, x, y);
         }
     }
 

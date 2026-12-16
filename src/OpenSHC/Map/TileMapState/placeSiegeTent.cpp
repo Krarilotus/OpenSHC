@@ -21,16 +21,16 @@ namespace Map {
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            if (index < countof(DAT_BuildingsState::instance.buildings[buildingID].tileRefs)) {
-                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            if (index < countof(DAT_BuildingsState.buildings[buildingID].tileRefs)) {
+                DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             }
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
@@ -41,14 +41,14 @@ namespace Map {
         } while (index < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
-                > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire
-            && (DAT_GameState::instance.playerDataArray[playerID].populationCap
-                    <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
-                || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+            && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
+                > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
+            && (DAT_GameState.playerDataArray[playerID].populationCap
+                    <= DAT_GameState.playerDataArray[playerID].currentPopulation
+                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
             MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
+                (&DAT_BottomLeftTextDisplayState))(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }
     }
 

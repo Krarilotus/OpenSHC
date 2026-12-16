@@ -25,10 +25,10 @@ namespace Map {
                 return;
             }
             if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::tribeCorrespondsWithUID,
-                    DAT_TribesState::ptr)(_tribeID, this->units[unitID].tribeUID)) {
+                    (&DAT_TribesState))(_tribeID, this->units[unitID].tribeUID)) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeUnitFromTribe, (&DAT_TribesState))(
                 unitID, _tribeID);
         }
 

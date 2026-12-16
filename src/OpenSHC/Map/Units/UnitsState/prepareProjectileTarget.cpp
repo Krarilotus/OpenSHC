@@ -121,8 +121,8 @@ namespace Map {
                     _scatter = 280;
                 }
             }
-            int _rng = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            int _rng = SEC_RNG.currentNumber2;
+            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
             if (_rng % 300 >= _scatter) {
                 return;
             }

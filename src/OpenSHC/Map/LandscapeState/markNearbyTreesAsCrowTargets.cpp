@@ -22,8 +22,8 @@ namespace Map {
                 continue;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(x, y, this->trees[treeID].xPosition, this->trees[treeID].yPosition);
-            if (DAT_DirectionAlgorithmState::instance.distanceHigh < 4) {
+                (&DAT_DirectionAlgorithmState))(x, y, this->trees[treeID].xPosition, this->trees[treeID].yPosition);
+            if (DAT_DirectionAlgorithmState.distanceHigh < 4) {
                 this->trees[treeID].hasCrow = 1;
             }
         }

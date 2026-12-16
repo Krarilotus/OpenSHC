@@ -10,7 +10,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052E020
     void WildlifeState::updateSection1034Info()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
         // the volatile read keeps the pass counter counting up in its stack slot; a plain `pass++` lets MSVC

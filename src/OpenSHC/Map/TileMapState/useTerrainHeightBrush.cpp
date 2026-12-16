@@ -37,7 +37,7 @@ namespace Map {
     {
         int const baseTile = tile;
         int const baseY = y;
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
 
         int highest = 0;
         int lowest = 200;
@@ -99,7 +99,7 @@ namespace Map {
             if ((this->LogicLayer[brushTile] & L_ROCKY) != 0) {
                 int const organism = this->OrganismLayer[brushTile];
                 if (organism >= 2000) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, (&DAT_LandscapeState))(
                         organism - 2000);
                 }
             }
@@ -120,7 +120,7 @@ namespace Map {
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(brushY, brushTile);
+                (&DAT_PathFindingState))(brushY, brushTile);
         }
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;
     }

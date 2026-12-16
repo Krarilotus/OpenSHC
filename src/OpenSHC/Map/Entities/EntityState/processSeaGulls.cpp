@@ -35,37 +35,37 @@ namespace Map {
                 }
                 this->entityArray[entityID].targetX = this->entityArray[entityID].microX;
                 this->entityArray[entityID].targetY = this->entityArray[entityID].microY;
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, (&DAT_SFXState))(
                     this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                     DE::SHCDE::FX_GULL_SURFACE);
             }
             if (abs(this->entityArray[entityID].microX - this->entityArray[entityID].targetX) < 3
                 && abs(this->entityArray[entityID].microY - this->entityArray[entityID].targetY) < 3) {
                 if ((this->seagullArray[seagullID].randomNumber ^ this->entityArray[entityID].rng_1
-                        ^ SEC_RNG::instance.currentNumber2)
+                        ^ SEC_RNG.currentNumber2)
                         % 500
                     == 123) {
                     int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
                     int const newMicroY = this->entityArray[entityID].someMicroY + this->entityArray[entityID].microY;
                     if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
-                            DAT_ViewportRenderState::ptr)(newMicroX / 8, newMicroY / 8)) {
+                            (&DAT_ViewportRenderState))(newMicroX / 8, newMicroY / 8)) {
                         int const oldY = this->entityArray[entityID].microY / 8;
                         int const oldX = this->entityArray[entityID].microX / 8;
                         if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
-                                DAT_ViewportRenderState::ptr)(oldX, oldY)
-                            && (DAT_TileMapState::instance.LogicLayer
-                                    [DAT_ViewportRenderState::instance.translationMatrix[newMicroY / 8].addXgetTile
+                                (&DAT_ViewportRenderState))(oldX, oldY)
+                            && (DAT_TileMapState.LogicLayer
+                                    [DAT_ViewportRenderState.translationMatrix[newMicroY / 8].addXgetTile
                                         + newMicroX / 8]
                                 & LogicHelpers::L_SEA)
-                            && (DAT_TileMapState::instance
-                                    .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[oldY].addXgetTile
+                            && (DAT_TileMapState
+                                    .LogicLayer[DAT_ViewportRenderState.translationMatrix[oldY].addXgetTile
                                         + oldX]
                                 & LogicHelpers::L_SEA)) {
                             this->seagullArray[seagullID].someCountDown = 160;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::setProjectileTargetPosition, this)(
                                 entityID, this->entityArray[entityID].microX, this->entityArray[entityID].microY, 250,
                                 newMicroX, newMicroY, 0);
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, (&DAT_SFXState))(
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                                 DE::SHCDE::FX_GULL);
                             return;
@@ -76,9 +76,9 @@ namespace Map {
                 this->seagullArray[seagullID].angle
                     = this->seagullArray[seagullID].someAngle * 20 + this->seagullArray[seagullID].angle;
                 if (this->seagullArray[seagullID].angle >= 360) {
-                    MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                    if (SEC_RNG::instance.currentNumber1 % 5 == 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                    MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, (&SEC_RNG))();
+                    if (SEC_RNG.currentNumber1 % 5 == 1) {
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, (&DAT_SFXState))(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL);
                     }
@@ -146,12 +146,12 @@ namespace Map {
                     this->seagullArray[seagullID].rngMax799_countdown--;
                     return;
                 }
-                this->seagullArray[seagullID].rngMax799_countdown = SEC_RNG::instance.currentNumber2 % 400 + 400;
+                this->seagullArray[seagullID].rngMax799_countdown = SEC_RNG.currentNumber2 % 400 + 400;
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findFurthestSeaTile,
-                    DAT_PathFindingState::ptr)((SEC_RNG::instance.currentNumber2 >> 4) % 200 + 400,
+                    (&DAT_PathFindingState))((SEC_RNG.currentNumber2 >> 4) % 200 + 400,
                     this->seagullArray[seagullID].x / 8, this->seagullArray[seagullID].y / 8);
-                this->seagullArray[seagullID].x_3 = (short)DAT_PathFindingState::instance.ALG_ResultX * 8;
-                this->seagullArray[seagullID].y_3 = (short)DAT_PathFindingState::instance.ALG_ResultY * 8;
+                this->seagullArray[seagullID].x_3 = (short)DAT_PathFindingState.ALG_ResultX * 8;
+                this->seagullArray[seagullID].y_3 = (short)DAT_PathFindingState.ALG_ResultY * 8;
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::initializeSeagullMovementVector, this)(seagullID,
                     this->seagullArray[seagullID].x, this->seagullArray[seagullID].y, this->seagullArray[seagullID].x_3,
                     this->seagullArray[seagullID].y_3);

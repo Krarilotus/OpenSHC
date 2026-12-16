@@ -10,12 +10,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053BB90
         void UnitsState::teleportUnitToUnitXAndY(int unitID)
         {
-            int _tileY = DAT_ViewportRenderState::instance
-                             .tileTranslationMatrix_YComponent[DAT_UnitsState::instance.units[unitID].tile];
-            int _tileX = DAT_UnitsState::instance.units[unitID].tile
-                - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile;
-            if (_tileY == DAT_UnitsState::instance.units[unitID].y
-                && _tileX == DAT_UnitsState::instance.units[unitID].x) {
+            int _tileY = DAT_ViewportRenderState
+                             .tileTranslationMatrix_YComponent[DAT_UnitsState.units[unitID].tile];
+            int _tileX = DAT_UnitsState.units[unitID].tile
+                - DAT_ViewportRenderState.translationMatrix[_tileY].addXgetTile;
+            if (_tileY == DAT_UnitsState.units[unitID].y
+                && _tileX == DAT_UnitsState.units[unitID].x) {
                 return;
             }
             this->units[unitID].microXPosition = _tileX * 8 + 4;

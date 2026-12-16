@@ -28,7 +28,7 @@ namespace Map {
                 if (this->units[_targetUnitID].owner != _playerID) {
                     continue;
                 }
-                if (DAT_UnitPropertiesDefinedData::instance.NotBlessableUnits[this->units[_targetUnitID].unitType]
+                if (DAT_UnitPropertiesDefinedData.NotBlessableUnits[this->units[_targetUnitID].unitType]
                     != 0) {
                     continue;
                 }
@@ -38,7 +38,7 @@ namespace Map {
                 int _preference = (4000 - this->units[_targetUnitID].blessedAmount) >> 6;
                 int _distance = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(
+                    (&DAT_DirectionAlgorithmState))(
                     _x, _y, this->units[_targetUnitID].x, this->units[_targetUnitID].y);
                 if (_distance > 40) {
                     continue;

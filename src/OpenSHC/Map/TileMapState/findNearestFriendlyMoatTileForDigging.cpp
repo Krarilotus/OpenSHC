@@ -24,20 +24,20 @@ namespace Map {
     {
         int best = 1000;
         int bestMoatID = -1;
-        int const unitX = DAT_UnitsState::instance.units[unitID].x;
-        int const unitY = DAT_UnitsState::instance.units[unitID].y;
+        int const unitX = DAT_UnitsState.units[unitID].x;
+        int const unitY = DAT_UnitsState.units[unitID].y;
         int const area
-            = this->PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + unitX];
+            = this->PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[unitY].addXgetTile + unitX];
         for (int moatID = 0; moatID < this->currentMoatCount; moatID++) {
             if (stage == MS_PLANNED) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
-                    == DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
+                if (DAT_GameState.mapAndTime.playerTeams[this->moats[moatID].owner]
+                    == DAT_GameState.mapAndTime.playerTeams[playerID]) {
                 } else {
                     continue;
                 }
             } else if (stage == MS_DUG) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
-                    == DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
+                if (DAT_GameState.mapAndTime.playerTeams[this->moats[moatID].owner]
+                    == DAT_GameState.mapAndTime.playerTeams[playerID]) {
                     continue;
                 }
             }
@@ -55,7 +55,7 @@ namespace Map {
                 continue;
             }
             if (this->UnitLayer[tile] != 0
-                && DAT_UnitsState::instance.units[this->UnitLayer[tile]].someUnitStat4 == 0) {
+                && DAT_UnitsState.units[this->UnitLayer[tile]].someUnitStat4 == 0) {
                 continue;
             }
             if (stage == MS_DUG
@@ -65,20 +65,20 @@ namespace Map {
             }
 
             int const pathCost
-                = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[this->moats[moatID].owner][tile];
+                = DAT_TileMapState.SEC_PathfindingCostTileMap1105[this->moats[moatID].owner][tile];
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(unitX, unitY, this->moats[moatID].x, this->moats[moatID].y);
-            int score = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                (&DAT_DirectionAlgorithmState))(unitX, unitY, this->moats[moatID].x, this->moats[moatID].y);
+            int score = DAT_DirectionAlgorithmState.distanceHigh;
             int fromTarget;
-            if (DAT_UnitsState::instance.units[unitID].targetX > 0) {
+            if (DAT_UnitsState.units[unitID].targetX > 0) {
                 fromTarget = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].targetX,
-                    DAT_UnitsState::instance.units[unitID].targetY, this->moats[moatID].x, this->moats[moatID].y);
+                    (&DAT_DirectionAlgorithmState))(DAT_UnitsState.units[unitID].targetX,
+                    DAT_UnitsState.units[unitID].targetY, this->moats[moatID].x, this->moats[moatID].y);
             } else {
                 fromTarget = 0;
             }
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
                 score += pathCost * 10;
             }
             score += fromTarget / 2 + this->moats[moatID].someCountDown;

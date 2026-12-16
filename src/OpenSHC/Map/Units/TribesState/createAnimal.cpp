@@ -37,7 +37,7 @@ namespace Map {
             if (y > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return 0;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * Map::MC_MAP_XY_LIMIT + x] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * Map::MC_MAP_XY_LIMIT + x] == 0) {
                 return 0;
             }
             int const blockingTerrain = Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER
@@ -45,76 +45,76 @@ namespace Map {
                 | Map::LogicHelpers::L_TREE | Map::LogicHelpers::L_RIVER | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
                 | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
                 | Map::LogicHelpers::L_MOAT;
-            int const logicTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            int const logicTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             if (animalType == Map::M_MAPPER_DEER) {
-                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
+                if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_DEER;
                 unitType = Map::Units::UT_ANTELOPESHDEER;
-                animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 9;
+                animalCount = (SEC_RNG.currentNumber2 & 3) + 9;
             } else if (animalType == Map::M_MAPPER_LION) {
-                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
+                if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_LION;
                 unitType = Map::Units::UT_LIONSHWOLF;
-                animalCount = (SEC_RNG::instance.currentNumber2 & 1) + 3;
+                animalCount = (SEC_RNG.currentNumber2 & 1) + 3;
             } else if (animalType == Map::M_MAPPER_RABBIT) {
-                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
+                if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_RABBIT;
                 unitType = Map::Units::UT_RABBIT;
-                animalCount = (SEC_RNG::instance.currentNumber2 & 7) + 14;
+                animalCount = (SEC_RNG.currentNumber2 & 7) + 14;
             } else if (animalType == Map::M_MAPPER_CAMEL) {
-                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
+                if (DAT_TileMapState.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_CAMEL;
                 unitType = Map::Units::UT_CAMELSHBEAR;
-                animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 2;
+                animalCount = (SEC_RNG.currentNumber2 & 3) + 2;
             } else {
                 if (animalType == Map::M_MAPPER_CROW_SEAGULL) {
-                    MACRO_CALL_MEMBER(Map::LandscapeState_Func::markNearbyTreesAsCrowTargets, DAT_LandscapeState::ptr)(
+                    MACRO_CALL_MEMBER(Map::LandscapeState_Func::markNearbyTreesAsCrowTargets, (&DAT_LandscapeState))(
                         x, y);
                     return 0;
                 }
                 if (animalType == Map::M_MAPPER_SEAGULL) {
-                    if (!(DAT_TileMapState::instance.LogicLayer[logicTile] & Map::LogicHelpers::L_SEA)) {
+                    if (!(DAT_TileMapState.LogicLayer[logicTile] & Map::LogicHelpers::L_SEA)) {
                         return 0;
                     }
-                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::createSeagull, DAT_EntityState::ptr)(
+                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::createSeagull, (&DAT_EntityState))(
                         x * 8, y * 8);
                     return 0;
                 }
             }
             for (int spawnIndex = 0; spawnIndex < animalCount; ++spawnIndex) {
-                uint const unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
+                uint const unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(
                     0, 0, x * 8, y * 8, tile, unitType);
                 if (unitID != 0) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
-                    DAT_UnitsState::instance.units[unitID].substate
-                        = DAT_UnitsState::instance.units[unitID].fixedRng & 3;
+                    DAT_UnitsState.units[unitID].substate
+                        = DAT_UnitsState.units[unitID].fixedRng & 3;
                     if (unitType == Map::Units::UT_ANTELOPESHDEER) {
-                        byte const rngValue = DAT_UnitsState::instance.units[unitID].fixedRng & 7;
-                        DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = rngValue;
+                        byte const rngValue = DAT_UnitsState.units[unitID].fixedRng & 7;
+                        DAT_UnitsState.units[unitID].antelopeBasedRngValue = rngValue;
                         if (rngValue == 3) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 1;
                         } else if (rngValue == 4) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 1;
                         } else if (rngValue == 5) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 1;
                         } else if (rngValue == 6 || rngValue == 7) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 2;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 2;
                         }
                         if (spawnIndex == 0) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 0;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 0;
                         } else if (spawnIndex == 1 || spawnIndex == 2) {
-                            DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
+                            DAT_UnitsState.units[unitID].antelopeBasedRngValue = 1;
                         }
                     }
-                    DAT_UnitsState::instance.units[unitID].disappearFadeAlphaCountdown = 32;
+                    DAT_UnitsState.units[unitID].disappearFadeAlphaCountdown = 32;
                 }
             }
             short const herdSize = this->tribes[tribeID].size;

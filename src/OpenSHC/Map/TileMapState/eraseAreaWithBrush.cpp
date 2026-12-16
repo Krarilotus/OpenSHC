@@ -30,14 +30,14 @@ namespace Map {
         if (x < 0 || x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
 
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
-        int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
+        int const baseTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         int const savedY = y;
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
 
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
@@ -47,18 +47,18 @@ namespace Map {
             }
             int const organism = this->OrganismLayer[tile];
             if (organism != 0) {
-                if (organism >= countof(DAT_LandscapeState::instance.trees)) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(
-                        organism - countof(DAT_LandscapeState::instance.trees));
+                if (organism >= countof(DAT_LandscapeState.trees)) {
+                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, (&DAT_LandscapeState))(
+                        organism - countof(DAT_LandscapeState.trees));
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                        DAT_PathFindingState::ptr)(8, x, y);
+                        (&DAT_PathFindingState))(8, x, y);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(organism);
+                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, (&DAT_LandscapeState))(organism);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                        DAT_PathFindingState::ptr)(3, x, y);
+                        (&DAT_PathFindingState))(3, x, y);
                 }
-                DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-                DAT_TileMapState::instance.field_0x554a30 = 1;
+                DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+                DAT_TileMapState.field_0x554a30 = 1;
             }
         }
 
@@ -80,39 +80,39 @@ namespace Map {
                 if (targetID == -1) {
                     continue;
                 }
-                int const owner = DAT_BuildingsState::instance.buildings[targetID].owner;
+                int const owner = DAT_BuildingsState.buildings[targetID].owner;
                 if (targetID
-                        == DAT_GameState::instance.playerDataArray[owner]
+                        == DAT_GameState.playerDataArray[owner]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                             .id
-                    && DAT_GameState::instance.playerDataArray[owner]
+                    && DAT_GameState.playerDataArray[owner]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                             .id
                         != 0) {
                     this->showNoRubbleWhenDestroyingBuilding = 1;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates,
-                        DAT_BuildingsState::ptr)(DAT_GameState::instance.playerDataArray[owner]
+                        (&DAT_BuildingsState))(DAT_GameState.playerDataArray[owner]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                             .id);
                 }
-                if (DAT_BuildingsState::instance.buildings[targetID].buildingType
+                if (DAT_BuildingsState.buildings[targetID].buildingType
                         == OpenSHC::Map::Buildings::BT_STOCKPILE
-                    && DAT_GameState::instance.playerDataArray[owner]
+                    && DAT_GameState.playerDataArray[owner]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                             .id
                         != 0) {
                     this->showNoRubbleWhenDestroyingBuilding = 1;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates,
-                        DAT_BuildingsState::ptr)(DAT_GameState::instance.playerDataArray[owner]
+                        (&DAT_BuildingsState))(DAT_GameState.playerDataArray[owner]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                             .id);
                 }
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates,
-                    DAT_BuildingsState::ptr)(this->cursorTargetID);
+                    (&DAT_BuildingsState))(this->cursorTargetID);
             } else {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::spawnEraserTileEffect, this)(
-                    0, DAT_ViewportRenderState::instance.translationMatrix[brushY].addXgetTile + x);
+                    0, DAT_ViewportRenderState.translationMatrix[brushY].addXgetTile + x);
             }
         }
 
@@ -123,9 +123,9 @@ namespace Map {
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return;
             }
-            for (int unit = DAT_TileMapState::instance.UnitLayer[tile]; unit != 0;
-                unit = DAT_UnitsState::instance.units[unit].nextUnitOnTheSameTile) {
-                DAT_UnitsState::instance.units[unit].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
+            for (int unit = DAT_TileMapState.UnitLayer[tile]; unit != 0;
+                unit = DAT_UnitsState.units[unit].nextUnitOnTheSameTile) {
+                DAT_UnitsState.units[unit].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
         }
     }

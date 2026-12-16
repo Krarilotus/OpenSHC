@@ -15,7 +15,7 @@ namespace Map {
     {
         this->maxPitchDitchCount = 4000;
         for (int i = 0; i < 4000; ++i) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(this->pitchDitches[i]), 0, &this->pitchDitches[i]);
         }
     }

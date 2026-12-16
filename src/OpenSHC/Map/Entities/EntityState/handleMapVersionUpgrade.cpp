@@ -12,7 +12,7 @@ namespace Map {
         void EntityState::handleMapVersionUpgrade(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                 MACRO_CALL(OpenSHC::Map::Entities_Func::VersionUpgradeDeleteSeagull)();
             }
             if (receivedMapVersion == packagerMapVersion) {

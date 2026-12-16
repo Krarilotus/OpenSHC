@@ -14,23 +14,23 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BEB20
     void MapPropertiesState::updateEventYearsAndCommitBuildingAvailability()
     {
-        if (DAT_MapPropertiesState::instance.SEC_StartingYear < 1000) {
-            DAT_MapPropertiesState::instance.SEC_StartingYear = 1181;
+        if (DAT_MapPropertiesState.SEC_StartingYear < 1000) {
+            DAT_MapPropertiesState.SEC_StartingYear = 1181;
         }
-        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(10);
+        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(10);
         char yearText[12];
         // "%d"
         MACRO_CALL(OS_Func::_sprintf)(yearText, s__d_005aa7f0, this->SEC_StartingYear);
-        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(yearText);
-        DAT_MapPropertiesState::instance.eventListSelection = -1;
-        DAT_MapPropertiesState::instance.eventListScrollOffset = 0;
+        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(yearText);
+        DAT_MapPropertiesState.eventListSelection = -1;
+        DAT_MapPropertiesState.eventListScrollOffset = 0;
         this->year_copy = this->SEC_StartingYear;
         for (int i = 0; i < this->eventsCount; ++i) {
-            if (DAT_GameState::instance.mapAndTime.year < this->scenarioEvents[i].header.year) {
+            if (DAT_GameState.mapAndTime.year < this->scenarioEvents[i].header.year) {
                 continue;
             }
-            if (DAT_GameState::instance.mapAndTime.year == this->scenarioEvents[i].header.year
-                && DAT_GameState::instance.mapAndTime.month >= this->scenarioEvents[i].header.month) {
+            if (DAT_GameState.mapAndTime.year == this->scenarioEvents[i].header.year
+                && DAT_GameState.mapAndTime.month >= this->scenarioEvents[i].header.month) {
                 continue;
             }
             if (this->scenarioEvents[i].header.tl_type == 1

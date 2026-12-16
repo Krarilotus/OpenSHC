@@ -18,18 +18,18 @@ namespace Map {
         missionNumber--;
         if (missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMap, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[0][missionNumber]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[0][missionNumber]);
         } else if (missionNumber < 10) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMap, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[1][missionNumber - 5]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[1][missionNumber - 5]);
         } else if (missionNumber < 15) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMap, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[2][missionNumber - 10]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[2][missionNumber - 10]);
         } else if (missionNumber < 20) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMap, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[3][missionNumber - 15]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[3][missionNumber - 15]);
         }
-        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setMissionNumberSpecificLord, DAT_UnitsState::ptr)(
+        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setMissionNumberSpecificLord, (&DAT_UnitsState))(
             missionNumber + 1);
     }
 

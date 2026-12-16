@@ -21,23 +21,23 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D450
         BOOLEnum TroopValueState::moveTribeToNearbyGatehouse(int tribeID)
         {
-            int const unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
+            int const unitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
             int gatehouseID = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::getGatehouseNearSomethingUnk,
-                DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner,
-                DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 80);
+                (&DAT_PathFindingState))(DAT_TribesState.tribes[tribeID].owner,
+                DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 80);
             if (!gatehouseID) {
                 gatehouseID = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::getGatehouseNearSomethingUnk,
-                    DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner,
-                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 200);
+                    (&DAT_PathFindingState))(DAT_TribesState.tribes[tribeID].owner,
+                    DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y, 200);
                 if (!gatehouseID) {
                     return FALSE;
                 }
             }
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, DAT_TribesState::ptr)(
+            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, (&DAT_TribesState))(
                 tribeID, Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk, 0, 0, 0);
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
-                DAT_BuildingsState::instance.buildings[gatehouseID].someX,
-                DAT_BuildingsState::instance.buildings[gatehouseID].someY, 0, 0, Map::Units::Instructions::UMSE_0);
+            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, (&DAT_TribesState))(tribeID,
+                DAT_BuildingsState.buildings[gatehouseID].someX,
+                DAT_BuildingsState.buildings[gatehouseID].someY, 0, 0, Map::Units::Instructions::UMSE_0);
             return TRUE;
         }
 

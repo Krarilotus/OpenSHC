@@ -25,26 +25,26 @@ namespace Map {
                 return 0;
             }
             int const campgroundArea
-                = DAT_TileMapState::instance
-                      .PathConnectionLayer[DAT_GameState::instance.playerDataArray[this->buildings[buildingID].owner]
+                = DAT_TileMapState
+                      .PathConnectionLayer[DAT_GameState.playerDataArray[this->buildings[buildingID].owner]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .tileEntry];
             int const buildingHeight
-                = DAT_TileMapState::instance.HeightLayer
-                      [DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].y].addXgetTile
+                = DAT_TileMapState.HeightLayer
+                      [DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].y].addXgetTile
                           + this->buildings[buildingID].x];
             BOOLEnum blocked = FALSE;
             if (this->buildings[buildingID].buildingEntryX == 0 && this->buildings[buildingID].buildingEntryY == 0) {
                 blocked = TRUE;
             } else {
                 int const entryTile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].buildingEntryY]
+                    = DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].buildingEntryY]
                           .addXgetTile
                     + this->buildings[buildingID].buildingEntryX;
-                int entryHeight = DAT_TileMapState::instance.HeightLayer[entryTile];
-                if (DAT_TileMapState::instance.BuildingLayer[entryTile] != 0) {
+                int entryHeight = DAT_TileMapState.HeightLayer[entryTile];
+                if (DAT_TileMapState.BuildingLayer[entryTile] != 0) {
                     entryHeight += MACRO_CALL_MEMBER(BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[entryTile]);
+                        (&DAT_BuildingsState))(DAT_TileMapState.BuildingLayer[entryTile]);
                 }
                 if (buildingHeight > entryHeight + 16) {
                     blocked = TRUE;
@@ -52,7 +52,7 @@ namespace Map {
                 if (entryHeight > buildingHeight + 16) {
                     blocked = TRUE;
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[entryTile]
+                if ((DAT_TileMapState.LogicLayer[entryTile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
                             | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
                             | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_MOAT))
@@ -60,13 +60,13 @@ namespace Map {
                     blocked = TRUE;
                 }
                 if (campgroundArea != 0) {
-                    int const entryArea = DAT_TileMapState::instance.PathConnectionLayer[entryTile];
+                    int const entryArea = DAT_TileMapState.PathConnectionLayer[entryTile];
                     if (entryArea != campgroundArea
-                        && !DAT_BuildingDefinedData::instance
+                        && !DAT_BuildingDefinedData
                             .ABuildingTypeValueArray[this->buildings[buildingID].buildingType]
                         && MACRO_CALL_MEMBER(
                                Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                               DAT_PathFindingState::ptr)(
+                               (&DAT_PathFindingState))(
                                this->buildings[buildingID].owner, campgroundArea, entryArea, 0)
                             == 0) {
                         blocked = TRUE;

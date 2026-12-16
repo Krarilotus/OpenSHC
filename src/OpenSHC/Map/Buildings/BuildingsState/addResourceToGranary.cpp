@@ -17,7 +17,7 @@ namespace Map {
                     for (int space = MACRO_CALL_MEMBER(BuildingsState_Func::getResourceCountThatCanBeDeposited, this)(
                              buildingID, resourceType, 250);
                         space != 0; --space) {
-                        MACRO_CALL_MEMBER(BuildingsState_Func::addResourceToStockpile, DAT_BuildingsState::ptr)(
+                        MACRO_CALL_MEMBER(BuildingsState_Func::addResourceToStockpile, (&DAT_BuildingsState))(
                             buildingID, this->buildings[buildingID].uid, resourceType, 1, 250, 1);
                         amount -= 1;
                         if (amount == 0) {

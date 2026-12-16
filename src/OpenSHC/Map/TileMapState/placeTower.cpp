@@ -17,29 +17,29 @@ namespace Map {
     void TileMapState::placeTower(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)
     {
-        int uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
+        int uniqueID = DAT_GameCore.uniqueGameObjectTracker;
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, (&DAT_BuildingsState))(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x
                 + this->buildingX;
-            if (index < countof(DAT_BuildingsState::instance.buildings[buildingID].tileRefs)) {
-                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            if (index < countof(DAT_BuildingsState.buildings[buildingID].tileRefs)) {
+                DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             }
             this->HeightLayer[tile] = averageHeight;
-            if (DAT_TerrainDefinedData::instance.TowerTileOffsetsBySize[buildingSize][0] == index) {
+            if (DAT_TerrainDefinedData.TowerTileOffsetsBySize[buildingSize][0] == index) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance.TowerTileOffsetsBySize[buildingSize][1] == index) {
+            } else if (DAT_TerrainDefinedData.TowerTileOffsetsBySize[buildingSize][1] == index) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance.TowerTileOffsetsBySize[buildingSize][2] == index) {
+            } else if (DAT_TerrainDefinedData.TowerTileOffsetsBySize[buildingSize][2] == index) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance.TowerTileOffsetsBySize[buildingSize][3] == index) {
+            } else if (DAT_TerrainDefinedData.TowerTileOffsetsBySize[buildingSize][3] == index) {
                 this->LogicLayer[tile] |= L_BUILDING;
             } else {
                 this->LogicLayer[tile] |= L_KEEP_NON_MANOR_HOUSE;

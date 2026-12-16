@@ -17,7 +17,7 @@ namespace Map {
         void UnitsState::makeUnitsDisappearThatCannotReachTheKeep(int playerID)
         {
             dword _areaOfKeep
-                = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
+                = DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                         .tileEntry];
             for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
@@ -38,8 +38,8 @@ namespace Map {
                 }
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        DAT_PathFindingState::ptr)(playerID, _areaOfKeep,
-                        DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile], 0)
+                        (&DAT_PathFindingState))(playerID, _areaOfKeep,
+                        DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile], 0)
                     != 0) {
                     continue;
                 }

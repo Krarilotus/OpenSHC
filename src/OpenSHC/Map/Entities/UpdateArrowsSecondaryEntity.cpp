@@ -12,14 +12,14 @@ namespace Map {
     void Entities::UpdateArrowsSecondaryEntity()
     {
         short const animFrame
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
-        short const frameCount = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkThree_1;
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        short const frameCount = DAT_EntityState.entityArray[DAT_CurrentEntityID].unkThree_1;
         if (animFrame >= frameCount) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                 = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             return;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
             = (animFrame * 32) / frameCount;
     }
 

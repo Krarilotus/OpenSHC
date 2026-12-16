@@ -37,14 +37,14 @@ namespace Map {
                     }
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(
+                        (&DAT_DirectionAlgorithmState))(
                         _shooterX, _shooterY, this->units[_deerUnitID].x, this->units[_deerUnitID].y);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh <= _minimumDistance) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= _minimumDistance) {
                         continue;
                     }
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < 54) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < 54) {
                         int _shotResult = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Entities::EntityState_Func::arrowShootingRelated, DAT_EntityState::ptr)(
+                            OpenSHC::Map::Entities::EntityState_Func::arrowShootingRelated, (&DAT_EntityState))(
                             this->units[unitID].microXPosition, this->units[unitID].microYPosition,
                             this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight,
                             this->units[_deerUnitID].microXPosition, this->units[_deerUnitID].microYPosition,
@@ -57,8 +57,8 @@ namespace Map {
                             continue;
                         }
                     }
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < _bestDistance) {
-                        _bestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    if (DAT_DirectionAlgorithmState.distanceHigh < _bestDistance) {
+                        _bestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                         _bestUnitID = _deerUnitID;
                     }
                 }

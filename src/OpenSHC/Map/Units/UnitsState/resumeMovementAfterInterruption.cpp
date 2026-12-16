@@ -31,10 +31,10 @@ namespace Map {
                 && this->units[unitID].unitType != OpenSHC::Map::Units::UT_CAGEDOG) {
                 return;
             }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
-                DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance);
+                (&DAT_UnitsState))(DAT_CurrentUnitSlotID);
         }
 
     }

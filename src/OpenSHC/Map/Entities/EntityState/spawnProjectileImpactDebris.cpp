@@ -22,7 +22,7 @@ namespace Map {
             int y = microY & 7;
             int x = microX & 7;
             uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
-                DAT_TileMapState::ptr)(microX / 8, microY / 8);
+                (&DAT_TileMapState))(microX / 8, microY / 8);
             switch (this->entityArray[param_1].orientation) {
             case 60:
             case 64:

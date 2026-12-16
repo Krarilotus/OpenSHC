@@ -18,20 +18,20 @@ namespace Map {
         dword PathFindingState::doPathfinding(int param_1, int param_2)
         {
             int const unitTile
-                = DAT_ViewportRenderState::instance.translationMatrix[this->unitY].addXgetTile + this->unitX;
+                = DAT_ViewportRenderState.translationMatrix[this->unitY].addXgetTile + this->unitX;
             int const destinationTile
-                = DAT_ViewportRenderState::instance.translationMatrix[this->destinationY].addXgetTile
+                = DAT_ViewportRenderState.translationMatrix[this->destinationY].addXgetTile
                 + this->destinationX;
-            if (DAT_TileMapState::instance.PathConnectionLayer[unitTile]
-                    != DAT_TileMapState::instance.PathConnectionLayer[destinationTile]
+            if (DAT_TileMapState.PathConnectionLayer[unitTile]
+                    != DAT_TileMapState.PathConnectionLayer[destinationTile]
                 && this->climbIsIllegal == 0 && this->allAssassinsUnk == 0) {
-                if (DAT_TileMapState::instance.PathConnectionLayer[destinationTile] == 0) {
+                if (DAT_TileMapState.PathConnectionLayer[destinationTile] == 0) {
                     return 0;
                 }
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::findConnectingAreaBetweenTwoAreas,
-                        DAT_PathFindingState::ptr)(param_1, DAT_TileMapState::instance.PathConnectionLayer[unitTile],
-                        DAT_TileMapState::instance.PathConnectionLayer[destinationTile])
+                        (&DAT_PathFindingState))(param_1, DAT_TileMapState.PathConnectionLayer[unitTile],
+                        DAT_TileMapState.PathConnectionLayer[destinationTile])
                     == 0) {
                     return 0;
                 }
@@ -49,9 +49,9 @@ namespace Map {
             this->DAT_Hard++;
             this->field_0x7c = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(this->unitX, this->unitY, this->destinationX, this->destinationY);
-            int const _budget = (DAT_DirectionAlgorithmState::instance.distanceHigh + 4)
-                * (DAT_DirectionAlgorithmState::instance.distanceHigh + 4) * 10;
+                (&DAT_DirectionAlgorithmState))(this->unitX, this->unitY, this->destinationX, this->destinationY);
+            int const _budget = (DAT_DirectionAlgorithmState.distanceHigh + 4)
+                * (DAT_DirectionAlgorithmState.distanceHigh + 4) * 10;
             this->searchQueue.pathPlanIndex = 0;
             BOOLEnum _found;
             if (this->notAllAssassinsUnk != 0) {

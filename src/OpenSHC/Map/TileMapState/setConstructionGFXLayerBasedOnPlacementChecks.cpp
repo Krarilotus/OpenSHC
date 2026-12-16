@@ -51,13 +51,13 @@ namespace Map {
         if (skipPlacementFailChecks != 0) {
             BuildingType const buildingType = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-                DAT_BuildingsState::ptr)((MappersEnum)command);
+                (&DAT_BuildingsState))((MappersEnum)command);
             this->buildingSpriteSheetID_1
-                = DAT_BuildingDefinedData::instance.Building_SpriteSheet_ID_Array_1[buildingType].intValue;
+                = DAT_BuildingDefinedData.Building_SpriteSheet_ID_Array_1[buildingType].intValue;
             this->buildingSpriteID1 = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getSpriteID,
-                DAT_BuildingsState::ptr)((MappersEnum)command);
+                (&DAT_BuildingsState))((MappersEnum)command);
             this->buildingSpriteID2 = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getSpriteID2,
-                DAT_BuildingsState::ptr)((MappersEnum)command);
+                (&DAT_BuildingsState))((MappersEnum)command);
         } else {
             if (this->buildingPlacementFail == BPFS_OFF_MAP) {
                 return;
@@ -66,13 +66,13 @@ namespace Map {
                 do {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(i, size);
                     int const tile
-                        = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + originY].addXgetTile
+                        = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                         + this->buildingX + originX;
                     if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE)) == 0) {
                         this->ConstructionGFXLayer[tile]
                             = MACRO_CALL_MEMBER(
                                   OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                  DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                  DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                             ? 55
                             : 62;
                     }
@@ -81,55 +81,55 @@ namespace Map {
                 if (command == OpenSHC::Map::M_MAPPER_KEEP1 || command == OpenSHC::Map::M_MAPPER_KEEP2
                     || command == OpenSHC::Map::M_MAPPER_KEEP3) {
                     int const keepIndex = command - OpenSHC::Map::M_MAPPER_KEEP1;
-                    for (int part = 0; part != countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]);
+                    for (int part = 0; part != countof(DAT_TerrainDefinedData.keepDoorOffsets[0][0]);
                         part++) {
-                        XYPair const& offset = DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part];
+                        XYPair const& offset = DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][part];
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[offset.y + originY].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[offset.y + originY].addXgetTile
                             + offset.x + originX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
                     }
-                    x = originX + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
-                    y = originY + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
+                    x = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+                    y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
                     i = 0;
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(i, 7);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
                         i++;
                     } while (i < this->constructionTileCount);
-                    x = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
-                    y = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
+                    x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
+                    y = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
                     int j = 0;
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -139,11 +139,11 @@ namespace Map {
                 if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
                     || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
                     MappersEnum const gateCommand = (MappersEnum)command;
-                    x = DAT_TerrainDefinedData::instance
+                    x = DAT_TerrainDefinedData
                             .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                             .x1
                         + originX;
-                    y = DAT_TerrainDefinedData::instance
+                    y = DAT_TerrainDefinedData
                             .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                             .y1
                         + originY;
@@ -151,20 +151,20 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 3);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
                         this->ConstructionGFXLayer[tile]
                             = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile,
-                                  this)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID, gateCommand, 0)
+                                  this)(tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
                             ? 55
                             : 62;
                         j++;
                     } while (j < this->constructionTileCount);
-                    x = DAT_TerrainDefinedData::instance
+                    x = DAT_TerrainDefinedData
                             .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                             .x2
                         + originX;
-                    y = DAT_TerrainDefinedData::instance
+                    y = DAT_TerrainDefinedData
                             .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                             .y2
                         + originY;
@@ -172,30 +172,30 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 3);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + x;
                         this->ConstructionGFXLayer[tile]
                             = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile,
-                                  this)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID, gateCommand, 0)
+                                  this)(tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
                             ? 55
                             : 62;
                         j++;
                     } while (j < this->constructionTileCount);
-                    for (int j = 0; j != countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); j++) {
-                        int const tile = DAT_ViewportRenderState::instance
-                                             .translationMatrix[DAT_TerrainDefinedData::instance
+                    for (int j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); j++) {
+                        int const tile = DAT_ViewportRenderState
+                                             .translationMatrix[DAT_TerrainDefinedData
                                                                     .gateHouseTiles[gateCommand
                                                                         - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
                                                                     .y
                                                  + originY]
                                              .addXgetTile
-                            + DAT_TerrainDefinedData::instance
+                            + DAT_TerrainDefinedData
                                   .gateHouseTiles[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
                                   .x
                             + originX;
                         this->ConstructionGFXLayer[tile]
                             = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile,
-                                  this)(tile, DAT_GameSynchronyState::instance.currentPlayerSlotID, gateCommand, 0)
+                                  this)(tile, DAT_GameSynchronyState.currentPlayerSlotID, gateCommand, 0)
                             ? 55
                             : 62;
                     }
@@ -206,14 +206,14 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + originY].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                             + this->buildingX + rightX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -224,14 +224,14 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -241,14 +241,14 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + rightX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -261,14 +261,14 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -280,14 +280,14 @@ namespace Map {
                     do {
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 4);
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                            = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                             + this->buildingX + originX;
                         if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE))
                             == 0) {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
+                                      DAT_GameSynchronyState.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -343,28 +343,28 @@ namespace Map {
                     rotation = 1;
                 }
             }
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + originY].addXgetTile
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                 + this->buildingX + originX;
             if (MACRO_CALL_MEMBER(
                     OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-                    DAT_BuildingsState::ptr)(buildingCommand)
+                    (&DAT_BuildingsState))(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_UNKNOWN1) {
-                sprite += DAT_BuildingDefinedData::instance
+                sprite += DAT_BuildingDefinedData
                               .UnknownVariations[buildingCommand - OpenSHC::Map::M_MAPPER_UNKNOWN_248];
             } else if (MACRO_CALL_MEMBER(
                            OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-                           DAT_BuildingsState::ptr)(buildingCommand)
+                           (&DAT_BuildingsState))(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_HOVEL) {
-                sprite = DAT_BuildingDefinedData::instance.SomeSpriteArray1[DAT_GameState::instance
-                        .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                sprite = DAT_BuildingDefinedData.SomeSpriteArray1[DAT_GameState
+                        .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .hovelCountUpToEight];
             }
             if (this->uiBuildingRotation != CD_UNSPECIFIED) {
                 this->ConstructionGFXLayer[tile] = (rotation * size * size)
-                    + GMFirstPictureIndex::instance[this->buildingSpriteSheetID_1] + sprite
+                    + GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite
                     + this->buildingOrientedPartIndex - 1;
             } else {
-                this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[this->buildingSpriteSheetID_1] + sprite
+                this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[this->buildingSpriteSheetID_1] + sprite
                     + this->buildingOrientedPartIndex - 1;
             }
             if (skipPlacementFailChecks != 0) {
@@ -375,88 +375,88 @@ namespace Map {
         if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
             || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
             int const gateIndex = buildingCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
-            int const tower1X = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].x1;
-            int const tower1Y = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].y1;
-            int const tower1Rotation = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].rotationIndex1;
+            int const tower1X = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x1;
+            int const tower1Y = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y1;
+            int const tower1Rotation = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex1;
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 2);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[tower1Y + originY + this->buildingY]
+                    = DAT_ViewportRenderState.translationMatrix[tower1Y + originY + this->buildingY]
                           .addXgetTile
                     + this->buildingX + tower1X + originX;
-                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[52];
+                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            for (j = 0; j < countof(DAT_TerrainDefinedData::instance.gateTowerTileOffsets[0]); j++) {
-                XYPair const& offset = DAT_TerrainDefinedData::instance.gateTowerTileOffsets[tower1Rotation][j];
+            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); j++) {
+                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[tower1Rotation][j];
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[offset.y + tower1Y + originY].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[offset.y + tower1Y + originY].addXgetTile
                     + offset.x + tower1X + originX;
                 if (j <= 0) {
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[52] + j + 1550;
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
                 } else {
                     int towerRotation
-                        = DAT_TerrainDefinedData::instance.ConstructionSpriteRotationTable[tower1Rotation][j - 1]
+                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[tower1Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;
                     }
                     this->ConstructionGFXLayer[tile]
-                        = GMFirstPictureIndex::instance[52] + (towerRotation / 2) * 4 + j + 1550;
+                        = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + j + 1550;
                 }
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-            int const tower2X = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].x2;
-            int const tower2Y = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].y2;
-            int const tower2Rotation = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].rotationIndex2;
+            int const tower2X = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].x2;
+            int const tower2Y = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].y2;
+            int const tower2Rotation = DAT_TerrainDefinedData.gateTowerPlacements[gateIndex].rotationIndex2;
             j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 2);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[tower2Y + originY + this->buildingY]
+                    = DAT_ViewportRenderState.translationMatrix[tower2Y + originY + this->buildingY]
                           .addXgetTile
                     + this->buildingX + tower2X + originX;
-                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[52];
+                this->ConstructionGFXLayer[tile] = this->buildingOrientedPartIndex + GMFirstPictureIndex[52];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            for (j = 0; j < countof(DAT_TerrainDefinedData::instance.gateTowerTileOffsets[0]); j++) {
-                XYPair const& offset = DAT_TerrainDefinedData::instance.gateTowerTileOffsets[tower2Rotation][j];
+            for (j = 0; j < countof(DAT_TerrainDefinedData.gateTowerTileOffsets[0]); j++) {
+                XYPair const& offset = DAT_TerrainDefinedData.gateTowerTileOffsets[tower2Rotation][j];
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[offset.y + tower2Y + originY].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[offset.y + tower2Y + originY].addXgetTile
                     + offset.x + tower2X + originX;
                 if (j <= 0) {
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[52] + j + 1550;
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[52] + j + 1550;
                 } else {
                     int towerRotation
-                        = DAT_TerrainDefinedData::instance.ConstructionSpriteRotationTable[tower2Rotation][j - 1]
+                        = DAT_TerrainDefinedData.ConstructionSpriteRotationTable[tower2Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;
                     }
                     this->ConstructionGFXLayer[tile]
-                        = GMFirstPictureIndex::instance[52] + (towerRotation / 2) * 4 + j + 1550;
+                        = GMFirstPictureIndex[52] + (towerRotation / 2) * 4 + j + 1550;
                 }
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-            for (int j = 0; j != countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); j++) {
+            for (int j = 0; j != countof(DAT_TerrainDefinedData.gateHouseTiles[0]); j++) {
                 int const tile
-                    = DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_TerrainDefinedData::instance.gateHouseTiles[gateIndex][j].y + originY]
+                    = DAT_ViewportRenderState
+                          .translationMatrix[DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].y + originY]
                           .addXgetTile
-                    + originX + DAT_TerrainDefinedData::instance.gateHouseTiles[gateIndex][j].x;
+                    + originX + DAT_TerrainDefinedData.gateHouseTiles[gateIndex][j].x;
                 this->ConstructionGFXLayer[tile]
-                    = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex::instance[6] + 312;
+                    = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex[6] + 312;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -466,80 +466,80 @@ namespace Map {
             int j = 0;
             do {
                 int const tile
-                    = DAT_ViewportRenderState::instance
+                    = DAT_ViewportRenderState
                           .translationMatrix
-                              [DAT_TerrainDefinedData::instance
-                                      .WheatFarmTiles[DAT_GameState::instance
-                                              .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              [DAT_TerrainDefinedData
+                                      .WheatFarmTiles[DAT_GameState
+                                              .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                               .unkWheatFarmOrientation][j]
                                       .y
                                   + originY]
                           .addXgetTile
-                    + DAT_TerrainDefinedData::instance
-                          .WheatFarmTiles[DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    + DAT_TerrainDefinedData
+                          .WheatFarmTiles[DAT_GameState
+                                  .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .unkWheatFarmOrientation][j]
                           .x
                     + originX;
-                this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex::instance[14];
+                this->ConstructionGFXLayer[tile] = (this->RandomLayer[tile] & 3) + GMFirstPictureIndex[14];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]));
+            } while (j < countof(DAT_TerrainDefinedData.WheatFarmTiles[0]));
         } else if (command == OpenSHC::Map::M_MAPPER_HOPSFARM) {
             // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
             int j = 0;
             do {
                 int const tile
-                    = DAT_ViewportRenderState::instance
+                    = DAT_ViewportRenderState
                           .translationMatrix
-                              [DAT_TerrainDefinedData::instance
-                                      .HopFarmProperty1[DAT_GameState::instance
-                                              .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              [DAT_TerrainDefinedData
+                                      .HopFarmProperty1[DAT_GameState
+                                              .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                               .unkHopFarmVariation][j]
                                       .y
                                   + originY]
                           .addXgetTile
-                    + DAT_TerrainDefinedData::instance
-                          .HopFarmProperty1[DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    + DAT_TerrainDefinedData
+                          .HopFarmProperty1[DAT_GameState
+                                  .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .unkHopFarmVariation][j]
                           .x
                     + originX;
                 this->ConstructionGFXLayer[tile]
-                    = (this->RandomLayer[tile] & 1) * 9 + 37 + GMFirstPictureIndex::instance[14];
+                    = (this->RandomLayer[tile] & 1) * 9 + 37 + GMFirstPictureIndex[14];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]));
+            } while (j < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]));
         } else if (command == OpenSHC::Map::M_MAPPER_CATTLEFARM) {
             for (int j = 0; j < 23; j++) {
                 int const tile
-                    = DAT_ViewportRenderState::instance
+                    = DAT_ViewportRenderState
                           .translationMatrix
-                              [DAT_TerrainDefinedData::instance
-                                      .field_0xf5c[DAT_GameState::instance
-                                              .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              [DAT_TerrainDefinedData
+                                      .field_0xf5c[DAT_GameState
+                                              .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                               .dairyFarmVariationMod4][j + 4]
                                       .offset.y
                                   + originY]
                           .addXgetTile
-                    + DAT_TerrainDefinedData::instance
-                          .field_0xf5c[DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    + DAT_TerrainDefinedData
+                          .field_0xf5c[DAT_GameState
+                                  .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .dairyFarmVariationMod4][j + 4]
                           .offset.x
                     + originX;
                 this->ConstructionGFXLayer[tile]
                     = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getRubbleGraphicStageForDamageLevel, this)(
-                          DAT_TerrainDefinedData::instance
-                              .field_0xf5c[DAT_GameState::instance
-                                      .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          DAT_TerrainDefinedData
+                              .field_0xf5c[DAT_GameState
+                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .dairyFarmVariationMod4][j + 4]
                               .property)
-                    + 55 + GMFirstPictureIndex::instance[14];
+                    + 55 + GMFirstPictureIndex[14];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -548,25 +548,25 @@ namespace Map {
             // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
             int j = 0;
             do {
-                XYPair const& offset = DAT_TerrainDefinedData::instance.AppleFarmOffsets[j];
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[offset.y + originY].addXgetTile
+                XYPair const& offset = DAT_TerrainDefinedData.AppleFarmOffsets[j];
+                int const tile = DAT_ViewportRenderState.translationMatrix[offset.y + originY].addXgetTile
                     + offset.x + originX;
-                this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[14] + 61;
+                this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[14] + 61;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < countof(DAT_TerrainDefinedData::instance.AppleFarmOffsets));
+            } while (j < countof(DAT_TerrainDefinedData.AppleFarmOffsets));
         } else if (command == OpenSHC::Map::M_MAPPER_BARRACKS_EURO || command == OpenSHC::Map::M_MAPPER_BARRACKS_ARAB) {
             int const rightX = x + 5;
             x = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(x, 5);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + originY].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + originY].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 72;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 72;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -577,10 +577,10 @@ namespace Map {
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + bottomY].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
                     + this->buildingX + originX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 122;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 122;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -590,10 +590,10 @@ namespace Map {
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j2, 5);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + bottomY].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + bottomY].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 97;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 97;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -604,10 +604,10 @@ namespace Map {
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + originX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 147;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 147;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -618,10 +618,10 @@ namespace Map {
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + originX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 172;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 172;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -632,10 +632,10 @@ namespace Map {
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 4);
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + originX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 296;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 296;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -646,59 +646,59 @@ namespace Map {
                 keepSpriteVariant = 1;
             }
             int const tile1
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[0][0][0].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].x + originX;
-            this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1315;
+                + DAT_TerrainDefinedData.keepDoorOffsets[0][0][0].x + originX;
+            this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex[52] + keepSpriteVariant + 1315;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile2
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[0][0][1].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].x + originX;
-            this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1326;
+                + DAT_TerrainDefinedData.keepDoorOffsets[0][0][1].x + originX;
+            this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex[52] + keepSpriteVariant + 1326;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile3
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[0][0][2].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].x + originX;
-            this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1319;
+                + DAT_TerrainDefinedData.keepDoorOffsets[0][0][2].x + originX;
+            this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex[52] + keepSpriteVariant + 1319;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const outbuildingX
-                = originX + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[0][0].xOffset;
-            y = originY + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[0][0].yOffset;
+                = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].xOffset;
+            y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[0][0].yOffset;
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 7);
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + outbuildingX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 23;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
             } while (j < this->constructionTileCount);
             int const outbuilding2X
-                = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
+                = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].xOffset + originX;
             int const outbuilding2Y
-                = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[0][0].yOffset + originY;
+                = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[0][0].yOffset + originY;
             j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
                     + this->buildingX + outbuilding2X;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[7] + 25;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[7] + 25;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
@@ -710,58 +710,58 @@ namespace Map {
             }
             int const keepIndex = buildingCommand - OpenSHC::Map::M_MAPPER_KEEP1;
             int const tile1
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][0].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].x + originX;
-            this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1313;
+                + DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][0].x + originX;
+            this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex[52] + keepSpriteVariant + 1313;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile2
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][1].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].x + originX;
-            this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1321;
+                + DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][1].x + originX;
+            this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex[52] + keepSpriteVariant + 1321;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile3
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].y + originY]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][2].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].x + originX;
-            this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1317;
+                + DAT_TerrainDefinedData.keepDoorOffsets[keepIndex][0][2].x + originX;
+            this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex[52] + keepSpriteVariant + 1317;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const outbuildingX
-                = originX + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
-            y = originY + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
+                = originX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
+            y = originY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[keepIndex][0].yOffset;
             int j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 7);
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + outbuildingX;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[6] + 23;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[6] + 23;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            x = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
+            x = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].xOffset + originX;
             int const outbuilding2Y
-                = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
+                = DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[keepIndex][0].yOffset + originY;
             j = 0;
             do {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(j, 5);
                 int const tile
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
+                    = DAT_ViewportRenderState.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
                     + this->buildingX + x;
                 this->ConstructionGFXLayer[tile]
-                    = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[7] + 25;
+                    = this->buildingOrientedPartIndex + GMFirstPictureIndex[7] + 25;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }

@@ -16,7 +16,7 @@ namespace Map {
         void TribesState::playUnitSelectionSound(int tribeID)
         {
             int const unitID
-                = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
+                = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, (&DAT_UnitsState))(1);
             bool isSiege;
             {
                 int selectedCount;
@@ -24,16 +24,16 @@ namespace Map {
                     tribeID, &selectedCount)) {
                 case Map::Units::UT_E_SWORD:
                     if (selectedCount == 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_SWORDWALK_1);
                     } else if (selectedCount == 2) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_SWORDWALK_2);
                     } else if (selectedCount >= 3) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_SWORDWALK_3);
                     }
                     return;
@@ -41,42 +41,42 @@ namespace Map {
                     // volatile: a plain copy costs an extra move
                     int const count = *(int volatile*)&selectedCount;
                     if (count == 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_HORSES_1);
                     } else {
                         if (count == 2 || count == 3) {
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume,
-                                DAT_SFXState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                                DAT_UnitsState::instance.units[unitID].y, DE::SHCDE::FX_HORSES_3);
+                                (&DAT_SFXState))(DAT_UnitsState.units[unitID].x,
+                                DAT_UnitsState.units[unitID].y, DE::SHCDE::FX_HORSES_3);
                         }
                         if (count >= 4) {
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume,
-                                DAT_SFXState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                                DAT_UnitsState::instance.units[unitID].y, DE::SHCDE::FX_HORSES_4);
+                                (&DAT_SFXState))(DAT_UnitsState.units[unitID].x,
+                                DAT_UnitsState.units[unitID].y, DE::SHCDE::FX_HORSES_4);
                         }
                     }
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                        DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                        DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                         DE::SHCDE::FX_HORSE_WHINNY);
                     return;
                 }
                 case Map::Units::UT_A_HARCHER: {
                     if (selectedCount == 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_HORSE_ARCHER1);
                     } else if (selectedCount <= 4) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_HORSE_ARCHER2);
                     } else {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                            DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                             DE::SHCDE::FX_HORSE_ARCHER3);
                     }
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                        DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                        DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                         DE::SHCDE::FX_HORSE_WHINNY);
                     return;
                 }
@@ -94,40 +94,40 @@ namespace Map {
             }
             if (isSiege) {
                 int const requiredEngineers = MACRO_CALL_MEMBER(
-                    Map::Units::UnitsState_Func::getRemainingRequiredEngineers, DAT_UnitsState::ptr)(unitID);
+                    Map::Units::UnitsState_Func::getRemainingRequiredEngineers, (&DAT_UnitsState))(unitID);
                 if (requiredEngineers > 0) {
-                    if (DAT_UnitsState::instance.units[unitID]
+                    if (DAT_UnitsState.units[unitID]
                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                             == 0
                         || requiredEngineers > 3) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(14);
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, (&DAT_SFXState))(14);
                         return;
                     }
                     if (requiredEngineers == 1) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(11);
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, (&DAT_SFXState))(11);
                         return;
                     }
                     if (requiredEngineers == 2) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(12);
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, (&DAT_SFXState))(12);
                         return;
                     }
                     if (requiredEngineers == 3) {
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(13);
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, (&DAT_SFXState))(13);
                     }
                     return;
                 }
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, (&DAT_SFXState))(
+                    DAT_UnitsState.units[unitID].x, DAT_UnitsState.units[unitID].y,
                     DE::SHCDE::FX_SIEGE_ROLL);
                 return;
             }
-            if (DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_ENGINEER) {
+            if (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_E_ENGINEER) {
                 return;
             }
-            if (DAT_UnitsState::instance.units[unitID].resourceToDeposit == 0) {
+            if (DAT_UnitsState.units[unitID].resourceToDeposit == 0) {
                 return;
             }
-            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(36);
+            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, (&DAT_SFXState))(36);
         }
 
     }

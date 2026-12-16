@@ -38,9 +38,9 @@ namespace Map {
             if (_unitID >= this->maxUnitCount) {
                 this->maxUnitCount = _unitID + 1;
             }
-            this->units[_unitID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            ++DAT_GameCore::instance.uniqueGameObjectTracker;
-            this->units[_unitID].time = DAT_GameCore::instance.mapTimeInTicks;
+            this->units[_unitID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            ++DAT_GameCore.uniqueGameObjectTracker;
+            this->units[_unitID].time = DAT_GameCore.mapTimeInTicks;
             this->units[_unitID].logicalState = (UnitLogicState)1;
             this->units[_unitID].owner = playerID;
             this->units[_unitID].microXPosition = microXPosition + 4;
@@ -67,37 +67,37 @@ namespace Map {
             this->units[_unitID].x = _x;
             this->units[_unitID].destinationX_2Unk = _x;
             this->units[_unitID].tile = this->units[_unitID].x
-                + DAT_ViewportRenderState::instance.translationMatrix[this->units[_unitID].y].addXgetTile;
+                + DAT_ViewportRenderState.translationMatrix[this->units[_unitID].y].addXgetTile;
             this->units[_unitID].targetingType = OpenSHC::Map::Units::UIT_NONE;
-            this->units[_unitID].fixedRng = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            this->units[_unitID].fixedRng = SEC_RNG.currentNumber2;
+            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
             // the original has the catapult and trebuchet arms apart (one test with || loses the match)
             if (unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     this->units[_unitID].stoneAmmunition = 20;
-                } else if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     this->units[_unitID].stoneAmmunition = 40;
                 } else {
                     this->units[_unitID].stoneAmmunition = 20;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
                     this->units[_unitID].stoneAmmunition = 20;
-                } else if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                } else if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     this->units[_unitID].stoneAmmunition = 40;
                 } else {
                     this->units[_unitID].stoneAmmunition = 20;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                int const buildingID = DAT_TileMapState::instance.BuildingLayer[this->units[_unitID].tile];
+                int const buildingID = DAT_TileMapState.BuildingLayer[this->units[_unitID].tile];
                 if (buildingID != 0) {
-                    DAT_BuildingsState::instance.buildings[buildingID].defensiveTowerEngineType
+                    DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType
                         = OpenSHC::Map::Buildings::Enums::DTET_MANGONEL;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
-                int const buildingID = DAT_TileMapState::instance.BuildingLayer[this->units[_unitID].tile];
+                int const buildingID = DAT_TileMapState.BuildingLayer[this->units[_unitID].tile];
                 if (buildingID != 0) {
-                    DAT_BuildingsState::instance.buildings[buildingID].defensiveTowerEngineType
+                    DAT_BuildingsState.buildings[buildingID].defensiveTowerEngineType
                         = OpenSHC::Map::Buildings::Enums::DTET_BALLISTA;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_CHILD) {

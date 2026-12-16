@@ -15,7 +15,7 @@ namespace Map {
         {
             // Marks the sides of a keep-like building that have an entrance (field_0x280 holds one flag per side).
             uint const size = this->buildings[buildingID].widthOrHeight;
-            int const tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
+            int const tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[size];
             int sideLength;
             if (size == 4) {
                 sideLength = size;
@@ -43,8 +43,8 @@ namespace Map {
                     tryIndex = 0;
                 }
                 uint const logic
-                    = DAT_TileMapState::instance
-                          .LogicLayer[DAT_ViewportRenderState::instance
+                    = DAT_TileMapState
+                          .LogicLayer[DAT_ViewportRenderState
                                           .translationMatrix[this->buildings[buildingID].y + this->DAT_TempYOffset]
                                           .addXgetTile
                               + this->buildings[buildingID].x + this->DAT_TempXOffset];

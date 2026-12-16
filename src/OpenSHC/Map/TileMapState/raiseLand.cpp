@@ -24,7 +24,7 @@ namespace Map {
     void TileMapState::raiseLand(int tile, int y, uint brush, int change)
     {
         int const baseTile = tile;
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
         int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
@@ -83,7 +83,7 @@ namespace Map {
                 this->HeightLayer[brushTile] -= 8;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(y, brushTile);
+                (&DAT_PathFindingState))(y, brushTile);
         }
         this->forceUpdateTextureTilemap = 1;
         this->forceUpdateLogicalAndMiscDisplayLayers = 1;

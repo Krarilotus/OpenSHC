@@ -25,11 +25,11 @@ namespace Map {
             }
             this->tribes[_tribeID].tribeType = tribeType;
             this->tribes[_tribeID].someIndex = someIndex;
-            this->tribes[_tribeID].attackWave = DAT_TroopValueState::instance.attackInfo.inv_count;
+            this->tribes[_tribeID].attackWave = DAT_TroopValueState.attackInfo.inv_count;
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                DAT_PathFindingState::ptr)(x, y, -1, -1, 2000, 0);
+                (&DAT_PathFindingState))(x, y, -1, -1, 2000, 0);
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::spawnUnitAndAddToTribe,
-                DAT_PathFindingState::ptr)(playerID, playerID, count, unitType, _tribeID);
+                (&DAT_PathFindingState))(playerID, playerID, count, unitType, _tribeID);
             this->tribes[_tribeID].pendingScatterMove = 1;
             return _tribeID;
         }

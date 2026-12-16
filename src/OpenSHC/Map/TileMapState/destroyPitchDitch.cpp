@@ -27,8 +27,8 @@ namespace Map {
                 = this->DefaultHeightLayer[this->pitchDitches[pitchDitchID].tile];
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(4, this->pitchDitches[pitchDitchID].x, this->pitchDitches[pitchDitchID].y);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            (&DAT_PathFindingState))(4, this->pitchDitches[pitchDitchID].x, this->pitchDitches[pitchDitchID].y);
+        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(PitchDitch), 0, &this->pitchDitches[pitchDitchID]);
     }
 

@@ -20,13 +20,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00508DD0
     void TileMapState::applyTreeBrushToLogicalLayer(int treeID, BOOLEnum noVariation)
     {
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[MACRO_CALL_MEMBER(
-            OpenSHC::Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage, DAT_LandscapeState::ptr)(
-            DAT_LandscapeState::instance.trees[treeID].treeType, DAT_LandscapeState::instance.trees[treeID].stage)];
-        int tile = DAT_LandscapeState::instance.trees[treeID].xPosition
-            + DAT_ViewportRenderState::instance.translationMatrix[DAT_LandscapeState::instance.trees[treeID].yPosition]
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[MACRO_CALL_MEMBER(
+            OpenSHC::Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage, (&DAT_LandscapeState))(
+            DAT_LandscapeState.trees[treeID].treeType, DAT_LandscapeState.trees[treeID].stage)];
+        int tile = DAT_LandscapeState.trees[treeID].xPosition
+            + DAT_ViewportRenderState.translationMatrix[DAT_LandscapeState.trees[treeID].yPosition]
                   .addXgetTile;
-        int brushY = DAT_LandscapeState::instance.trees[treeID].yPosition;
+        int brushY = DAT_LandscapeState.trees[treeID].yPosition;
         int const baseTile = tile;
         int const baseY = brushY;
         for (int tileIndex = 0; tileIndex < brushSize; tileIndex++) {
@@ -45,8 +45,8 @@ namespace Map {
             }
         }
         MACRO_CALL_MEMBER(
-            OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer, DAT_PathFindingState::ptr)(7,
-            DAT_LandscapeState::instance.trees[treeID].xPosition, DAT_LandscapeState::instance.trees[treeID].yPosition);
+            OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer, (&DAT_PathFindingState))(7,
+            DAT_LandscapeState.trees[treeID].xPosition, DAT_LandscapeState.trees[treeID].yPosition);
     }
 
 }

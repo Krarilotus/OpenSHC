@@ -75,9 +75,9 @@ namespace Map {
 
         BuildingType buildingType = (BuildingType)(ushort)MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-            DAT_BuildingsState::ptr)(command);
+            (&DAT_BuildingsState))(command);
         short shortType = buildingType;
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
             if (MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(2, shortType) == FALSE) {
                 MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
                 return;
@@ -89,31 +89,31 @@ namespace Map {
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
                 && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
-                DAT_GameState::instance.playerDataArray[playerID].startResources[RT_STONE] += 1;
+                DAT_GameState.playerDataArray[playerID].startResources[RT_STONE] += 1;
             }
             if ((this->LogicLayer[tile] & L_ROCKY) != 0) {
                 int rock = this->OrganismLayer[tile];
                 if (rock >= 2000) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, (&DAT_LandscapeState))(
                         rock - 2000);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                         index, buildingSize);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                        DAT_PathFindingState::ptr)(8, this->buildingX + x, this->buildingY + y);
+                        (&DAT_PathFindingState))(8, this->buildingX + x, this->buildingY + y);
                 }
             }
             this->LogicLayer[tile] &= ~(L_CRENEL_VARIATIONUnk | L_UNKNOWN_WALL_RELATED | L_STAIRS | L_CRENEL
                 | L_WALL_OR_GATEHOUSE | L_PLAIN2_AND_PITCH);
-            this->HeightLayer[tile] = DAT_TileMapState::instance.DefaultHeightLayer[tile];
+            this->HeightLayer[tile] = DAT_TileMapState.DefaultHeightLayer[tile];
             this->DamageLayer[tile] = 0;
             if ((this->LogicLayer[tile] & L_TREE) != 0) {
                 int tree = this->OrganismLayer[tile];
                 if (tree < 2000) {
-                    switch (DAT_LandscapeState::instance.trees[tree].treeType) {
+                    switch (DAT_LandscapeState.trees[tree].treeType) {
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
@@ -128,16 +128,16 @@ namespace Map {
                     case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
                     case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
                     case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
-                        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(tree);
+                        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, (&DAT_LandscapeState))(tree);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                            DAT_PathFindingState::ptr)(3, x, y);
+                            (&DAT_PathFindingState))(3, x, y);
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                             index, buildingSize);
                         break;
                     default:
-                        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(tree);
+                        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, (&DAT_LandscapeState))(tree);
                         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                            DAT_PathFindingState::ptr)(3, x, y);
+                            (&DAT_PathFindingState))(3, x, y);
                         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                             index, buildingSize);
                         break;
@@ -167,7 +167,7 @@ namespace Map {
                 case OpenSHC::Map::Buildings::BT_TOWER5:
                     break;
                 default:
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deleteUnit, DAT_UnitsState::ptr)(unit);
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deleteUnit, (&DAT_UnitsState))(unit);
                 }
             }
             if ((this->LogicLayer[tile] & (L_MOAT | L_MOAT_DUG_OR_PLANNED)) != 0) {
@@ -177,8 +177,8 @@ namespace Map {
             }
             this->MiscDisplayLayer[tile] &= ~MD_SEA_EDGES;
             index++;
-            DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-            DAT_TileMapState::instance.field_0x554a30 = 1;
+            DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+            DAT_TileMapState.field_0x554a30 = 1;
         } while (index < this->constructionTileCount);
 
         int highest = 0;
@@ -188,7 +188,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 index, buildingSize);
             int tileHeight
-                = this->HeightLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                = this->HeightLayer[DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x];
             if (tileHeight > highest) {
                 highest = tileHeight;
@@ -201,8 +201,8 @@ namespace Map {
         int averageHeight = (highest - lowest) / 2 + lowest;
 
         if (shortType == OpenSHC::Map::Buildings::BT_TUNNEL
-            && playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::playTunnelerCommandSpeech, DAT_TribesState::ptr)();
+            && playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::playTunnelerCommandSpeech, (&DAT_TribesState))();
         }
 
         switch (shortType) {
@@ -332,24 +332,24 @@ namespace Map {
             break;
         }
 
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
             if (shortType != OpenSHC::Map::Buildings::BT_PITCHDITCH) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::startBuildingDestructionConfirmation,
-                    DAT_WallAndPitchState::ptr)(this->placedBuildingID);
+                    (&DAT_WallAndPitchState))(this->placedBuildingID);
             } else if (pitchDitchID != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::placePitchDitch, DAT_WallAndPitchState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::placePitchDitch, (&DAT_WallAndPitchState))(
                     pitchDitchID);
             }
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processPlacementResourceLossForBuildingType,
-            DAT_BuildingsState::ptr)(playerID, (BuildingType)shortType, 0);
+            (&DAT_BuildingsState))(playerID, (BuildingType)shortType, 0);
         if (MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters,
-                DAT_BuildingsState::ptr)(playerID, shortType)
+                (&DAT_BuildingsState))(playerID, shortType)
             != 0) {
-            DAT_BuildingsState::instance.buildings[this->placedBuildingID].suppressDestroyRefund = 1;
+            DAT_BuildingsState.buildings[this->placedBuildingID].suppressDestroyRefund = 1;
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, (&DAT_MinimapViewState))(1);
         int radius;
         if (buildingSize <= 5) {
             radius = 9;
@@ -357,10 +357,10 @@ namespace Map {
             radius = buildingSize + 5;
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(radius, x, y);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState::instance.field_0x554a30 = 1;
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+            (&DAT_PathFindingState))(radius, x, y);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_TileMapState.field_0x554a30 = 1;
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             this->forceUpdateMacroLayerFlag = 1;
             this->field_0x55487c = 200;
         }

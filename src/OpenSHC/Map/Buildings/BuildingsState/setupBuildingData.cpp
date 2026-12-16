@@ -70,13 +70,13 @@ namespace Map {
             // after the return and a loop over the dogs all keep it inline. Ending only the outpost case with its
             // own copy of the tail and return does outline it, but also merges the tail into the category cases
             // (much worse).
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 playerID_dup = 0;
             }
             if (x > 399 || y > 399) {
                 return 0;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
                 return 0;
             }
 
@@ -93,7 +93,7 @@ namespace Map {
             if (buildingID >= this->maxBuildingsCount) {
                 this->maxBuildingsCount = buildingID + 1;
             }
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(Building), 0, &this->buildings[buildingID]);
 
             // New buildings are snoozed if the other buildings of the type are
@@ -104,8 +104,8 @@ namespace Map {
                 this->buildings[buildingID].sleeping = true;
             }
             --this->unknownCountdown01;
-            this->buildings[buildingID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            ++DAT_GameCore::instance.uniqueGameObjectTracker;
+            this->buildings[buildingID].uid = DAT_GameCore.uniqueGameObjectTracker;
+            ++DAT_GameCore.uniqueGameObjectTracker;
             this->buildings[buildingID].owner = playerID;
             this->buildings[buildingID].logicalState = BLS_INITIAL;
             this->buildings[buildingID].widthOrHeight = width;
@@ -114,7 +114,7 @@ namespace Map {
             this->buildings[buildingID].x = x;
             this->buildings[buildingID].buildingType = buildingType;
             this->buildings[buildingID].currentTilePositionAdjusted
-                = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+                = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->buildings[buildingID].microX = x * 8;
             this->buildings[buildingID].microY = y * 8;
             this->buildings[buildingID].terrainHeightUnk = averageHeight;
@@ -123,27 +123,27 @@ namespace Map {
             int variation;
             if (buildingType == BT_GARDEN) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.GardenVariations[variationIndex];
+                    = DAT_BuildingDefinedData.GardenVariations[variationIndex];
                 variation = 15;
             } else if (buildingType == BT_UNKNOWN1) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.UnknownVariations[variationIndex];
+                    = DAT_BuildingDefinedData.UnknownVariations[variationIndex];
                 variation = 15;
             } else if (buildingType == BT_CESSPIT) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.CesspitVariations[variationIndex];
+                    = DAT_BuildingDefinedData.CesspitVariations[variationIndex];
                 variation = 15;
             } else if (buildingType == BT_STATUE) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.StatueVariations[variationIndex];
+                    = DAT_BuildingDefinedData.StatueVariations[variationIndex];
                 variation = 15;
             } else if (buildingType == BT_SHRINE) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.ShrineVariations[variationIndex];
+                    = DAT_BuildingDefinedData.ShrineVariations[variationIndex];
                 variation = 15;
             } else if (buildingType == BT_POND) {
                 this->buildings[buildingID].ffBuildingVariation
-                    = DAT_BuildingDefinedData::instance.PondVariations[variationIndex];
+                    = DAT_BuildingDefinedData.PondVariations[variationIndex];
                 variation = 15;
             } else {
                 variation = variationIndex;
@@ -152,42 +152,42 @@ namespace Map {
             this->buildings[buildingID].playerColorUnk = playerID_dup;
             this->buildings[buildingID].buildingVariation = variation;
             this->buildings[buildingID].oldVisualActiveState = -1;
-            this->buildings[buildingID].fireRelatedRNG1 = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            this->buildings[buildingID].fireRelatedRNG1 = SEC_RNG.currentNumber2;
+            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
 
             // Rendering data. The store through a short pointer is load-bearing: the plain field store (the
             // field is a short) changes register allocation, measured 0.98 -> 0.80
             *(short*)&this->buildings[buildingID].spriteSheetID
-                = DAT_BuildingDefinedData::instance.Building_SpriteSheet_ID_Array_1[buildingType].shortValue;
+                = DAT_BuildingDefinedData.Building_SpriteSheet_ID_Array_1[buildingType].shortValue;
             this->buildings[buildingID].spriteID
-                = DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_1[buildingType]
+                = DAT_BuildingDefinedData.Building_Sprite_ID_Array_1[buildingType]
                 + this->buildings[buildingID].ffBuildingVariation;
             this->buildings[buildingID].visuallyActiveSpriteID
-                = DAT_BuildingDefinedData::instance.VisuallyActiveSpriteIDOffsets[buildingType];
-            this->buildings[buildingID].gfxOffset = DAT_BuildingDefinedData::instance.GFXOffsets[buildingType];
+                = DAT_BuildingDefinedData.VisuallyActiveSpriteIDOffsets[buildingType];
+            this->buildings[buildingID].gfxOffset = DAT_BuildingDefinedData.GFXOffsets[buildingType];
             this->buildings[buildingID].gfxOffset2
-                = DAT_BuildingDefinedData::instance.Building_Sprite_ID_Array_2[buildingType];
-            this->buildings[buildingID].gfxOffset3 = DAT_BuildingDefinedData::instance.GFXOffsets3[buildingType];
+                = DAT_BuildingDefinedData.Building_Sprite_ID_Array_2[buildingType];
+            this->buildings[buildingID].gfxOffset3 = DAT_BuildingDefinedData.GFXOffsets3[buildingType];
             this->buildings[buildingID].spriteOffetX
-                = DAT_BuildingDefinedData::instance.SpriteOffsets1[buildingType][0][0];
+                = DAT_BuildingDefinedData.SpriteOffsets1[buildingType][0][0];
             this->buildings[buildingID].spriteOffetY
-                = DAT_BuildingDefinedData::instance.SpriteOffsets1[buildingType][1][0];
+                = DAT_BuildingDefinedData.SpriteOffsets1[buildingType][1][0];
             this->buildings[buildingID].animAdvanceThrottle
-                = DAT_BuildingDefinedData::instance.AnimAdvanceThrottles[buildingType];
+                = DAT_BuildingDefinedData.AnimAdvanceThrottles[buildingType];
             this->buildings[buildingID].animationFrame = 0;
             this->buildings[buildingID].campgroundVclock = 0;
             this->buildings[buildingID].extraAnimationFrame1 = 0;
             this->buildings[buildingID].extraAnimationFrame2 = 0;
             this->buildings[buildingID].extraAnimationFrame3 = 0;
             this->buildings[buildingID].spriteID2
-                = DAT_BuildingDefinedData::instance.SpriteIDs2[buildingType].shortValue;
+                = DAT_BuildingDefinedData.SpriteIDs2[buildingType].shortValue;
             this->buildings[buildingID].animStateCounterTracker = 0;
             this->buildings[buildingID].animStateCounter = 0;
 
             // Buildings of AI players in multiplayer cannot be set on fire for a longer time
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
-                || DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
-                || DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
+                || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1
+                || DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 this->buildings[buildingID].cooldownTimer = 400;
             } else {
                 this->buildings[buildingID].cooldownTimer = 2000;
@@ -196,21 +196,21 @@ namespace Map {
             this->buildings[buildingID].renderAnimation = 0;
             this->buildings[buildingID].unknownStockpileOrSignpostRelated = 1;
             this->buildings[buildingID].numberOfPopulationProvided
-                = DAT_BuildingDefinedData::instance.BuildingNumberOfPopulationProvided[buildingType].shortValue;
+                = DAT_BuildingDefinedData.BuildingNumberOfPopulationProvided[buildingType].shortValue;
             this->buildings[buildingID].buildingTypeBasedEmployeeCount
-                = DAT_BuildingDefinedData::instance.EmployeeCountPerBuildingType[buildingType].shortValue;
+                = DAT_BuildingDefinedData.EmployeeCountPerBuildingType[buildingType].shortValue;
             this->buildings[buildingID].unknownFlag3
-                = DAT_BuildingDefinedData::instance.field_0x1404[buildingType].shortValue;
+                = DAT_BuildingDefinedData.field_0x1404[buildingType].shortValue;
             this->buildings[buildingID].flag1
-                = DAT_BuildingDefinedData::instance.BuildingFlag1Defaults[buildingType].shortValue;
+                = DAT_BuildingDefinedData.BuildingFlag1Defaults[buildingType].shortValue;
             this->buildings[buildingID].unknownFlag4
-                = DAT_BuildingDefinedData::instance.BuildingFlag4Defaults[buildingType].byteValue;
+                = DAT_BuildingDefinedData.BuildingFlag4Defaults[buildingType].byteValue;
             this->buildings[buildingID].flag2
-                = DAT_BuildingDefinedData::instance.BuildingFlag2Defaults[buildingType].shortValue;
+                = DAT_BuildingDefinedData.BuildingFlag2Defaults[buildingType].shortValue;
             this->buildings[buildingID].currentHealth = this->buildings[buildingID].maxHealth
-                = DAT_BuildingDefinedData::instance.BuildingHP[buildingType].shortValue;
+                = DAT_BuildingDefinedData.BuildingHP[buildingType].shortValue;
             this->buildings[buildingID].buildMonthOrBuildOrder
-                = DAT_GameState::instance.mapAndTime.month + DAT_GameState::instance.mapAndTime.year * 12;
+                = DAT_GameState.mapAndTime.month + DAT_GameState.mapAndTime.year * 12;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setBuildingInitialEntryTileTry, this)(
                 buildingID, 0);
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::determineBuildingEntranceFromKeepArea,
@@ -235,7 +235,7 @@ namespace Map {
             case BT_SIGNPOST:
                 this->buildings[buildingID].unknownStockpileOrSignpostRelated = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addSignpostToBuildingEntryData,
-                    DAT_GameState::ptr)(buildingID);
+                    (&DAT_GameState))(buildingID);
                 break;
             case BT_MANORHOUSE:
             case BT_STONEKEEP:
@@ -244,71 +244,71 @@ namespace Map {
             case BT_KEEPFIVE:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_KEEP);
-                if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                    && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
-                    DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_KEEP);
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
+                    DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-                    DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
+                    DAT_TileMapState.currentMapperCommand = Map::M_MAPPER_NULL;
                 }
                 break;
             case BT_CAMPGROUND:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_CAMPGROUND);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_CAMPGROUND);
                 break;
             case BT_STOCKPILE:
                 this->buildings[buildingID].unknownStockpileOrSignpostRelated = 0;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_STOCKPILE);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_STOCKPILE);
                 break;
             case BT_GRANARY:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_GRANARY);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_GRANARY);
                 break;
             case BT_ARMORY:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_ARMORY);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_ARMORY);
                 break;
             case BT_MARKETPLACE:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_MARKETPLACE);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_MARKETPLACE);
                 break;
             case BT_ENGINEERSGUILD:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_ENGINEERSGUILD);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_ENGINEERSGUILD);
                 break;
             case BT_TUNNELERSGUILD:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_TUNNELERSGUILD);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_TUNNELERSGUILD);
                 break;
             case BT_MERCENARYPOST:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_MERCENARYPOST);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_MERCENARYPOST);
                 break;
             case BT_BARRACKS:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_BARRACKS);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_BARRACKS);
                 break;
             case BT_BLACKSMITH:
-                if (DAT_GameCore::instance.swordProducible_logic != 0) {
+                if (DAT_GameCore.swordProducible_logic != 0) {
                     this->buildings[buildingID].producedItemTypeNext = OpenSHC::Game::Resources::RT_SWORD;
                     this->buildings[buildingID].producedItemType = OpenSHC::Game::Resources::RT_SWORD;
                 } else {
                     this->buildings[buildingID].producedItemTypeNext = OpenSHC::Game::Resources::RT_MACE;
                     this->buildings[buildingID].producedItemType = OpenSHC::Game::Resources::RT_MACE;
                 }
-                if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
-                    && DAT_GameCore::instance.missionNumber1to20 == 36) {
+                if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_ECONOMIC_CAMPAIGN_SH1
+                    && DAT_GameCore.missionNumber1to20 == 36) {
                     this->buildings[buildingID].producedItemTypeNext = OpenSHC::Game::Resources::RT_MACE;
                     this->buildings[buildingID].producedItemType = OpenSHC::Game::Resources::RT_MACE;
                 }
@@ -328,16 +328,16 @@ namespace Map {
             case BT_SIEGETOWER:
             case BT_SHIELD:
                 this->buildings[buildingID].playerColorUnk = playerID;
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, DAT_UnitsState::ptr)(
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, (&DAT_UnitsState))(
                         this->DAT_DraggedTileCountVerified,
                         OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
                         this->buildings[buildingID].uid, 0);
                 }
                 break;
             case BT_UNKNOWN4:
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, DAT_UnitsState::ptr)(
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, (&DAT_UnitsState))(
                         this->DAT_DraggedTileCountVerified, (UnitInstructionType)21, buildingID,
                         this->buildings[buildingID].uid, 0);
                 }
@@ -349,18 +349,18 @@ namespace Map {
             case BT_OILSMELTER:
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::computeBuildingCategoryEntryPointAndDestroyEarlierBuilding,
-                    DAT_GameState::ptr)(buildingID, playerID, OpenSHC::Game::Player::PDBCE_OILSMELTER);
+                    (&DAT_GameState))(buildingID, playerID, OpenSHC::Game::Player::PDBCE_OILSMELTER);
                 // The oil smelters of siege maps start full
-                if ((DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
-                        || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT)
-                    && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
+                if ((DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
+                        || DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT)
+                    && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
                     this->buildings[buildingID].resources[OpenSHC::Game::Resources::RT_PITCH]
-                        = DAT_BuildingDefinedData::instance
+                        = DAT_BuildingDefinedData
                               .StorageLimitResourceTypeArray[OpenSHC::Game::Resources::RT_PITCH];
                 }
                 break;
             case BT_KILLINGPIT:
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                     this->buildings[buildingID].state = -1;
                 }
                 break;
@@ -370,15 +370,15 @@ namespace Map {
                 int const halfSize = (int)width / 2;
                 short const& buildingX = this->buildings[buildingID].x;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0, 0,
+                    OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, (&DAT_EntityState))(0, 0, 0,
                     (buildingX + halfSize) * 8, (this->buildings[buildingID].y + halfSize) * 8,
-                    DAT_TileMapState::instance
-                        .HeightLayer[DAT_ViewportRenderState::instance
+                    DAT_TileMapState
+                        .HeightLayer[DAT_ViewportRenderState
                                          .translationMatrix[this->buildings[buildingID].y + halfSize]
                                          .addXgetTile
                             + buildingX + halfSize],
                     0, 0, 0, OpenSHC::Map::Entities::ET_COW_POISON_CLOUD, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, (&DAT_SFXState))(
                     buildingX + halfSize, this->buildings[buildingID].y + halfSize, OpenSHC::DE::SHCDE::FX_FLIES);
                 break;
             }
@@ -395,75 +395,75 @@ namespace Map {
                 // through the global instance, only the last sets unitRef); a loop measured 0.98 -> 0.45
                 {
                     int const dogID = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, playerID,
+                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
                         this->buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, DAT_UnitsState::ptr)(dogID);
-                        DAT_UnitsState::instance.units[dogID].state.dog
+                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, (&DAT_UnitsState))(dogID);
+                        DAT_UnitsState.units[dogID].state.dog
                             = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
-                        DAT_UnitsState::instance.units[dogID].cagedogReleaseCheckMoment = 0;
+                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 0;
                         this->buildings[buildingID].insideUnitID[0] = dogID;
-                        this->buildings[buildingID].insideUnitUID[0] = DAT_UnitsState::instance.units[dogID].uid;
+                        this->buildings[buildingID].insideUnitUID[0] = DAT_UnitsState.units[dogID].uid;
                     }
                 }
                 {
                     int const dogID = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, playerID,
+                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
                         this->buildings[buildingID].terrainHeightUnk, OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, DAT_UnitsState::ptr)(dogID);
-                        DAT_UnitsState::instance.units[dogID].state.dog
+                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, (&DAT_UnitsState))(dogID);
+                        DAT_UnitsState.units[dogID].state.dog
                             = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
-                        DAT_UnitsState::instance.units[dogID].cagedogReleaseCheckMoment = 1;
+                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 1;
                         this->buildings[buildingID].insideUnitID[1] = dogID;
-                        this->buildings[buildingID].insideUnitUID[1] = DAT_UnitsState::instance.units[dogID].uid;
+                        this->buildings[buildingID].insideUnitUID[1] = DAT_UnitsState.units[dogID].uid;
                     }
                 }
                 {
                     int const dogID = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, playerID,
+                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState::instance.buildings[buildingID].terrainHeightUnk,
+                        DAT_BuildingsState.buildings[buildingID].terrainHeightUnk,
                         OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, DAT_UnitsState::ptr)(dogID);
-                        DAT_UnitsState::instance.units[dogID].state.dog
+                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, (&DAT_UnitsState))(dogID);
+                        DAT_UnitsState.units[dogID].state.dog
                             = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
-                        DAT_UnitsState::instance.units[dogID].cagedogReleaseCheckMoment = 2;
+                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 2;
                         this->buildings[buildingID].insideUnitID[2] = dogID;
-                        this->buildings[buildingID].insideUnitUID[2] = DAT_UnitsState::instance.units[dogID].uid;
+                        this->buildings[buildingID].insideUnitUID[2] = DAT_UnitsState.units[dogID].uid;
                     }
                 }
                 {
                     int const dogID = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(0, playerID,
+                        OpenSHC::Map::Units::UnitsState_Func::spawnUnit, (&DAT_UnitsState))(0, playerID,
                         this->buildings[buildingID].buildingEntryX * 8, this->buildings[buildingID].buildingEntryY * 8,
-                        DAT_BuildingsState::instance.buildings[buildingID].terrainHeightUnk,
+                        DAT_BuildingsState.buildings[buildingID].terrainHeightUnk,
                         OpenSHC::Map::Units::UT_CAGEDOG);
                     if (dogID != 0) {
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingID_1 = buildingID;
-                        DAT_UnitsState::instance.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
+                        DAT_UnitsState.units[dogID].workplaceBuildingID_1 = buildingID;
+                        DAT_UnitsState.units[dogID].workplaceBuildingUID = this->buildings[buildingID].uid;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, DAT_UnitsState::ptr)(dogID);
-                        DAT_UnitsState::instance.units[dogID].state.dog
+                            OpenSHC::Map::Units::UnitsState_Func::commitUnitLocation, (&DAT_UnitsState))(dogID);
+                        DAT_UnitsState.units[dogID].state.dog
                             = OpenSHC::Map::Units::States::USDU_WAITING_IN_CAGE;
-                        DAT_UnitsState::instance.units[dogID].cagedogReleaseCheckMoment = 3;
+                        DAT_UnitsState.units[dogID].cagedogReleaseCheckMoment = 3;
                         this->buildings[buildingID].insideUnitID[3] = dogID;
-                        this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState::instance.units[dogID].uid;
+                        this->buildings[buildingID].insideUnitUID[3] = DAT_UnitsState.units[dogID].uid;
                         // UID first: the original stores the ID first, but that order gives the UID copy eax instead of
                         // ecx
-                        this->buildings[buildingID].unitRefUID = DAT_UnitsState::instance.units[dogID].uid;
+                        this->buildings[buildingID].unitRefUID = DAT_UnitsState.units[dogID].uid;
                         this->buildings[buildingID].unitRefID = dogID;
                     }
                 }
@@ -473,22 +473,22 @@ namespace Map {
                 this->buildings[buildingID].outpostRelatedUnk1 = 255;
                 this->buildings[buildingID].outpostRelatedUnk2 = 1;
                 this->buildings[buildingID].outpostRelatedUnk3 = 0;
-                this->buildings[buildingID].randomOutpostField = SEC_RNG::instance.currentNumber2 % 2 + 6;
-                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                this->buildings[buildingID].randomOutpostField = SEC_RNG.currentNumber2 % 2 + 6;
+                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
                 this->buildings[buildingID].outpostRelatedUnk4 = 1200;
                 break;
             }
 
-            DAT_BuildingsState::instance.field_0x18e074 = 1;
+            DAT_BuildingsState.field_0x18e074 = 1;
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::isFearFactorBuilding, this)(
                     buildingID)) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::recomputeAllFearFactors, DAT_BuildingsState::ptr)();
+                    OpenSHC::Map::Buildings::BuildingsState_Func::recomputeAllFearFactors, (&DAT_BuildingsState))();
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::isReligiousBuilding, this)(
                     buildingID)) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Game::GameStateStructures_Func::recomputeReligionBonuses, DAT_GameState::ptr)();
+                    OpenSHC::Game::GameStateStructures_Func::recomputeReligionBonuses, (&DAT_GameState))();
             }
             return buildingID;
         }

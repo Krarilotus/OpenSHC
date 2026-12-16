@@ -43,15 +43,15 @@ namespace Map {
             int const playerID = this->buildings[buildingID].owner;
             int found = 0;
             int const areaFrom
-                = DAT_TileMapState::instance
-                      .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
+                = DAT_TileMapState
+                      .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
             // Only the first search allows the larger height difference for quarries
             int heightStep = 16;
-            if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_QUARRY) {
+            if (DAT_BuildingsState.buildings[buildingID].buildingType == BT_QUARRY) {
                 heightStep = 32;
             }
             int const size = this->buildings[buildingID].widthOrHeight + param_3 * 2;
-            int tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
+            int tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[size];
             int index;
             if (tileCount > 0) {
                 index = (short)this->buildings[buildingID].entranceAttemptTileIndex % tileCount;
@@ -71,20 +71,20 @@ namespace Map {
                     size, 1, index, 0);
                 int const tileY = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
                 int const tileX = this->buildings[buildingID].x - param_3 + this->DAT_TempXOffset;
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
-                int tileHeight = DAT_TileMapState::instance.HeightLayer[tile];
-                if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
+                int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+                int tileHeight = DAT_TileMapState.HeightLayer[tile];
+                if (DAT_TileMapState.BuildingLayer[tile] != 0) {
                     tileHeight += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
+                        (&DAT_BuildingsState))(DAT_TileMapState.BuildingLayer[tile]);
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[tile] & BLOCKING_LOGIC) == 0
+                if ((DAT_TileMapState.LogicLayer[tile] & BLOCKING_LOGIC) == 0
                     && height <= tileHeight + heightStep && height >= tileHeight - heightStep
-                    && (areaFrom == 0 || DAT_TileMapState::instance.PathConnectionLayer[tile] == areaFrom
+                    && (areaFrom == 0 || DAT_TileMapState.PathConnectionLayer[tile] == areaFrom
                         || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
-                               DAT_PathFindingState::ptr)(
-                               playerID, areaFrom, DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+                               (&DAT_PathFindingState))(
+                               playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0)
                     && ++found >= param_2) {
                     this->buildings[buildingID].buildingEntryX
@@ -100,29 +100,29 @@ namespace Map {
             }
 
             // Tiles one step further away (the original reuses the tile count variable)
-            tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCountForOneLarger[size];
+            tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCountForOneLarger[size];
             for (tries = 0; tries < tileCount; ++tries) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::Buildings::BuildingsState_Func::setupNextCandidateLocationComputeOffsets2, this)(
                     size, 1, index, 0);
                 int const tileY = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
                 int const tileX = this->buildings[buildingID].x - param_3 + this->DAT_TempXOffset;
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
-                int tileHeight = DAT_TileMapState::instance.HeightLayer[tile];
-                if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
+                int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+                int tileHeight = DAT_TileMapState.HeightLayer[tile];
+                if (DAT_TileMapState.BuildingLayer[tile] != 0) {
                     tileHeight += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
+                        (&DAT_BuildingsState))(DAT_TileMapState.BuildingLayer[tile]);
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[tile] & BLOCKING_LOGIC) == 0 && height <= tileHeight + 16
+                if ((DAT_TileMapState.LogicLayer[tile] & BLOCKING_LOGIC) == 0 && height <= tileHeight + 16
                     && height >= tileHeight - 16
-                    && (areaFrom == 0 || DAT_TileMapState::instance.PathConnectionLayer[tile] == areaFrom
+                    && (areaFrom == 0 || DAT_TileMapState.PathConnectionLayer[tile] == areaFrom
                         || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
-                               DAT_PathFindingState::ptr)(
-                               playerID, areaFrom, DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+                               (&DAT_PathFindingState))(
+                               playerID, areaFrom, DAT_TileMapState.PathConnectionLayer[tile], 0)
                             != 0
-                        || DAT_BuildingDefinedData::instance
+                        || DAT_BuildingDefinedData
                             .ABuildingTypeValueArray[this->buildings[buildingID].buildingType])
                     && ++found >= param_2) {
                     this->buildings[buildingID].buildingEntryX
@@ -138,7 +138,7 @@ namespace Map {
             }
 
             // Accept any walkable tile next to the building
-            tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
+            tileCount = DAT_BuildingDefinedData.BuildingAccessibleTilesCount[size];
             if (tileCount > 0) {
                 index = (short)this->buildings[buildingID].entranceAttemptTileIndex % tileCount;
                 this->buildings[buildingID].entranceAttemptTileIndex = index;
@@ -150,15 +150,15 @@ namespace Map {
                     size, 1, index, 0);
                 int const tileY = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
                 int const tileX = this->buildings[buildingID].x - param_3 + this->DAT_TempXOffset;
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
-                int tileHeight = DAT_TileMapState::instance.HeightLayer[tile];
-                if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
+                int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;
+                int tileHeight = DAT_TileMapState.HeightLayer[tile];
+                if (DAT_TileMapState.BuildingLayer[tile] != 0) {
                     tileHeight += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
+                        (&DAT_BuildingsState))(DAT_TileMapState.BuildingLayer[tile]);
                 }
-                if ((DAT_TileMapState::instance.LogicLayer[tile] & BLOCKING_LOGIC) == 0 && height <= tileHeight + 16
-                    && height >= tileHeight - 16 && DAT_TileMapState::instance.PathConnectionLayer[tile] != 0
+                if ((DAT_TileMapState.LogicLayer[tile] & BLOCKING_LOGIC) == 0 && height <= tileHeight + 16
+                    && height >= tileHeight - 16 && DAT_TileMapState.PathConnectionLayer[tile] != 0
                     && ++found >= param_2) {
                     this->buildings[buildingID].buildingEntryX
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;

@@ -12,9 +12,9 @@ namespace Map {
     {
         for (int buildingID = 1; buildingID < 9; ++buildingID) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBarracksCampgroundPositions,
-                DAT_BuildingsState::ptr)(buildingID);
+                (&DAT_BuildingsState))(buildingID);
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupMercenaryPostCampgroundPositions,
-                DAT_BuildingsState::ptr)(buildingID);
+                (&DAT_BuildingsState))(buildingID);
         }
     }
 

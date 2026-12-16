@@ -21,7 +21,7 @@ namespace Map {
                         && this->buildings[buildingID].owner == playerID
                         && this->buildings[buildingID].resources[resourceType] != 0
                         && this->buildings[buildingID].resources[resourceType]
-                            < DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType]) {
+                            < DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType]) {
                         return buildingID;
                     }
                 }

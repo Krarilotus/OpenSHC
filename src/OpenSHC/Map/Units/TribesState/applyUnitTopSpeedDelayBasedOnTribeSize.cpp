@@ -27,23 +27,23 @@ namespace Map {
                 for (i = 0; i < *tribeSize; ++i) {
                     int const unitID = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
-                    DAT_UnitsState::instance.units[unitID].topSpeedDelayIndex = (short)(i < 199 ? i : 199);
+                    DAT_UnitsState.units[unitID].topSpeedDelayIndex = (short)(i < 199 ? i : 199);
                 }
                 return;
             }
             this->someUnitIDArrayCount = 0;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(this->someUnitIDMovementDistancePair), 0, this->someUnitIDMovementDistancePair);
             for (i = 0; i < *tribeSize; ++i) {
                 int const unitID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].dying == 0) {
                     ++this->someUnitIDArrayCount;
                     this->someUnitIDMovementDistancePair[i].unitID = (short)unitID;
                     if (skipDistanceSort == FALSE) {
                         this->someUnitIDMovementDistancePair[i].movementDistance
-                            = DAT_UnitsState::instance.units[unitID].movementDistance;
+                            = DAT_UnitsState.units[unitID].movementDistance;
                     }
                 }
             }
@@ -64,7 +64,7 @@ namespace Map {
                 }
             } while (swapped);
             for (i = 0; i < this->someUnitIDArrayCount; ++i) {
-                DAT_UnitsState::instance.units[this->someUnitIDMovementDistancePair[i].unitID].topSpeedDelayIndex
+                DAT_UnitsState.units[this->someUnitIDMovementDistancePair[i].unitID].topSpeedDelayIndex
                     = (short)i;
             }
         }

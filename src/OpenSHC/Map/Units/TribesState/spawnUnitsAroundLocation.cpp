@@ -26,9 +26,9 @@ namespace Map {
             this->tribes[_tribeID].attackWave = 0;
             this->tribes[_tribeID].tribeType = tribeType;
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                DAT_PathFindingState::ptr)(aroundX, aroundY, -1, -1, 2000, 0);
+                (&DAT_PathFindingState))(aroundX, aroundY, -1, -1, 2000, 0);
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::spawnUnitAndAddToTribe,
-                DAT_PathFindingState::ptr)(playerID, playerID, count, unitType, _tribeID);
+                (&DAT_PathFindingState))(playerID, playerID, count, unitType, _tribeID);
             this->tribes[_tribeID].pendingScatterMove = 1;
             return _tribeID;
         }

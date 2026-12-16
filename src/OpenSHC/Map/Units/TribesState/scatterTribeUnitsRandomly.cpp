@@ -25,10 +25,10 @@ namespace Map {
             int unitSelectionIndex = 0;
             int _searchQueueIndex = 100;
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[_targetUnitID].x,
-                DAT_UnitsState::instance.units[_targetUnitID].y, -1, -1, 5000, 0);
+                (&DAT_PathFindingState))(DAT_UnitsState.units[_targetUnitID].x,
+                DAT_UnitsState.units[_targetUnitID].y, -1, -1, 5000, 0);
             int const _queueTileCount = MACRO_CALL_MEMBER(
-                Map::Navigation::PathFindingState_Func::getComputationalTileIndex, DAT_PathFindingState::ptr)();
+                Map::Navigation::PathFindingState_Func::getComputationalTileIndex, (&DAT_PathFindingState))();
             int _size = this->tribes[tribeID].size;
             if (_queueTileCount < _size * 16 + 200) {
                 return FALSE;
@@ -37,19 +37,19 @@ namespace Map {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
                 unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[unitID].dying) {
-                    _searchQueueIndex += 1 + (DAT_UnitsState::instance.units[unitID].fixedRng & 15);
+                if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[unitID].dying) {
+                    _searchQueueIndex += 1 + (DAT_UnitsState.units[unitID].fixedRng & 15);
                     int const _targetTile
                         = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::getTileInSearchQueue,
-                            DAT_PathFindingState::ptr)(_searchQueueIndex);
+                            (&DAT_PathFindingState))(_searchQueueIndex);
                     int const _targetTileY
-                        = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_targetTile];
+                        = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_targetTile];
                     int const _rowStartTile
-                        = DAT_ViewportRenderState::instance.translationMatrix[_targetTileY].addXgetTile;
-                    DAT_UnitsState::instance.units[unitID].targetY = _targetTileY;
-                    DAT_UnitsState::instance.units[unitID].targetX = _targetTile - _rowStartTile;
-                    DAT_UnitsState::instance.units[unitID].state.generic = 209;
+                        = DAT_ViewportRenderState.translationMatrix[_targetTileY].addXgetTile;
+                    DAT_UnitsState.units[unitID].targetY = _targetTileY;
+                    DAT_UnitsState.units[unitID].targetX = _targetTile - _rowStartTile;
+                    DAT_UnitsState.units[unitID].state.generic = 209;
                 }
             }
             return TRUE;

@@ -49,7 +49,7 @@ namespace Map {
         int budget = 0;
         int enemyRange;
         int searchRange;
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             enemyRange = 15;
             searchRange = 7;
         } else {
@@ -63,7 +63,7 @@ namespace Map {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
@@ -72,12 +72,12 @@ namespace Map {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
 
-        this->DAT_SomeTile = DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1;
+        this->DAT_SomeTile = DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1;
         this->DAT_SomeY = y1;
         if (command == OpenSHC::Map::M_MAPPER_STAIR) {
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileEnclosedByWallsOrGates, this)(
@@ -108,7 +108,7 @@ namespace Map {
         int x = x1;
         int y = y1;
         do {
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             uint const logic = this->LogicLayer[tile];
             if ((logic & (L_PLAIN1_AND_FARM | L_BORDER)) != 0) {
                 return;
@@ -122,7 +122,7 @@ namespace Map {
             if ((logic & (L_TREE | L_TREE_VARIATION)) != 0) {
                 int const organism = this->OrganismLayer[tile];
                 if (organism != 0 && organism < 2000) {
-                    switch (DAT_LandscapeState::instance.trees[organism].treeType) {
+                    switch (DAT_LandscapeState.trees[organism].treeType) {
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
@@ -150,20 +150,20 @@ namespace Map {
                 return;
             }
             if (this->UnitLayer[tile] != 0 && (logic & L_WALL_OR_GATEHOUSE) == 0
-                && DAT_UnitsState::instance.units[this->UnitLayer[tile]].unitType != OpenSHC::Map::Units::UT_CHICKEN) {
+                && DAT_UnitsState.units[this->UnitLayer[tile]].unitType != OpenSHC::Map::Units::UT_CHICKEN) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
-                       DAT_PathFindingState::ptr)(playerID, x, y, enemyRange)
+                       (&DAT_PathFindingState))(playerID, x, y, enemyRange)
                     != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                        DAT_PathFindingState::ptr)(playerID, x, y, searchRange, -1, -1, -1)
+                        (&DAT_PathFindingState))(playerID, x, y, searchRange, -1, -1, -1)
                     != FALSE) {
                     if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BRE_UNKNOWN_18) {
                         return;
@@ -171,11 +171,11 @@ namespace Map {
                     this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     int buildRange
                         = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getCastleBuildRangeForMapSize, this)();
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isTileInRangeOfKeepRange,
-                            DAT_PathFindingState::ptr)(playerID, x, y, buildRange)
+                            (&DAT_PathFindingState))(playerID, x, y, buildRange)
                         != FALSE) {
                         if (this->buildingPlacementFailReason == OpenSHC::Map::Buildings::BRE_UNKNOWN_18) {
                             return;
@@ -185,21 +185,21 @@ namespace Map {
                     }
                 }
             }
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                       DAT_PathFindingState::ptr)(playerID, x, y, 7, -1, -1, -1)
+                       (&DAT_PathFindingState))(playerID, x, y, 7, -1, -1, -1)
                     != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSomeSuitableLocationUnk,
-                    DAT_PathFindingState::ptr)(playerID, x, y, 2)
+                    (&DAT_PathFindingState))(playerID, x, y, 2)
                 != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isSignPostWithinDistance,
-                    DAT_PathFindingState::ptr)(x, y, DAT_GameState::instance.mapAndTime.unk_signpostDistance + 5)
+                    (&DAT_PathFindingState))(x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
                 != FALSE) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
                 return;

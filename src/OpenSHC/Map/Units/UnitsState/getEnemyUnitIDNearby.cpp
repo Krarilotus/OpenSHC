@@ -13,7 +13,7 @@ namespace Map {
         int UnitsState::getEnemyUnitIDNearby(int unitID, int tileUnk, int unitHeight)
         {
             int _ownerPlayerID = this->units[unitID].owner;
-            int _otherUnitID = DAT_TileMapState::instance.UnitLayer[tileUnk];
+            int _otherUnitID = DAT_TileMapState.UnitLayer[tileUnk];
             if (_otherUnitID == 0) {
                 return 0;
             }
@@ -26,8 +26,8 @@ namespace Map {
                             >= unitHeight - 32
                         && !MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::shouldUnitsEngageInMelee, this)(
                             unitID, _otherUnitID)
-                        && (DAT_GameState::instance.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
-                                != DAT_GameState::instance.mapAndTime.playerTeams[_ownerPlayerID]
+                        && (DAT_GameState.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
+                                != DAT_GameState.mapAndTime.playerTeams[_ownerPlayerID]
                             || _ownerPlayerID == 0)) {
                         return _otherUnitID;
                     }

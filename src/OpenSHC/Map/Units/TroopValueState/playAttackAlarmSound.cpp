@@ -17,26 +17,26 @@ namespace Map {
         void TroopValueState::playAttackAlarmSound()
         {
             MACRO_CALL_MEMBER(
-                Audio::MSS::SoundSystem_Func::playBattleGloryMusicIfConditionsMet, DAT_SoundSystemState::ptr)();
-            switch (DAT_TroopValueState::instance.attackInfo.attacker) {
+                Audio::MSS::SoundSystem_Func::playBattleGloryMusicIfConditionsMet, (&DAT_SoundSystemState))();
+            switch (DAT_TroopValueState.attackInfo.attacker) {
             case 5:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, (&DAT_SFXState))(
                     S_DRUMHORN_WAV_005ABB58);
                 break;
             case 2:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, (&DAT_SFXState))(
                     S_BATTLEHORN_WAV_005A77D8);
                 break;
             case 3:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, (&DAT_SFXState))(
                     S_BATTLEHORN_WAV_005A77D8);
                 break;
             case 4:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playOnSpeechSfxStream, (&DAT_SFXState))(
                     S_BATTLEHORN_WAV_005A77D8);
                 break;
             }
-            DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed = TRUE;
+            DAT_TroopValueState.attackInfo.attackAlarmPlayed = TRUE;
         }
 
     }

@@ -29,10 +29,10 @@ namespace Map {
                     continue;
                 }
                 MACRO_CALL_MEMBER(Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(
+                    (&DAT_DirectionAlgorithmState))(
                     x, y, this->buildings[buildingID].x, this->buildings[buildingID].y);
-                int score = 400 - DAT_DirectionAlgorithmState::instance.distanceHigh;
-                if (DAT_UnitsState::instance.units[unitID].field_0x410 != 0 && stone >= 8) {
+                int score = 400 - DAT_DirectionAlgorithmState.distanceHigh;
+                if (DAT_UnitsState.units[unitID].field_0x410 != 0 && stone >= 8) {
                     if (stone > 40) {
                         score += stone;
                     } else {

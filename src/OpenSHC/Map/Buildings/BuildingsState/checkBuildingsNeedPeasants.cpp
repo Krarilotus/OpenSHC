@@ -20,7 +20,7 @@ namespace Map {
         {
             int const campgroundArea
                 = (short)
-                      DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
+                      DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .tileEntry];
             this->DAT_CountOfBuildingsNeedPeasants = 0;
@@ -30,17 +30,17 @@ namespace Map {
                     && this->buildings[buildingID].currentlyNeededEmployeeCount > 0
                     && this->buildings[buildingID].buildingType != BT_MERCENARYPOST
                     && this->buildings[buildingID].buildingType != BT_BARRACKS) {
-                    MACRO_CALL_MEMBER(BuildingsState_Func::buildingIsAccessible, DAT_BuildingsState::ptr)(
+                    MACRO_CALL_MEMBER(BuildingsState_Func::buildingIsAccessible, (&DAT_BuildingsState))(
                         buildingID, 0);
                     int const entryArea
-                        = (short)DAT_TileMapState::instance
-                              .PathConnectionLayer[DAT_ViewportRenderState::instance
+                        = (short)DAT_TileMapState
+                              .PathConnectionLayer[DAT_ViewportRenderState
                                                        .translationMatrix[this->buildings[buildingID].buildingEntryY]
                                                        .addXgetTile
                                   + this->buildings[buildingID].buildingEntryX];
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                               calculateCanPlayerUnitsNavigateToAreaFromArea,
-                            DAT_PathFindingState::ptr)(this->buildings[buildingID].owner, entryArea, campgroundArea, 0)
+                            (&DAT_PathFindingState))(this->buildings[buildingID].owner, entryArea, campgroundArea, 0)
                         != 0) {
                         this->DAT_BuildingIDsNeedPeasantsQueue[this->DAT_CountOfBuildingsNeedPeasants] = buildingID;
                         this->DAT_CountOfBuildingsNeedPeasants += 1;

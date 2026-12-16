@@ -31,14 +31,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005024F0
     BOOLEnum TileMapState::isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType)
     {
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         int const baseTile = tile;
         int const baseY = y;
         int validTiles = 0;
 
         int enemyRange;
         int searchRange;
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             enemyRange = 15;
             searchRange = 7;
         } else {
@@ -68,19 +68,19 @@ namespace Map {
             }
 
             int const brushY = y;
-            int const tileX = brushTile - DAT_ViewportRenderState::instance.translationMatrix[brushY].addXgetTile;
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+            int const tileX = brushTile - DAT_ViewportRenderState.translationMatrix[brushY].addXgetTile;
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
                 && MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk, DAT_PathFindingState::ptr)(
-                    DAT_GameSynchronyState::instance.currentPlayerSlotID, tileX, brushY, enemyRange)) {
+                    OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk, (&DAT_PathFindingState))(
+                    DAT_GameSynchronyState.currentPlayerSlotID, tileX, brushY, enemyRange)) {
                 continue;
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 int const buildRange
                     = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getCastleBuildRangeForMapSize, this)();
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                        DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, tileX, brushY,
+                        (&DAT_PathFindingState))(DAT_GameSynchronyState.currentPlayerSlotID, tileX, brushY,
                         searchRange, -1, -1, buildRange + 5)) {
                     continue;
                 }

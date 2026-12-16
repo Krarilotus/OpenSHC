@@ -15,14 +15,14 @@ namespace Map {
             int const size = this->buildings[buildingID].widthOrHeight;
             for (int yOffset = 0; yOffset < size; ++yOffset) {
                 for (int xOffset = 0; xOffset < size; ++xOffset) {
-                    int const unitID = (short)DAT_TileMapState::instance
-                                           .UnitLayer[DAT_ViewportRenderState::instance
+                    int const unitID = (short)DAT_TileMapState
+                                           .UnitLayer[DAT_ViewportRenderState
                                                           .translationMatrix[this->buildings[buildingID].y + yOffset]
                                                           .addXgetTile
                                                + this->buildings[buildingID].x + xOffset];
                     if (unitID != 0
-                        && DAT_GameSynchronyState::instance
-                                .currentPlayerFullIDArray[DAT_UnitsState::instance.units[unitID].owner]
+                        && DAT_GameSynchronyState
+                                .currentPlayerFullIDArray[DAT_UnitsState.units[unitID].owner]
                             != -1) {
                         return TRUE;
                     }

@@ -22,7 +22,7 @@ namespace Map {
             this->units[unitID].x = this->units[unitID].mimicCurrentXPosition;
             this->units[unitID].y = this->units[unitID].mimicCurrentYPosition;
             this->units[unitID].tile = this->units[unitID].mimicCurrentXPosition
-                + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].mimicCurrentYPosition]
+                + DAT_ViewportRenderState.translationMatrix[this->units[unitID].mimicCurrentYPosition]
                       .addXgetTile;
             this->units[unitID].microXPosition = this->units[unitID].mimicCurrentXPosition * 8 + 4;
             this->units[unitID].microYPosition = this->units[unitID].mimicCurrentYPosition * 8 + 4;

@@ -23,7 +23,7 @@ namespace Map {
                     continue;
                 }
                 this->buildings[i].sleeping
-                    = DAT_GameState::instance.playerDataArray[playerID].snoozedBuildings[buildingType];
+                    = DAT_GameState.playerDataArray[playerID].snoozedBuildings[buildingType];
                 this->buildings[i].currentEmployeeCount = 0;
                 this->buildings[i].animationIndex = 0;
                 this->buildings[i].renderAnimation = 0;

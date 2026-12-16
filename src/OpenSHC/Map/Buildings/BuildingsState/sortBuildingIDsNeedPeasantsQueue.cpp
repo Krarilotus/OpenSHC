@@ -15,7 +15,7 @@ namespace Map {
             }
             BOOLEnum const hasBurningBuilding
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::playerHasBurningBuilding,
-                    DAT_BuildingsState::ptr)(playerID);
+                    (&DAT_BuildingsState))(playerID);
             for (BOOLEnum swapped = TRUE; swapped;) {
                 swapped = FALSE;
                 for (int i = 0; i < this->DAT_CountOfBuildingsNeedPeasants - 1; ++i) {

@@ -22,13 +22,13 @@ namespace Map {
                     && this->entityArray[cloudEntityID].unknownDistanceRelatedValue == 0) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(this->entityArray[cloudEntityID].xPosition,
+                        (&DAT_DirectionAlgorithmState))(this->entityArray[cloudEntityID].xPosition,
                         this->entityArray[cloudEntityID].yPosition, this->entityArray[claimedCloudID].xPosition,
                         this->entityArray[claimedCloudID].yPosition);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < 7) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < 7) {
                         this->entityArray[cloudEntityID].unknownDistanceRelatedValue = claimedCloudID;
                         this->entityArray[cloudEntityID].uidRef
-                            = DAT_EntityState::instance.entityArray[claimedCloudID].uid;
+                            = DAT_EntityState.entityArray[claimedCloudID].uid;
                     }
                 }
             }

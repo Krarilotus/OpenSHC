@@ -13,7 +13,7 @@ namespace Map {
         if (moatID > 15999) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->moats[moatID]), 0, &this->moats[moatID]);
         this->moatTileCount -= 1;
     }

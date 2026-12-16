@@ -19,13 +19,13 @@ namespace Map {
         }
         int row = 0;
         for (;
-            DAT_MissionAestheticsDefinedData::instance.BuildingNameRelatedStructArray[row].nameNumberInTextGroup != -1;
+            DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[row].nameNumberInTextGroup != -1;
             ++row) {
             int const available = this->buildingAvailability[row] != 0;
             // the three sub entries are read as one list of nine IDs after the name number
             for (int i = 1; i < 10; ++i) {
                 int const id
-                    = ((int const*)&DAT_MissionAestheticsDefinedData::instance.BuildingNameRelatedStructArray[row])[i];
+                    = ((int const*)&DAT_MissionAestheticsDefinedData.BuildingNameRelatedStructArray[row])[i];
                 if (id > 0) {
                     this->buildingAvailabilityRelatedFlags[id] = available;
                 } else if (id < 0) {

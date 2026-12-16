@@ -25,15 +25,15 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                if (DAT_TileMapState::instance.CertainPathLayer[tile] != 100) {
+                int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                if (DAT_TileMapState.CertainPathLayer[tile] != 100) {
                     lastTile = tile;
                     // 8 micro units per tile
                     int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit,
-                        DAT_UnitsState::ptr)(playerID, displayColor, x * 8, y * 8, 8, unitType);
+                        (&DAT_UnitsState))(playerID, displayColor, x * 8, y * 8, 8, unitType);
                     if (unitID != 0) {
                         count--;
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, (&DAT_TribesState))(
                             unitID, tribeID);
                     }
                     if (count <= 0) {
@@ -42,11 +42,11 @@ namespace Map {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::budgetFloodFillOnCertainPathLayer, this)(
                         x, y, 10, 2);
-                    DAT_GameState::instance.mapAndTime.somePairArray[pairIndex].x = x;
-                    DAT_GameState::instance.mapAndTime.somePairArray[pairIndex].y = y;
+                    DAT_GameState.mapAndTime.somePairArray[pairIndex].x = x;
+                    DAT_GameState.mapAndTime.somePairArray[pairIndex].y = y;
                     pairIndex++;
                 }
-                if (pairIndex >= countof(DAT_GameState::instance.mapAndTime.somePairArray)) {
+                if (pairIndex >= countof(DAT_GameState.mapAndTime.somePairArray)) {
                     break;
                 }
                 this->searchQueue.readIndex++;
@@ -55,13 +55,13 @@ namespace Map {
                 }
             }
             if (count > 0 && lastTile != -1) {
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[lastTile];
-                int const x = lastTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[lastTile];
+                int const x = lastTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
                 for (; count > 0; count--) {
                     int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit,
-                        DAT_UnitsState::ptr)(playerID, displayColor, x * 8, y * 8, 8, unitType);
+                        (&DAT_UnitsState))(playerID, displayColor, x * 8, y * 8, 8, unitType);
                     if (unitID != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, (&DAT_TribesState))(
                             unitID, tribeID);
                     }
                 }

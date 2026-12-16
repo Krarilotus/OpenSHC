@@ -28,16 +28,16 @@ namespace Map {
                         _direction = _packedDirections & 15;
                     }
                     _destinationX
-                        += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
+                        += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
                     _destinationY
-                        += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
+                        += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
                 }
                 this->units[unitID].destinationXPosition = _destinationX;
                 this->units[unitID].destinationYPosition = _destinationY;
                 this->units[unitID].destinationX_2Unk = _destinationX;
                 this->units[unitID].destinationY_2Unk = _destinationY;
                 this->units[unitID].destinationTilePosition = this->units[unitID].destinationXPosition
-                    + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].destinationYPosition]
+                    + DAT_ViewportRenderState.translationMatrix[this->units[unitID].destinationYPosition]
                           .addXgetTile;
             } else {
                 this->units[unitID].totalSizeOfPathPlan = 0;

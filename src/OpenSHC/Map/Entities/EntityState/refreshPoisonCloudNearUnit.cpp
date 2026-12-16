@@ -20,10 +20,10 @@ namespace Map {
                     && this->entityArray[entityID].unknownAnimationFrameRelated <= 1000) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                        DAT_UnitsState::instance.units[unitID].y, this->entityArray[entityID].xPosition,
+                        (&DAT_DirectionAlgorithmState))(DAT_UnitsState.units[unitID].x,
+                        DAT_UnitsState.units[unitID].y, this->entityArray[entityID].xPosition,
                         this->entityArray[entityID].yPosition);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < 7) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh < 7) {
                         this->entityArray[entityID].unknownAnimationFrameRelated = 1016;
                     }
                 }

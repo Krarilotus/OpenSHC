@@ -43,10 +43,10 @@ namespace Map {
                     || this->buildings[i].resources[resource] != 0) {
                     // A stockpile only stores a single resource type at a time
                     if (this->buildings[i].currentNumberOfResource == 0) {
-                        space += DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource];
+                        space += DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource];
                     } else if (this->buildings[i].resources[resource]
-                        < DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource]) {
-                        space += DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resource]
+                        < DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource]) {
+                        space += DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resource]
                             - this->buildings[i].resources[resource];
                     }
                 }

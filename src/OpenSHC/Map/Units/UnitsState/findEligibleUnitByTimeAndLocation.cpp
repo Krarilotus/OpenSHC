@@ -27,7 +27,7 @@ namespace Map {
                 if (this->units[_candidateUnitID].owner != playerID) {
                     continue;
                 }
-                if (DAT_UnitPropertiesDefinedData::instance.SomeUnitStatMatrix5[this->units[_candidateUnitID].unitType]
+                if (DAT_UnitPropertiesDefinedData.SomeUnitStatMatrix5[this->units[_candidateUnitID].unitType]
                     != 0) {
                     continue;
                 }
@@ -45,12 +45,12 @@ namespace Map {
                 }
                 // signed shift in the original (0x00534636 sar)
                 int _score
-                    = (int)(DAT_GameCore::instance.mapTimeInTicks - this->units[_candidateUnitID].someMatchTimeVariable)
+                    = (int)(DAT_GameCore.mapTimeInTicks - this->units[_candidateUnitID].someMatchTimeVariable)
                     >> 5;
                 if (zero1 != 0) {
                     int _distance = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(
+                        (&DAT_DirectionAlgorithmState))(
                         unitXPosition, unitYPosition, this->units[_candidateUnitID].x, this->units[_candidateUnitID].y);
                     _score -= (_distance / 4);
                 }
@@ -60,7 +60,7 @@ namespace Map {
                 }
             }
             if (_bestUnitID != 0) {
-                this->units[_bestUnitID].someMatchTimeVariable = DAT_GameCore::instance.mapTimeInTicks;
+                this->units[_bestUnitID].someMatchTimeVariable = DAT_GameCore.mapTimeInTicks;
                 return _bestUnitID;
             }
             return 0;

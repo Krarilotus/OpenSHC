@@ -141,12 +141,12 @@ namespace Map {
                     entityType = ET_UNKNOWN_24;
                 } else if (entityType == ET_IMPACT_DEBRIS) {
                     // scatter the target by up to 160 micro units
-                    targetX = targetX - 160 + (SEC_RNG::instance.currentNumber2 % 80) * 4;
-                    targetY = targetY - 160 + ((SEC_RNG::instance.currentNumber2 >> 8) % 80) * 4;
+                    targetX = targetX - 160 + (SEC_RNG.currentNumber2 % 80) * 4;
+                    targetY = targetY - 160 + ((SEC_RNG.currentNumber2 >> 8) % 80) * 4;
                 } else if (entityType == ET_UNKNOWN_32) {
                     // scatter the target by up to 24 micro units
-                    targetX = targetX - 24 + SEC_RNG::instance.currentNumber2 % 48;
-                    targetY = targetY - 24 + (SEC_RNG::instance.currentNumber2 >> 8) % 48;
+                    targetX = targetX - 24 + SEC_RNG.currentNumber2 % 48;
+                    targetY = targetY - 24 + (SEC_RNG.currentNumber2 >> 8) % 48;
                 }
             }
             switch (entityType) {
@@ -174,7 +174,7 @@ namespace Map {
                 uint tileY = microY / 8;
                 uint tileX = microX / 8;
                 if (tileX > MC_MAP_XY_LIMIT_MIN_1 || tileY > MC_MAP_XY_LIMIT_MIN_1
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX]
+                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX]
                         == 0) {
                     return 0;
                 }
@@ -186,17 +186,17 @@ namespace Map {
                 if (tileY > MC_MAP_XY_LIMIT_MIN_1) {
                     return 0;
                 }
-                if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
                     return 0;
                 }
             }
             if (entityID < Enums::EC_POPUP_RESERVED) {
                 this->entityArray[entityID].uid = 0;
             } else {
-                this->entityArray[entityID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-                ++DAT_GameCore::instance.uniqueGameObjectTracker;
+                this->entityArray[entityID].uid = DAT_GameCore.uniqueGameObjectTracker;
+                ++DAT_GameCore.uniqueGameObjectTracker;
             }
-            dword const spawnTime = DAT_GameCore::instance.mapTimeInTicks;
+            dword const spawnTime = DAT_GameCore.mapTimeInTicks;
             this->entityArray[entityID].targetY = (short)targetY;
             this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
@@ -218,10 +218,10 @@ namespace Map {
             this->entityArray[entityID].blendStrength = 0;
             // sets DAT_TempBuildingOrientation
             MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::somethingWithProjectileDistance,
-                DAT_DirectionAlgorithmState::ptr)(microX, microY, targetX, targetY);
-            this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
+                (&DAT_DirectionAlgorithmState))(microX, microY, targetX, targetY);
+            this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState.orientation;
             // fixme: both arms store 0, but the original tests the game mode; one plain store drops that test
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
                 this->entityArray[entityID].colorUnk = 0;
             } else {
                 this->entityArray[entityID].colorUnk = 0;
@@ -242,20 +242,20 @@ namespace Map {
                 }
             }
             if (entityType == ET_UNKNOWN_8) {
-                this->entityArray[entityID].rng_1 = DAT_UnitsState::instance.units[unitID].fixedRng;
+                this->entityArray[entityID].rng_1 = DAT_UnitsState.units[unitID].fixedRng;
             } else {
-                this->entityArray[entityID].rng_1 = SEC_RNG::instance.currentNumber2;
+                this->entityArray[entityID].rng_1 = SEC_RNG.currentNumber2;
                 if (entityID >= Enums::EC_POPUP_RESERVED) {
-                    MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                    MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
                 }
                 if (entityType == ET_SEAGULLUnk) {
-                    this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 100 + 120;
+                    this->entityArray[entityID].rng_2 = SEC_RNG.currentNumber2 % 100 + 120;
                 } else if (entityType == ET_UNKNOWN_31) {
                     if (unitID != 0) {
                         this->entityArray[entityID].unkOne_1 = 2;
                     }
                 } else if (entityType == ET_HEADS_ON_SPIKES) {
-                    this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 500 + 300;
+                    this->entityArray[entityID].rng_2 = SEC_RNG.currentNumber2 % 500 + 300;
                     this->entityArray[entityID].rng_1 = ownerColorUnk;
                 }
             }
@@ -279,10 +279,10 @@ namespace Map {
             if (entityID != 0) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(entityID);
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::calculateEntityDrawOffset, this)(entityID);
-                int const previousEntityID = DAT_CurrentEntityID::instance;
-                DAT_CurrentEntityID::instance = entityID;
-                DAT_EntityDefinedData::instance.EntityCallbacks[this->entityArray[entityID].entityType]();
-                DAT_CurrentEntityID::instance = previousEntityID;
+                int const previousEntityID = DAT_CurrentEntityID;
+                DAT_CurrentEntityID = entityID;
+                DAT_EntityDefinedData.EntityCallbacks[this->entityArray[entityID].entityType]();
+                DAT_CurrentEntityID = previousEntityID;
             }
             return entityID;
         }

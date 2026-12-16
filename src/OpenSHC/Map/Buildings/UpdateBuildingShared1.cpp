@@ -9,7 +9,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004180E0
     void Buildings::UpdateBuildingShared1()
     {
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
     }
 
 }

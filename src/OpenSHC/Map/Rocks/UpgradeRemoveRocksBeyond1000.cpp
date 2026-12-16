@@ -15,8 +15,8 @@ namespace Map {
     void Rocks::UpgradeRemoveRocksBeyond1000()
     {
         for (int i = 2000; i < 4000; ++i) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_LandscapeState::instance.rocks[i]), 0, &DAT_LandscapeState::instance.rocks[i]);
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_LandscapeState.rocks[i]), 0, &DAT_LandscapeState.rocks[i]);
         }
     }
 

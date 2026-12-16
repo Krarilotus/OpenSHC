@@ -54,7 +54,7 @@ namespace Map {
         if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
         short const rockKind = *(short volatile*)&kind;
@@ -109,7 +109,7 @@ namespace Map {
         int index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return;
@@ -130,14 +130,14 @@ namespace Map {
         } while (index < this->constructionTileCount);
 
         int const height = (highest - *(int volatile*)&kind) / 2 + kind;
-        int const rockID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createRock, DAT_LandscapeState::ptr)(
+        int const rockID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createRock, (&DAT_LandscapeState))(
             x, y, rockType, size, this->rockOrientation);
         kind = rockID + 2000;
         index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
             index++;
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             this->HeightLayer[tile] = height;
             this->DefaultHeightLayer[tile] = height;
@@ -148,8 +148,8 @@ namespace Map {
             this->OrganismLayer[tile] = kind;
         } while (index < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(9, x, y);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+            (&DAT_PathFindingState))(9, x, y);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
         this->forceUpdateMacroLayerFlag = 1;
     }
 

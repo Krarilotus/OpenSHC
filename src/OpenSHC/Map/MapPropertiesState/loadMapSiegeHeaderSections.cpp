@@ -14,20 +14,20 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C3110
     void MapPropertiesState::loadMapSiegeHeaderSections(char* mapName)
     {
-        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
             IO::FRT_MAPS, mapName);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, FilePackagerObj::ptr)(
-            DAT_MapDefinedData::instance.MapSectionAddressArray, 1063);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, FilePackagerObj::ptr)(
-            DAT_MapDefinedData::instance.MapSectionAddressArray, 1062);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, FilePackagerObj::ptr)(
-            DAT_MapDefinedData::instance.MapSectionAddressArray, 1064);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, FilePackagerObj::ptr)(
-            DAT_MapDefinedData::instance.MapSectionAddressArray, 1056);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, FilePackagerObj::ptr)(
-            DAT_MapDefinedData::instance.MapSectionAddressArray, 1057);
-        if (FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk < 154) {
-            MACRO_CALL_MEMBER(MapPropertiesState_Func::removeProcessedInvasionEvents, DAT_MapPropertiesState::ptr)();
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, (&FilePackagerObj))(
+            DAT_MapDefinedData.MapSectionAddressArray, 1063);
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, (&FilePackagerObj))(
+            DAT_MapDefinedData.MapSectionAddressArray, 1062);
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, (&FilePackagerObj))(
+            DAT_MapDefinedData.MapSectionAddressArray, 1064);
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, (&FilePackagerObj))(
+            DAT_MapDefinedData.MapSectionAddressArray, 1056);
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeaderSectionByID, (&FilePackagerObj))(
+            DAT_MapDefinedData.MapSectionAddressArray, 1057);
+        if (FilePackagerObj.versionNumOfCurrentFileTypeUnk < 154) {
+            MACRO_CALL_MEMBER(MapPropertiesState_Func::removeProcessedInvasionEvents, (&DAT_MapPropertiesState))();
         }
     }
 

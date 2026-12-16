@@ -32,7 +32,7 @@ namespace Map {
             }
             if (receivedMapVersion < 116) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings,
-                    DAT_BuildingsState::ptr)();
+                    (&DAT_BuildingsState))();
             }
             if (receivedMapVersion < 119) {
                 MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingFlag1)();

@@ -13,9 +13,9 @@ namespace Map {
         void BuildingsState::updatePathLinkageLayerForAllBuildings()
         {
             for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != 0) {
+                if (DAT_BuildingsState.buildings[buildingID].logicalState != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding,
-                        DAT_TileMapState::ptr)(buildingID);
+                        (&DAT_TileMapState))(buildingID);
                 }
             }
         }

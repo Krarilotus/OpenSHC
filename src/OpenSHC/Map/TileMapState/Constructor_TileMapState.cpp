@@ -43,8 +43,8 @@ namespace Map {
         this->cursorOverlayAnimationFrame = 1;
         this->temporaryTerrainTypeIndex = 0;
         this->skipPlacementFailChecks = 0;
-        DAT_GameCore::instance.isTimeHalted = FALSE;
-        DAT_GameState::instance.mapAndTime.skirmishFogOfWar = 0;
+        DAT_GameCore.isTimeHalted = FALSE;
+        DAT_GameState.mapAndTime.skirmishFogOfWar = 0;
         this->ptr_LogicLayer = this->LogicLayer;
         this->ptr_TerrainTypeTileMap = this->Logic2Layer;
         this->ptr_TerrainHeightTileMap = this->HeightLayer;

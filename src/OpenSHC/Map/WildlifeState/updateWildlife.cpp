@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DF30
     void WildlifeState::updateWildlife()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
         for (int y = 0; y < 40; y++) {

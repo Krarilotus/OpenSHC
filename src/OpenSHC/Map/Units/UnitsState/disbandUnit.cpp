@@ -25,24 +25,24 @@ namespace Map {
             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_E_KNIGHT
                 && this->units[unitID].horseOriginStablesBuildingIndexUnk != 0) {
                 if (this->units[unitID].horseOriginStableIDUnk
-                    == DAT_BuildingsState::instance.buildings[this->units[unitID].horseOriginStablesBuildingIndexUnk]
+                    == DAT_BuildingsState.buildings[this->units[unitID].horseOriginStablesBuildingIndexUnk]
                         .uid) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::removeTetheredUnitFromBuilding,
-                        DAT_BuildingsState::ptr)(this->units[unitID].horseOriginStablesBuildingIndexUnk, unitID);
+                        (&DAT_BuildingsState))(this->units[unitID].horseOriginStablesBuildingIndexUnk, unitID);
                 }
             }
-            if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 UnitTypeShort _unitType = this->units[unitID].unitType;
                 this->units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                 // MSVC gives the refund the stack slot of unitID, which is dead by then
                 int refund;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getPriceForDisbandedUnitType,
-                    DAT_BuildingsState::ptr)((UnitType)(short)_unitType, &refund);
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    (&DAT_BuildingsState))((UnitType)(short)_unitType, &refund);
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .startResources[15] += refund;
                 return;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::playerHasACampground, DAT_GameState::ptr)(
+            if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::playerHasACampground, (&DAT_GameState))(
                     this->units[unitID].owner)) {
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].state_2 = 0;

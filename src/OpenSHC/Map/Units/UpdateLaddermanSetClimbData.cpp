@@ -13,10 +13,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00530720
     void Units::UpdateLaddermanSetClimbData(int unitID)
     {
-        DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[unitID].tile] |= LogicHelpers::L_CLIMBABLE;
-        MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::createClimbData, DAT_PathFindingState::ptr)(
+        DAT_TileMapState.LogicLayer[DAT_UnitsState.units[unitID].tile] |= LogicHelpers::L_CLIMBABLE;
+        MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::createClimbData, (&DAT_PathFindingState))(
             1, 0, unitID, 0, 0);
-        DAT_UnitsState::instance.units[unitID].laddermanIsInPosition = 1;
+        DAT_UnitsState.units[unitID].laddermanIsInPosition = 1;
     }
 
 }

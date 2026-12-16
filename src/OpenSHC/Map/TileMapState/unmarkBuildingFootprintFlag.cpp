@@ -15,7 +15,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 buildingSizeTileIndex, buildingSize);
             buildingSizeTileIndex++;
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             this->LogicLayer[tile] &= ~L_PLAIN1_AND_FARM;
         } while (buildingSizeTileIndex < this->constructionTileCount);

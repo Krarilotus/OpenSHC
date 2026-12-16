@@ -14,7 +14,7 @@ namespace Map {
             if (x < 0 || x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return;
             }
             this->units[unitID].currentIndexInPathPlan = 0;
@@ -30,7 +30,7 @@ namespace Map {
             this->units[unitID].mimicCurrentYPosition = y;
             this->units[unitID].y = y;
             this->units[unitID].tile = this->units[unitID].x
-                + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].y].addXgetTile;
+                + DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile;
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
         }

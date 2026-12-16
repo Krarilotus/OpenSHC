@@ -15,8 +15,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5B00
         BOOLEnum PathFindingState::calculateCanReachUsingCachedAreaLogic(int tile1, int tile2)
         {
-            int const _area1 = DAT_TileMapState::instance.PathConnectionLayer[tile1];
-            int _area2 = DAT_TileMapState::instance.PathConnectionLayer[tile2];
+            int const _area1 = DAT_TileMapState.PathConnectionLayer[tile1];
+            int _area2 = DAT_TileMapState.PathConnectionLayer[tile2];
             if (_area1 == _area2) {
                 return TRUE;
             }
@@ -58,10 +58,10 @@ namespace Map {
                     }
                 }
             }
-            int _y1 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile1];
-            int _x1 = tile1 - DAT_ViewportRenderState::instance.translationMatrix[_y1].addXgetTile;
-            int _y2 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile2];
-            int _x2 = tile2 - DAT_ViewportRenderState::instance.translationMatrix[_y2].addXgetTile;
+            int _y1 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile1];
+            int _x1 = tile1 - DAT_ViewportRenderState.translationMatrix[_y1].addXgetTile;
+            int _y2 = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile2];
+            int _x2 = tile2 - DAT_ViewportRenderState.translationMatrix[_y2].addXgetTile;
             BOOLEnum const _canReach
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::pathFindingWithBuildingsIncluded,
                     this)(_x1, _y1, _x2, _y2, 100000, 0);

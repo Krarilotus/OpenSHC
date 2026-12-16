@@ -15,23 +15,23 @@ namespace Map {
     {
         if (square) {
             MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::PathFindingState_Func::getTileInSquareBrush, DAT_PathFindingState::ptr)(
-                index, baseTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile, y);
-            *tilePointer = DAT_PathFindingState::instance.resultTile;
-            *yPointer = DAT_PathFindingState::instance.resultY;
+                OpenSHC::Map::Navigation::PathFindingState_Func::getTileInSquareBrush, (&DAT_PathFindingState))(
+                index, baseTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile, y);
+            *tilePointer = DAT_PathFindingState.resultTile;
+            *yPointer = DAT_PathFindingState.resultY;
             return;
         }
 
-        if (index >= countof(DAT_TerrainDefinedData::instance.field_0xc)) {
+        if (index >= countof(DAT_TerrainDefinedData.field_0xc)) {
             index = 0;
         }
-        int brushStep = DAT_TerrainDefinedData::instance.field_0xc[index];
+        int brushStep = DAT_TerrainDefinedData.field_0xc[index];
         if (brushStep == OpenSHC::Map::Enums::CD_UNSPECIFIED) {
             return;
         }
         if (brushStep < OpenSHC::Map::Enums::CD_UPPER_LIMIT) {
             *tilePointer += this->directionTranslationMatrix[*yPointer][brushStep];
-            *yPointer += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
+            *yPointer += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
             return;
         }
 
@@ -40,14 +40,14 @@ namespace Map {
             for (int i = 0; i < 2; i++) {
                 *tilePointer += this->directionTranslationMatrix[*yPointer][brushStep];
                 *yPointer
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
+                    += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
             }
         } else if (brushStep < 48) {
             brushStep -= 40;
             for (int i = 0; i < 3; i++) {
                 *tilePointer += this->directionTranslationMatrix[*yPointer][brushStep];
                 *yPointer
-                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
+                    += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[brushStep].int_.yOffset;
             }
         }
     }

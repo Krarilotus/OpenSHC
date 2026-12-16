@@ -14,12 +14,12 @@ namespace Map {
         int buildingSizeTileIndex = 0;
         int area
             = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findAccessibleAreaNearBuildingLocation,
-                DAT_BuildingsState::ptr)(x, y, buildingSize);
+                (&DAT_BuildingsState))(x, y, buildingSize);
 
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 buildingSizeTileIndex, buildingSize);
-            int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int tileUnk = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             if (this->PathConnectionLayer[tileUnk] == 0) {
                 this->PathConnectionLayer[tileUnk] = area;

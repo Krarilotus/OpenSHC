@@ -16,22 +16,22 @@ namespace Map {
         missionNumber--;
         if (missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[0][missionNumber]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[0][missionNumber]);
             return;
         }
         if (missionNumber < 10) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[1][missionNumber - 5]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[1][missionNumber - 5]);
             return;
         }
         if (missionNumber < 15) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[2][missionNumber - 10]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[2][missionNumber - 10]);
             return;
         }
         if (missionNumber < 20) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                DAT_MissionAestheticsDefinedData::instance.missionMapNames[3][missionNumber - 15]);
+                DAT_MissionAestheticsDefinedData.missionMapNames[3][missionNumber - 15]);
         }
     }
 

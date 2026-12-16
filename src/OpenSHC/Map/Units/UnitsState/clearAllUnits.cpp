@@ -19,12 +19,12 @@ namespace Map {
                 this->unitCountOfSelection[i] = 0;
             }
             for (int unitID = 0; unitID < countof(this->units); ++unitID) {
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                     sizeof(Unit), 0, &this->units[unitID]);
             }
             this->maxUnitCount = 2500;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.UnitLayer), 0, DAT_TileMapState::instance.UnitLayer);
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_TileMapState.UnitLayer), 0, DAT_TileMapState.UnitLayer);
         }
 
     }

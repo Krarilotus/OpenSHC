@@ -58,14 +58,14 @@ namespace Map {
         }
 
         this->constructionTileCount = MACRO_CALL_MEMBER(
-            OpenSHC::Game::GameStateStructures_Func::getWallTilesThatCanBeBuilt, DAT_GameState::ptr)(playerID, 4);
+            OpenSHC::Game::GameStateStructures_Func::getWallTilesThatCanBeBuilt, (&DAT_GameState))(playerID, 4);
         int overshoot = 2;
         if (wallType == OpenSHC::Map::M_MAPPER_STAIR) {
             budget = this->maxWallHeightInPath;
         }
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
             MACRO_CALL_MEMBER(
-                OpenSHC::Map::WallAndPitchState_Func::resetWallPlacementInfo, DAT_WallAndPitchState::ptr)();
+                OpenSHC::Map::WallAndPitchState_Func::resetWallPlacementInfo, (&DAT_WallAndPitchState))();
         }
 
         int upY = y1 - y2;
@@ -74,7 +74,7 @@ namespace Map {
         int rightX = x2 - x1;
         int x = x1;
         int y = y1;
-        int* translation = &DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile;
+        int* translation = &DAT_ViewportRenderState.translationMatrix[y1].addXgetTile;
         do {
             if (wallType == OpenSHC::Map::M_MAPPER_STAIR && budget < 24) {
                 break;
@@ -94,9 +94,9 @@ namespace Map {
                 overCrenel = TRUE;
             }
             if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0 || this->DamageLayer[tile] != 0 || overCrenel) {
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::addWallPlacementInfoForTile,
-                        DAT_WallAndPitchState::ptr)(tile);
+                        (&DAT_WallAndPitchState))(tile);
                 }
                 if (!overCrenel) {
                     applyWall = TRUE;
@@ -146,11 +146,11 @@ namespace Map {
                             | L_WALL_OR_GATEHOUSE;
                         short const unit = this->UnitLayer[tile];
                         if (unit != 0
-                            && DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_CHICKEN) {
-                            DAT_UnitsState::instance.units[unit].state.generic
+                            && DAT_UnitsState.units[unit].unitType == OpenSHC::Map::Units::UT_CHICKEN) {
+                            DAT_UnitsState.units[unit].state.generic
                                 = OpenSHC::Map::Units::States::US_DISAPPEAR;
-                            DAT_UnitsState::instance.units[unit].updateTickTracker = 0;
-                            DAT_UnitsState::instance.units[unit].disappearFadeAlphaCountdown = 0;
+                            DAT_UnitsState.units[unit].updateTickTracker = 0;
+                            DAT_UnitsState.units[unit].disappearFadeAlphaCountdown = 0;
                         }
                         if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) != 0) {
                             this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
@@ -159,7 +159,7 @@ namespace Map {
                         if ((this->LogicLayer[tile] & L_TREE) != 0) {
                             int const organism = this->OrganismLayer[tile];
                             if (organism < 2000) {
-                                switch (DAT_LandscapeState::instance.trees[organism].treeType) {
+                                switch (DAT_LandscapeState.trees[organism].treeType) {
                                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
                                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
@@ -174,7 +174,7 @@ namespace Map {
                                 case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
                                 case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
                                 case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
-                                    DAT_LandscapeState::instance.trees[organism].state = 3;
+                                    DAT_LandscapeState.trees[organism].state = 3;
                                 }
                             }
                         }
@@ -185,10 +185,10 @@ namespace Map {
                     }
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                        DAT_PathFindingState::ptr)(y, tile);
+                        (&DAT_PathFindingState))(y, tile);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tile);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                        DAT_PathFindingState::ptr)(7, x, y);
+                        (&DAT_PathFindingState))(7, x, y);
                 }
             }
 
@@ -256,14 +256,14 @@ namespace Map {
 
         if (wallType == OpenSHC::Map::M_MAPPER_WOODWALL) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
-                DAT_BuildingsState::ptr)(playerID, 0, wallCount, 0);
+                (&DAT_BuildingsState))(playerID, 0, wallCount, 0);
         } else {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
-                DAT_BuildingsState::ptr)(playerID, wallCount, 0, 0);
+                (&DAT_BuildingsState))(playerID, wallCount, 0, 0);
         }
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState::instance.field_0x554a30 = 1;
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_TileMapState.field_0x554a30 = 1;
+        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, (&DAT_MinimapViewState))(1);
     }
 
 }

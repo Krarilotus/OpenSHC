@@ -24,9 +24,9 @@ namespace Map {
                 unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
                 unitSelectionIndex++;
-            } while (((DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL)
-                         || (DAT_UnitsState::instance.units[unitID].dying != 0))
-                || (DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue != 1));
+            } while (((DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL)
+                         || (DAT_UnitsState.units[unitID].dying != 0))
+                || (DAT_UnitsState.units[unitID].antelopeBasedRngValue != 1));
             return unitID;
         }
 
