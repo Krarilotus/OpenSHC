@@ -20,7 +20,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F0E80
     void AIVState::recomputeHeatmaps(int initialize)
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
             return;
         }
 
@@ -60,23 +60,23 @@ namespace AI {
         if (initialize) {
             for (int tile = 0; tile < Map::MC_MAP_TILES_COUNT; ++tile) {
                 // the tile coordinates are reduced to heat map cells in place; separate locals reorder the code
-                int gridY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int gridX = tile - DAT_ViewportRenderState::instance.translationMatrix[gridY].addXgetTile;
+                int gridY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int gridX = tile - DAT_ViewportRenderState.translationMatrix[gridY].addXgetTile;
                 gridY /= 5;
                 gridX /= 5;
                 if (gridX >= 1 && gridX <= countof(this->heatMaps) - 2 && gridY >= 1
                     && gridY <= countof(this->heatMaps[0]) - 2) {
                     this->heatMaps[gridX][gridY].isNotNearEdgeUnk = 0;
                 }
-                if (DAT_TileMapState::instance.PathConnectionLayer[tile] != this->mapExtraInfo.largestSeparateArea) {
+                if (DAT_TileMapState.PathConnectionLayer[tile] != this->mapExtraInfo.largestSeparateArea) {
                     ++this->heatMaps[gridX][gridY].tilesNotPartOfLargestAreaCount;
                 }
-                if (DAT_TileMapState::instance.LogicLayer[tile]
+                if (DAT_TileMapState.LogicLayer[tile]
                     & (L_SEA | L_BORDER | L_BORDER_EDGE | L_RIVER | L_FORD)) {
                     continue;
                 }
 
-                int const height = DAT_TileMapState::instance.DefaultHeightLayer[tile];
+                int const height = DAT_TileMapState.DefaultHeightLayer[tile];
                 if (height < this->heatMaps[gridX][gridY].lowestTerrainHeight) {
                     this->heatMaps[gridX][gridY].lowestTerrainHeight = height;
                 }
@@ -88,19 +88,19 @@ namespace AI {
                     this->heatMaps[gridX][gridY].terrainDiffHigherThan12 = 1;
                 }
 
-                int const logic = DAT_TileMapState::instance.LogicLayer[tile];
+                int const logic = DAT_TileMapState.LogicLayer[tile];
                 if (logic & L_TREE) {
-                    int const treeID = DAT_TileMapState::instance.OrganismLayer[tile];
+                    int const treeID = DAT_TileMapState.OrganismLayer[tile];
                     // tree types 1 to 4 give wood
                     if (treeID != 0
-                        && (DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_OLIVE
-                            || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_DATE
-                            || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_COCONUT
-                            || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
-                        && DAT_LandscapeState::instance.trees[treeID].stage < 4
-                        && DAT_LandscapeState::instance.trees[treeID].state == 2
-                        && MACRO_CALL_MEMBER(Map::LandscapeState_Func::isTreeAdult, DAT_LandscapeState::ptr)(
-                            treeID, DAT_LandscapeState::instance.trees[treeID].uid)) {
+                        && (DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_OLIVE
+                            || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_DATE
+                            || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_COCONUT
+                            || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
+                        && DAT_LandscapeState.trees[treeID].stage < 4
+                        && DAT_LandscapeState.trees[treeID].state == 2
+                        && MACRO_CALL_MEMBER(Map::LandscapeState_Func::isTreeAdult, (&DAT_LandscapeState))(
+                            treeID, DAT_LandscapeState.trees[treeID].uid)) {
                         this->heatMaps[gridX][gridY].treeCount += 3;
                         this->mapExtraInfo.totalWoodAvailable += 3;
                     }
@@ -121,15 +121,15 @@ namespace AI {
                 } else if (logic & L_ROCKY) {
                     ++this->heatMaps[gridX][gridY].impassableCount;
                 }
-                if (!(DAT_TileMapState::instance.LogicLayer[tile] & L_RIVER)) {
+                if (!(DAT_TileMapState.LogicLayer[tile] & L_RIVER)) {
                     // separate flag tests rather than one mask: a written mask is what MSVC keeps in a register
-                    if ((DAT_TileMapState::instance.Logic2Layer[tile] & L2_SCRUB)
-                        || (DAT_TileMapState::instance.Logic2Layer[tile] & L2_OASIS_GRASS)
-                        || (DAT_TileMapState::instance.Logic2Layer[tile] & L2_THICK_SCRUB)) {
+                    if ((DAT_TileMapState.Logic2Layer[tile] & L2_SCRUB)
+                        || (DAT_TileMapState.Logic2Layer[tile] & L2_OASIS_GRASS)
+                        || (DAT_TileMapState.Logic2Layer[tile] & L2_THICK_SCRUB)) {
                         ++this->heatMaps[gridX][gridY].oasisScrubCount;
                     }
-                    if ((DAT_TileMapState::instance.Logic2Layer[tile] & L2_OASIS_GRASS)
-                        || (DAT_TileMapState::instance.Logic2Layer[tile] & L2_THICK_SCRUB)) {
+                    if ((DAT_TileMapState.Logic2Layer[tile] & L2_OASIS_GRASS)
+                        || (DAT_TileMapState.Logic2Layer[tile] & L2_THICK_SCRUB)) {
                         ++this->heatMaps[gridX][gridY].oasisThickScrubCount;
                     }
                 }
@@ -139,47 +139,47 @@ namespace AI {
 
         // only update what can change during the game
         for (int tile = 0; tile < Map::MC_MAP_TILES_COUNT; ++tile) {
-            if (!(DAT_TileMapState::instance.LogicLayer[tile]
+            if (!(DAT_TileMapState.LogicLayer[tile]
                     & (L_ROCKY | L_WALL_OR_GATEHOUSE | L_BUILDING | L_TREE | L_KEEP_NON_MANOR_HOUSE))) {
                 continue;
             }
-            if (DAT_TileMapState::instance.LogicLayer[tile] & L_ROCKY) {
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const gridX = (tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) / 5;
+            if (DAT_TileMapState.LogicLayer[tile] & L_ROCKY) {
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const gridX = (tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile) / 5;
                 int const gridY = y / 5;
                 ++this->heatMaps[gridX][gridY].impassableCount;
             }
-            if (DAT_TileMapState::instance.LogicLayer[tile] & L_TREE) {
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const gridX = (tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) / 5;
+            if (DAT_TileMapState.LogicLayer[tile] & L_TREE) {
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const gridX = (tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile) / 5;
                 int const gridY = y / 5;
-                int const treeID = DAT_TileMapState::instance.OrganismLayer[tile];
+                int const treeID = DAT_TileMapState.OrganismLayer[tile];
                 // tree types 1 to 4 give wood
                 if (treeID != 0
-                    && (DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_OLIVE
-                        || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_DATE
-                        || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_COCONUT
-                        || DAT_LandscapeState::instance.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
-                    && DAT_LandscapeState::instance.trees[treeID].stage < 4
-                    && DAT_LandscapeState::instance.trees[treeID].state == 2
-                    && MACRO_CALL_MEMBER(Map::LandscapeState_Func::isTreeAdult, DAT_LandscapeState::ptr)(
-                        treeID, DAT_LandscapeState::instance.trees[treeID].uid)) {
+                    && (DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_OLIVE
+                        || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_DATE
+                        || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_COCONUT
+                        || DAT_LandscapeState.trees[treeID].treeType == Map::Trees::TT_TREE_CHERRY)
+                    && DAT_LandscapeState.trees[treeID].stage < 4
+                    && DAT_LandscapeState.trees[treeID].state == 2
+                    && MACRO_CALL_MEMBER(Map::LandscapeState_Func::isTreeAdult, (&DAT_LandscapeState))(
+                        treeID, DAT_LandscapeState.trees[treeID].uid)) {
                     this->heatMaps[gridX][gridY].treeCount += 3;
                     this->mapExtraInfo.totalWoodAvailable += 3;
                 }
-            } else if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const gridX = (tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) / 5;
+            } else if (DAT_TileMapState.BuildingLayer[tile] != 0) {
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const gridX = (tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile) / 5;
                 int const gridY = y / 5;
                 ++this->heatMaps[gridX][gridY].structureCount;
                 this->heatMaps[gridX][gridY].tileOwnership
-                    = DAT_BuildingsState::instance.buildings[DAT_TileMapState::instance.BuildingLayer[tile]].owner;
-            } else if (DAT_TileMapState::instance.LogicLayer[tile] & L_WALL_OR_GATEHOUSE) {
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const gridX = (tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) / 5;
+                    = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[tile]].owner;
+            } else if (DAT_TileMapState.LogicLayer[tile] & L_WALL_OR_GATEHOUSE) {
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const gridX = (tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile) / 5;
                 int const gridY = y / 5;
                 ++this->heatMaps[gridX][gridY].structureCount;
-                this->heatMaps[gridX][gridY].tileOwnership = (DAT_TileMapState::instance.WallOwnerLayer[tile] & 7) + 1;
+                this->heatMaps[gridX][gridY].tileOwnership = (DAT_TileMapState.WallOwnerLayer[tile] & 7) + 1;
             }
         }
     }

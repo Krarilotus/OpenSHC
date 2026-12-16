@@ -26,9 +26,9 @@ namespace AI {
         // non-monotone here, so this is not a declaration-order tie-break; slot_map.py cannot aim it either -
         // its depth tracking drifts across this function's call-argument pushes and it says so.
         BOOLEnum keepDefined = FALSE;
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, FilePackagerObj::ptr)(
-            DAT_AIVDefinedData::instance.AIVSectionAddressArray,
-            DAT_AIVDefinedData::instance.AIVFileNames[this->aivs[aivID].aiType - 2][this->aivs[aivID].castleID]);
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, (&FilePackagerObj))(
+            DAT_AIVDefinedData.AIVSectionAddressArray,
+            DAT_AIVDefinedData.AIVFileNames[this->aivs[aivID].aiType - 2][this->aivs[aivID].castleID]);
         MACRO_CALL_MEMBER(AIVState_Func::rotateAIV, this)(this->aivs[aivID].keepOrientation);
 
         // single buildings and the keep, steps is accessed as a flat 100 * 100 array
@@ -69,10 +69,10 @@ namespace AI {
                     int const realY = this->aivs[aivID].keepYOffset + y;
                     int const realX = this->aivs[aivID].keepXOffset + x;
                     if (!MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
-                            DAT_ViewportRenderState::ptr)(realX, this->aivs[aivID].keepYOffset + y)) {
+                            (&DAT_ViewportRenderState))(realX, this->aivs[aivID].keepYOffset + y)) {
                         continue;
                     }
-                    int const tile = DAT_ViewportRenderState::instance.translationMatrix[realY].addXgetTile
+                    int const tile = DAT_ViewportRenderState.translationMatrix[realY].addXgetTile
                         + this->aivs[aivID].keepXOffset + x;
                     this->aivs[aivID].aivBuildingSteps[step].buildingType = mapper;
                     this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
@@ -121,12 +121,12 @@ namespace AI {
                         this->isHandled[index] = 1;
                         continue;
                     }
-                    if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[realY * 400 + realX]) {
+                    if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[realY * 400 + realX]) {
                         this->isHandled[index] = 1;
                         continue;
                     }
                     int const tile
-                        = DAT_ViewportRenderState::instance.translationMatrix[this->aivs[aivID].keepYOffset + y]
+                        = DAT_ViewportRenderState.translationMatrix[this->aivs[aivID].keepYOffset + y]
                               .addXgetTile
                         + this->aivs[aivID].keepXOffset + x;
                     this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_unbuilt;
@@ -144,12 +144,12 @@ namespace AI {
 
         // rotate the unit locations and copy them to the player
         for (int unitType = 0; unitType < 22; ++unitType) {
-            DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType] = 0;
+            DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType] = 0;
             if (unitType == AIVUT_PIKEMAN || unitType == AIVUT_SWORDSMAN || unitType == AIVUT_ARABIAN_SWORDSMAN) {
                 continue;
             }
             for (int i = 0; i < 10; ++i) {
-                int const location = DAT_AIVState::instance.unitLocations[unitType][i];
+                int const location = DAT_AIVState.unitLocations[unitType][i];
                 if (location <= 0) {
                     continue;
                 }
@@ -168,23 +168,23 @@ namespace AI {
                     x = relativeY;
                     y = 99 - relativeX;
                 }
-                DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[unitType][i]
-                    = DAT_ViewportRenderState::instance.translationMatrix[this->aivs[aivID].keepYOffset + y].addXgetTile
+                DAT_GameState.playerDataArray[playerID].aivUnitLocationSlots[unitType][i]
+                    = DAT_ViewportRenderState.translationMatrix[this->aivs[aivID].keepYOffset + y].addXgetTile
                     + this->aivs[aivID].keepXOffset + x;
-                if (DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[unitType][i] > 0) {
-                    ++DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType];
+                if (DAT_GameState.playerDataArray[playerID].aivUnitLocationSlots[unitType][i] > 0) {
+                    ++DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType];
                 }
             }
         }
 
         for (int i = 0; i < 20; ++i) {
-            DAT_GameState::instance.playerDataArray[playerID].aivPauses[i] = (short)DAT_AIVState::instance.pauses[i];
+            DAT_GameState.playerDataArray[playerID].aivPauses[i] = (short)DAT_AIVState.pauses[i];
         }
-        DAT_GameState::instance.playerDataArray[playerID].aivCurrentPauseIndex = 1;
-        if (DAT_AIVState::instance.pauseDelay <= 0) {
-            DAT_AIVState::instance.pauseDelay = 100;
+        DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex = 1;
+        if (DAT_AIVState.pauseDelay <= 0) {
+            DAT_AIVState.pauseDelay = 100;
         }
-        DAT_GameState::instance.playerDataArray[playerID].aivPauseDelay = DAT_AIVState::instance.pauseDelay;
+        DAT_GameState.playerDataArray[playerID].aivPauseDelay = DAT_AIVState.pauseDelay;
 
         // steps that can not be built
         for (int step = 1; step <= this->aivs[aivID].totalSteps; ++step) {

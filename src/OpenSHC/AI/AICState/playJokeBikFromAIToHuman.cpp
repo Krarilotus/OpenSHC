@@ -12,11 +12,11 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0F90
     void AICState::playJokeBikFromAIToHuman(int playerID, int aiType)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(playerID) == 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
+        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, (&DAT_VideoBikQueue))(
             playerID, aiType, 20);
     }
 }

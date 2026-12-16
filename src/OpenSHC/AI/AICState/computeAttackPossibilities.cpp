@@ -17,29 +17,29 @@ namespace AI {
     {
         // the original forms the field address once before the first call and reloads it for every later use;
         // the first use reads the field directly, which keeps the multiply in its own register
-        int const& attackedPlayerID = DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID;
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_TileMapState::instance.AIInfoLayer), 0, DAT_TileMapState::instance.AIInfoLayer);
+        int const& attackedPlayerID = DAT_GameState.playerDataArray[playerID].attackedPlayerID;
+        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+            sizeof(DAT_TileMapState.AIInfoLayer), 0, DAT_TileMapState.AIInfoLayer);
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setAttackPrimeInfo, this)(
-            playerID, DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID);
+            playerID, DAT_GameState.playerDataArray[playerID].attackedPlayerID);
         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::recomputeTargetedBuildingTilesArray,
-            DAT_TroopValueState::ptr)(playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::recomputeAttackInfo, DAT_TroopValueState::ptr)(
+            (&DAT_TroopValueState))(playerID);
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::recomputeAttackInfo, (&DAT_TroopValueState))(
             playerID, attackedPlayerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::computeSiegeSpotScores, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::computeSiegeSpotScores, (&DAT_TroopValueState))(
             attackedPlayerID, playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setScale3, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setScale3, (&DAT_TroopValueState))(
             TRUE, playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setTown2, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setTown2, (&DAT_TroopValueState))(
             TRUE, playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setGate2, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setGate2, (&DAT_TroopValueState))(
             TRUE, playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setWide3, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setWide3, (&DAT_TroopValueState))(
             TRUE, playerID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setMoat3, DAT_TroopValueState::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::setMoat3, (&DAT_TroopValueState))(
             TRUE, playerID);
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::calculateAttackVectorsToCampFireOfPlayer,
-            DAT_GameState::ptr)(attackedPlayerID);
+            (&DAT_GameState))(attackedPlayerID);
     }
 
 }

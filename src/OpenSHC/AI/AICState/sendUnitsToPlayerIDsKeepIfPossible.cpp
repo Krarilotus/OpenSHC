@@ -20,58 +20,58 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE5F0
     void AICState::sendUnitsToPlayerIDsKeepIfPossible(int playerID1, int playerID2)
     {
-        uint const campfireX = DAT_GameState::instance.playerDataArray[playerID1]
+        uint const campfireX = DAT_GameState.playerDataArray[playerID1]
                                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                    .xEntry;
-        uint const campfireY = DAT_GameState::instance.playerDataArray[playerID1]
+        uint const campfireY = DAT_GameState.playerDataArray[playerID1]
                                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                    .yEntry;
 
         uint gatehouseX;
         uint gatehouseY;
-        if (!MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::canNavigateFromKeepToKeep, DAT_GameState::ptr)(
+        if (!MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::canNavigateFromKeepToKeep, (&DAT_GameState))(
                 playerID1, playerID2)) {
             uint const gatehouseTile
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findOwnedGatehouse,
-                    DAT_PathFindingState::ptr)(playerID2, campfireX, campfireY);
+                    (&DAT_PathFindingState))(playerID2, campfireX, campfireY);
             if (gatehouseTile != 0) {
-                gatehouseY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[gatehouseTile];
+                gatehouseY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[gatehouseTile];
                 gatehouseX
-                    = gatehouseTile - DAT_ViewportRenderState::instance.translationMatrix[gatehouseY].addXgetTile;
+                    = gatehouseTile - DAT_ViewportRenderState.translationMatrix[gatehouseY].addXgetTile;
             } else {
-                DAT_GameState::instance.playerDataArray[playerID1].requestStateUnk = 0;
+                DAT_GameState.playerDataArray[playerID1].requestStateUnk = 0;
                 return;
             }
         }
 
-        for (int i = 0; i < countof(DAT_SkirmishDefinedData::instance.MaxAttackTribes1); i++) {
-            int const tribeTypeStart = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeType;
-            int const tribeCount = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeCount;
+        for (int i = 0; i < countof(DAT_SkirmishDefinedData.MaxAttackTribes1); i++) {
+            int const tribeTypeStart = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeType;
+            int const tribeCount = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeCount;
             for (int j = 0; j < tribeCount; j++) {
-                int const tribeID = DAT_GameState::instance.playerDataArray[playerID1].aiTribeIDs[tribeTypeStart + j];
+                int const tribeID = DAT_GameState.playerDataArray[playerID1].aiTribeIDs[tribeTypeStart + j];
                 if (tribeID == 0) {
                     continue;
                 }
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID1].aiTribeUIDs[j + tribeTypeStart]) {
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID1].aiTribeUIDs[j + tribeTypeStart]) {
                     continue;
                 }
 
-                DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
+                DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
 
                 if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::canNavigateFromKeepToKeep,
-                        DAT_GameState::ptr)(playerID1, playerID2)) {
+                        (&DAT_GameState))(playerID1, playerID2)) {
                     if (tribeTypeStart == OpenSHC::AI::Tribes::AITI_BREACH_10_01) {
                         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToCampfire, this)(tribeID, playerID2);
                     } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::selectionContainsHorses,
-                                   DAT_TribesState::ptr)(tribeID)) {
+                                   (&DAT_TribesState))(tribeID)) {
                         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToCampfire, this)(tribeID, playerID2);
                     } else {
                         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToKeep, this)(tribeID, playerID2);
                     }
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
+                        OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, (&DAT_TribesState))(
                         tribeID, gatehouseX, gatehouseY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                 }
             }

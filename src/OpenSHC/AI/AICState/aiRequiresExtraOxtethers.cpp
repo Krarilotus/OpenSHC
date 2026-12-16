@@ -17,36 +17,36 @@ namespace AI {
     {
         int quarryID
             = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findFirstBuildingIDForPlayerAndType,
-                DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_QUARRY);
+                (&DAT_BuildingsState))(playerID, OpenSHC::Map::Buildings::BT_QUARRY);
         int highestQuarryID = 0;
         int highestStonePerTether = 0;
         if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::countBuildingsForPlayer,
-                DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_OXTETHER, TRUE)
+                (&DAT_BuildingsState))(playerID, OpenSHC::Map::Buildings::BT_OXTETHER, TRUE)
             >= 10)
             return FALSE;
 
-        DAT_GameState::instance.playerDataArray[playerID].highestLoadedQuarryUnk = 0;
+        DAT_GameState.playerDataArray[playerID].highestLoadedQuarryUnk = 0;
         for (; quarryID != 0;
             quarryID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findNextBuildingForPlayerAndType,
-                DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_QUARRY, quarryID)) {
-            int const stone = DAT_BuildingsState::instance
-                                  .buildings[DAT_BuildingsState::instance.buildings[quarryID].quarryStockpileID]
+                (&DAT_BuildingsState))(playerID, OpenSHC::Map::Buildings::BT_QUARRY, quarryID)) {
+            int const stone = DAT_BuildingsState
+                                  .buildings[DAT_BuildingsState.buildings[quarryID].quarryStockpileID]
                                   .resources[Game::Resources::RT_STONE];
             int tetherCount = 0;
-            for (int i = 0; i < countof(DAT_BuildingsState::instance.buildings[quarryID].quarryLinkedOxTethers); i++) {
-                int const tetherID = DAT_BuildingsState::instance.buildings[quarryID].quarryLinkedOxTethers[i];
+            for (int i = 0; i < countof(DAT_BuildingsState.buildings[quarryID].quarryLinkedOxTethers); i++) {
+                int const tetherID = DAT_BuildingsState.buildings[quarryID].quarryLinkedOxTethers[i];
                 if (tetherID == 0)
                     continue;
-                if (DAT_BuildingsState::instance.buildings[tetherID].buildingType
+                if (DAT_BuildingsState.buildings[tetherID].buildingType
                         == OpenSHC::Map::Buildings::BT_OXTETHER
-                    && DAT_BuildingsState::instance.buildings[tetherID].oxtetherLinkedQuarryID == quarryID)
+                    && DAT_BuildingsState.buildings[tetherID].oxtetherLinkedQuarryID == quarryID)
                     tetherCount++;
                 else
-                    DAT_BuildingsState::instance.buildings[quarryID].quarryLinkedOxTethers[i] = 0;
+                    DAT_BuildingsState.buildings[quarryID].quarryLinkedOxTethers[i] = 0;
             }
 
             if (tetherCount <= 0) {
-                DAT_GameState::instance.playerDataArray[playerID].highestLoadedQuarryUnk = quarryID;
+                DAT_GameState.playerDataArray[playerID].highestLoadedQuarryUnk = quarryID;
                 return TRUE;
             }
             if (stone / tetherCount > highestStonePerTether) {
@@ -56,7 +56,7 @@ namespace AI {
         }
 
         if (highestStonePerTether > 20) {
-            DAT_GameState::instance.playerDataArray[playerID].highestLoadedQuarryUnk = highestQuarryID;
+            DAT_GameState.playerDataArray[playerID].highestLoadedQuarryUnk = highestQuarryID;
             return TRUE;
         }
         return FALSE;

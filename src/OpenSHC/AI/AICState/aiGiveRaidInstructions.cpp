@@ -20,31 +20,31 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2A70
     void AICState::aiGiveRaidInstructions(int playerID)
     {
-        int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == AITA_NULL)
             return;
         // declared here: the original keeps this zero in a register for the aiType test and the resets below
         int i = 0;
         int aicIndex = aiType - 1;
 
-        DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter++;
-        if (DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter
+        DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter++;
+        if (DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter
             >= this->aics[aicIndex].RaidRetargetDelay)
-            DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter = 0;
+            DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter = 0;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].totalRaidingTroopsUnk == 0)
-            DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 0;
-        else if (DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown > 0)
-            DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown--;
+        if (DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk == 0)
+            DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 0;
+        else if (DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown > 0)
+            DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown--;
 
-        for (; i < countof(DAT_SkirmishDefinedData::instance.TribeTypeID); ++i) {
-            int tribeID = DAT_GameState::instance.playerDataArray[playerID]
+        for (; i < countof(DAT_SkirmishDefinedData.TribeTypeID); ++i) {
+            int tribeID = DAT_GameState.playerDataArray[playerID]
                               .aiTribeIDs[OpenSHC::AI::Tribes::AITI_DEF_KNIGHTS + i];
-            DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
+            DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
             if (tribeID == 0)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].uid
-                != DAT_GameState::instance.playerDataArray[playerID]
+            if (DAT_TribesState.tribes[tribeID].uid
+                != DAT_GameState.playerDataArray[playerID]
                     .aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_DEF_KNIGHTS])
                 continue;
 
@@ -52,34 +52,34 @@ namespace AI {
             // the tile is computed after each lookup, not once per arm: the original keeps two copies and its arms
             // jump into each other's
             int tile;
-            if (DAT_GameState::instance.playerDataArray[playerID].requestStateUnk == 2
-                && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(
-                       DAT_GameState::instance.playerDataArray[playerID].playerID_askerUnk)
+            if (DAT_GameState.playerDataArray[playerID].requestStateUnk == 2
+                && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(
+                       DAT_GameState.playerDataArray[playerID].playerID_askerUnk)
                     != 0) {
-                if (DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter != 0)
+                if (DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter != 0)
                     continue;
                 buildingID
                     = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::selectRandomBuildingIDFromListOfBuildingTypes,
-                        this)(DAT_GameState::instance.playerDataArray[playerID].playerID_askerUnk, i);
+                        this)(DAT_GameState.playerDataArray[playerID].playerID_askerUnk, i);
                 if (buildingID != 0) {
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 } else {
                     buildingID = MACRO_CALL_MEMBER(
                         OpenSHC::AI::AICState_Func::selectBuildingFromAListOfBuildingTypes, this)(playerID);
                     if (buildingID == 0)
                         continue;
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 }
-            } else if (DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown == 0
-                && DAT_GameState::instance.playerDataArray[playerID].totalRaidingTroopsUnk < MACRO_CALL_MEMBER(
+            } else if (DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown == 0
+                && DAT_GameState.playerDataArray[playerID].totalRaidingTroopsUnk < MACRO_CALL_MEMBER(
                        OpenSHC::AI::AICState_Func::getCurrentDesiredAttackRaidUnitCount, this)(aicIndex, playerID)) {
-                if (DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter != 0)
+                if (DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter != 0)
                     continue;
                 if (MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::checkTribeActivityPercentages, this)(
                         tribeID, i, TRUE))
@@ -87,44 +87,44 @@ namespace AI {
                 buildingID = MACRO_CALL_MEMBER(
                     OpenSHC::AI::AICState_Func::selectRandomBuildingIDFromListOfBuildingTypes, this)(playerID, i);
                 if (buildingID != 0) {
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 } else {
                     buildingID = MACRO_CALL_MEMBER(
                         OpenSHC::AI::AICState_Func::selectBuildingFromAListOfBuildingTypes, this)(playerID);
                     if (buildingID == 0)
                         continue;
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 }
-            } else if (DAT_SkirmishDefinedData::instance.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_WALKING_RANGED
-                || DAT_SkirmishDefinedData::instance.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_HORSE_ARCHERS) {
-                if (DAT_GameState::instance.playerDataArray[playerID].raidRetargetDelayCounter != 0)
+            } else if (DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_WALKING_RANGED
+                || DAT_SkirmishDefinedData.TribeTypeID[i] == OpenSHC::AI::Tribes::AITI_DEF_HORSE_ARCHERS) {
+                if (DAT_GameState.playerDataArray[playerID].raidRetargetDelayCounter != 0)
                     continue;
                 if (MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::checkTribeActivityPercentages, this)(
                         tribeID, i, FALSE))
                     continue;
                 buildingID
                     = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::selectRandomBuildingIDFromListOfBuildingTypes,
-                        this)(DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID_2Unk, i);
+                        this)(DAT_GameState.playerDataArray[playerID].attackedPlayerID_2Unk, i);
                 if (buildingID != 0) {
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 } else {
                     buildingID = MACRO_CALL_MEMBER(
                         OpenSHC::AI::AICState_Func::chooseRandomBuildingIDFromPlayersArrayOfBuildings, this)(
-                        DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID_2Unk);
+                        DAT_GameState.playerDataArray[playerID].attackedPlayerID_2Unk);
                     if (buildingID == 0)
                         continue;
-                    tile = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+                    tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                               .addXgetTile;
                 }
             } else {
@@ -132,45 +132,45 @@ namespace AI {
                         tribeID, i, FALSE))
                     continue;
 
-                int targetBuildingID = DAT_TribesState::instance.tribes[tribeID].targetBuildingID;
+                int targetBuildingID = DAT_TribesState.tribes[tribeID].targetBuildingID;
                 if (targetBuildingID != 0
-                    && DAT_BuildingsState::instance.buildings[targetBuildingID].uid
-                        == DAT_TribesState::instance.tribes[tribeID].targetBuildingUID
-                    && DAT_BuildingsState::instance.buildings[targetBuildingID].fireDuration == 0
+                    && DAT_BuildingsState.buildings[targetBuildingID].uid
+                        == DAT_TribesState.tribes[tribeID].targetBuildingUID
+                    && DAT_BuildingsState.buildings[targetBuildingID].fireDuration == 0
                     && MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::checkTribeActivityPercentages, this)(
                         tribeID, i, TRUE)) {
-                    if (DAT_GameState::instance.mapAndTime.yearChanged != 0)
-                        DAT_TribesState::instance.tribes[tribeID].targetBuildingID = 0;
-                    DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 100;
+                    if (DAT_GameState.mapAndTime.yearChanged != 0)
+                        DAT_TribesState.tribes[tribeID].targetBuildingID = 0;
+                    DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 100;
                     continue;
                 }
 
                 targetBuildingID
                     = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::chooseRandomBuildingIDFromPlayersArrayOfBuildings,
-                        this)(DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID_2Unk);
+                        this)(DAT_GameState.playerDataArray[playerID].attackedPlayerID_2Unk);
                 if (targetBuildingID != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, DAT_UnitsState::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, (&DAT_UnitsState))(
                         tribeID, OpenSHC::Map::Units::UIT_ATTACK_BUILDING, targetBuildingID,
-                        DAT_BuildingsState::instance.buildings[targetBuildingID].uid, 0);
-                    DAT_TribesState::instance.tribes[tribeID].targetBuildingID = targetBuildingID;
-                    DAT_TribesState::instance.tribes[tribeID].targetBuildingUID
-                        = DAT_BuildingsState::instance.buildings[targetBuildingID].uid;
-                    DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 100;
+                        DAT_BuildingsState.buildings[targetBuildingID].uid, 0);
+                    DAT_TribesState.tribes[tribeID].targetBuildingID = targetBuildingID;
+                    DAT_TribesState.tribes[tribeID].targetBuildingUID
+                        = DAT_BuildingsState.buildings[targetBuildingID].uid;
+                    DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 100;
                     continue;
                 }
-                DAT_TribesState::instance.tribes[tribeID].targetBuildingID = 0;
-                DAT_GameState::instance.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 0;
+                DAT_TribesState.tribes[tribeID].targetBuildingID = 0;
+                DAT_GameState.playerDataArray[playerID].someTotalDefenseTroopsRelatedCountdown = 0;
                 continue;
             }
 
             if (tile == 0)
                 continue;
 
-            int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            int x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+            int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            int x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
             if (MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::canNavigateUnitsFromTileToTargetTile, this)(
                     tribeID, tile))
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::commandUnitsToLocation, DAT_TribesState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::commandUnitsToLocation, (&DAT_TribesState))(
                     tribeID, x, y, 0);
             else
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToCampfire, this)(tribeID, playerID);

@@ -17,9 +17,9 @@ namespace AI {
             return FALSE;
         }
         if (!MACRO_CALL_MEMBER(
-                Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy, DAT_GameState::ptr)(
+                Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy, (&DAT_GameState))(
                 MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::convertBuildingTypeToCommandBuildingType,
-                    DAT_BuildingsState::ptr)((Map::Buildings::BuildingType)buildingType),
+                    (&DAT_BuildingsState))((Map::Buildings::BuildingType)buildingType),
                 playerID, FALSE)) {
             return FALSE;
         }

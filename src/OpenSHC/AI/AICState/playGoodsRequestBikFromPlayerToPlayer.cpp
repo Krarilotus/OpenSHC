@@ -14,20 +14,20 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0A20
     void AICState::playGoodsRequestBikFromPlayerToPlayer(int playerID, int targetPlayerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(playerID) == 0) {
             return;
         }
-        if (targetPlayerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (targetPlayerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .lordKilledByPlayerID
             != 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, DAT_GameState::instance.playerDataArray[playerID].aiType - 1, 14);
+        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, (&DAT_VideoBikQueue))(
+            playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 14);
     }
 }
 }

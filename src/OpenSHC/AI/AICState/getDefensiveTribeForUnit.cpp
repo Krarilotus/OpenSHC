@@ -15,11 +15,11 @@ namespace AI {
     int AICState::getDefensiveTribeForUnit(int playerID, int unitID)
     {
         int index = 0;
-        for (; index < countof(DAT_SkirmishDefinedData::instance.DefenseTribesUnitTypeArray); index++) {
-            if (DAT_UnitsState::instance.units[unitID].unitType
-                    == DAT_SkirmishDefinedData::instance.DefenseTribesUnitTypeArray[index]
-                || DAT_UnitsState::instance.units[unitID].unitTypeToChangeInto
-                    == DAT_SkirmishDefinedData::instance.DefenseTribesUnitTypeArray[index])
+        for (; index < countof(DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray); index++) {
+            if (DAT_UnitsState.units[unitID].unitType
+                    == DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray[index]
+                || DAT_UnitsState.units[unitID].unitTypeToChangeInto
+                    == DAT_SkirmishDefinedData.DefenseTribesUnitTypeArray[index])
                 break;
         }
 
@@ -39,16 +39,16 @@ namespace AI {
         else
             return 0;
 
-        int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeIndex];
+        int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeIndex];
         if (tribeID != 0
-            && DAT_TribesState::instance.tribes[tribeID].uid
-                == DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[tribeIndex])
+            && DAT_TribesState.tribes[tribeID].uid
+                == DAT_GameState.playerDataArray[playerID].aiTribeUIDs[tribeIndex])
             return tribeID;
 
-        tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeIndex] = tribeID;
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[tribeIndex]
-            = DAT_TribesState::instance.tribes[tribeID].uid;
+        tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeForPlayer, (&DAT_TribesState))(playerID);
+        DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeIndex] = tribeID;
+        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[tribeIndex]
+            = DAT_TribesState.tribes[tribeID].uid;
         return tribeID;
     }
 }

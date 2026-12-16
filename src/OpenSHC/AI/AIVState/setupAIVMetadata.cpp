@@ -18,14 +18,14 @@ namespace AI {
 
             this->aivs[aivID].playerID = playerID;
 
-            this->aivs[aivID].aiType = DAT_GameState::ptr->playerDataArray[playerID].aiType;
+            this->aivs[aivID].aiType = DAT_GameState_ptr->playerDataArray[playerID].aiType;
 
             this->aivs[aivID].currentStepGoal = 0;
             this->aivs[aivID].aivPoorCounter = 0;
             this->aivs[aivID].aivSubType = 0;
 
             this->aivs[aivID].aivPoorLimit_OR_AIC_buildInterval
-                = MACRO_CALL_MEMBER(AICState_Func::getAIBuildInterval, DAT_AICState::ptr)(playerID);
+                = MACRO_CALL_MEMBER(AICState_Func::getAIBuildInterval, (&DAT_AICState))(playerID);
 
             ++this->aivCount;
             return aivID;

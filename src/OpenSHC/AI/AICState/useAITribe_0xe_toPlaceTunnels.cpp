@@ -21,40 +21,40 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CF180
     void AICState::useAITribe_0xe_toPlaceTunnels(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return;
-        int const aiTribeID = DAT_GameState::instance.playerDataArray[playerID]
+        int const aiTribeID = DAT_GameState.playerDataArray[playerID]
                                   .aiTribeIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_04_01];
         if (aiTribeID == 0)
             return;
-        if (DAT_TribesState::instance.tribes[aiTribeID].uid
-            != DAT_GameState::instance.playerDataArray[playerID]
+        if (DAT_TribesState.tribes[aiTribeID].uid
+            != DAT_GameState.playerDataArray[playerID]
                 .aiTribeUIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_04_01])
             return;
-        for (int countdown = DAT_TribesState::instance.tribes[aiTribeID].size;
-            DAT_TribesState::instance.tribes[aiTribeID].size != 0 && countdown > 0;) {
+        for (int countdown = DAT_TribesState.tribes[aiTribeID].size;
+            DAT_TribesState.tribes[aiTribeID].size != 0 && countdown > 0;) {
 
             int const unitID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(aiTribeID);
+                OpenSHC::Map::Units::TribesState_Func::popUnitFromTribe, (&DAT_TribesState))(aiTribeID);
             // Yes this line has to be right here for the code to match.
             countdown--;
 
             int const tribeID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
+                OpenSHC::Map::Units::TribesState_Func::createTribeForPlayer, (&DAT_TribesState))(playerID);
 
-            DAT_TribesState::instance.tribes[tribeID].attackWave
-                = DAT_GameState::instance.playerDataArray[playerID].currentAttackWave;
+            DAT_TribesState.tribes[tribeID].attackWave
+                = DAT_GameState.playerDataArray[playerID].currentAttackWave;
 
-            DAT_TribesState::instance.tribes[tribeID].tribeType = OpenSHC::AI::Tribes::AITT_TUNNELERS;
+            DAT_TribesState.tribes[tribeID].tribeType = OpenSHC::AI::Tribes::AITT_TUNNELERS;
 
-            DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_0x415;
+            DAT_TribesState.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_0x415;
 
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, (&DAT_TribesState))(
                 unitID, tribeID);
 
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TroopValueState_Func::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers,
-                DAT_TroopValueState::ptr)(
+                (&DAT_TroopValueState))(
                 tribeID, OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION, 50, (UnitInstructionType)21);
         }
     }

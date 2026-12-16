@@ -15,30 +15,30 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0C70
     void AICState::playVictory2BikFromPlayerToPlayer(int playerID, int targetPlayerID)
     {
-        if (DAT_GameState::instance.playerDataArray[targetPlayerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[targetPlayerID].aiType == AITA_NULL) {
             return;
         }
-        if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1) {
+        if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1) {
             return;
         }
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(targetPlayerID)
+        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(targetPlayerID)
             == 0) {
             return;
         }
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, (&DAT_UnitsState))(playerID) == 0) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[targetPlayerID].someAiCountdown4 != 0) {
-            return;
-        }
-
-        DAT_GameState::instance.playerDataArray[targetPlayerID].someAiCountdown4 = 48;
-        if (playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (DAT_GameState.playerDataArray[targetPlayerID].someAiCountdown4 != 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            targetPlayerID, DAT_GameState::instance.playerDataArray[targetPlayerID].aiType - 1, 11);
+        DAT_GameState.playerDataArray[targetPlayerID].someAiCountdown4 = 48;
+        if (playerID != DAT_GameSynchronyState.currentPlayerSlotID) {
+            return;
+        }
+
+        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, (&DAT_VideoBikQueue))(
+            targetPlayerID, DAT_GameState.playerDataArray[targetPlayerID].aiType - 1, 11);
     }
 }
 }

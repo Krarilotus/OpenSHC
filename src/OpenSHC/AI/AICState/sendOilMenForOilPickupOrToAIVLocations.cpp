@@ -18,10 +18,10 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D44E0
     void AICState::sendOilMenForOilPickupOrToAIVLocations(int playerID)
     {
-        int const oilSmelterID = DAT_GameState::instance.playerDataArray[playerID]
+        int const oilSmelterID = DAT_GameState.playerDataArray[playerID]
                                      .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                                      .id;
-        int count = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[1];
+        int count = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[1];
         if (count < 1) {
             return;
         }
@@ -32,21 +32,21 @@ namespace AI {
         // Oil men tribes start at offset 71 in the tribe ID array
         for (int i = 1; i <= count; i++) {
             int const tribeID
-                = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::OFFSET_OILMAN + i];
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::OFFSET_OILMAN + i];
             if (tribeID == 0) {
                 continue;
             }
-            if (DAT_TribesState::instance.tribes[tribeID].uid
-                != DAT_GameState::instance.playerDataArray[playerID]
+            if (DAT_TribesState.tribes[tribeID].uid
+                != DAT_GameState.playerDataArray[playerID]
                     .aiTribeUIDs[OpenSHC::AI::Tribes::OFFSET_OILMAN + i]) {
                 continue;
             }
 
-            if (DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
+            if (DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID]
                     .resourceToDeposit
                 != 0) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::unsetRallyRelatedFlagOnUnits, DAT_TribesState::ptr)(tribeID);
+                    OpenSHC::Map::Units::TribesState_Func::unsetRallyRelatedFlagOnUnits, (&DAT_TribesState))(tribeID);
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendTribeToAIVLocationSlot, this)(
                     tribeID, OpenSHC::AI::AIVUT_ENGINEER, i - 1);
                 continue;
@@ -54,9 +54,9 @@ namespace AI {
 
             // Send for oil duty
             if (oilSmelterID != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, DAT_UnitsState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, (&DAT_UnitsState))(
                     tribeID, OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, oilSmelterID,
-                    DAT_BuildingsState::instance.buildings[oilSmelterID].uid, 0);
+                    DAT_BuildingsState.buildings[oilSmelterID].uid, 0);
             }
         }
     }

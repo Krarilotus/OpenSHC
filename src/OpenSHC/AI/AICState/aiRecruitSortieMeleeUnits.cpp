@@ -18,18 +18,18 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD690
     void AICState::aiRecruitSortieMeleeUnits(int playerID)
     {
-        int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL)
             return;
         int aicIndex = aiType - 1;
         if (this->aics[aicIndex].SortieUnitMeleeMin < 0)
             return;
-        if (DAT_GameState::instance.playerDataArray[playerID].totalTroopsType7
+        if (DAT_GameState.playerDataArray[playerID].totalTroopsType7
             >= this->aics[aicIndex].SortieUnitMeleeMin)
             return;
-        if (DAT_GameState::instance.playerDataArray[playerID].idlePeasantsCount <= 0)
+        if (DAT_GameState.playerDataArray[playerID].idlePeasantsCount <= 0)
             return;
-        if (!DAT_GameState::instance.playerDataArray[playerID].canStartSpending)
+        if (!DAT_GameState.playerDataArray[playerID].canStartSpending)
             return;
         UnitType unitType = (UnitType)this->aics[aicIndex].SortieUnitMelee;
         if (unitType == OpenSHC::Map::Units::UT_E_ENGINEER || unitType == OpenSHC::Map::Units::UT_E_LADDER
@@ -38,11 +38,11 @@ namespace AI {
 
         int buildingID;
         if (unitType < OpenSHC::Map::Units::UT_A_ARCHER)
-            buildingID = DAT_GameState::instance.playerDataArray[playerID]
+            buildingID = DAT_GameState.playerDataArray[playerID]
                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                              .id;
         else
-            buildingID = DAT_GameState::instance.playerDataArray[playerID]
+            buildingID = DAT_GameState.playerDataArray[playerID]
                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                              .id;
         if (buildingID == 0)
@@ -50,23 +50,23 @@ namespace AI {
 
         int unitID;
         if (unitType < OpenSHC::Map::Units::UT_A_ARCHER)
-            unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::euroRecruit, DAT_UnitsState::ptr)(
+            unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::euroRecruit, (&DAT_UnitsState))(
                 unitType, buildingID, playerID, 0);
         else
-            unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
+            unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, (&DAT_UnitsState))(
                 unitType, buildingID, playerID, 0);
 
         if (unitID == 0) {
             if (this->aics[aicIndex].tradeAmountEquipment > 0
-                && DAT_UnitsState::instance.euroUnitAcquisitionFailReason == 2)
-                DAT_GameState::instance.playerDataArray[playerID]
-                    .resourcesToAcquireArray[DAT_UnitsState::instance.euroUnitRequiredResource]
+                && DAT_UnitsState.euroUnitAcquisitionFailReason == 2)
+                DAT_GameState.playerDataArray[playerID]
+                    .resourcesToAcquireArray[DAT_UnitsState.euroUnitRequiredResource]
                     = this->aics[aicIndex].tradeAmountEquipment;
             return;
         }
 
-        DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 7;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+        DAT_UnitsState.units[unitID].aiUnitBehaviourType = 7;
+        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, (&DAT_TribesState))(
             unitID, MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::createTribeForUnitType, this)(playerID, 167));
     }
 

@@ -18,9 +18,9 @@ namespace AI {
     {
         int bestFit = 0;
         int bestCastleID = -1;
-        uint castleID = (byte)SEC_RNG::instance.currentNumber2 & 7;
-        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        uint castleID = (byte)SEC_RNG.currentNumber2 & 7;
+        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, (&SEC_RNG))();
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->isHandled), 0, this->isHandled);
         for (int tries = 0; tries < 8; ++tries) {
             ++castleID;
@@ -31,9 +31,9 @@ namespace AI {
             if (!this->aivFilePresent[aiType - 2][castleID]) {
                 continue;
             }
-            if (!MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, FilePackagerObj::ptr)(
-                    DAT_AIVDefinedData::instance.AIVSectionAddressArray,
-                    DAT_AIVDefinedData::instance.AIVFileNames[aiType - 2][castleID])) {
+            if (!MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, (&FilePackagerObj))(
+                    DAT_AIVDefinedData.AIVSectionAddressArray,
+                    DAT_AIVDefinedData.AIVFileNames[aiType - 2][castleID])) {
                 continue;
             }
             MACRO_CALL_MEMBER(AIVState_Func::rotateAIV, this)(this->aivs[aivID].keepOrientation);

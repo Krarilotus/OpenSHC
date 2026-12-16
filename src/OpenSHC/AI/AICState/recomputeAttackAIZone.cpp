@@ -20,26 +20,26 @@ namespace AI {
     void AICState::recomputeAttackAIZone()
     {
         for (int playerID = 1; playerID < 9; playerID++) {
-            int fullID = DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID];
-            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
+            int fullID = DAT_GameSynchronyState.currentPlayerFullIDArray[playerID];
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
                 = playerID;
             if (fullID == -1
-                && DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0
+                && DAT_GameSynchronyState.currentAIArray[playerID] == 0
                 // fixme: this comparison looks dumb since fullID is already known to be the value, so a cmp eax eax
                 // is generated, but we need it for the 100% match.
-                && fullID == DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID]) {
+                && fullID == DAT_GameSynchronyState.currentPlayerFullIDArray[playerID]) {
                 continue;
             }
 
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TileMapState::instance.AIZoneLayer), 0, DAT_TileMapState::instance.AIZoneLayer);
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_TileMapState.AIZoneLayer), 0, DAT_TileMapState.AIZoneLayer);
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
-                DAT_PathFindingState::ptr)(playerID, 2, 1);
+                (&DAT_PathFindingState))(playerID, 2, 1);
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkLayerAndAIPathCostLayer,
-                DAT_PathFindingState::ptr)(252, 0, 1, playerID);
-            DAT_GameState::instance.playerDataArray[playerID].unknownPathBorderDistanceRelated
-                = DAT_PathFindingState::instance.distance;
-            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
+                (&DAT_PathFindingState))(252, 0, 1, playerID);
+            DAT_GameState.playerDataArray[playerID].unknownPathBorderDistanceRelated
+                = DAT_PathFindingState.distance;
+            DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
                 = 1;
         }
     }

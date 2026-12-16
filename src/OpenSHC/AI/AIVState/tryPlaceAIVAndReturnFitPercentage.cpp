@@ -13,11 +13,11 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F14F0
     int AIVState::tryPlaceAIVAndReturnFitPercentage(int aivID, int castleID)
     {
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
             sizeof(this->isHandled), 0, this->isHandled);
-        if (!MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, FilePackagerObj::ptr)(
-                DAT_AIVDefinedData::instance.AIVSectionAddressArray,
-                DAT_AIVDefinedData::instance.AIVFileNames[this->aivs[aivID].aiType - 2][castleID])) {
+        if (!MACRO_CALL_MEMBER(IO::FilePackager_Func::unpackAIVFile, (&FilePackagerObj))(
+                DAT_AIVDefinedData.AIVSectionAddressArray,
+                DAT_AIVDefinedData.AIVFileNames[this->aivs[aivID].aiType - 2][castleID])) {
             return -3;
         }
         MACRO_CALL_MEMBER(AIVState_Func::rotateAIV, this)(this->aivs[aivID].keepOrientation);
