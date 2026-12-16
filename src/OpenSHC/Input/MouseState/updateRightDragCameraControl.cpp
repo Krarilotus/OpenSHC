@@ -32,7 +32,7 @@ namespace Input {
 
         int dragDistance
             = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+                (&DAT_DirectionAlgorithmState))(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 4);
 
         if (dragDistance < 12 || this->field_0x1c0) {
@@ -51,7 +51,7 @@ namespace Input {
 
         dragDistance
             = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+                (&DAT_DirectionAlgorithmState))(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 0);
         if (dragDistance < 22 || this->field_0x1bc) {
             this->field_0x174 = 0;
@@ -88,7 +88,7 @@ namespace Input {
         }
 
         if (MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+                (&DAT_DirectionAlgorithmState))(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 2)
                 < 55
             || this->field_0x1c8) {
@@ -111,7 +111,7 @@ namespace Input {
         }
 
         if (MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+                (&DAT_DirectionAlgorithmState))(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 6)
                 < 55
             || this->field_0x1c4) {
