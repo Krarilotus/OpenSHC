@@ -25,15 +25,15 @@ namespace UI {
         if (previousDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
             if (previousDialog == OpenSHC::UI::Enums::MMT_SAVE_MAP) {
                 this->fileListVisibleRowCount = 16;
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                DAT_UserTextHandlerState.allowUserTextInput = 0;
+                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                     OpenSHC::Text::TAIT_TWO__FILTER_A);
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
+                    OpenSHC::Text::UserTextHandler_Func::moveCursorToEnd, (&DAT_UserTextHandlerState))();
+                DAT_UserTextHandlerState.allowUserTextInput = 1;
             }
             MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)((MenuModalType)previousDialog, TRUE);
+                (&DAT_MenuModalComposition1))((MenuModalType)previousDialog, TRUE);
         } else {
             MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, this)();
         }

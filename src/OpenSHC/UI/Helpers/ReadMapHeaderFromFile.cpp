@@ -23,10 +23,10 @@ namespace UI {
         strcpy(fileName, mapName);
         // ".map"
         strcat(fileName, S__MAP_005A2294);
-        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
             IO::FRT_MAPS, fileName);
-        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(TRUE);
-        INT_00eb9ae8::instance = 1;
+        MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapHeader, (&FilePackagerObj))(TRUE);
+        INT_00eb9ae8 = 1;
     }
 
 }

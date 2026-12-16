@@ -17,20 +17,20 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00427180
     void Helpers::MainMenu_Unknown21_Prepare()
     {
-        DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-        DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+        DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
         // "frontend_combat3.tgx"
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
             s_frontend_combat3_tgx_005a2134);
         MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
-        int const top = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-        int const left = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-        Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+        int const top = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+        int const left = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+        Menu* const menu = DAT_MenuHandlerState.currentMenu;
         menu->xPosition = left;
         menu->yPosition = top;
-        DAT_MenuHandlerState::instance.x = left;
-        DAT_MenuHandlerState::instance.y = top;
-        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+        DAT_MenuHandlerState.x = left;
+        DAT_MenuHandlerState.y = top;
+        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
             UI::Enums::MMT_UNKNOWN_20, FALSE);
     }
 

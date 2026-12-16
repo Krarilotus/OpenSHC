@@ -13,11 +13,11 @@ namespace UI {
         {
             // A tile object is a 512-byte tile, followed by TGX data when its direction is set
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTileObjectToRGB565, this)(
-                DAT_GMImageOffsets::instance[imageIndex]);
-            if (DAT_GMImageHeaders::instance.imh[imageIndex].direction != 0) {
+                DAT_GMImageOffsets[imageIndex]);
+            if (DAT_GMImageHeaders.imh[imageIndex].direction != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTgxFromRGB555ToRGB565, this)(
-                    (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets::instance[imageIndex] + 512),
-                    DAT_GMImageSizes::instance[imageIndex] - 512);
+                    (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets[imageIndex] + 512),
+                    DAT_GMImageSizes[imageIndex] - 512);
             }
         }
 

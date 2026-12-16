@@ -14,27 +14,27 @@ namespace UI {
         {
             // loads a gfx file (the menu edges, for example), packed backwards from the end of the buffer's 18250000
             // bytes
-            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
                 OpenSHC::IO::FRT_GFX, fileName);
             int const size = MACRO_CALL_MEMBER(
-                OpenSHC::IO::ResourceManager_Func::getCurrentResourceSize, DAT_ResourceManager::ptr)();
+                OpenSHC::IO::ResourceManager_Func::getCurrentResourceSize, (&DAT_ResourceManager))();
             byte* const destination = this->gmAndGfxImageDataBuffer
                 - this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].backwardsOffsetInBuffer - size
                 + 18250000;
             if (!MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::readCurrentResourceIntoDestination,
-                    DAT_ResourceManager::ptr)(destination, size)) {
+                    (&DAT_ResourceManager))(destination, size)) {
                 return -1;
             }
             // the picture's 8-byte header holds its width and height
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+            if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTgxFromRGB555ToRGB565, this)(
-                    (ushort*)(destination + 8), DAT_ResourceManager::instance.loadPositionInCurrentResource - 8);
+                    (ushort*)(destination + 8), DAT_ResourceManager.loadPositionInCurrentResource - 8);
             }
             this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].offsetInBuffer = 18250000
                 - this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].backwardsOffsetInBuffer - size;
             this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850 - 1].backwardsOffsetInBuffer
                 = this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].backwardsOffsetInBuffer
-                + DAT_ResourceManager::instance.loadPositionInCurrentResource;
+                + DAT_ResourceManager.loadPositionInCurrentResource;
             this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].backwardsOffsetInBuffer
                 = this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850 - 1].backwardsOffsetInBuffer;
             this->loadedGfxArray[this->backwardsLoadedGfxIndex_0x16C850].width = ((int*)destination)[0];

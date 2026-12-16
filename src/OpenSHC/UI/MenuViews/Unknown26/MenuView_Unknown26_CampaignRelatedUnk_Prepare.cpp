@@ -17,7 +17,7 @@ namespace UI {
             {
                 MACRO_CALL(OpenSHC::UI::Credits_Func::ResetCredits)();
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildIntroLogoSequence)(
-                    DAT_GameCore::instance.missionNumber1to20, DAT_GameCore::instance.section1066);
+                    DAT_GameCore.missionNumber1to20, DAT_GameCore.section1066);
                 MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
             }
 

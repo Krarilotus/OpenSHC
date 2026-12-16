@@ -15,28 +15,28 @@ namespace UI {
         {
             switch (field) {
             case 0:
-                if (DAT_UserTextHandlerState::instance.textArrayIndex != Text::TAIT_FIVE__NUMERIC_DOT) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_FIVE__NUMERIC_DOT) {
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                         Text::TAIT_FIVE__NUMERIC_DOT);
                 }
                 break;
             case 1:
-                if (DAT_UserTextHandlerState::instance.textArrayIndex != Text::TAIT_SIX__NUMERIC_ONLY) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_SIX__NUMERIC_ONLY) {
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                         Text::TAIT_SIX__NUMERIC_ONLY);
                 }
                 break;
             case 2:
-                if (DAT_UserTextHandlerState::instance.textArrayIndex != Text::TAIT_SEVEN__NUMERIC_ONLY) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                if (DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_SEVEN__NUMERIC_ONLY) {
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                         Text::TAIT_SEVEN__NUMERIC_ONLY);
                 }
                 break;
             case 3:
                 // != TRUE: the original compares with 1
-                if (DAT_GameCore::instance.isNameEntryActive != TRUE
-                    && DAT_UserTextHandlerState::instance.textArrayIndex != Text::TAIT_ZERO) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                if (DAT_GameCore.isNameEntryActive != TRUE
+                    && DAT_UserTextHandlerState.textArrayIndex != Text::TAIT_ZERO) {
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                         Text::TAIT_ZERO);
                 }
             }

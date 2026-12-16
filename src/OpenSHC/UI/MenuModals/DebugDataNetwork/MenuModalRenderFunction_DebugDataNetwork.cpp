@@ -13,7 +13,7 @@ namespace UI {
             void MenuModalRenderFunction_DebugDataNetwork(int x, int y, int width, int height)
             {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::renderDebugDataNetwork,
-                    DAT_GameSynchronyState::ptr)(x, y, width, height);
+                    (&DAT_GameSynchronyState))(x, y, width, height);
             }
 
         }

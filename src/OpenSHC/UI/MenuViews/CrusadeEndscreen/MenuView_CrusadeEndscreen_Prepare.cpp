@@ -23,59 +23,59 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DF2E0
         void CrusadeEndscreen::MenuView_CrusadeEndscreen_Prepare()
         {
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "sktrail_win.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_sktrail_win_tgx_005ab768);
             // "endframe1.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe1_tgx_005ab758);
             // "endframe2.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe2_tgx_005ab748);
             // "endframe3.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe3_tgx_005ab738);
             // "endframe4.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe4_tgx_005ab728);
             // "endframe5.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe5_tgx_005ab718);
             // "endframe6.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe6_tgx_005ab708);
             // "endframe7.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe7_tgx_005ab6f8);
             // "endframe8.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_endframe8_tgx_005ab6e8);
             // "jesterlast.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
                 s_jesterlast_tgx_005ab6d8);
             MACRO_CALL(UI::Credits_Func::ResetCredits)();
-            DAT_NumberOfStoredMenuStrings::instance = 0;
+            DAT_NumberOfStoredMenuStrings = 0;
             // the five texts are written out: a loop over them loses (quick_diff 0.9985 -> 0.9718)
             // "Congratulations!"
             MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 0));
             // "Many have set out..."
             MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 1));
             // "...but few will have survived this journey."
             MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 2));
             // "You have bested the Crusader Trail!"
             MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 3));
             // "You have bested the Crusader Extreme Trail!"
             MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 4));
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundEntry)(1, 0);
             // the repeated blocks are written out: the original has no loop here
@@ -156,7 +156,7 @@ namespace UI {
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(4, 3);
             // 17 in Italian, 16 otherwise
             int fontSizeUnk = 16;
-            if (DAT_TextManagerObject::instance.gameLanguage == Text::GL_ITALIAN) {
+            if (DAT_TextManagerObject.gameLanguage == Text::GL_ITALIAN) {
                 fontSizeUnk = 17;
             }
             MACRO_CALL(UI::Credits_Func::AppendCreditsTextEndCommand)(16, 0);
@@ -173,7 +173,7 @@ namespace UI {
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(1, 90);
             MACRO_CALL(UI::Credits_Func::AppendCreditsTextEndCommand)(16, 2);
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(3, 2);
-            if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
+            if (DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
                 MACRO_CALL(UI::Credits_Func::AppendCreditsTextCommand)(15, 4, fontSizeUnk, 1, 262, 238, 282, 0);
                 MACRO_CALL(UI::Credits_Func::AppendCreditsTextCommand)(15, 4, fontSizeUnk, 0, 260, 236, 282, 0);
                 MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(3, 4);

@@ -14,7 +14,7 @@ namespace UI {
             {
                 if (action == 17) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
+                        OpenSHC::UI::MenuTextInputState_Func::popModalDialog, (&DAT_MenuTextInputState))();
                 }
             }
 

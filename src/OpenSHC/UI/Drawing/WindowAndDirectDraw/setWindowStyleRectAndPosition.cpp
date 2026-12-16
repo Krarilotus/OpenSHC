@@ -24,7 +24,7 @@ namespace UI {
             SetRect(&windowRect, 0, 0, this->resolutionX, this->resolutionY);
             AdjustWindowRect(&windowRect, style, FALSE);
             MACRO_CALL_MEMBER(OpenSHC::Rendering::WindowInformation_Func::storeWindowRectangleInfoUnk,
-                DAT_WindowInformation::ptr)(0, 0, this->resolutionX, this->resolutionY);
+                (&DAT_WindowInformation))(0, 0, this->resolutionX, this->resolutionY);
             if (this->runGameAsExclusiveFullscreen) {
                 SetRect(
                     &this->clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));

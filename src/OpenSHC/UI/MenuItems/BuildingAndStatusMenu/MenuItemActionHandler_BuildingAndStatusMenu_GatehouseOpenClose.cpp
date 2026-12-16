@@ -17,21 +17,21 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465480
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose(int openOrClose, ...)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                = DAT_BuildingsState::instance.menuSelectedBuildingID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = openOrClose;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].uid;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+            DAT_GameSynchronyState.DAT_GameCommandParam0
+                = DAT_BuildingsState.menuSelectedBuildingID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = openOrClose;
+            DAT_GameSynchronyState.DAT_GameCommandParam2
+                = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].uid;
+            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, (&DAT_GameSynchronyState))(
                 OpenSHC::Synchrony::GCT_OPEN_OR_CLOSE_GATE);
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .openOrCloseGateClick = openOrClose;
             if (openOrClose == 10) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, (&DAT_SFXState))(
                     OpenSHC::Audio::SFX::SEID_UNKNOWN_0x8C);
             }
             if (openOrClose == 11) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, (&DAT_SFXState))(
                     OpenSHC::Audio::SFX::SEID_UNKNOWN_0x8E);
             }
         }

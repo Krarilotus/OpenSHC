@@ -16,16 +16,16 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044CC30
         void TextureRenderCore::clearSomeMemory()
         {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(TGX_RepeatRunHandlers::instance), '\0', TGX_RepeatRunHandlers::instance);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(TGX_StreamRunHandlers::instance), '\0', TGX_StreamRunHandlers::instance);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(PTR_ARRAY_00c9a490::instance), '\0', PTR_ARRAY_00c9a490::instance);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(PTR_ARRAY_Unknown_UnitGMHeights::instance), '\0', PTR_ARRAY_Unknown_UnitGMHeights::instance);
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_BlendFilterArrays::instance), '\0', &DAT_BlendFilterArrays::instance);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(TGX_RepeatRunHandlers), '\0', TGX_RepeatRunHandlers);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(TGX_StreamRunHandlers), '\0', TGX_StreamRunHandlers);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(PTR_ARRAY_00c9a490), '\0', PTR_ARRAY_00c9a490);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(PTR_ARRAY_Unknown_UnitGMHeights), '\0', PTR_ARRAY_Unknown_UnitGMHeights);
+            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
+                sizeof(DAT_BlendFilterArrays), '\0', &DAT_BlendFilterArrays);
         }
 
     }

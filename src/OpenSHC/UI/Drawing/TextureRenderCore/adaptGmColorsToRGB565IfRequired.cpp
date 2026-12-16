@@ -15,7 +15,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00455930
         void TextureRenderCore::adaptGmColorsToRGB565IfRequired(int gmID, int imageIndex)
         {
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode != OpenSHC::Rendering::RGB_565) {
+            if (DAT_WindowAndDirectDraw.colorBitMode != OpenSHC::Rendering::RGB_565) {
                 return;
             }
             GmImageTypeInt const imageType = this->gmFileHeaderColorpaletteArray[gmID].ImageType;

@@ -15,7 +15,7 @@ namespace UI {
             }
             this->isNotProcessingInputEvents = FALSE;
             // the fullscreen flag is read through the global instance, as in the original
-            if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {
+            if (DAT_WindowAndDirectDraw.runGameAsExclusiveFullscreen) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::prepareWindowAndDDrawUnk, this)();
                 SetRect(
                     &this->clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));

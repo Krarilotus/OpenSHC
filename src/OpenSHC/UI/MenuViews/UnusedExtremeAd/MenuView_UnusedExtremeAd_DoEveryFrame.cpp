@@ -22,24 +22,24 @@ namespace UI {
             if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
-            if (DAT_MouseState::instance.rightClickStop) {
+            if (DAT_MouseState.rightClickStop) {
                 MACRO_CALL(UI::Credits_Func::StopCreditsPlaybackAndSounds)();
             }
-            if (DAT_MouseState::instance.leftClickStart
+            if (DAT_MouseState.leftClickStart
                 && MACRO_CALL(UI::Helpers_Func::FindCampaignMapHotspotAtMouse)() == 1) {
                 MACRO_CALL(UI::Credits_Func::EndCreditsSegmentAndAdvanceToNext)();
-                ++DAT_00ed278c::instance;
-                if (DAT_00ed278c::instance == 3) {
-                    DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
+                ++DAT_00ed278c;
+                if (DAT_00ed278c == 3) {
+                    DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
                 }
             }
             MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
-            if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
+            if (DAT_UnknownBinkIndex < DAT_UnknownBinkCount) {
                 MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
             }
-            ++INT_00ed3140::instance;
-            if (DAT_UnknownBinkIndex::instance >= DAT_UnknownBinkCount::instance) {
-                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
+            ++INT_00ed3140;
+            if (DAT_UnknownBinkIndex >= DAT_UnknownBinkCount) {
+                DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
             }
         }
 

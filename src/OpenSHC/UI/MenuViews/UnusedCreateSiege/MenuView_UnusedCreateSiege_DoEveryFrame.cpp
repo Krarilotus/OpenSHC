@@ -42,74 +42,74 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004306D0
             void MenuView_UnusedCreateSiege_DoEveryFrame()
             {
-                DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
+                DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                    DAT_TextureRenderCoreObject::ptr)(0,
-                    (DAT_WindowAndDirectDraw::instance.resolutionX
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
+                    (&DAT_TextureRenderCoreObject))(0,
+                    (DAT_WindowAndDirectDraw.resolutionX
+                        - DAT_TextureRenderCoreObject.loadedGfxArray[0].width)
                         / 2,
-                    (DAT_WindowAndDirectDraw::instance.resolutionY
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
+                    (DAT_WindowAndDirectDraw.resolutionY
+                        - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                         / 2);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderBanner, DAT_PencilRenderCore::ptr)(
-                    DAT_MenuHandlerState::instance.x + 48, DAT_MenuHandlerState::instance.y + 6, 704, 50);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                if (!DAT_BottomLeftTextDisplayState::instance.currentlyDisplayedTextIsDisplayedUnk) {
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderBanner, (&DAT_PencilRenderCore))(
+                    DAT_MenuHandlerState.x + 48, DAT_MenuHandlerState.y + 6, 704, 50);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                if (!DAT_BottomLeftTextDisplayState.currentlyDisplayedTextIsDisplayedUnk) {
                     // "Use the pre-built map and fixed amounts of stone and gold to build the strongest castle ..."
-                    DAT_TextManagerObject::instance.field_0x24 = 1;
+                    DAT_TextManagerObject.field_0x24 = 1;
                     // the text positions are named locals, y first: that gives the original's register order
-                    int const textY = DAT_MenuHandlerState::instance.y + 118;
-                    int const textX = DAT_MenuHandlerState::instance.x + 18;
+                    int const textY = DAT_MenuHandlerState.y + 118;
+                    int const textX = DAT_MenuHandlerState.x + 18;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
+                        OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 37),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 37),
                         textX, textY, 456, Rendering::Colors::COL_CCFAFF, OpenSHC::Rendering::Colors::COL_000000, 17,
                         0);
                 }
                 // "'Siege That' Builder - " and the map's name
-                int const titleY = DAT_MenuHandlerState::instance.y + 35;
-                int const titleX = DAT_MenuHandlerState::instance.x + 140;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                int const titleY = DAT_MenuHandlerState.y + 35;
+                int const titleX = DAT_MenuHandlerState.x + 140;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 34),
+                        (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 34),
                     titleX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
                 // " - "
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    s___005a2304, DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 35,
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
+                    s___005a2304, DAT_MenuHandlerState.x + 140, DAT_MenuHandlerState.y + 35,
                     OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE, 0);
-                if (INT_00b960e4::instance == 0) {
+                if (INT_00b960e4 == 0) {
                     // "Untitled"
-                    int const untitledY = DAT_MenuHandlerState::instance.y + 35;
-                    int const untitledX = DAT_MenuHandlerState::instance.x + 140;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    int const untitledY = DAT_MenuHandlerState.y + 35;
+                    int const untitledX = DAT_MenuHandlerState.x + 140;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 24),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 24),
                         untitledX, untitledY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE,
                         0);
                 } else {
-                    int const nameY = DAT_MenuHandlerState::instance.y + 35;
-                    int const nameX = DAT_MenuHandlerState::instance.x + 140;
+                    int const nameY = DAT_MenuHandlerState.y + 35;
+                    int const nameX = DAT_MenuHandlerState.x + 140;
                     char* const name = MACRO_CALL_MEMBER(
-                        OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(2);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                        OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(2);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         name, nameX, nameY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, TRUE,
                         0);
                 }
 
-                if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
+                if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
                     // the minimap preview, centred on (x, y)
-                    int x = DAT_MenuHandlerState::instance.x + 600;
-                    int y = DAT_MenuHandlerState::instance.y + 240;
-                    int mapSize = DAT_TileMapState::instance.mapSize;
+                    int x = DAT_MenuHandlerState.x + 600;
+                    int y = DAT_MenuHandlerState.y + 240;
+                    int mapSize = DAT_TileMapState.mapSize;
                     if (mapSize == 0) {
                         mapSize = OpenSHC::Map::MC_MAP_SIZE_400;
                     }
                     int const centerX = x;
                     int const centerY = y;
-                    DAT_MinimapViewState::instance.needsRedraw = TRUE;
+                    DAT_MinimapViewState.needsRedraw = TRUE;
                     char sizeText[20];
                     // "%dx%d"
                     MACRO_CALL(OpenSHC::OS_Func::_sprintf)(sizeText, s__dx_d_005a22fc, mapSize, mapSize);
@@ -120,21 +120,21 @@ namespace UI {
                         x -= 50;
                         y -= 50;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
-                            DAT_MinimapViewState::ptr)(x, y, mapSize, mapSize);
+                            (&DAT_MinimapViewState))(x, y, mapSize, mapSize);
                         previewSize = 100;
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_160:
                         x -= 80;
                         y -= 80;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
-                            DAT_MinimapViewState::ptr)(x, y, mapSize, mapSize);
+                            (&DAT_MinimapViewState))(x, y, mapSize, mapSize);
                         previewSize = 160;
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_200:
                         x -= 100;
                         y -= 100;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
-                            DAT_MinimapViewState::ptr)(x, y, mapSize, mapSize);
+                            (&DAT_MinimapViewState))(x, y, mapSize, mapSize);
                         previewSize = 200;
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_300:
@@ -142,7 +142,7 @@ namespace UI {
                         x -= 75;
                         y -= 75;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
-                            DAT_MinimapViewState::ptr)(x, y, 150, 150);
+                            (&DAT_MinimapViewState))(x, y, 150, 150);
                         previewSize = 150;
                         break;
                     default:
@@ -150,7 +150,7 @@ namespace UI {
                         x -= 100;
                         y -= 100;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
-                            DAT_MinimapViewState::ptr)(x, y, 200, 200);
+                            (&DAT_MinimapViewState))(x, y, 200, 200);
                         previewSize = 200;
                         break;
                     }
@@ -160,56 +160,56 @@ namespace UI {
                     switch (mapSize) {
                     default:
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 100, centerY - 100, centerX + 99, centerY + 100, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 100, centerY - 100, centerX + 99, centerY + 100, COL_BLACK.shortValue);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 101, centerY - 101, centerX + 100, centerY + 101, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 101, centerY - 101, centerX + 100, centerY + 101, COL_BLACK.shortValue);
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_300:
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 75, centerY - 75, centerX + 73, centerY + 74, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 75, centerY - 75, centerX + 73, centerY + 74, COL_BLACK.shortValue);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 76, centerY - 76, centerX + 74, centerY + 75, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 76, centerY - 76, centerX + 74, centerY + 75, COL_BLACK.shortValue);
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_200:
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 98, centerY - 99, centerX + 99, centerY + 99, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 98, centerY - 99, centerX + 99, centerY + 99, COL_BLACK.shortValue);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 99, centerY - 100, centerX + 100, centerY + 100, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 99, centerY - 100, centerX + 100, centerY + 100, COL_BLACK.shortValue);
                         break;
                     case OpenSHC::Map::MC_MAP_SIZE_160:
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 78, centerY - 79, centerX + 78, centerY + 77, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 78, centerY - 79, centerX + 78, centerY + 77, COL_BLACK.shortValue);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                            centerX - 79, centerY - 80, centerX + 79, centerY + 78, COL_BLACK::instance.shortValue);
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                            centerX - 79, centerY - 80, centerX + 79, centerY + 78, COL_BLACK.shortValue);
                         break;
                     }
 
                     // the size label at the top right; a local for its x, not x += previewSize, as in the original
                     int const labelX = x + previewSize;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, (&DAT_PencilRenderCore))(
                         labelX
                             - MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-                                DAT_TextManagerObject::ptr)(sizeText, 19)
+                                (&DAT_TextManagerObject))(sizeText, 19)
                             - 15,
                         y - 15, labelX, y);
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
-                        DAT_TextManagerObject::ptr)(sizeText, labelX - 5, y - 11, OpenSHC::Text::TTA_RIGHT,
+                        (&DAT_TextManagerObject))(sizeText, labelX - 5, y - 11, OpenSHC::Text::TTA_RIGHT,
                         OpenSHC::Rendering::Colors::COL_C2F0EB, OpenSHC::Rendering::Colors::COL_000000, 19, FALSE, 0);
                 }
-                if (DAT_MenuTextInputState::instance.field_0xa4 != 0) {
-                    INT_00b95f68::instance = 0;
-                    DAT_MenuTextInputState::instance.field_0xa4 = 0;
+                if (DAT_MenuTextInputState.field_0xa4 != 0) {
+                    INT_00b95f68 = 0;
+                    DAT_MenuTextInputState.field_0xa4 = 0;
                 }
-                INT_00b960ec::instance
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                INT_00b960ec
+                    = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .buildingEntryInfos[0]
                           .id
                     != 0;

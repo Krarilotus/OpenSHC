@@ -12,7 +12,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004AAA80
             void MenuModalRenderFunction_DebugDataUnitData(int x, int y, int width, int height)
             {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::renderDebugDataUnitData, DAT_UnitsState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::renderDebugDataUnitData, (&DAT_UnitsState))(
                     x, y, width, height);
             }
 

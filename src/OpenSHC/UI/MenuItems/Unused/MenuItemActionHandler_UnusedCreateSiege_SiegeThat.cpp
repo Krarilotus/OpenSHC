@@ -46,95 +46,95 @@ namespace UI {
         {
             switch (button) {
             case 5:
-                if (INT_00b95f68::instance) {
-                    DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 43;
+                if (INT_00b95f68) {
+                    DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 43;
                     MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                        DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_QUIT_DIALOG);
+                        (&DAT_MenuTextInputState))(OpenSHC::UI::Enums::MMT_QUIT_DIALOG);
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_CUSTOM_SCENARIOS, 0);
                 break;
             case 4:
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupAllMapSections, (&DAT_TileMapState))();
+                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, (&DAT_ResourceManager))(
                     // "mission22.map"
                     OpenSHC::IO::FRT_MAPS, STR_Mission22Map);
-                MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
-                    DAT_MapDefinedData::instance.MapSectionAddressArray);
-                DAT_GameCore::instance.section1095 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::prepareMap, DAT_TileMapState::ptr)();
+                MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapOrSavFile, (&FilePackagerObj))(
+                    DAT_MapDefinedData.MapSectionAddressArray);
+                DAT_GameCore.section1095 = 0;
+                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::prepareMap, (&DAT_TileMapState))();
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Game::GameStateStructures_Func::clearEnemyRelatedStructures, DAT_GameState::ptr)();
-                DAT_UnitsState::instance.lastSelectedUnitID = 0;
+                    OpenSHC::Game::GameStateStructures_Func::clearEnemyRelatedStructures, (&DAT_GameState))();
+                DAT_UnitsState.lastSelectedUnitID = 0;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
+                    OpenSHC::Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, (&DAT_UnitsState))();
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, DAT_UnitsState::ptr)();
+                    OpenSHC::Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, (&DAT_UnitsState))();
                 // the slot is read at each store: with a local, ecx for the call below is loaded before them
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .startResources[OpenSHC::Game::Resources::RT_GOLD] = 1500;
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .startResources[OpenSHC::Game::Resources::RT_STONE] = 1000;
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .pitchDitchTileCount = 0;
-                DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .moatTileCount = 0;
-                DAT_GameCore::instance.mapU4Int1 = 1;
-                INT_00b960ec::instance = TRUE;
+                DAT_GameCore.mapU4Int1 = 1;
+                INT_00b960ec = TRUE;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::MapPropertiesState_Func::importTradingCosts, DAT_MapPropertiesState::ptr)();
+                    OpenSHC::Map::MapPropertiesState_Func::importTradingCosts, (&DAT_MapPropertiesState))();
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TroopValueState_Func::clearAttackInfo, DAT_TroopValueState::ptr)();
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::recomputeAIZonerLayer, DAT_AICState::ptr)();
+                    OpenSHC::Map::Units::TroopValueState_Func::clearAttackInfo, (&DAT_TroopValueState))();
+                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::recomputeAIZonerLayer, (&DAT_AICState))();
                 // case 4 goes on into case 6
             case 6:
-                INT_00b95f68::instance = TRUE;
-                DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
-                DAT_GameCore::instance.gameMode_2 = OpenSHC::Game::GM_SIEGE_THAT;
-                DAT_GameCore::instance.missionNumber1to20 = 27;
+                INT_00b95f68 = TRUE;
+                DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
+                DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_SIEGE_THAT;
+                DAT_GameCore.missionNumber1to20 = 27;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
+                    OpenSHC::Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, (&DAT_UnitsState))();
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, DAT_UnitsState::ptr)();
-                DAT_GameSynchronyState::instance.currentPlayerFullIDArray[1] = 1;
-                DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
-                DAT_GameCore::instance.missionNumber1to20 = 31;
+                    OpenSHC::Map::Units::UnitsState_Func::clearSelectionCountsAndPlayerIDs, (&DAT_UnitsState))();
+                DAT_GameSynchronyState.currentPlayerFullIDArray[1] = 1;
+                DAT_GameSynchronyState.currentPlayerSlotID = 1;
+                DAT_GameCore.missionNumber1to20 = 31;
                 MACRO_CALL(OpenSHC::UI::MenuItems::MapEditorLandscaping_Func::
                         MenuItemActionHandler_MapEditorLandscaping_GeneralButtons)(OpenSHC::Map::M_MAPPER_TOMAIN);
-                INT_00b960ec::instance = TRUE;
+                INT_00b960ec = TRUE;
                 break;
             case 2:
-                DAT_MenuTextInputState::instance.field_0x9c = 1;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::loadOrSaveMap, DAT_MenuTextInputState::ptr)(
+                DAT_MenuTextInputState.field_0x9c = 1;
+                MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::loadOrSaveMap, (&DAT_MenuTextInputState))(
                     OpenSHC::UI::Enums::MMT_LOAD_MAP);
-                INT_00b960ec::instance = TRUE;
+                INT_00b960ec = TRUE;
                 break;
             case 35:
-                if (INT_00b960ec::instance) {
-                    DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
+                if (INT_00b960ec) {
+                    DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
                     MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::determineScenarioMissionTypeAndResetEvents,
-                        DAT_MapPropertiesState::ptr)();
-                    DAT_MenuTextInputState::instance.field_0x9c = 1;
-                    DAT_MenuTextInputState::instance.field_0xa4 = 0;
-                    DAT_GameCore::instance.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::loadOrSaveMap, DAT_MenuTextInputState::ptr)(
+                        (&DAT_MapPropertiesState))();
+                    DAT_MenuTextInputState.field_0x9c = 1;
+                    DAT_MenuTextInputState.field_0xa4 = 0;
+                    DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_EDITABLE;
+                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::loadOrSaveMap, (&DAT_MenuTextInputState))(
                         OpenSHC::UI::Enums::MMT_SAVE_MAP);
-                    INT_00b960e4::instance = TRUE;
+                    INT_00b960e4 = TRUE;
                 }
                 break;
             case 36:
-                if (INT_00b960ec::instance) {
-                    DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
+                if (INT_00b960ec) {
+                    DAT_MapPropertiesState.SEC_U3_MapType2_1 = OpenSHC::Map::MT_SIEGE;
                     MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::determineScenarioMissionTypeAndResetEvents,
-                        DAT_MapPropertiesState::ptr)();
-                    DAT_MenuTextInputState::instance.field_0x9c = 1;
-                    DAT_MenuTextInputState::instance.field_0xa4 = 0;
-                    DAT_GameCore::instance.U3_mapLockedState = OpenSHC::Map::MLS_PLAYABLE;
+                        (&DAT_MapPropertiesState))();
+                    DAT_MenuTextInputState.field_0x9c = 1;
+                    DAT_MenuTextInputState.field_0xa4 = 0;
+                    DAT_GameCore.U3_mapLockedState = OpenSHC::Map::MLS_PLAYABLE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateLoadOrSaveMapUI,
-                        DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_SAVE_MAP);
-                    INT_00b960e4::instance = TRUE;
+                        (&DAT_MenuTextInputState))(OpenSHC::UI::Enums::MMT_SAVE_MAP);
+                    INT_00b960e4 = TRUE;
                 }
                 break;
             }

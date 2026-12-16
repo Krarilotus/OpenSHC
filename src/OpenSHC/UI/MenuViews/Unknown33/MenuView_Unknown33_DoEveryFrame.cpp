@@ -25,39 +25,39 @@ namespace UI {
         void Unknown33::MenuView_Unknown33_DoEveryFrame()
         {
             if (!MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::checkAllPlayersReadyAndCleanupSlots,
-                    DAT_GameSynchronyState::ptr)()) {
+                    (&DAT_GameSynchronyState))()) {
                 return;
             }
-            if (DAT_GameSynchronyState::instance.isHost) {
+            if (DAT_GameSynchronyState.isHost) {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
+                    (&DAT_GameSynchronyState))(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
+                    (&DAT_GameSynchronyState))(OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
             }
-            for (int playerID = 1; playerID < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray);
+            for (int playerID = 1; playerID < countof(DAT_GameSynchronyState.currentPlayerFullIDArray);
                 ++playerID) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
-                    && (DAT_GameCore::instance.mapU4Int0 == 0
-                        || playerID != DAT_GameState::instance.mapAndTime.somePlayerID)
-                    && DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+                    && (DAT_GameCore.mapU4Int0 == 0
+                        || playerID != DAT_GameState.mapAndTime.somePlayerID)
+                    && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::Game::GameStateStructures_Func::destroyPlayerCompletely, DAT_GameState::ptr)(playerID);
+                        OpenSHC::Game::GameStateStructures_Func::destroyPlayerCompletely, (&DAT_GameState))(playerID);
                 }
             }
             MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::SetAIPlayerNickNames)();
-            DAT_GameSynchronyState::instance.timeSkirmishGameStart = timeGetTime();
-            DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
+            DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
+            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                 OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
-            DAT_GameSynchronyState::instance.DAT_TwoIfNotHost = 0;
-            for (int i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue); ++i) {
-                DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] = 0;
+            DAT_GameSynchronyState.DAT_TwoIfNotHost = 0;
+            for (int i = 0; i < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++i) {
+                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] = 0;
             }
-            DAT_00b960f8::instance = 0;
-            INT_00b960f0::instance = 0;
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-            DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
+            DAT_00b960f8 = 0;
+            INT_00b960f0 = 0;
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
         }
 
     }

@@ -14,16 +14,16 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004932A0
         void SaveMap::MenuItemActionHandler_SaveMap_TableContent(int row, ...)
         {
-            if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset + row
-                < DAT_MenuTextInputState::instance.fileListEntryCount) {
-                DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex = row;
+            if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset + row
+                < DAT_MenuTextInputState.fileListEntryCount) {
+                DAT_MenuTextInputState.menuLoadGameRelativeSelectionIndex = row;
                 char* const mapName
                     = MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                        DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
-                            .DAT_ArrayOfMapIndices[DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset
+                        (&DAT_ResourceManager))(DAT_MenuTextInputState
+                            .DAT_ArrayOfMapIndices[DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset
                                 + row]);
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(mapName);
+                    OpenSHC::Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(mapName);
             }
         }
 

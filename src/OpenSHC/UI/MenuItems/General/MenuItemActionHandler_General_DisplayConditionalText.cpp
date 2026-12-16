@@ -14,7 +14,7 @@ namespace UI {
             {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::BottomLeftTextDisplayState_Func::renderCurrentlyDisplayedTextConstructionCost,
-                    DAT_BottomLeftTextDisplayState::ptr)(textID);
+                    (&DAT_BottomLeftTextDisplayState))(textID);
             }
 
         }

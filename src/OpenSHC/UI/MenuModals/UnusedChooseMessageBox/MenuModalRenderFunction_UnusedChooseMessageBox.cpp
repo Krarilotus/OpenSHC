@@ -13,9 +13,9 @@ namespace UI {
         void UnusedChooseMessageBox::MenuModalRenderFunction_UnusedChooseMessageBox(int x, int y, int width, int height)
         {
             // "Select Message"
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, (&DAT_PencilRenderCore))(
                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, 40, x, y, width, height);
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::dimBox, (&DAT_PencilRenderCore))(
                 x + 25, y + 100, x + 595, y + 370);
         }
 

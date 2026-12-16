@@ -19,12 +19,12 @@ namespace UI {
         {
             // "End this game?"
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59, x, y, width, height);
-            int secondsLeft = 10 - (timeGetTime() - DAT_GameSynchronyState::instance.quitGameVoteRequestTime) / 1000;
+                (&DAT_PencilRenderCore))(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 59, x, y, width, height);
+            int secondsLeft = 10 - (timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime) / 1000;
             if (secondsLeft < 0) {
                 secondsLeft = 0;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, (&DAT_TextManagerObject))(
                 secondsLeft, x + 20, y + 125, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
                 FALSE, 0);
         }

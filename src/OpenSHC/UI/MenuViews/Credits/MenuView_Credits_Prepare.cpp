@@ -26,42 +26,42 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004261E0
             void MenuView_Credits_Prepare()
             {
-                if (INT_00b95954::instance == 0) {
+                if (INT_00b95954 == 0) {
                     // each arm resets the loaded pictures itself (one store in front of the test loses the match)
-                    DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                    DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "credits_1.tgx"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_credits_1_tgx_005a20e8);
+                        (&DAT_TextureRenderCoreObject))(s_credits_1_tgx_005a20e8);
                     // "credits_2.tgx"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_credits_2_tgx_005a20d8);
+                        (&DAT_TextureRenderCoreObject))(s_credits_2_tgx_005a20d8);
                     // "credits_3.tgx"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_credits_3_tgx_005a20c8);
+                        (&DAT_TextureRenderCoreObject))(s_credits_3_tgx_005a20c8);
                     // "credits_4.tgx"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_credits_4_tgx_005a20b8);
+                        (&DAT_TextureRenderCoreObject))(s_credits_4_tgx_005a20b8);
                 } else {
-                    DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                    DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                     // "end_credit.tgx"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                        DAT_TextureRenderCoreObject::ptr)(s_end_credit_tgx_005a20a8);
+                        (&DAT_TextureRenderCoreObject))(s_end_credit_tgx_005a20a8);
                 }
                 // "credits.hlp"
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextEditorState_Func::openCreditsScrollDialog, DAT_TextEditorState::ptr)(
+                    OpenSHC::Text::TextEditorState_Func::openCreditsScrollDialog, (&DAT_TextEditorState))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::findOrAddHelpSectionName,
-                        DAT_TextEditorState::ptr)((char*)s_credits_hlp_005a209c));
-                DAT_TextEditorState::instance.helpContentScrollOffsetY = -600;
-                DAT_00b95b3c::instance = 0;
-                INT_00b960d0::instance = timeGetTime();
-                DAT_00b95b70::instance = 0;
-                DAT_00b9610c::instance = 1;
+                        (&DAT_TextEditorState))((char*)s_credits_hlp_005a209c));
+                DAT_TextEditorState.helpContentScrollOffsetY = -600;
+                DAT_00b95b3c = 0;
+                INT_00b960d0 = timeGetTime();
+                DAT_00b95b70 = 0;
+                DAT_00b9610c = 1;
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
-                INT_00b960d4::instance = timeGetTime();
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    0, 0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                    COL_BLACK::instance.shortValue);
+                INT_00b960d4 = timeGetTime();
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, (&DAT_PencilRenderCore))(
+                    0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY,
+                    COL_BLACK.shortValue);
             }
 
         }

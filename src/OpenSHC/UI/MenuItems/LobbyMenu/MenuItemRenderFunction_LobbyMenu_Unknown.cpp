@@ -16,10 +16,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0042AC40
             void MenuItemRenderFunction_LobbyMenu_Unknown(int textID, ...)
             {
-                if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
+                if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::BottomLeftTextDisplayState_Func::renderCurrentlyDisplayedTextConstructionCost,
-                        DAT_BottomLeftTextDisplayState::ptr)(textID);
+                        (&DAT_BottomLeftTextDisplayState))(textID);
                 }
             }
 

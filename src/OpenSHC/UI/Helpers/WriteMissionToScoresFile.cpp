@@ -13,9 +13,9 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E1810
     void Helpers::WriteMissionToScoresFile(char* fileName, int score)
     {
-        INT_00ed2790::instance = -1;
+        INT_00ed2790 = -1;
         for (int rank = 0; rank < 10; ++rank) {
-            DAT_MissionScores::instance[rank] = 0;
+            DAT_MissionScores[rank] = 0;
         }
         // "rb"
         FILE* file = MACRO_CALL(OS_Func::_fopen)(fileName, s_rb_005a4e18);
@@ -44,7 +44,7 @@ namespace UI {
             if (score < 0) {
                 score = 0;
             } else {
-                INT_00ed2790::instance = 0;
+                INT_00ed2790 = 0;
             }
             MACRO_CALL(OS_Func::_fwrite)(&score, sizeof(score), 1, file);
             // The nine empty slots are written from the version variable set to 0, as in the original.
@@ -53,7 +53,7 @@ namespace UI {
                 MACRO_CALL(OS_Func::_fwrite)(&version, sizeof(version), 1, file);
             }
             MACRO_CALL(OS_Func::_fclose)(file);
-            INT_00ec0828::instance = 0;
+            INT_00ec0828 = 0;
             MACRO_CALL(UI::Helpers_Func::LoadScoresFileToMemory)(fileName);
             return;
         }
@@ -61,7 +61,7 @@ namespace UI {
             MACRO_CALL(OS_Func::_fread)(&scores[entry], sizeof(scores[entry]), 1, file);
         }
         MACRO_CALL(OS_Func::_fclose)(file);
-        INT_00ec0828::instance = scores[0];
+        INT_00ec0828 = scores[0];
         // The score goes in front of the first lower one; with none it isn't kept.
         for (int rank = 0; rank < 10; ++rank) {
             if (score <= scores[rank]) {
@@ -71,7 +71,7 @@ namespace UI {
                 scores[entry] = scores[entry - 1];
             }
             scores[rank] = score;
-            INT_00ed2790::instance = rank;
+            INT_00ed2790 = rank;
             // Set before and after the open, as the original does.
             version = 1;
             // "wb"

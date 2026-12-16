@@ -14,10 +14,10 @@ namespace UI {
             int* rowIndents;
             switch (roundingLevel) {
             case OpenSHC::UI::Enums::RBERL_SLIGHT:
-                rowIndents = DAT_TextInputDefinedData::instance.field_0x0;
+                rowIndents = DAT_TextInputDefinedData.field_0x0;
                 break;
             case OpenSHC::UI::Enums::RBERL_STRONG:
-                rowIndents = DAT_TextInputDefinedData::instance.field_0x2c;
+                rowIndents = DAT_TextInputDefinedData.field_0x2c;
                 break;
             default:
                 return;

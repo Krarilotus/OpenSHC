@@ -18,20 +18,20 @@ namespace UI {
         {
             // The asm below names DAT_PencilRenderCore, which inline asm can only do once C++ code has instantiated
             // it; sizeof does that without generating any code.
-            (void)sizeof(DAT_PencilRenderCore::instance);
+            (void)sizeof(DAT_PencilRenderCore);
             // A 4x4 pattern at (drawX, drawY), on the global pencil's surface, not on this one's, two pixels per store,
             // the left one in the low word. Handwritten assembly in the original, transcribed from the binary.
             __asm {
-                mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                mov edi, DAT_PencilRenderCore.surfacePtr
                 mov eax, drawX
                 add eax, eax
                 add edi, eax
                 mov eax, drawY
-                mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                mov edx, DAT_PencilRenderCore.horizontalByteSize
                 mul edx
                 add edi, eax
                 mov ecx, 0
-                mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                mov edx, DAT_PencilRenderCore.horizontalByteSize
                 mov eax, PATTERN_GREY + PATTERN_WHITE * 65536
                 mov ebx, PATTERN_DARK_GREY * 65536
                 mov dword ptr [edi + ecx], eax

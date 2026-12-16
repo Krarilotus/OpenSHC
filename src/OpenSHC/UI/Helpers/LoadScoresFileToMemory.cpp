@@ -19,7 +19,7 @@ namespace UI {
         MACRO_CALL(OS_Func::_fseek)(file, 4, FILE_BEGIN);
         for (int mission = 0; mission < 10; ++mission) {
             MACRO_CALL(OS_Func::_fread)(
-                &DAT_MissionScores::instance[mission], sizeof(DAT_MissionScores::instance[mission]), 1, file);
+                &DAT_MissionScores[mission], sizeof(DAT_MissionScores[mission]), 1, file);
         }
         MACRO_CALL(OS_Func::_fclose)(file);
     }

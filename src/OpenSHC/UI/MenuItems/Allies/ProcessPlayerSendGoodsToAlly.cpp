@@ -28,33 +28,33 @@ namespace UI {
         {
             ResourceType resourceType = requestedResource;
             if (resourceType == RT_GOLD) {
-                if (DAT_GameState::instance.playerDataArray[senderPlayerID].currentResources[RT_GOLD] < amount) {
-                    amount = DAT_GameState::instance.playerDataArray[senderPlayerID].currentResources[RT_GOLD];
+                if (DAT_GameState.playerDataArray[senderPlayerID].currentResources[RT_GOLD] < amount) {
+                    amount = DAT_GameState.playerDataArray[senderPlayerID].currentResources[RT_GOLD];
                 }
-                DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[receiverPlayerID] += amount;
-                DAT_GameState::instance.playerDataArray[receiverPlayerID].currentResources[RT_GOLD] += amount;
-                DAT_GameState::instance.playerDataArray[senderPlayerID].currentResources[RT_GOLD] -= amount;
-                DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[senderPlayerID] += amount;
+                DAT_GameSynchronyState.finalResults.finalGoodsRecieved[receiverPlayerID] += amount;
+                DAT_GameState.playerDataArray[receiverPlayerID].currentResources[RT_GOLD] += amount;
+                DAT_GameState.playerDataArray[senderPlayerID].currentResources[RT_GOLD] -= amount;
+                DAT_GameSynchronyState.finalResults.finalGoodsSent[senderPlayerID] += amount;
             } else {
                 if (resourceType == RT_PARTIALPITCH) {
                     resourceType = RT_PITCH;
                 }
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceGain, DAT_BuildingsState::ptr)(
+                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceGain, (&DAT_BuildingsState))(
                     receiverPlayerID, resourceType, amount);
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss, DAT_BuildingsState::ptr)(
+                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss, (&DAT_BuildingsState))(
                     senderPlayerID, resourceType, amount, 0);
-                DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[receiverPlayerID]
-                    += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, DAT_GameState::ptr)(
+                DAT_GameSynchronyState.finalResults.finalGoodsRecieved[receiverPlayerID]
+                    += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, (&DAT_GameState))(
                         receiverPlayerID, resourceType, amount);
-                DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[senderPlayerID]
-                    += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, DAT_GameState::ptr)(
+                DAT_GameSynchronyState.finalResults.finalGoodsSent[senderPlayerID]
+                    += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, (&DAT_GameState))(
                         receiverPlayerID, resourceType, amount);
             }
-            if (receiverPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+            if (receiverPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                 switch (requestedResource) {
                 case RT_IRON:
                 case RT_GOLD:
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, (&DAT_SFXState))(
                         Audio::SFX::SEID_IRON_DEPOSIT);
                     break;
                 case RT_BOW:
@@ -65,51 +65,51 @@ namespace UI {
                 case RT_SWORD:
                 case RT_LEATHERARMOR:
                 case RT_IRONARMOR:
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, (&DAT_SFXState))(
                         Audio::SFX::SEID_SWORD_DEPOSIT);
                     break;
                 default:
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, (&DAT_SFXState))(
                         Audio::SFX::SEID_FLOUR_DEPOSIT);
                     break;
                 }
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                if (receiverPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (receiverPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ALLIES2, 1));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_ALLIES2, 1));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(senderPlayerID, 0);
-                    MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState::instance.receivedChatMessage,
+                        (&DAT_GameSynchronyState))(senderPlayerID, 0);
+                    MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState.receivedChatMessage,
                         s__d__s___005a7674, amount,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_GOODS, requestedResource));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_GOODS, requestedResource));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(senderPlayerID, receiverPlayerID);
+                        (&DAT_GameSynchronyState))(senderPlayerID, receiverPlayerID);
                 }
-                if (senderPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+                if (senderPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ALLIES2, 2));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_ALLIES2, 2));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(senderPlayerID, 0);
-                    MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState::instance.receivedChatMessage,
+                        (&DAT_GameSynchronyState))(senderPlayerID, 0);
+                    MACRO_CALL(OS_Func::_sprintf)(DAT_GameSynchronyState.receivedChatMessage,
                         s__d__s_005a766c, amount,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_GOODS, requestedResource));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_GOODS, requestedResource));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(senderPlayerID, 0);
+                        (&DAT_GameSynchronyState))(senderPlayerID, 0);
                 }
             }
             if (requestedResource
-                == DAT_GameState::instance.playerDataArray[senderPlayerID].goodsRequestTypeByPlayer[receiverPlayerID]) {
-                DAT_GameState::instance.playerDataArray[senderPlayerID].goodsRequestTypeByPlayer[receiverPlayerID] = 0;
-                DAT_GameState::instance.playerDataArray[senderPlayerID].goodsRequestAmountByPlayer[receiverPlayerID]
+                == DAT_GameState.playerDataArray[senderPlayerID].goodsRequestTypeByPlayer[receiverPlayerID]) {
+                DAT_GameState.playerDataArray[senderPlayerID].goodsRequestTypeByPlayer[receiverPlayerID] = 0;
+                DAT_GameState.playerDataArray[senderPlayerID].goodsRequestAmountByPlayer[receiverPlayerID]
                     = 0;
             }
-            MACRO_CALL_MEMBER(AI::AICState_Func::playThanksBikFromPlayerToPlayer, DAT_AICState::ptr)(
+            MACRO_CALL_MEMBER(AI::AICState_Func::playThanksBikFromPlayerToPlayer, (&DAT_AICState))(
                 receiverPlayerID, senderPlayerID);
         }
 

@@ -32,91 +32,91 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004476B0
         void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1, ...)
         {
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_PEASANT) {
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_PEASANT) {
                 return;
             }
             short const employees
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                       .currentEmployeeCount;
             BOOLEnum noPeasantWalking = TRUE;
             if (employees == 0
-                && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                && DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                         .currentlyNeededEmployeeCount
                     == 0) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                     .buildingTypeBasedEmployeeCount
                 <= 0) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType
                     >= 40
-                && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                && DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                         .buildingType
                     <= 44) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType
                     >= 36
-                && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                && DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                         .buildingType
                     <= 38) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                     .hasAccessToKeep
                 == 0) {
                 // "No access to keep"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 9, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 9, DAT_ButtonX + 150,
+                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].sleeping) {
+            if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].sleeping) {
                 // "Turned off"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 7, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 7, DAT_ButtonX + 150,
+                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             }
-            short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+            short needed = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                                .currentlyNeededEmployeeCount;
             if (needed != 0) {
                 if (employees == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 3, DAT_ButtonX::instance + 150,
-                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 3, DAT_ButtonX + 150,
+                        DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, needed + 4, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, needed + 4, DAT_ButtonX + 150,
+                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             }
             int unit;
             for (int i = 0; i < employees; i++) {
-                unit = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                unit = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                            .workerID[i];
-                if (DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_PEASANT) {
+                if (DAT_UnitsState.units[unit].unitType == OpenSHC::Map::Units::UT_PEASANT) {
                     noPeasantWalking = FALSE;
                 }
             }
             if (!noPeasantWalking) {
                 // "Peasant on his way"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 4, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 4, DAT_ButtonX + 150,
+                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             }
-            switch (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+            switch (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                     .buildingType) {
             case OpenSHC::Map::Buildings::BT_MILL: {
                 int status = 100;
                 for (int i = 0; i < employees; i++) {
-                    switch (DAT_UnitsState::instance
-                            .units[DAT_BuildingsState::instance
-                                    .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                    switch (DAT_UnitsState
+                            .units[DAT_BuildingsState
+                                    .buildings[DAT_BuildingsState.menuSelectedBuildingID]
                                     .workerID[i]]
                             .state.generic) {
                     case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
@@ -153,38 +153,38 @@ namespace UI {
                     }
                 }
                 if (status < 100) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_MILL, status + 3, DAT_ButtonX::instance + 150,
-                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                        OpenSHC::DE::SHCDE::TEXT_IN_MILL, status + 3, DAT_ButtonX + 150,
+                        DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 }
                 return;
             }
             case OpenSHC::Map::Buildings::BT_QUARRY:
                 // "Currently Functioning"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 2, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 2, DAT_ButtonX + 150,
+                    DAT_ButtonY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 return;
             case OpenSHC::Map::Buildings::BT_FLETCHER:
             case OpenSHC::Map::Buildings::BT_BLACKSMITH:
             case OpenSHC::Map::Buildings::BT_POLETURNER:
                 // "Worker:"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance - 10, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX + 150,
+                    DAT_ButtonY - 10, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
-                    unit, DAT_ButtonX::instance + 150, DAT_ButtonY::instance + 10);
+                    unit, DAT_ButtonX + 150, DAT_ButtonY + 10);
                 return;
             case OpenSHC::Map::Buildings::BT_IRONMINE:
-                unit = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                unit = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                            .workerID[1];
             default:
                 // "Worker:"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 150,
-                    DAT_ButtonY::instance - 20, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX + 150,
+                    DAT_ButtonY - 20, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
                 MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
-                    unit, DAT_ButtonX::instance + 150, DAT_ButtonY::instance);
+                    unit, DAT_ButtonX + 150, DAT_ButtonY);
                 return;
             }
         }

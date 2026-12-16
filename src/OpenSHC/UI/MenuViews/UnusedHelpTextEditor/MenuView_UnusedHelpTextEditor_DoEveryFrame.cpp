@@ -13,7 +13,7 @@ namespace UI {
             void MenuView_UnusedHelpTextEditor_DoEveryFrame()
             {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextEditorState_Func::renderHelpDialogIfOpen, DAT_TextEditorState::ptr)();
+                    OpenSHC::Text::TextEditorState_Func::renderHelpDialogIfOpen, (&DAT_TextEditorState))();
             }
 
         }

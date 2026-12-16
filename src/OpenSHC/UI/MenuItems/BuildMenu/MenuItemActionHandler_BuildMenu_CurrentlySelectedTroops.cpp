@@ -14,27 +14,27 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004393C0
         void BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops(int slotID, ...)
         {
-            DAT_UnitsState::instance.unitControlsRelated = 1;
+            DAT_UnitsState.unitControlsRelated = 1;
             // 20 selection slots: slotID 0-19 keeps only a slot's unit type selected, 20-39 drops it
             if (slotID < 20) {
                 UnitTypeInt const unitType
-                    = DAT_RenderingDefinedData::instance
-                          .SelectionSlotUnitTypes[DAT_UnitsState::instance.selectionSlots[slotID]];
+                    = DAT_RenderingDefinedData
+                          .SelectionSlotUnitTypes[DAT_UnitsState.selectionSlots[slotID]];
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::queueClickNavigateMenuOrEscape,
-                    DAT_UnitsState::ptr)(unitType);
+                    (&DAT_UnitsState))(unitType);
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::filterUnitSelectionForUnitType,
-                    DAT_UnitsState::ptr)(unitType);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::recountUnitsInSelection, DAT_UnitsState::ptr)();
+                    (&DAT_UnitsState))(unitType);
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::recountUnitsInSelection, (&DAT_UnitsState))();
                 return;
             }
             UnitTypeInt const unitType
-                = DAT_RenderingDefinedData::instance
-                      .SelectionSlotUnitTypes[DAT_UnitsState::instance.selectionSlots[slotID - 20]];
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::queueUnitTypeCommand, DAT_UnitsState::ptr)(
+                = DAT_RenderingDefinedData
+                      .SelectionSlotUnitTypes[DAT_UnitsState.selectionSlots[slotID - 20]];
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::queueUnitTypeCommand, (&DAT_UnitsState))(
                 unitType);
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::filterUnitSelectionExcludeUnitType,
-                DAT_UnitsState::ptr)(unitType);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::recountUnitsInSelection, DAT_UnitsState::ptr)();
+                (&DAT_UnitsState))(unitType);
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::recountUnitsInSelection, (&DAT_UnitsState))();
         }
 
     }

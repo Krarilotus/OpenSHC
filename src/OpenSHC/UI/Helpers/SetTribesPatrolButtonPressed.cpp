@@ -8,7 +8,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00434340
     void Helpers::SetTribesPatrolButtonPressed(BOOLEnum pressed)
     {
-        DAT_TribesState::instance.patrolButtonPressed = pressed;
+        DAT_TribesState.patrolButtonPressed = pressed;
     }
 
 }

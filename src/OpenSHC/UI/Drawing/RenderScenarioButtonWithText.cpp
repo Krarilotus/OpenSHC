@@ -21,21 +21,21 @@ namespace UI {
     void Drawing::RenderScenarioButtonWithText(int textNumInGroup)
     {
         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-            AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
         // Each branch works out x and y itself: computed once above the test, one push is scheduled differently.
-        if (!DAT_ButtonCurrentlyInteracting::instance) {
-            int const x = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            int const y = DAT_ButtonY::instance + 6;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+        if (!DAT_ButtonCurrentlyInteracting) {
+            int const x = DAT_ButtonW / 2 + DAT_ButtonX;
+            int const y = DAT_ButtonY + 6;
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
                 x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
         } else {
-            int const x = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            int const y = DAT_ButtonY::instance + 6;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            int const x = DAT_ButtonW / 2 + DAT_ButtonX;
+            int const y = DAT_ButtonY + 6;
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
                 x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
         }
     }

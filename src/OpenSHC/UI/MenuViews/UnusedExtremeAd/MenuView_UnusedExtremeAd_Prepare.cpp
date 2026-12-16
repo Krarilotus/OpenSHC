@@ -24,10 +24,10 @@ namespace UI {
             {
                 MACRO_CALL(OpenSHC::UI::Credits_Func::ResetCredits)();
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition3::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                    (&DAT_MenuModalComposition3))(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildExtremeDemoIntroScript)();
                 MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
-                DAT_00ed278c::instance = 0;
+                DAT_00ed278c = 0;
             }
 
         }

@@ -29,7 +29,7 @@ namespace UI {
             if (!found) {
                 ++loadingBarSteps;
             }
-            DAT_LoadingBarProgress::instance = loadingBarSteps;
+            DAT_LoadingBarProgress = loadingBarSteps;
             this->gmNumberOfProcessedPictures = 1;
             this->gmFileID = 1;
             this->gmSizeOfProcessedPictures_0x44 = 0;
@@ -41,7 +41,7 @@ namespace UI {
                 if (!strcmp(fileNameArray, s_null_005a506c)) {
                     break;
                 }
-                GMFirstPictureIndex::instance[this->gmFileID] = this->gmNumberOfProcessedPictures;
+                GMFirstPictureIndex[this->gmFileID] = this->gmNumberOfProcessedPictures;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGMFile, this)(
                     (GmID)this->gmFileID, fileNameArray);
                 fileNameArray += 1000;
@@ -51,7 +51,7 @@ namespace UI {
             }
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadCampaignMapGfxUnk, this)();
             // The font's .gm1 holds five font sets of the same size
-            DAT_TextManagerObject::instance.sizeOfOneFontSet_0x3c
+            DAT_TextManagerObject.sizeOfOneFontSet_0x3c
                 = this->gmFileHeaderColorpaletteArray[OpenSHC::IO::Graphics::GID_FONT_STRONGHOLD_AA]
                       .numberOfPicturesInFile
                 / 5;

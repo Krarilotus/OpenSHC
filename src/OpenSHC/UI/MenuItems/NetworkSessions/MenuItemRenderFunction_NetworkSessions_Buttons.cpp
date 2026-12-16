@@ -37,27 +37,27 @@ namespace UI {
             if (button == 10000) {
                 // the second "Join" button, greyed out while no session is selected
                 button = 8;
-                if (DAT_GameSynchronyState::instance.scrollBarIndex == -1) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                if (DAT_GameSynchronyState.scrollBarIndex == -1) {
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // y and x go through locals as in the original: inlining them loses the match
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
                     // "Join"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 8),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 8),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE, 0);
                     return;
                 }
             } else {
                 // "No configuration needed", "Configuration is done later"
                 if (button == 9 || button == 10) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                 }
                 if (button == -10) {
-                    if (DAT_GameSynchronyState::instance.gameSpyArcadeAvailable != 0) {
+                    if (DAT_GameSynchronyState.gameSpyArcadeAvailable != 0) {
                         MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                                 MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     }
@@ -65,52 +65,52 @@ namespace UI {
                 }
                 if (button == -1000) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     return;
                 }
             }
             if (button >= 0) {
-                DAT_ButtonUnknownZero::instance = 0;
+                DAT_ButtonUnknownZero = 0;
                 // "Host" and "Join" over a modem, greyed out while no modem is found
                 if ((button == 7 || button == 8)
-                    && DAT_GameCore::instance.activeMenuTab.tabType
+                    && DAT_GameCore.activeMenuTab.tabType
                         == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
-                    && DAT_GameSynchronyState::instance.modemScrollbarCount == 0) {
-                    DAT_ButtonUnknownZero::instance = 1;
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    && DAT_GameSynchronyState.modemScrollbarCount == 0) {
+                    DAT_ButtonUnknownZero = 1;
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                        (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
                         OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6,
                         OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 17, FALSE);
                     return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                    (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
                         OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6,
                         OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
                     OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, button,
-                    DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6,
                     OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE);
                 return;
             }
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (button == -1) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(0, 0);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    (&DAT_PencilRenderCore))(0, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(1, 0);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, (&DAT_PencilRenderCore))(1, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
         }
 
     }

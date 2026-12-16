@@ -17,12 +17,12 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods(
             int resourceType, ...)
         {
-            if (MACRO_CALL_MEMBER(Game::GameStateStructures_Func::isResourceTypeTradeable, DAT_GameState::ptr)(
+            if (MACRO_CALL_MEMBER(Game::GameStateStructures_Func::isResourceTypeTradeable, (&DAT_GameState))(
                     (Game::Resources::ResourceType)resourceType)) {
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                     .marketSelectedResourceType = resourceType;
-                DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = UI::Enums::BASMTT_MARKETPLACE_TRADE;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = UI::Enums::BASMTT_MARKETPLACE_TRADE;
+                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
             }
         }

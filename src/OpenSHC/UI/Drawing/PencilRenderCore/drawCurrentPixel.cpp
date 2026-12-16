@@ -11,19 +11,19 @@ namespace UI {
         {
             // The asm below names DAT_PencilRenderCore, which inline asm can only do once C++ code has instantiated
             // it; sizeof does that without generating any code.
-            (void)sizeof(DAT_PencilRenderCore::instance);
+            (void)sizeof(DAT_PencilRenderCore);
             int const x = this->currentX;
             int const y = this->currentY;
             int const color = this->drawColor;
             // Sets the pixel at (currentX, currentY) to the colour, on the global pencil's surface, not on this one's.
             // Handwritten assembly in the original, transcribed from the binary.
             __asm {
-                mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                mov edi, DAT_PencilRenderCore.surfacePtr
                 mov eax, x
                 add eax, eax
                 add edi, eax
                 mov eax, y
-                mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                mov edx, DAT_PencilRenderCore.horizontalByteSize
                 mul edx
                 add edi, eax
                 mov cx, word ptr color

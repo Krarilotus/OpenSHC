@@ -19,7 +19,7 @@ namespace UI {
                 return;
             }
 
-            TrailTypeInt const trailType = DAT_GameCore::instance.currentTrailType;
+            TrailTypeInt const trailType = DAT_GameCore.currentTrailType;
             if (trailType == Game::TT_EXTREME) {
                 MACRO_CALL(UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(4);
                 return;

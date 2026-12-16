@@ -20,16 +20,16 @@ namespace UI {
         void InGameMenu::MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int unused, ...)
         {
             BOOLEnum const keepEnclosed = MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::checkKeepEnclosed,
-                DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
-            if (keepEnclosed != DAT_MiniMapDefinedData::instance.cachedKeepEnclosed) {
-                DAT_GameCore::instance.countdown = 2;
+                (&DAT_GameState))(DAT_GameSynchronyState.currentPlayerSlotID);
+            if (keepEnclosed != DAT_MiniMapDefinedData.cachedKeepEnclosed) {
+                DAT_GameCore.countdown = 2;
             }
-            DAT_MiniMapDefinedData::instance.cachedKeepEnclosed = keepEnclosed;
+            DAT_MiniMapDefinedData.cachedKeepEnclosed = keepEnclosed;
             if (!keepEnclosed) {
-                DAT_ButtonUnknownZero::instance = TRUE;
+                DAT_ButtonUnknownZero = TRUE;
                 return;
             }
-            DAT_ButtonUnknownZero::instance = FALSE;
+            DAT_ButtonUnknownZero = FALSE;
             MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
         }

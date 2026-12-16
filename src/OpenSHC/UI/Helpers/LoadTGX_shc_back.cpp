@@ -13,7 +13,7 @@ namespace UI {
         void LoadTGX_shc_back()
         {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(s_shc_back_tgx_005a1f8c);
+                (&DAT_TextureRenderCoreObject))(s_shc_back_tgx_005a1f8c);
         }
 
     }

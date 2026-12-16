@@ -17,15 +17,15 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004403D0
             void MenuView_UnusedHelpTextEditor_Prepare()
             {
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+                Menu* const menu = DAT_MenuHandlerState.currentMenu;
                 menu->xPosition = x;
                 menu->yPosition = y;
-                DAT_MenuHandlerState::instance.y = y;
-                DAT_MenuHandlerState::instance.x = x;
+                DAT_MenuHandlerState.y = y;
+                DAT_MenuHandlerState.x = x;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextEditorState_Func::bltTextToScreenIfNeedBe, DAT_TextEditorState::ptr)();
+                    OpenSHC::Text::TextEditorState_Func::bltTextToScreenIfNeedBe, (&DAT_TextEditorState))();
             }
 
         }

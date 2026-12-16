@@ -21,7 +21,7 @@ namespace UI {
                 return;
             }
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderBlendedBlackBox, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderBlendedBlackBox, (&DAT_TextureRenderCoreObject))(
                 this->drawStartX, this->drawStartY, this->drawEndX, this->drawEndY, blendStrengh);
         }
 

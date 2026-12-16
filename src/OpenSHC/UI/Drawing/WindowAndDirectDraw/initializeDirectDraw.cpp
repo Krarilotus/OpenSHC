@@ -137,7 +137,7 @@ namespace UI {
                     TRUE);
                 return FALSE;
             }
-            DAT_BinkControlState::instance.screenMenuSurfaceType_0x5c
+            DAT_BinkControlState.screenMenuSurfaceType_0x5c
                 = BinkDDSurfaceType(this->directDrawOffscreenSurfacePointer_screenMenu);
             this->surfDescBink_offSurfScreenMenu_0x104 = desc;
             if (this->directDrawOffscreenSurfacePointer_screenMenu->Lock(NULL, &desc, DDLOCK_WAIT, NULL) != DD_OK) {
@@ -162,7 +162,7 @@ namespace UI {
                     TRUE);
                 return FALSE;
             }
-            DAT_BinkControlState::instance.mapGameSurfaceType = BinkDDSurfaceType(*mapGameSurface);
+            DAT_BinkControlState.mapGameSurfaceType = BinkDDSurfaceType(*mapGameSurface);
             this->surfDescBink_offSurfMapGame = desc;
             if (this->directDrawOffscreenSurfacePointer_mapGame->Lock(NULL, &desc, DDLOCK_WAIT, NULL) != DD_OK) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::releaseSurfacesAndDirectDraw, this)(
@@ -185,14 +185,14 @@ namespace UI {
             MACRO_CALL(OpenSHC::UI::Drawing_Func::InitializeColors)();
 
             // The original reads these two fields through the global instance, not through this.
-            if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {
-                SetRect(&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN),
+            if (DAT_WindowAndDirectDraw.runGameAsExclusiveFullscreen) {
+                SetRect(&DAT_WindowAndDirectDraw.clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN),
                     GetSystemMetrics(SM_CYSCREEN));
                 return TRUE;
             }
-            GetClientRect(this->windowHandle, &DAT_WindowAndDirectDraw::instance.clientOnScreenCoords);
-            ClientToScreen(this->windowHandle, (LPPOINT)&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords.left);
-            ClientToScreen(this->windowHandle, (LPPOINT)&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords.right);
+            GetClientRect(this->windowHandle, &DAT_WindowAndDirectDraw.clientOnScreenCoords);
+            ClientToScreen(this->windowHandle, (LPPOINT)&DAT_WindowAndDirectDraw.clientOnScreenCoords.left);
+            ClientToScreen(this->windowHandle, (LPPOINT)&DAT_WindowAndDirectDraw.clientOnScreenCoords.right);
             UpdateWindow(this->windowHandle);
             return TRUE;
         }

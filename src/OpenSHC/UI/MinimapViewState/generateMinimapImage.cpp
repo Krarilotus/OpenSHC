@@ -18,7 +18,7 @@ namespace UI {
         byte* const colorIndices = (byte*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(tileCount);
         // the lowest bit of each channel (RGB565's green: the two lowest) is cleared, so close colours share an entry
         ushort colorMask;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             colorMask = (ushort) ~(1 << 11 | 3 << 5 | 1);
         } else {
             colorMask = (ushort) ~(1 << 10 | 1 << 5 | 1);
@@ -41,7 +41,7 @@ namespace UI {
             }
         nextTile:;
         }
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             for (int i = 0; i < colorCount; ++i) {
                 int const color = palette[i];
                 // red and green shifted down, not ~0x1f (~0x1f: quick_diff 0.8636 -> 0.7458)

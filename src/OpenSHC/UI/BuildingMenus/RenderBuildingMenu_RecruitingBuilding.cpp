@@ -14,7 +14,7 @@ namespace UI {
         {
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::createEntityForAssemblyPointsForActiveTabType,
-                DAT_BuildingsState::ptr)();
+                (&DAT_BuildingsState))();
         }
 
     }

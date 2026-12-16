@@ -21,14 +21,14 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00433200
             void MenuItemActionHandler_BuildMenu_SomeKeepAndGranaryCheckUnk(int param_1, ...)
             {
-                if (DAT_GameCore::instance.activeMenuTab.buildMenuTab != (BuildMenuTabType)49) {
+                if (DAT_GameCore.activeMenuTab.buildMenuTab != (BuildMenuTabType)49) {
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::singlePlayerHasKeepAndGranaryCheck,
-                        DAT_GameState::ptr)()
+                        (&DAT_GameState))()
                     > 0) {
-                    DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                    DAT_GameCore.buildmenuMenuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_HUNTERSHUT;
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                 }
             }

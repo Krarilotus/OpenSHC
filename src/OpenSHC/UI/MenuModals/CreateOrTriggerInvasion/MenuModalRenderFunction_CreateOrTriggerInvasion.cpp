@@ -15,7 +15,7 @@ namespace UI {
             {
                 // "Invasion"
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 46, x, y, width, height);
+                    (&DAT_PencilRenderCore))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 46, x, y, width, height);
             }
 
         }

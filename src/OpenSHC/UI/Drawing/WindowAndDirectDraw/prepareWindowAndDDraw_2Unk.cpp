@@ -24,7 +24,7 @@ namespace UI {
             if (this->drawingReady_0x0 != FALSE) {
                 dword const pendingBltMode = this->pendingBltMode;
                 this->pendingBltMode = 0;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                     this->byteSizeofScreenResolution, 0, (void*)((int)(this->surfacePointer_screenMenu)));
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, this)(1);
                 this->pendingBltMode = pendingBltMode;
@@ -56,11 +56,11 @@ namespace UI {
                 } while (this->drawingReady_0x0 == FALSE);
             }
             this->unk_resetViewportRelated = 2;
-            DAT_WindowAndDirectDraw::instance.pendingMenuRedraw = 1;
+            DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
             MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(0);
+                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, (&DAT_BinkControlState))(0);
             MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(1);
+                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, (&DAT_BinkControlState))(1);
         }
 
     }

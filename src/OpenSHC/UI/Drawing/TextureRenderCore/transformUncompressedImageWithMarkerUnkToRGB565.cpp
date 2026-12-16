@@ -13,7 +13,7 @@ namespace UI {
         void TextureRenderCore::transformUncompressedImageWithMarkerUnkToRGB565(int imageIndex)
         {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformRawWithMarkerUnkToRGB555To565,
-                this)(DAT_GMImageOffsets::instance[imageIndex], DAT_GMImageSizes::instance[imageIndex]);
+                this)(DAT_GMImageOffsets[imageIndex], DAT_GMImageSizes[imageIndex]);
         }
 
     }

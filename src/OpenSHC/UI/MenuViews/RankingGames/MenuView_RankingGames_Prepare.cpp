@@ -20,13 +20,13 @@ namespace UI {
             void MenuView_RankingGames_Prepare()
             {
                 MACRO_CALL(OpenSHC::UI::MenuItems::RankingGames_Func::Skirmish_PrepareLeaderboardView)();
-                DAT_00ed27a0::instance = 0;
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+                DAT_00ed27a0 = 0;
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
                 // "frontend_combat3.tgx"
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_frontend_combat3_tgx_005a2134);
+                    (&DAT_TextureRenderCoreObject))(s_frontend_combat3_tgx_005a2134);
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
-                DAT_StoredGameMode::instance = DAT_GameSynchronyState::instance.currentGameMode;
+                DAT_StoredGameMode = DAT_GameSynchronyState.currentGameMode;
             }
 
         }

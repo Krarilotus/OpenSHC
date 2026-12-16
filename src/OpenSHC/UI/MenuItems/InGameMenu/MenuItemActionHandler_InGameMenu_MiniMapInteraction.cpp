@@ -23,33 +23,33 @@ namespace UI {
         void InGameMenu::MenuItemActionHandler_InGameMenu_MiniMapInteraction(int mouseButtonUnk, ...)
         {
             if (mouseButtonUnk == 2
-                && (DAT_GameCore::instance.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
-                    || DAT_TileMapState::instance.shiftRelated0or3 != 1)) {
-                DAT_StopHandlingMenuItems::instance = 0;
+                && (DAT_GameCore.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS
+                    || DAT_TileMapState.shiftRelated0or3 != 1)) {
+                DAT_StopHandlingMenuItems = 0;
                 return;
             }
             // no scrolling while a wall, stair or crenel is being dragged out
-            if ((DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_WALL
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_WOODWALL
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_STAIR
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_CRENAL)
-                && DAT_MouseState::instance.leftClickState) {
+            if ((DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_WALL
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_WOODWALL
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_STAIR
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_CRENAL)
+                && DAT_MouseState.leftClickState) {
                 return;
             }
-            if (DAT_MouseState::instance.selectionBoxState != 0) {
+            if (DAT_MouseState.selectionBoxState != 0) {
                 return;
             }
-            if (DAT_GameCore::instance.isBinkVideoPlaying) {
+            if (DAT_GameCore.isBinkVideoPlaying) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition2::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                    (&DAT_MenuModalComposition2))(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 return;
             }
-            if (DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying) {
+            if (DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying) {
                 return;
             }
-            DAT_00ed31d0::instance = 200;
+            DAT_00ed31d0 = 200;
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::MinimapViewState_Func::scrollViewportToMinimapClick, DAT_MinimapViewState::ptr)();
+                OpenSHC::UI::MinimapViewState_Func::scrollViewportToMinimapClick, (&DAT_MinimapViewState))();
         }
 
     }

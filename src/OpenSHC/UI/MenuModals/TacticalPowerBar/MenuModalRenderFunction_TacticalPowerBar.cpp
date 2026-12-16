@@ -25,24 +25,24 @@ namespace UI {
         void TacticalPowerBar::MenuModalRenderFunction_TacticalPowerBar(int x, int y, int width, int height)
         {
             int barFillHeight
-                = (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                = (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                           .tacticalPowersBarLevel
                       * 308)
                 / 7000;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                x + 40, y - 10, x + 45, y + 302, COL_BLACK::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                x + 40, y - 10, x + 45, y + 302, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                x + 42, y - barFillHeight + 300, x + 43, y + 300, COL_WHITE::instance.shortValue);
-            if (DAT_TacticalPowersHelpTextDisplayBool::instance) {
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, (&DAT_PencilRenderCore))(
+                x + 40, y - 10, x + 45, y + 302, COL_BLACK.shortValue);
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, (&DAT_PencilRenderCore))(
+                x + 40, y - 10, x + 45, y + 302, COL_VERY_SOFT_YELLOW.shortValue);
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, (&DAT_PencilRenderCore))(
+                x + 42, y - barFillHeight + 300, x + 43, y + 300, COL_WHITE.shortValue);
+            if (DAT_TacticalPowersHelpTextDisplayBool) {
                 // "Click on an Icon to use Tactical Powers"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, (&DAT_TextManagerObject))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_EXTREME_DEMO, 7),
+                        (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_EXTREME_DEMO, 7),
                     x - 200, y + 250, 195, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 18, 0);
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 468, x - 27, y + 267);
+                    (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 468, x - 27, y + 267);
             }
         }
 

@@ -14,12 +14,12 @@ namespace UI {
             void MenuView_General_DoEveryFrame_FirstGfxCentered()
             {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                    DAT_TextureRenderCoreObject::ptr)(0,
-                    (DAT_WindowAndDirectDraw::instance.resolutionX
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
+                    (&DAT_TextureRenderCoreObject))(0,
+                    (DAT_WindowAndDirectDraw.resolutionX
+                        - DAT_TextureRenderCoreObject.loadedGfxArray[0].width)
                         / 2,
-                    (DAT_WindowAndDirectDraw::instance.resolutionY
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
+                    (DAT_WindowAndDirectDraw.resolutionY
+                        - DAT_TextureRenderCoreObject.loadedGfxArray[0].height)
                         / 2);
             }
 

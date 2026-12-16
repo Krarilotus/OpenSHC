@@ -26,58 +26,58 @@ namespace UI {
         {
             switch (param_1) {
             case 37:
-                if (!DAT_MapPropertiesState::instance.flag) {
-                    if (DAT_MapPropertiesState::instance.value == 0xffffffff) {
+                if (!DAT_MapPropertiesState.flag) {
+                    if (DAT_MapPropertiesState.value == 0xffffffff) {
                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::removeEventAtIndex,
-                            DAT_MapPropertiesState::ptr)(DAT_MapPropertiesState::instance.currentEventID);
+                            (&DAT_MapPropertiesState))(DAT_MapPropertiesState.currentEventID);
                     } else {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .header.year = atol(MACRO_CALL_MEMBER(
-                            Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(11));
+                            Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(11));
                     }
                     MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
-                    MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, DAT_MapPropertiesState::ptr)();
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(15);
+                        (&DAT_MenuModalComposition1))(UI::Enums::MMT_NONE, FALSE);
+                    MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, (&DAT_MapPropertiesState))();
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(15);
                     return;
                 }
-                if (DAT_MapPropertiesState::instance.flag == 1) {
-                    if (DAT_MapPropertiesState::instance.value == 0xffffffff) {
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.flag == 1) {
+                    if (DAT_MapPropertiesState.value == 0xffffffff) {
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.actionData = -1;
                     }
                     MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NEW_EVENT_ACTION, FALSE);
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(15);
+                        (&DAT_MenuModalComposition1))(UI::Enums::MMT_NEW_EVENT_ACTION, FALSE);
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(15);
                     return;
                 }
-                DAT_GameCore::instance.descriptionStringTableIndex = DAT_MapPropertiesState::instance.value;
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+                DAT_GameCore.descriptionStringTableIndex = DAT_MapPropertiesState.value;
+                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
                     UI::Enums::MMT_NONE, FALSE);
-                DAT_MenuView_TriggerPrepare::instance = TRUE;
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(15);
+                DAT_MenuView_TriggerPrepare = TRUE;
+                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(15);
                 return;
             case 19:
-                if (DAT_MapPropertiesState::instance.flag) {
+                if (DAT_MapPropertiesState.flag) {
                     return;
                 }
-                MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::removeEventAtIndex, DAT_MapPropertiesState::ptr)(
-                    DAT_MapPropertiesState::instance.currentEventID);
-                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
+                MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::removeEventAtIndex, (&DAT_MapPropertiesState))(
+                    DAT_MapPropertiesState.currentEventID);
+                MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, (&DAT_MenuModalComposition1))(
                     UI::Enums::MMT_NONE, FALSE);
-                MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, DAT_MapPropertiesState::ptr)();
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(15);
+                MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, (&DAT_MapPropertiesState))();
+                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(15);
                 return;
             case -1:
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                     .header.month
-                    = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                           .header.month
                     + 1;
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .header.month
                     >= 12) {
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .header.month = 0;
                 }
                 return;

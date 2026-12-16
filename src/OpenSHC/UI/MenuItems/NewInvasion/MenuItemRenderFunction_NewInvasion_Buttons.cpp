@@ -82,23 +82,23 @@ namespace UI {
             case -1:
                 // the event's month, in full
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                    (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
                         OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .header.month
                             + 12,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6,
                         OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, (&DAT_TextManagerObject))(
                     OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .header.month
                         + 12,
-                    DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
+                    DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6,
                     OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                 return;
             case 9:
@@ -109,18 +109,18 @@ namespace UI {
             case 221:
             case 222:
                 // the invader: rat, snake, pig, wolf, other, crusader or arabian
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.invasion.crusaderArabian
                     == invaderIndex) {
-                    DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    DAT_ButtonCurrentlyInteracting = TRUE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // y before x: x first, or both written in the call, loses the match
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, button),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     return;
                 }

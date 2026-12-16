@@ -13,7 +13,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00466E00
         void BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk()
         {
-            DAT_EnoughGoldForRequestedUnit::instance = TRUE;
+            DAT_EnoughGoldForRequestedUnit = TRUE;
         }
 
     }

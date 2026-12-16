@@ -11,9 +11,9 @@ namespace UI {
         {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, this)();
             // The 4x4 pattern tiled over the whole screen
-            for (this->currentY = 0; this->currentY < DAT_WindowAndDirectDraw::instance.resolutionY;
+            for (this->currentY = 0; this->currentY < DAT_WindowAndDirectDraw.resolutionY;
                 this->currentY += 4) {
-                for (this->currentX = 0; this->currentX < DAT_WindowAndDirectDraw::instance.resolutionX;
+                for (this->currentX = 0; this->currentX < DAT_WindowAndDirectDraw.resolutionX;
                     this->currentX += 4) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawPixelPattern4x4, this)(
                         this->currentX, this->currentY);

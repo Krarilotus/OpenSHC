@@ -20,7 +20,7 @@ namespace UI {
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged)
             {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawScrollbar,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance,
+                    (&DAT_PencilRenderCore))(DAT_ButtonX, DAT_ButtonY, DAT_ButtonH,
                     thumbYPos, isDragged, thumbHeight, 0);
             }
 

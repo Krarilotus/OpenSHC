@@ -18,7 +18,7 @@ namespace UI {
             }
             RECT sourceRect;
             RECT destinationRect;
-            int const cameraOffsetX = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
+            int const cameraOffsetX = DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
             if (!this->NOTSelfBufferOrWindowMode_0xf8) {
                 sourceRect.left = windowedX - 32;
                 sourceRect.top = windowedY - 8;
@@ -27,9 +27,9 @@ namespace UI {
                 destinationRect.right = this->clientOnScreenCoords.left - cameraOffsetX + windowedWidth + 32;
                 destinationRect.left = this->clientOnScreenCoords.left - cameraOffsetX + windowedX - 32;
                 destinationRect.top = this->clientOnScreenCoords.top
-                    - DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY + windowedY - 8;
+                    - DAT_ViewportRenderState.viewportState.currentCameraOffsetY + windowedY - 8;
                 destinationRect.bottom = this->clientOnScreenCoords.top
-                    - DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY + windowedHeigth + 8;
+                    - DAT_ViewportRenderState.viewportState.currentCameraOffsetY + windowedHeigth + 8;
             } else {
                 sourceRect.left = 0;
                 sourceRect.top = 0;

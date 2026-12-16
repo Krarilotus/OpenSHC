@@ -26,53 +26,53 @@ namespace UI {
                 if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                     return;
                 }
-                if (DAT_MouseState::instance.rightClickStop) {
+                if (DAT_MouseState.rightClickStop) {
                     MACRO_CALL(OpenSHC::UI::Credits_Func::StopCreditsPlaybackAndSounds)();
                 }
-                if (DAT_MouseState::instance.leftClickStart) {
+                if (DAT_MouseState.leftClickStart) {
                     MACRO_CALL(OpenSHC::UI::Credits_Func::EndCreditsSegmentAndAdvanceToNext)();
                 }
                 MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
-                if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
+                if (DAT_UnknownBinkIndex < DAT_UnknownBinkCount) {
                     MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
                 }
-                ++INT_00ed3144::instance;
-                if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
+                ++INT_00ed3144;
+                if (DAT_UnknownBinkIndex < DAT_UnknownBinkCount) {
                     return;
                 }
 
                 // the sequence is over: on to the next view
                 // mission 1000: the intro sequence
-                if (DAT_GameCore::instance.missionNumber1to20 == 1000) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                if (DAT_GameCore.missionNumber1to20 == 1000) {
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_INTRO_VIDEO, 0);
                     return;
                 }
-                if (DAT_GameCore::instance.section1066 == 2) {
+                if (DAT_GameCore.section1066 == 2) {
                     // past mission 21 first (<= 21 first: quick_diff 0.9057 -> 0.8113)
-                    if (DAT_GameCore::instance.missionNumber1to20 > 21) {
-                        if (INT_00ed3114::instance != 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                    if (DAT_GameCore.missionNumber1to20 > 21) {
+                        if (INT_00ed3114 != 0) {
+                            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                                 OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
                             return;
                         }
                         // the end credits (switchToMenuView then plays music 38 instead of 15)
-                        INT_00b95954::instance = 1;
-                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                        INT_00b95954 = 1;
+                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                             OpenSHC::UI::Enums::MVT_CREDITS, 0);
                         return;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
-                    DAT_GameCore::instance.section1066 = 0;
+                    DAT_GameCore.section1066 = 0;
                     return;
                 }
-                if (DAT_GameCore::instance.missionNumber1to20 == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                if (DAT_GameCore.missionNumber1to20 == 1) {
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_UNKNOWN_27_CAMPAIGNUnk, 0);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
             }
 

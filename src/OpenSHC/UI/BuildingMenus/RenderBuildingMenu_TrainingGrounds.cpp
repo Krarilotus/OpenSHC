@@ -21,10 +21,10 @@ namespace UI {
     void BuildingMenus::RenderBuildingMenu_TrainingGrounds()
     {
         // "Training Ground"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TRAINING_GROUND, 0),
-            DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT, 0,
+                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_TRAINING_GROUND, 0),
+            DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0,
             17, FALSE, 0);
     }
 

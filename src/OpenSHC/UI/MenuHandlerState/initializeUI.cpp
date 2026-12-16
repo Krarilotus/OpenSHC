@@ -20,9 +20,9 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::loadMenuElements, pair->menuAddress)(0);
         }
         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::prepareButtonAndAlphaSurface,
-            AlphaAndButtonSurfaceObj::ptr)();
+            (&AlphaAndButtonSurfaceObj))();
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::MenuModalComposition_Func::loadAllMenuElementsOfMenuModals, DAT_MenuModalComposition1::ptr)();
+            OpenSHC::UI::MenuModalComposition_Func::loadAllMenuElementsOfMenuModals, (&DAT_MenuModalComposition1))();
     }
 
 }

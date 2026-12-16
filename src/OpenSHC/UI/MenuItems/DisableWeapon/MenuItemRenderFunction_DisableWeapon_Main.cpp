@@ -33,8 +33,8 @@ namespace UI {
                 // One unsigned test for 0..7 (button >= 0 && button <= 7: reccmp 100.0% -> 90.0%)
                 if ((uint)button <= 7) {
                     // Button 1 moves down a pixel while hovered; its icon stays where it was.
-                    if (button == 1 && DAT_ButtonCurrentlyInteracting::instance) {
-                        ++DAT_ButtonY::instance;
+                    if (button == 1 && DAT_ButtonCurrentlyInteracting) {
+                        ++DAT_ButtonY;
                         iconOffsetY = -1;
                     }
                     MACRO_CALL(General_Func::
@@ -43,32 +43,32 @@ namespace UI {
                     // Break to the icon, then return (the return first: quick_diff 0.8889 -> 0.7527)
                     switch (button) {
                     case 0:
-                        if (!DAT_MapPropertiesState::instance.SEC_XbowProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_XbowProducible_save) {
                             break;
                         }
                         return;
                     case 1:
-                        if (!DAT_MapPropertiesState::instance.SEC_PikeProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_PikeProducible_save) {
                             break;
                         }
                         return;
                     case 2:
-                        if (!DAT_MapPropertiesState::instance.SEC_SwordProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_SwordProducible_save) {
                             break;
                         }
                         return;
                     case 3:
-                        if (!DAT_MapPropertiesState::instance.SEC_BowProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_BowProducible_save) {
                             break;
                         }
                         return;
                     case 4:
-                        if (!DAT_MapPropertiesState::instance.SEC_SpearProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_SpearProducible_save) {
                             break;
                         }
                         return;
                     case 5:
-                        if (!DAT_MapPropertiesState::instance.SEC_MaceProducible_save) {
+                        if (!DAT_MapPropertiesState.SEC_MaceProducible_save) {
                             break;
                         }
                         return;
@@ -77,39 +77,39 @@ namespace UI {
                         break;
                     }
                     if (button != 0) {
-                        DAT_ButtonX::instance -= 4;
+                        DAT_ButtonX -= 4;
                     }
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45,
-                        DAT_ButtonX::instance + 6, DAT_ButtonY::instance + iconOffsetY - 5, 12);
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45,
+                        DAT_ButtonX + 6, DAT_ButtonY + iconOffsetY - 5, 12);
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
                 if (button == -3) {
                     // "Exit"
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        (&AlphaAndButtonSurfaceObj))(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // One call per colour (one call with a colour local: quick_diff 0.8889 -> 0.7839)
                     // The position in each branch (once, before the test: quick_diff 0.8889 -> 0.8788)
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
-                        int const textY = DAT_ButtonY::instance + 6;
-                        int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        int const textY = DAT_ButtonY + 6;
+                        int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                            OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
+                                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
                             textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
                             0);
                     } else {
-                        int const textY = DAT_ButtonY::instance + 6;
-                        int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
+                        int const textY = DAT_ButtonY + 6;
+                        int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                            OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
+                                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 3),
                             textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                             0);
                     }

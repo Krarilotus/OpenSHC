@@ -28,49 +28,49 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0042F010
     void Helpers::InitializeBasicMap()
     {
-        DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-        DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+        DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
         // "frontend_builder2.tgx"
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, (&DAT_TextureRenderCoreObject))(
             s_frontend_builder2_tgx_005a206c);
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearMapAndTimeAndPlayerData, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearSignpostData, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::resetHeightAndMapBorders, DAT_TileMapState::ptr)(
-            DAT_TileMapState::instance.mapSize);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearMapAndTimeAndPlayerData, (&DAT_GameState))();
+        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearSignpostData, (&DAT_GameState))();
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::setupAllMapSections, (&DAT_TileMapState))();
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::resetHeightAndMapBorders, (&DAT_TileMapState))(
+            DAT_TileMapState.mapSize);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkageLayerForEachBuildingAtEachTile,
-            DAT_PathFindingState::ptr)();
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateSeparateAreaTileMap, DAT_PathFindingState::ptr)(
+            (&DAT_PathFindingState))();
+        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateSeparateAreaTileMap, (&DAT_PathFindingState))(
             1);
         MACRO_CALL_MEMBER(
-            Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings, DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::forceFullTileMapRedraw, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setTileColorsDependingOnMapSize, DAT_MinimapViewState::ptr)(
+            Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings, (&DAT_BuildingsState))();
+        MACRO_CALL_MEMBER(Map::TileMapState_Func::forceFullTileMapRedraw, (&DAT_TileMapState))();
+        MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setTileColorsDependingOnMapSize, (&DAT_MinimapViewState))(
             0, 100);
-        MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize, DAT_MinimapViewState::ptr)(
+        MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize, (&DAT_MinimapViewState))(
             0, 100);
-        DAT_GameState::instance.mapAndTime.editScenarioExtraOptions = 0;
+        DAT_GameState.mapAndTime.editScenarioExtraOptions = 0;
         MACRO_CALL_MEMBER(
-            OpenSHC::Rendering::ViewportRenderState_Func::setViewportBasedOnMapSize, DAT_ViewportRenderState::ptr)();
-        DAT_GameCore::instance.descriptionUseStringTable = 0;
-        DAT_GameCore::instance.temporaryTextBufferOfSize1000[0] = '\0';
-        DAT_TileMapState::instance.unitPlacementCount = 1;
+            OpenSHC::Rendering::ViewportRenderState_Func::setViewportBasedOnMapSize, (&DAT_ViewportRenderState))();
+        DAT_GameCore.descriptionUseStringTable = 0;
+        DAT_GameCore.temporaryTextBufferOfSize1000[0] = '\0';
+        DAT_TileMapState.unitPlacementCount = 1;
         MACRO_CALL_MEMBER(
-            Map::MapPropertiesState_Func::setStartingYearAndStartingResources, DAT_MapPropertiesState::ptr)();
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::clearAnimalSpawnLocationsUnk, DAT_TribesState::ptr)();
-        DAT_GameCore::instance.mapU4Int3_balanced = 0;
+            Map::MapPropertiesState_Func::setStartingYearAndStartingResources, (&DAT_MapPropertiesState))();
+        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::clearAnimalSpawnLocationsUnk, (&DAT_TribesState))();
+        DAT_GameCore.mapU4Int3_balanced = 0;
         for (int i = 0; i < 7; ++i) {
-            DAT_MapPropertiesState::instance.barracksRecruitability.array.barracksRecruitability[i] = 1;
-            DAT_MapPropertiesState::instance.SEC_MercRecruitable[i] = 1;
+            DAT_MapPropertiesState.barracksRecruitability.array.barracksRecruitability[i] = 1;
+            DAT_MapPropertiesState.SEC_MercRecruitable[i] = 1;
         }
-        DAT_MapPropertiesState::instance.SEC_XbowProducible_save = 1;
-        DAT_MapPropertiesState::instance.SEC_BowProducible_save = 1;
-        DAT_MapPropertiesState::instance.SEC_PikeProducible_save = 1;
-        DAT_MapPropertiesState::instance.SEC_SpearProducible_save = 1;
-        DAT_MapPropertiesState::instance.SEC_SwordProducible_save = 1;
-        DAT_MapPropertiesState::instance.SEC_MaceProducible_save = 1;
-        DAT_GameCore::instance.mapU4Int1 = 0;
+        DAT_MapPropertiesState.SEC_XbowProducible_save = 1;
+        DAT_MapPropertiesState.SEC_BowProducible_save = 1;
+        DAT_MapPropertiesState.SEC_PikeProducible_save = 1;
+        DAT_MapPropertiesState.SEC_SpearProducible_save = 1;
+        DAT_MapPropertiesState.SEC_SwordProducible_save = 1;
+        DAT_MapPropertiesState.SEC_MaceProducible_save = 1;
+        DAT_GameCore.mapU4Int1 = 0;
         MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
     }
 

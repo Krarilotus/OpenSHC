@@ -15,17 +15,17 @@ namespace UI {
                 *minValue = 0;
                 *maxValue = 120;
                 *currentValue
-                    = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                           .data.invasion.repeatMonths;
                 return;
             case 2:
             case 3:
-                DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                     .data.invasion.repeatMonths = *currentValue;
                 return;
             case 4:
                 *currentValue
-                    = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                    = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                           .data.invasion.repeatMonths;
                 *maxValue = 120;
             }

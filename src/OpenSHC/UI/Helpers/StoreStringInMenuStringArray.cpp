@@ -13,14 +13,14 @@ namespace UI {
     void Helpers::StoreStringInMenuStringArray(char* textToStore)
     {
         int const maxStrings
-            = sizeof(DAT_ArrayOfStoredMenuStrings::instance) / sizeof(DAT_ArrayOfStoredMenuStrings::instance[0]);
-        if (DAT_NumberOfStoredMenuStrings::instance >= maxStrings) {
+            = sizeof(DAT_ArrayOfStoredMenuStrings) / sizeof(DAT_ArrayOfStoredMenuStrings[0]);
+        if (DAT_NumberOfStoredMenuStrings >= maxStrings) {
             return;
         }
-        if (strlen(textToStore) > sizeof(DAT_ArrayOfStoredMenuStrings::instance[0]) - 1) {
+        if (strlen(textToStore) > sizeof(DAT_ArrayOfStoredMenuStrings[0]) - 1) {
             return;
         }
-        strcpy(DAT_ArrayOfStoredMenuStrings::instance[DAT_NumberOfStoredMenuStrings::instance++], textToStore);
+        strcpy(DAT_ArrayOfStoredMenuStrings[DAT_NumberOfStoredMenuStrings++], textToStore);
     }
 
 }

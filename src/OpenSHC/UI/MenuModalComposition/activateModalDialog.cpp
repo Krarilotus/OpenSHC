@@ -24,14 +24,14 @@ namespace UI {
     void MenuModalComposition::activateModalDialog(MenuModalType menuModalID, BOOLEnum retainOther)
     {
         if (!retainOther && this->slot == 0
-            && DAT_MenuTextInputState::instance.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
+            && DAT_MenuTextInputState.currentModalDialog != OpenSHC::UI::Enums::MMT_NO_MENU) {
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
+                OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, (&DAT_MenuTextInputState))();
         }
         if (this->activeModalDialogID == OpenSHC::UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE) {
             this->activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
             if (MACRO_CALL_MEMBER(
-                    OpenSHC::Rendering::Bink::AIMessageQueue_Func::playNextStoredAIMessage, DAT_VideoBikQueue::ptr)()) {
+                    OpenSHC::Rendering::Bink::AIMessageQueue_Func::playNextStoredAIMessage, (&DAT_VideoBikQueue))()) {
                 return;
             }
         }
@@ -49,29 +49,29 @@ namespace UI {
             this->modalMenu.width = ((this->modalMenu.width - 1) / 24 + 1) * 24;
             this->modalMenu.height = ((this->modalMenu.height - 1) / 24 + 1) * 24;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, (&DAT_GameCore))()) {
             if (this->modalMenu.x == -1) {
-                this->modalMenu.x = DAT_WindowAndDirectDraw::instance.gameResolutionX / 2 - this->modalMenu.width / 2;
+                this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX / 2 - this->modalMenu.width / 2;
             } else {
-                this->modalMenu.x += (DAT_WindowAndDirectDraw::instance.gameResolutionX - 800) / 2;
+                this->modalMenu.x += (DAT_WindowAndDirectDraw.gameResolutionX - 800) / 2;
             }
             if (this->modalMenu.y == -1) {
                 // centred over the map, above the 128 pixel high menu bar
                 this->modalMenu.y
-                    = (DAT_WindowAndDirectDraw::instance.gameResolutionY - 128) / 2 - this->modalMenu.height / 2;
+                    = (DAT_WindowAndDirectDraw.gameResolutionY - 128) / 2 - this->modalMenu.height / 2;
             } else {
-                this->modalMenu.y += (DAT_WindowAndDirectDraw::instance.gameResolutionY - 600) / 2;
+                this->modalMenu.y += (DAT_WindowAndDirectDraw.gameResolutionY - 600) / 2;
             }
         } else {
             if (this->modalMenu.x == -1) {
-                this->modalMenu.x = DAT_WindowAndDirectDraw::instance.gameResolutionX / 2 - this->modalMenu.width / 2;
+                this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX / 2 - this->modalMenu.width / 2;
             } else {
-                this->modalMenu.x += (DAT_WindowAndDirectDraw::instance.gameResolutionX - 800) / 2;
+                this->modalMenu.x += (DAT_WindowAndDirectDraw.gameResolutionX - 800) / 2;
             }
             if (this->modalMenu.y == -1) {
-                this->modalMenu.y = DAT_WindowAndDirectDraw::instance.gameResolutionY / 2 - this->modalMenu.height / 2;
+                this->modalMenu.y = DAT_WindowAndDirectDraw.gameResolutionY / 2 - this->modalMenu.height / 2;
             } else {
-                this->modalMenu.y += (DAT_WindowAndDirectDraw::instance.gameResolutionY - 600) / 2;
+                this->modalMenu.y += (DAT_WindowAndDirectDraw.gameResolutionY - 600) / 2;
             }
         }
         this->disappearAfter = 32;

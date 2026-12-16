@@ -51,14 +51,14 @@ namespace UI {
                         }
                     }
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, picture,
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, picture,
                         x + xPos, y + yPos, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, picture + 3, blendStrength);
                 }
             }
             // The background always goes on the global pencil, not on this one.
             // Half-way to full strength (32); * 16 / 32 gives the original's shl / sar, where / 2 doesn't.
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                DAT_PencilRenderCore::ptr)(xPos + BORDER_TILE_SIZE, yPos + BORDER_TILE_SIZE,
+                (&DAT_PencilRenderCore))(xPos + BORDER_TILE_SIZE, yPos + BORDER_TILE_SIZE,
                 xPos + width - BORDER_TILE_SIZE - 1, yPos + height - BORDER_TILE_SIZE - 1,
                 (blendStrength - 32) * 16 / 32 + 32);
         }

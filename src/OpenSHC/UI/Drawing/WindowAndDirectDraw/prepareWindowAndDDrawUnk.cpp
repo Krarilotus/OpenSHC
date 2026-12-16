@@ -36,11 +36,11 @@ namespace UI {
             }
             this->unk_resetViewportRelated = 2;
             // The original writes this field through the global instance, not through this.
-            DAT_WindowAndDirectDraw::instance.pendingMenuRedraw = 1;
+            DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
             MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(0);
+                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, (&DAT_BinkControlState))(0);
             MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(1);
+                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, (&DAT_BinkControlState))(1);
         }
 
     }

@@ -18,34 +18,34 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00424990
         void IntroLogos::MenuItemActionHandler_IntroLogos_General(int unused, ...)
         {
-            if (DAT_MouseState::instance.leftClickStart) {
-                BOOLEnum_00b98404::instance = TRUE;
+            if (DAT_MouseState.leftClickStart) {
+                BOOLEnum_00b98404 = TRUE;
                 return;
             }
             // a click (press, then release) skips to the next logo, and after the second one to the video
-            if (!DAT_MouseState::instance.draggingStopped || !BOOLEnum_00b98404::instance) {
+            if (!DAT_MouseState.draggingStopped || !BOOLEnum_00b98404) {
                 return;
             }
-            BOOLEnum_00b98404::instance = FALSE;
-            if (DAT_IntroStep::instance == 0) {
-                DAT_IntroTransitionStep::instance = 0;
-                DAT_IntroBlendStrength::instance = 0;
-                DAT_IntroStep::instance = 1;
-                DAT_IntroTimestamp::instance = timeGetTime();
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            BOOLEnum_00b98404 = FALSE;
+            if (DAT_IntroStep == 0) {
+                DAT_IntroTransitionStep = 0;
+                DAT_IntroBlendStrength = 0;
+                DAT_IntroStep = 1;
+                DAT_IntroTimestamp = timeGetTime();
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
                 return;
             }
-            if (DAT_IntroStep::instance == 1) {
-                DAT_IntroTransitionStep::instance = 0;
-                DAT_IntroBlendStrength::instance = 0;
-                DAT_IntroStep::instance = 2;
-                DAT_IntroTimestamp::instance = timeGetTime();
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            if (DAT_IntroStep == 1) {
+                DAT_IntroTransitionStep = 0;
+                DAT_IntroBlendStrength = 0;
+                DAT_IntroStep = 2;
+                DAT_IntroTimestamp = timeGetTime();
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                 OpenSHC::UI::Enums::MVT_INTRO_VIDEO, 0);
         }
 

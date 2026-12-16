@@ -12,8 +12,8 @@ namespace UI {
         void TextureRenderCore::transformTgxCompressedImageToRGB565(int imageIndex)
         {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformTgxFromRGB555ToRGB565, this)(
-                (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets::instance[imageIndex]),
-                DAT_GMImageSizes::instance[imageIndex]);
+                (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets[imageIndex]),
+                DAT_GMImageSizes[imageIndex]);
         }
 
     }

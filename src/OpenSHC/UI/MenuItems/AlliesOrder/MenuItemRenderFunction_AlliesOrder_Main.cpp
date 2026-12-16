@@ -41,21 +41,21 @@ namespace UI {
             if (button >= 10) {
                 // the dialog's other buttons; hovered, 10 and 11 set the tooltip
                 if (button == 10) {
-                    DAT_00df5200::instance = 0;
+                    DAT_00df5200 = 0;
                 }
                 MACRO_CALL(
                     OpenSHC::UI::Drawing_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
-                if (DAT_ButtonCurrentlyInteracting::instance) {
+                if (DAT_ButtonCurrentlyInteracting) {
                     if (button == 10) {
                         // "Clear Orders"
-                        DAT_00df5200::instance = OpenSHC::DE::SHCDE::TEXT_ALLIES;
-                        DAT_00df51fc::instance = 8;
+                        DAT_00df5200 = OpenSHC::DE::SHCDE::TEXT_ALLIES;
+                        DAT_00df51fc = 8;
                         return;
                     }
                     if (button == 11) {
                         // "Defend Me"
-                        DAT_00df5200::instance = OpenSHC::DE::SHCDE::TEXT_ALLIES;
-                        DAT_00df51fc::instance = 9;
+                        DAT_00df5200 = OpenSHC::DE::SHCDE::TEXT_ALLIES;
+                        DAT_00df51fc = 9;
                         return;
                     }
                 }
@@ -63,55 +63,55 @@ namespace UI {
             // buttons 1 to 6 are the enemies' portraits; button turns into the row, then the player (one register)
             if (button <= 6 && button != -1) {
                 --button;
-                if (button >= DAT_EnemyArrayIndex::instance) {
+                if (button >= DAT_EnemyArrayIndex) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                        DAT_ButtonX::instance + 71, DAT_ButtonY::instance + 71, COL_BLACK::instance.shortValue);
+                        (&DAT_PencilRenderCore))(DAT_ButtonX, DAT_ButtonY,
+                        DAT_ButtonX + 71, DAT_ButtonY + 71, COL_BLACK.shortValue);
                 } else {
-                    button = DAT_RequestedGoodsByWhoArray::instance[button + 1];
+                    button = DAT_RequestedGoodsByWhoArray[button + 1];
                     int ai = 0;
-                    if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[button] == -1) {
-                        ai = DAT_GameSynchronyState::instance.currentAIArray[button];
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[button] == -1) {
+                        ai = DAT_GameSynchronyState.currentAIArray[button];
                     }
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, button + 546,
-                        DAT_ButtonX::instance, DAT_ButtonY::instance);
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, button + 546,
+                        DAT_ButtonX, DAT_ButtonY);
                     if (ai == 0) {
                         // a human: the lord's icon, or the own face
-                        if (DAT_GameCore::instance.lordIcons[button] == 0) {
+                        if (DAT_GameCore.lordIcons[button] == 0) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
-                        } else if (DAT_GameCore::instance.lordIcons[button] == 1) {
+                                (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
+                                DAT_ButtonX, DAT_ButtonY);
+                        } else if (DAT_GameCore.lordIcons[button] == 1) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 540,
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
-                        } else if (DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[button + 19] > 0) {
+                                (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 540,
+                                DAT_ButtonX, DAT_ButtonY);
+                        } else if (DAT_TextureRenderCoreObject.bitmapFaceSizes[button + 19] > 0) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541,
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
+                                (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541,
+                                DAT_ButtonX, DAT_ButtonY);
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace,
-                                DAT_TextureRenderCoreObject::ptr)(
-                                button + 19, DAT_ButtonX::instance + 4, DAT_ButtonY::instance + 4);
+                                (&DAT_TextureRenderCoreObject))(
+                                button + 19, DAT_ButtonX + 4, DAT_ButtonY + 4);
                         }
                     } else {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, ai + 522,
-                            DAT_ButtonX::instance, DAT_ButtonY::instance);
+                            (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, ai + 522,
+                            DAT_ButtonX, DAT_ButtonY);
                     }
-                    if (DAT_ButtonCurrentlyInteracting::instance) {
+                    if (DAT_ButtonCurrentlyInteracting) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
-                            DAT_ButtonX::instance - 6, DAT_ButtonY::instance - 6,
+                            (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
+                            DAT_ButtonX - 6, DAT_ButtonY - 6,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 513, 0);
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 574,
-                            DAT_ButtonX::instance - 10, DAT_ButtonY::instance - 8,
+                            (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 574,
+                            DAT_ButtonX - 10, DAT_ButtonY - 8,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 575, 0);
                         // "Attack"
-                        DAT_00df5200::instance = OpenSHC::DE::SHCDE::TEXT_ALLIES;
-                        DAT_00df51fc::instance = 10;
-                        DAT_00df51f8::instance = button;
+                        DAT_00df5200 = OpenSHC::DE::SHCDE::TEXT_ALLIES;
+                        DAT_00df51fc = 10;
+                        DAT_00df51f8 = button;
                     }
                 }
             }
@@ -119,34 +119,34 @@ namespace UI {
                 return;
             }
             // -1 draws the tooltip set by the hovered button, for a portrait with the player's name
-            if (DAT_00df5200::instance == 0) {
+            if (DAT_00df5200 == 0) {
                 return;
             }
-            int const x = DAT_ButtonX::instance;
-            int const y = DAT_ButtonY::instance;
-            DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
+            int const x = DAT_ButtonX;
+            int const y = DAT_ButtonY;
+            DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    (OpenSHC::DE::SHCDE::eTextSections)DAT_00df5200::instance, DAT_00df51fc::instance),
+                    OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, (&DAT_TextManagerObject))(
+                    (OpenSHC::DE::SHCDE::eTextSections)DAT_00df5200, DAT_00df51fc),
                 x, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
-            if (DAT_00df51fc::instance == 10) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[DAT_00df51f8::instance] != -1) {
+            if (DAT_00df51fc == 10) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_00df51f8] != -1) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df51f8::instance], x + 5, y,
+                        OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, (&DAT_TextManagerObject))(
+                        DAT_GameSynchronyState.DAT_PlayerNames[DAT_00df51f8], x + 5, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, TRUE, 0);
-                    DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     return;
                 }
                 // the AI's name
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText, (&DAT_TextManagerObject))(
                     OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
-                    DAT_GameSynchronyState::instance.currentAIArray[DAT_00df51f8::instance] * 8
-                        + DAT_GameSynchronyState::instance.aiVariationArray[DAT_00df51f8::instance] + 103,
+                    DAT_GameSynchronyState.currentAIArray[DAT_00df51f8] * 8
+                        + DAT_GameSynchronyState.aiVariationArray[DAT_00df51f8] + 103,
                     x + 5, y, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, TRUE);
             }
-            DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         }
 
     }

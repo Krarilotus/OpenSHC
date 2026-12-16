@@ -80,12 +80,12 @@ namespace UI {
             this->byteSizeofScreenResolution = this->byteSizeOfOneHorizontalLine * this->gameResolutionY;
             this->numPixel_GameX_x_3_x_GameY_0x4c = this->gameResolutionY * this->gameResolutionX * 3;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
-                DAT_TextureRenderCoreObject::ptr)();
+                (&DAT_TextureRenderCoreObject))();
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRangeUnk,
-                DAT_TextureRenderCoreObject::ptr)();
+                (&DAT_TextureRenderCoreObject))();
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
-                DAT_TextureRenderCoreObject::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::resetTextClipRange, DAT_TextManagerObject::ptr)();
+                (&DAT_TextureRenderCoreObject))();
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::resetTextClipRange, (&DAT_TextManagerObject))();
         }
 
     }

@@ -51,52 +51,52 @@ namespace UI {
             char lordName[250];
             strcpy(lordName,
                 MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
+                    OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(0));
             BOOLEnum named = FALSE;
-            for (int lord = 0; lord < countof(DAT_SpeechDefinedData::instance.LordNameToCall); ++lord) {
-                if (MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::isLordNameCallable, DAT_LowLevelMemory::ptr)(
-                        lordName, DAT_SpeechDefinedData::instance.LordNameToCall[lord].name)) {
+            for (int lord = 0; lord < countof(DAT_SpeechDefinedData.LordNameToCall); ++lord) {
+                if (MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::isLordNameCallable, (&DAT_LowLevelMemory))(
+                        lordName, DAT_SpeechDefinedData.LordNameToCall[lord].name)) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk,
-                        DAT_SoundSystemState::ptr)(DAT_SpeechDefinedData::instance.LordNameToCall[lord].source, 1);
+                        (&DAT_SoundSystemState))(DAT_SpeechDefinedData.LordNameToCall[lord].source, 1);
                     named = TRUE;
                     break;
                 }
             }
             if (!named) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(
                     OpenSHC::Audio::SFX::SEID_GENERAL_STARTGAME);
             }
             // a name already entered: straight on to the main menu
             if (strlen(MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0))
+                    OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, (&DAT_UserTextHandlerState))(0))
                 != 0) {
-                DAT_GameCore::instance.isNameEntryActive = TRUE;
-                DAT_GameCore::instance.nameEntryStartTime = timeGetTime();
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                DAT_GameCore.isNameEntryActive = TRUE;
+                DAT_GameCore.nameEntryStartTime = timeGetTime();
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::processMenuViewSwitch, DAT_GameCore::ptr)();
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::processMenuViewSwitch, (&DAT_GameCore))();
                 MACRO_CALL(OpenSHC::UI::MenuViews::MainMenu_Func::MenuView_MainMenu_Prepare)();
                 MACRO_CALL(OpenSHC::UI::MenuViews::MainMenu_Func::MenuView_MainMenu_DoInitial)();
                 MACRO_CALL(OpenSHC::UI::MenuViews::MainMenu_Func::MenuView_MainMenu_DoEveryFrame)();
-                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = FALSE;
-                DAT_MenuView_TriggerPrepare::instance = FALSE;
+                DAT_UIDragDropDefinedData.MenuView_TriggerInitial = FALSE;
+                DAT_MenuView_TriggerPrepare = FALSE;
                 return;
             }
             // otherwise the name entry dialog, filled in with "Lord Crusader"
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(s_frontend_combat3_tgx_005a2134);
+                (&DAT_TextureRenderCoreObject))(s_frontend_combat3_tgx_005a2134);
             MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
-            DAT_GameCore::instance.isNameEntryActive = FALSE;
-            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+            DAT_GameCore.isNameEntryActive = FALSE;
+            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, (&DAT_UserTextHandlerState))(
                 OpenSHC::Text::TAIT_ZERO);
             // "Lord Crusader"
-            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::copyIntoTextArray, (&DAT_UserTextHandlerState))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 48));
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 48));
             MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ENTER_TITLE_ON_GAME_START, FALSE);
+                (&DAT_MenuModalComposition1))(OpenSHC::UI::Enums::MMT_ENTER_TITLE_ON_GAME_START, FALSE);
         }
 
     }

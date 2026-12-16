@@ -38,16 +38,16 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043B3B0
     void BuildingMenus::RenderBuildingMenu_Granary()
     {
-        int playerID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+        int playerID = DAT_GameSynchronyState.currentPlayerSlotID;
         int iconOffsetY = 0;
         int iconOffsetX = 0;
-        INT_00b96120::instance = 4;
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        INT_00b96120 = 4;
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .timeTaxesOrRationsChange
             != 0) {
             DWORD now = timeGetTime();
-            if (2000 < now - DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange) {
-                int rations = DAT_GameState::instance.playerDataArray[playerID].rationsSetting3;
+            if (2000 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
+                int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
                 if (rations == 4) {
                     MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(2);
                 } else if (rations == 0) {
@@ -57,9 +57,9 @@ namespace UI {
                 }
             }
             now = timeGetTime();
-            if (2500 < now - DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange) {
-                int rations = DAT_GameState::instance.playerDataArray[playerID].rationsSetting3;
-                DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange = 0;
+            if (2500 < now - DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange) {
+                int rations = DAT_GameState.playerDataArray[playerID].rationsSetting3;
+                DAT_GameState.playerDataArray[playerID].timeTaxesOrRationsChange = 0;
                 SpeechEffectID speech;
                 switch (rations) {
                 case 0:
@@ -77,19 +77,19 @@ namespace UI {
                 case 4:
                     speech = OpenSHC::Audio::SFX::SEID_FOOD_DOUBLE;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(speech);
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSpeechSFX, (&DAT_SFXState))(speech);
             }
         }
         // "Granary"
-        int titleY = DAT_MenuHandlerState::instance.y + 467;
-        int titleX = DAT_MenuHandlerState::instance.x + 25;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+        int titleY = DAT_MenuHandlerState.y + 467;
+        int titleX = DAT_MenuHandlerState.x + 25;
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 0),
+                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 0),
             titleX, titleY, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE, 0);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         int rationIcon;
-        switch (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        switch (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                 .rationsSetting3) {
         case 0:
             iconOffsetX = -1;
@@ -116,43 +116,43 @@ namespace UI {
             rationIcon = 285;
             iconOffsetY = 0;
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-            OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, rationIcon, DAT_MenuHandlerState::instance.x + 345 + iconOffsetX,
-            DAT_MenuHandlerState::instance.y + 527 + iconOffsetY);
-        int barY = DAT_MenuHandlerState::instance.y + 494;
-        int barX = DAT_MenuHandlerState::instance.x + 23;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
+            OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, rationIcon, DAT_MenuHandlerState.x + 345 + iconOffsetX,
+            DAT_MenuHandlerState.y + 527 + iconOffsetY);
+        int barY = DAT_MenuHandlerState.y + 494;
+        int barX = DAT_MenuHandlerState.x + 23;
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
             OpenSHC::DE::SHCDE::GM_INTERFACE_SLIDER, 6, barX + 8, barY + 4);
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect, DAT_TextureRenderCoreObject::ptr)(0, 0,
-            (DAT_GameState::instance.playerDataArray[playerID].foodClock * 162) / 15000 + 16 + barX,
-            DAT_WindowAndDirectDraw::instance.resolutionY);
+            OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect, (&DAT_TextureRenderCoreObject))(0, 0,
+            (DAT_GameState.playerDataArray[playerID].foodClock * 162) / 15000 + 16 + barX,
+            DAT_WindowAndDirectDraw.resolutionY);
         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
-            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 8, barX + 8, barY + 4);
+            (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 8, barX + 8, barY + 4);
         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
-            DAT_TextureRenderCoreObject::ptr)();
+            (&DAT_TextureRenderCoreObject))();
         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 5, barX, barY - 1,
+            (&DAT_TextureRenderCoreObject))(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 5, barX, barY - 1,
             OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 7, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-            DAT_GameState::instance.playerDataArray[playerID].totalFood, DAT_MenuHandlerState::instance.x + 24,
-            DAT_MenuHandlerState::instance.y + 528, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        int foodY = DAT_MenuHandlerState::instance.y + 528;
-        int foodX = DAT_MenuHandlerState::instance.x + 28;
-        if (DAT_GameState::instance.playerDataArray[playerID].totalFood != 1) {
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, (&DAT_TextManagerObject))(
+            DAT_GameState.playerDataArray[playerID].totalFood, DAT_MenuHandlerState.x + 24,
+            DAT_MenuHandlerState.y + 528, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+        int foodY = DAT_MenuHandlerState.y + 528;
+        int foodX = DAT_MenuHandlerState.x + 28;
+        if (DAT_GameState.playerDataArray[playerID].totalFood != 1) {
             // "units of food."
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 1),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 1),
                 foodX, foodY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         } else {
             // "unit of food."
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 2),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 2),
                 foodX, foodY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
         }
-        int rationText = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        int rationText = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                              .rationsSetting3;
         if (rationText == 3) {
             rationText = 12;
@@ -161,20 +161,20 @@ namespace UI {
         } else {
             rationText += 3;
         }
-        int rationY = DAT_MenuHandlerState::instance.y + 465;
-        int rationX = DAT_MenuHandlerState::instance.x + 540;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+        int rationY = DAT_MenuHandlerState.y + 465;
+        int rationX = DAT_MenuHandlerState.x + 540;
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationText),
+                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, rationText),
             rationX, rationY, OpenSHC::Text::TTA_RIGHT, 0, 18, FALSE, 0);
         // Popularity from the rations
         int popularity;
-        if (DAT_GameState::instance.playerDataArray[playerID].currentPopulation == 0) {
+        if (DAT_GameState.playerDataArray[playerID].currentPopulation == 0) {
             popularity = 0;
-        } else if (DAT_GameState::instance.playerDataArray[playerID].foodTypesInStock == 0) {
+        } else if (DAT_GameState.playerDataArray[playerID].foodTypesInStock == 0) {
             popularity = -200;
         } else {
-            int rations = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            int rations = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                               .rationsSetting3;
             if (rations == 4) {
                 popularity = 200;
@@ -189,71 +189,71 @@ namespace UI {
             }
         }
         MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
-            DAT_MenuHandlerState::instance.x + 520, DAT_MenuHandlerState::instance.y + 483, popularity, FALSE);
-        int months = DAT_GameState::instance.playerDataArray[playerID].foodStorageLevel;
+            DAT_MenuHandlerState.x + 520, DAT_MenuHandlerState.y + 483, popularity, FALSE);
+        int months = DAT_GameState.playerDataArray[playerID].foodStorageLevel;
         if (months != -1) {
             if (months == 0) {
-                int monthsY = DAT_MenuHandlerState::instance.y + 548;
-                int monthsX = DAT_MenuHandlerState::instance.x + 14;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                int monthsY = DAT_MenuHandlerState.y + 548;
+                int monthsX = DAT_MenuHandlerState.x + 14;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 11),
+                        (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 11),
                     monthsX, monthsY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    months, DAT_MenuHandlerState::instance.x + 24, DAT_MenuHandlerState::instance.y + 548,
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, (&DAT_TextManagerObject))(
+                    months, DAT_MenuHandlerState.x + 24, DAT_MenuHandlerState.y + 548,
                     OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                int monthsY = DAT_MenuHandlerState::instance.y + 548;
-                int monthsX = DAT_MenuHandlerState::instance.x + 28;
-                if (DAT_GameState::instance.playerDataArray[playerID].foodStorageLevel != 1) {
+                int monthsY = DAT_MenuHandlerState.y + 548;
+                int monthsX = DAT_MenuHandlerState.x + 28;
+                if (DAT_GameState.playerDataArray[playerID].foodStorageLevel != 1) {
                     // "months supply."
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 9),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 9),
                         monthsX, monthsY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
                 } else {
                     // "month supply."
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 10),
+                            (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 10),
                         monthsX, monthsY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
                 }
             }
         }
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-            DAT_GameState::instance.playerDataArray[playerID].foodTypesCurrentlyEaten,
-            DAT_MenuHandlerState::instance.x + 24, DAT_MenuHandlerState::instance.y + 568, OpenSHC::Text::TTA_LEFT, 0,
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, (&DAT_TextManagerObject))(
+            DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten,
+            DAT_MenuHandlerState.x + 24, DAT_MenuHandlerState.y + 568, OpenSHC::Text::TTA_LEFT, 0,
             18, FALSE, 0);
         int eatenWidth;
-        if (DAT_GameState::instance.playerDataArray[playerID].foodTypesCurrentlyEaten != 1) {
+        if (DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten != 1) {
             // "food types eaten."
-            int eatenY = DAT_MenuHandlerState::instance.y + 568;
-            int eatenX = DAT_MenuHandlerState::instance.x + 28;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            int eatenY = DAT_MenuHandlerState.y + 568;
+            int eatenX = DAT_MenuHandlerState.x + 28;
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 7),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 7),
                 eatenX, eatenY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             eatenWidth
-                = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, (&DAT_TextManagerObject))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 7),
+                        (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 7),
                     18);
         } else {
             // "food type eaten."
-            int eatenY = DAT_MenuHandlerState::instance.y + 568;
-            int eatenX = DAT_MenuHandlerState::instance.x + 28;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            int eatenY = DAT_MenuHandlerState.y + 568;
+            int eatenX = DAT_MenuHandlerState.x + 28;
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 8),
+                    (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 8),
                 eatenX, eatenY, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
             eatenWidth
-                = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, (&DAT_TextManagerObject))(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 8),
+                        (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_GRANARY, 8),
                     18);
         }
         // Popularity from the food variety; more than four types keeps the rations value
-        int varieties = DAT_GameState::instance.playerDataArray[playerID].foodTypesCurrentlyEaten;
+        int varieties = DAT_GameState.playerDataArray[playerID].foodTypesCurrentlyEaten;
         if (varieties == 0) {
             popularity = 0;
         } else if (varieties == 1) {
@@ -266,9 +266,9 @@ namespace UI {
             popularity = 75;
         }
         MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
-            DAT_MenuHandlerState::instance.x + 60 + eatenWidth, DAT_MenuHandlerState::instance.y + 568, popularity,
+            DAT_MenuHandlerState.x + 60 + eatenWidth, DAT_MenuHandlerState.y + 568, popularity,
             FALSE);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

@@ -22,7 +22,7 @@ namespace UI {
         {
             char path[1000];
             // NOTE: Requires direct, non-resolved call due to copy elision.
-            strcpy(path, DAT_ResourceManager::ptr->paths_getDocumentsFolderString(true).c_str());
+            strcpy(path, DAT_ResourceManager_ptr->paths_getDocumentsFolderString(true).c_str());
             if (screenshotNumber == -1) {
                 // "screen_capture.bmp"
                 strcat(path, S_SCREEN_CAPTURE_BMP_005A6538);
@@ -44,9 +44,9 @@ namespace UI {
                 OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete, this)();
 
             BITMAPFILEHEADER fileHeader;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(fileHeader), 0, &fileHeader);
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, (&DAT_LowLevelMemory))(
                 sizeof(fileHeader.bfType), (void*)DAT_BMP_MAGICVALUE, &fileHeader);
             fileHeader.bfSize
                 = this->numPixel_GameX_x_3_x_GameY_0x4c + sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
@@ -56,7 +56,7 @@ namespace UI {
             }
 
             BITMAPINFOHEADER infoHeader;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, (&DAT_LowLevelMemory))(
                 sizeof(infoHeader), 0, &infoHeader);
             infoHeader.biSize = sizeof(infoHeader);
             infoHeader.biPlanes = 1;

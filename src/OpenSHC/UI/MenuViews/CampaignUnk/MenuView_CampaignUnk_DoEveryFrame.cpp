@@ -20,12 +20,12 @@ namespace UI {
                 if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)() == 0) {
                     return;
                 }
-                if (DAT_GameCore::instance.missionNumber1to20 == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                if (DAT_GameCore.missionNumber1to20 == 1) {
+                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                         OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, (&DAT_GameCore))(
                     OpenSHC::UI::Enums::MVT_UNKNOWN_26_CAMPAIGN_RELATEDUnk, 0);
             }
 

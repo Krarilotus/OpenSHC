@@ -20,11 +20,11 @@ namespace UI {
         {
             if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
-                if (DAT_UnknownBinkIndex::instance >= 59 && !INT_00ed27b8::instance) {
-                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, DAT_SoundSystemState::ptr)();
-                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(
+                if (DAT_UnknownBinkIndex >= 59 && !INT_00ed27b8) {
+                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, (&DAT_SoundSystemState))();
+                    MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, (&DAT_SoundSystemState))(
                         DE::SHCDE::MUSIC_GERMAN_EGG);
-                    INT_00ed27b8::instance = TRUE;
+                    INT_00ed27b8 = TRUE;
                 }
                 MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
             }

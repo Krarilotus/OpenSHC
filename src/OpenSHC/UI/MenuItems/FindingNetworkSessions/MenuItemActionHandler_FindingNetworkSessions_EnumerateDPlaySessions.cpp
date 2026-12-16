@@ -13,7 +13,7 @@ namespace UI {
             void MenuItemActionHandler_FindingNetworkSessions_EnumerateDPlaySessions(int param_1, ...)
             {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::restartDPlaySessionEnumeration,
-                    DAT_GameSynchronyState::ptr)(param_1);
+                    (&DAT_GameSynchronyState))(param_1);
             }
 
         }

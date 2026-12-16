@@ -18,7 +18,7 @@ namespace UI {
         // the palette copy is inlined, the index copy calls _memcpy, as the original does
         memcpy(palette, this->loadedMiniMap, sizeof(palette));
         MACRO_CALL(OpenSHC::OS_Func::_memcpy)(colorIndices, (byte*)this->loadedMiniMap + sizeof(palette), tileCount);
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             for (int i = 0; i < countof(palette); ++i) {
                 ushort const color = palette[i];
                 palette[i] = (color & ~0x1f) * 2 | color & 0x1f;

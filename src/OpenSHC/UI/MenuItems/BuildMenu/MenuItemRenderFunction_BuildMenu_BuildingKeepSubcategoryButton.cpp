@@ -16,12 +16,12 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00434230
             void MenuItemRenderFunction_BuildMenu_BuildingKeepSubcategoryButton(int param_1, ...)
             {
-                if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                    && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
-                    DAT_ButtonUnknownZero::instance = 1;
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
+                    DAT_ButtonUnknownZero = 1;
                     return;
                 }
-                DAT_ButtonUnknownZero::instance = 0;
+                DAT_ButtonUnknownZero = 0;
                 MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
             }

@@ -13,7 +13,7 @@ namespace UI {
         void RenderResourceMissing1DisplayElement(int posX, int posY, DWORD elementState)
         {
             MACRO_CALL_MEMBER(OpenSHC::Audio::MissingResourceState_Func::renderResourceMissingText,
-                DAT_MissingResourceState::ptr)(posX, posY, elementState, 1);
+                (&DAT_MissingResourceState))(posX, posY, elementState, 1);
         }
 
     }

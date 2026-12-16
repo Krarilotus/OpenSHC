@@ -24,47 +24,47 @@ namespace UI {
             int askedPlayerID, ResourceTypeMin1 requestedResource, int amount, int askee)
         {
             if (requestedResource + 1 == Game::Resources::RT_GOLD) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[askedPlayerID] == -1) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[askedPlayerID] == -1) {
                     return;
                 }
-                DAT_GameState::instance.playerDataArray[askedPlayerID].goodsRequestTypeByPlayer[askee]
+                DAT_GameState.playerDataArray[askedPlayerID].goodsRequestTypeByPlayer[askee]
                     = (short)(requestedResource + 1);
-                DAT_GameState::instance.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee]
+                DAT_GameState.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee]
                     = (short)amount;
-                if (askedPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+                if (askedPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(askee, 0);
+                        (&DAT_GameSynchronyState))(askee, 0);
                 }
                 return;
             }
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[askedPlayerID] != -1) {
-                DAT_GameState::instance.playerDataArray[askedPlayerID].goodsRequestTypeByPlayer[askee]
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[askedPlayerID] != -1) {
+                DAT_GameState.playerDataArray[askedPlayerID].goodsRequestTypeByPlayer[askee]
                     = (short)(requestedResource + 1);
-                DAT_GameState::instance.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee]
+                DAT_GameState.playerDataArray[askedPlayerID].goodsRequestAmountByPlayer[askee]
                     = (short)amount;
-                if (askedPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
+                if (askedPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    strcpy(DAT_GameSynchronyState.receivedChatMessage,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
+                            (&DAT_TextManagerObject))(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 72));
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                        DAT_GameSynchronyState::ptr)(askee, 0);
+                        (&DAT_GameSynchronyState))(askee, 0);
                 }
                 return;
             }
-            MACRO_CALL_MEMBER(AI::AICState_Func::playGoodsSentBikFromPlayerToPlayer, DAT_AICState::ptr)(
+            MACRO_CALL_MEMBER(AI::AICState_Func::playGoodsSentBikFromPlayerToPlayer, (&DAT_AICState))(
                 askedPlayerID, askee);
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceGain, DAT_BuildingsState::ptr)(
+            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceGain, (&DAT_BuildingsState))(
                 askee, (ResourceType)(requestedResource + 1), amount);
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss, DAT_BuildingsState::ptr)(
+            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss, (&DAT_BuildingsState))(
                 askedPlayerID, (ResourceType)(requestedResource + 1), amount, 0);
-            DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[askee]
-                += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, DAT_GameState::ptr)(
+            DAT_GameSynchronyState.finalResults.finalGoodsRecieved[askee]
+                += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, (&DAT_GameState))(
                     askedPlayerID, requestedResource + 1, amount);
-            DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[askedPlayerID]
-                += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, DAT_GameState::ptr)(
+            DAT_GameSynchronyState.finalResults.finalGoodsSent[askedPlayerID]
+                += MACRO_CALL_MEMBER(Game::GameStateStructures_Func::getSellPrice, (&DAT_GameState))(
                     askedPlayerID, requestedResource + 1, amount);
         }
 

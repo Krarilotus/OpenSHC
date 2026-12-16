@@ -22,7 +22,7 @@ namespace UI {
                 = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(displayElementID);
             if (displayElement != NULL) {
                 if (displayElement->elementStateUnk_0xc != elementState) {
-                    BOOL_RelatedToInitialGranaryAndKeepPlacement::instance = FALSE;
+                    BOOL_RelatedToInitialGranaryAndKeepPlacement = FALSE;
                 }
                 displayElement->elementStateUnk_0xc = elementState;
                 displayElement->displayDuration_0x14 = -1;

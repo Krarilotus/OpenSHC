@@ -36,44 +36,44 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004494E0
             void MenuView_BuildingAndStatusMenu_DoEveryFrame()
             {
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, 0, DAT_MenuHandlerState::instance.y + 472);
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, (&DAT_TextureRenderCoreObject))(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, 0, DAT_MenuHandlerState.y + 472);
+                } else if (DAT_GameCore.activeMenuTab.tabType
                     == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
+                        (&DAT_PencilRenderCore))(DAT_MenuHandlerState.x,
+                        DAT_MenuHandlerState.y + 405, DAT_MenuHandlerState.x + 799,
+                        DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 4,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 4,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405);
+                } else if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
+                        (&DAT_PencilRenderCore))(DAT_MenuHandlerState.x,
+                        DAT_MenuHandlerState.y + 405, DAT_MenuHandlerState.x + 799,
+                        DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 6,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 6,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 405);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
-                        DAT_MenuHandlerState::instance.y + 406, DAT_MenuHandlerState::instance.x + 799,
-                        DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
+                        (&DAT_PencilRenderCore))(DAT_MenuHandlerState.x,
+                        DAT_MenuHandlerState.y + 406, DAT_MenuHandlerState.x + 799,
+                        DAT_MenuHandlerState.y + 471, COL_MAGENTA.shortValue);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
-                        DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 441);
+                        (&DAT_TextureRenderCoreObject))(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
+                        DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 441);
                 }
-                if (DAT_00b96108::instance != 0) {
+                if (DAT_00b96108 != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
-                        DAT_TextureRenderCoreObject::ptr)(
-                        0, DAT_MenuHandlerState::instance.x + 14, DAT_MenuHandlerState::instance.y + 489);
+                        (&DAT_TextureRenderCoreObject))(
+                        0, DAT_MenuHandlerState.x + 14, DAT_MenuHandlerState.y + 489);
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                switch (DAT_GameCore::instance.activeMenuTab.inBuildingTab) {
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                switch (DAT_GameCore.activeMenuTab.inBuildingTab) {
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BARRACKS:
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
                     break;
@@ -339,13 +339,13 @@ namespace UI {
                     MACRO_CALL(OpenSHC::UI::StatusMenus_Func::RenderStatusMenu_Weapons)();
                     break;
                 }
-                DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-                if (!DAT_GameCore::instance.isBinkVideoPlaying
-                    && !DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying
-                    && DAT_WindowAndDirectDraw::instance.currentGameResolution != OpenSHC::Rendering::SRE_640x480) {
-                    DAT_MinimapViewState::instance.needsRedraw = TRUE;
+                DAT_WindowAndDirectDraw.unk_resetViewportRelated = 2;
+                if (!DAT_GameCore.isBinkVideoPlaying
+                    && !DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying
+                    && DAT_WindowAndDirectDraw.currentGameResolution != OpenSHC::Rendering::SRE_640x480) {
+                    DAT_MinimapViewState.needsRedraw = TRUE;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::MinimapViewState_Func::renderMinimapMain, DAT_MinimapViewState::ptr)();
+                        OpenSHC::UI::MinimapViewState_Func::renderMinimapMain, (&DAT_MinimapViewState))();
                 }
             }
 

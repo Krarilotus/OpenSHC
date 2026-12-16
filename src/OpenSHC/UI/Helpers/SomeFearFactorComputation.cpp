@@ -11,7 +11,7 @@ namespace UI {
     {
         // Picks a message number from the player's fear factor level (-5 .. 5).
         int const fearFactor
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                   .fearFactorLevel;
         if (fearFactor <= -5) {
             return 14;

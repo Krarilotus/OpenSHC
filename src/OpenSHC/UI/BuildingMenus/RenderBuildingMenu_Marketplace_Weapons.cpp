@@ -26,23 +26,23 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D1D0
     void BuildingMenus::RenderBuildingMenu_Marketplace_Weapons()
     {
-        int titleY = DAT_MenuHandlerState::instance.y + 468;
-        int titleX = DAT_MenuHandlerState::instance.x + 25;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+        int titleY = DAT_MenuHandlerState.y + 468;
+        int titleX = DAT_MenuHandlerState.x + 25;
+        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, (&DAT_TextManagerObject))(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 4),
+                (&DAT_TextManagerObject))(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 4),
             titleX, titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         int offset = 0;
         for (int i = 0; i < 8; ++i) {
-            ResourceType resourceType = (ResourceType)DAT_ARRAY_00618050::instance[i];
-            int x = DAT_MenuHandlerState::instance.x + offset + 120;
-            if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::isResourceTypeTradeable, DAT_GameState::ptr)(
+            ResourceType resourceType = (ResourceType)DAT_ARRAY_00618050[i];
+            int x = DAT_MenuHandlerState.x + offset + 120;
+            if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::isResourceTypeTradeable, (&DAT_GameState))(
                     resourceType)
                 != FALSE) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, (&DAT_TextManagerObject))(
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[resourceType],
-                    x, DAT_MenuHandlerState::instance.y + 562, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);
+                    x, DAT_MenuHandlerState.y + 562, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);
             }
             offset += 52;
         }

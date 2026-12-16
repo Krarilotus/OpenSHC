@@ -13,11 +13,11 @@ namespace UI {
     {
         FILE* _File = MACRO_CALL(OpenSHC::OS_Func::_fopen)(param_1, s_rb_005a4e18);
         if (!_File) {
-            DAT_FileDoesntExist::instance = TRUE;
+            DAT_FileDoesntExist = TRUE;
             return FALSE;
         }
         MACRO_CALL(OpenSHC::OS_Func::_fclose)(_File);
-        DAT_FileDoesntExist::instance = FALSE;
+        DAT_FileDoesntExist = FALSE;
         return TRUE;
     }
 
