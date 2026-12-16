@@ -278,6 +278,7 @@ def main(argv):
     span_of = dict((r['address'], r['proven_span']) for r in funcs)
     summary = collections.Counter()
     decided = []
+    cand = []
     for i, (r, size) in enumerate(zip(rows, sizes)):
         a = r['address']
         sec = section(a)
@@ -304,6 +305,11 @@ def main(argv):
                 s, ev = None, 'boundary %s|%s' % (label(before)[0] if before is not None else '-',
                                                   label(after)[0] if after is not None else '-')
         decided.append((s, ev))
+        before = state[anchor_addrs[i0 - 1]] if i0 > 0 and section(anchor_addrs[i0 - 1]) == sec else None
+        after = state[anchor_addrs[i1]] if i1 < len(anchor_addrs) and section(anchor_addrs[i1]) == sec else None
+        cand.append(dict(inside=collections.Counter(state[v] for v in anchor_addrs[i0:i1]),
+                         outlier=collections.Counter(outliers[v] for v in outlier_addrs[o0:o1]),
+                         before=before, after=after))
 
     # Second source: the dynamic initializers (.text$yc) run in link order, and inside an object in definition
     # order. A constructed global the layout left unplaced, whose initializer sits between two initializers of
@@ -316,6 +322,30 @@ def main(argv):
         nxt = [decided[j][0] for _, j in by_init[k + 1:] if decided[j][0] is not None][:1]
         if prev and nxt and prev == nxt:
             decided[i] = (prev[0], 'init-order')
+
+    # Fallback for what the evidence leaves open, so that every global has a home (marked `fallback-*`, weak):
+    #   aggregate  the piece holding most of the agreeing anchors inside it
+    #   outlier    the piece whose block it lies in (the fitted piece of its anchors)
+    #   boundary   of the two neighbouring pieces, the one whose unit references it most; on a tie the one before
+    #   no-anchors the piece before it, else the last piece
+    for i, (s, ev) in enumerate(decided):
+        if s is not None:
+            continue
+        c = cand[i]
+        kind = ev.split()[0]
+        if kind == 'aggregate':
+            s = sorted(c['inside'].items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        elif kind == 'outlier':
+            s = sorted(c['outlier'].items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        else:
+            sides = [x for x in (c['before'], c['after']) if x is not None]
+            refs = collections.Counter(unit_of[f] for f in per.get(i, ()))
+            if sides:
+                s = sorted(sides, key=lambda x: (-refs.get(str(pieces[x]['unit']) if x != tail else '', 0),
+                                                 sides.index(x)))[0]
+            else:
+                s = tail - 1
+        decided[i] = (s, 'fallback-' + kind)
     for (r, (s, ev)) in zip(rows, decided):
         summary[(section(r['address']), ev.split()[0])] += 1
 

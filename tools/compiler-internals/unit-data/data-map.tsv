@@ -5,7 +5,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 005a6e50	16	rdata	GUID_DPSPGUID_IPX	_GUID	0		3	8:3		piece 22	0047d6a0	own
 005a6e60	16	rdata	GUID_DPSPGUID_TCPIP	_GUID	0		4	8:4		piece 22	0047d6a0	own
 005a6e70	16	rdata	GUID_DPSPGUID_MODEM	_GUID	0		4	8:4	10:1	piece 22	0047d6a0	own
-005a6e80	16	rdata	IID_IDirectDraw7	_GUID	0		1	7:1	9:1			outlier
+005a6e80	16	rdata	IID_IDirectDraw7	_GUID	0		1	7:1	9:1	piece 22	0047d6a0	fallback-outlier
 005a6e90	16	rdata	GUID_IID_IDirectPlayLobby3	_GUID	0		1	8:1	10:1	piece 22	0047d6a0	own-unit
 005a6ea0	16	rdata	GUID_CLSID_DirectPlayLobby	_GUID	0		1	8:1	10:1	piece 22	0047d6a0	own-unit
 005a6eb0	16	rdata	GUID_DPAID_ServiceProvider	_GUID	0		1	8:1		piece 22	0047d6a0	own
@@ -13,13 +13,13 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 005a6ed0	16	rdata	GUID_DPAID_Modem	_GUID	0		2	8:2		piece 22	0047d6a0	own
 005a6ee0	16	rdata	GUID_DPAID_INet	_GUID	0		1	8:1		piece 22	0047d6a0	own
 005a6ef0	16	rdata	GUID_APP	_GUID	0		6	8:6	10:1	piece 22	0047d6a0	own
-005ac12c	16	rdata	GUID_NULL	_GUID	0		2	8:2	10:1			outlier
-005b6004	6500	data	DAT_EntityDefinedData	EntityDefinedData	0		22	1:20,16:1,18:1	1:8,19:1			aggregate piece 0,span 1
-005b7968	4	data	PTR_005b7968	pointer	0		0					boundary span 1|span 2
-005b7970	4	data	PTR_005b7970	pointer	0		0					boundary span 1|span 2
+005ac12c	16	rdata	GUID_NULL	_GUID	0		2	8:2	10:1	piece 49	0057be10	fallback-outlier
+005b6004	6500	data	DAT_EntityDefinedData	EntityDefinedData	0		22	1:20,16:1,18:1	1:8,19:1	piece 0	00402660	fallback-aggregate
+005b7968	4	data	PTR_005b7968	pointer	0		0			span 1	00402bd0	fallback-boundary
+005b7970	4	data	PTR_005b7970	pointer	0		0			span 1	00402bd0	fallback-boundary
 005b7974	45300	data	DAT_BuildingDefinedData	BuildingDefinedData	0		140	2:99,7:4,9:8,13:3,15:8,18:18	2:94,9:4,13:2,14:1,16:5,17:1,19:16	span 2	00409370	own
 005c2a68	4	data	PTR_005c2a68	pointer	0		1	2:1	3:1	span 2	00409370	own-unit
-005c2a6c	349284	data	DAT_RenderingDefinedData	RenderingDefinedData	0		31	2:10,3:1,7:1,8:3,10:7,11:1,12:1,13:2,14:3,15:1,18:1	2:1,3:4,9:1,10:3,11:3,12:1,17:1			aggregate span 2,piece 4,span 3
+005c2a6c	349284	data	DAT_RenderingDefinedData	RenderingDefinedData	0		31	2:10,3:1,7:1,8:3,10:7,11:1,12:1,13:2,14:3,15:1,18:1	2:1,3:4,9:1,10:3,11:3,12:1,17:1	piece 4	004274f0	fallback-aggregate
 00617ed0	32	data	DAT_StockpileMenuResourceTypes	ResourceTypeInt[8]	0		2	2:2	3:2	span 3	00434340	own
 00617ef0	32	data	DAT_StockpileMenuResourceIcons	int[8]	0		2	2:2	3:2	span 3	00434340	own
 00617f10	64	data	DAT_StockpileIconsPositionNudges	Position[8]	0		2	2:2	3:2	span 3	00434340	own
@@ -35,61 +35,61 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 0061818c	84	data	DAT_ARRAY_0061818c	int[21]	0		1	2:1	3:1	span 3	00434340	own
 006181e0	108	data	DAT_UnitTypeGroups	UnitTypeInt[3][9]	0		1	2:1		span 3	00434340	own-unit
 0061824c	4	data	INT_0061824c	int	0		1	2:1	3:1	span 3	00434340	own
-00618254	4838596	data	DAT_SpeechDefinedData	SpeechDefinedData	0		38	2:7,3:9,5:1,6:1,8:1,9:4,10:3,11:3,14:4,17:1,18:4	3:1,4:4,7:1,8:1,11:2,19:3			aggregate span 4,piece 9
-00ab5718	4	data	PTR_00ab5718	pointer	0		0					boundary piece 9|span 5
+00618254	4838596	data	DAT_SpeechDefinedData	SpeechDefinedData	0		38	2:7,3:9,5:1,6:1,8:1,9:4,10:3,11:3,14:4,17:1,18:4	3:1,4:4,7:1,8:1,11:2,19:3	piece 9	0044bce0	fallback-aggregate
+00ab5718	4	data	PTR_00ab5718	pointer	0		0			piece 9	0044bce0	fallback-boundary
 00ab571c	14068	data	DAT_BlendingDefinedData	BlendingDefinedData	0		30	2:7,3:5,7:1,8:4,9:1,10:7,11:1,12:1,13:3	3:2,5:5,9:1,10:4,11:3,12:1	span 5	0044cae0	own
-00ab8e10	4	data	PTR_00ab8e10	pointer	0		0					boundary span 5|span 6
+00ab8e10	4	data	PTR_00ab8e10	pointer	0		0			span 5	0044cae0	fallback-boundary
 00ab8e14	852	data	DAT_TroopDefinedData	TroopDefinedData	0		10	4:4,6:4,14:1,18:1	6:1,8:2	span 6	00458940	own
-00ab9168	4	data	PTR_00ab9168	pointer	0		0					boundary span 6|piece 14
-00ab916c	500284	data	DAT_UserHelpDefinedData	UserHelpDefinedData	0		13	4:5,5:8	7:8			aggregate piece 14,span 7
-00b333a8	4	data	PTR_00b333a8	pointer	0		0					boundary span 7|piece 16
-00b333ac	18252	data	DAT_UIButtonDefinedData	UIButtonDefinedData	0		35	2:11,5:1,6:19,10:1,13:2,14:1	8:19			aggregate piece 16,span 8
+00ab9168	4	data	PTR_00ab9168	pointer	0		0			span 6	00458940	fallback-boundary
+00ab916c	500284	data	DAT_UserHelpDefinedData	UserHelpDefinedData	0		13	4:5,5:8	7:8	span 7	0045da20	fallback-aggregate
+00b333a8	4	data	PTR_00b333a8	pointer	0		0			span 7	0045da20	fallback-boundary
+00b333ac	18252	data	DAT_UIButtonDefinedData	UIButtonDefinedData	0		35	2:11,5:1,6:19,10:1,13:2,14:1	8:19	piece 16	00462ff0	fallback-aggregate
 00b37af8	224	data	DAT_WavEuropeanUnitRecruitment	char[7][32]	0		1	6:1		piece 18	004672f0	own
 00b37bd8	224	data	DAT_WavArabianUnitRecruitment	char[7][32]	0		1	6:1		piece 18	004672f0	own
-00b37cb8	4	data	PTR_00b37cb8	pointer	0		0					boundary piece 18|span 9
+00b37cb8	4	data	PTR_00b37cb8	pointer	0		0			piece 18	004672f0	fallback-boundary
 00b37cbc	1844	data	DAT_TextInputDefinedData	TextInputDefinedData	0		12	6:4,7:8	9:8	span 9	0046a850	own
 00b3868c	1260	data	DAT_SFXDefinedData	SFXDefinedData	0		11	8:11		piece 22	0047d6a0	own
-00b38b78	4	data	PTR_00b38b78	pointer	0		0					boundary piece 22|span 10
+00b38b78	4	data	PTR_00b38b78	pointer	0		0			piece 22	0047d6a0	fallback-boundary
 00b38b7c	1272	data	DAT_ProtocolDefinedData	ProtocolDefinedData	0		8	8:8	10:7	span 10	0047e5b0	own
-00b39074	4	data	PTR_00b39074	pointer	0		0					boundary span 10|piece 25
-00b39078	4	data	PTR_00b39078	pointer	0		0					boundary span 10|piece 25
+00b39074	4	data	PTR_00b39074	pointer	0		0			span 10	0047e5b0	fallback-boundary
+00b39078	4	data	PTR_00b39078	pointer	0		0			span 10	0047e5b0	fallback-boundary
 00b3907c	700	data	DAT_ClimbLogicDefinedData	ClimbLogicDefinedData	0		32	9:30,15:1,18:1	16:1,19:1	piece 25	004a9680	own
-00b39338	4	data	PTR_00b39338	pointer	0		0					boundary piece 25|piece 28
-00b3933c	4	data	DAT_GreatestLordDefinedData	GreatestLordDefinedData	0		4	2:1,10:3	3:1,11:1			boundary piece 25|piece 28
-00b39340	4	data	PTR_00b39340	pointer	0		0					boundary piece 25|piece 28
+00b39338	4	data	PTR_00b39338	pointer	0		0			piece 25	004a9680	fallback-boundary
+00b3933c	4	data	DAT_GreatestLordDefinedData	GreatestLordDefinedData	0		4	2:1,10:3	3:1,11:1	piece 28	004b2ae0	fallback-boundary
+00b39340	4	data	PTR_00b39340	pointer	0		0			piece 25	004a9680	fallback-boundary
 00b39344	28	data	DAT_ShortcutDefinedData	ShortcutDefinedData	0		1	10:1		piece 28	004b2ae0	own
 00b39360	4	data	PTR_00b39360	pointer	0		0			piece 28	004b2ae0	between
-00b39364	708	data	DAT_MiniMapDefinedData	MiniMapDefinedData	0		4	10:3,11:1				aggregate piece 28,piece 29
+00b39364	708	data	DAT_MiniMapDefinedData	MiniMapDefinedData	0		4	10:3,11:1		piece 28	004b2ae0	fallback-aggregate
 00b39628	4	data	PTR_00b39628	pointer	0		0			piece 29	004bd1b0	between
 00b3962c	21764	data	DAT_MissionAestheticsDefinedData	MissionAestheticsDefinedData	0		29	10:2,11:27		piece 29	004bd1b0	own
 00b3eb30	4	data	PTR_00b3eb30	pointer	0		0			piece 29	004bd1b0	between
-00b3eb34	16412	data	DAT_SkirmishDefinedData	SkirmishDefinedData	0		36	2:1,11:13,12:21,18:1	2:1,12:5,19:1			aggregate piece 29,piece 30,span 12
-00b42b50	4	data	PTR_00b42b50	pointer	0		0					boundary span 12|piece 33
+00b3eb34	16412	data	DAT_SkirmishDefinedData	SkirmishDefinedData	0		36	2:1,11:13,12:21,18:1	2:1,12:5,19:1	piece 29	004bd1b0	fallback-aggregate
+00b42b50	4	data	PTR_00b42b50	pointer	0		0			span 12	004d12a0	fallback-boundary
 00b42b54	5828	data	DAT_MissionDefinedData	MissionDefinedData	0		17	2:1,13:16	3:1	piece 33	004e0a50	own
-00b44218	4	data	PTR_00b44218	pointer	0		0					boundary piece 33|span 13
+00b44218	4	data	PTR_00b44218	pointer	0		0			piece 33	004e0a50	fallback-boundary
 00b4421c	7940	data	DAT_MapRenderDefinedData	MapRenderDefinedData	0		3	13:3	13:3	span 13	004e2600	own
 00b46120	4	data	PTR_00b46120	pointer	0		0			span 13	004e2600	between
-00b46124	7404	data	DAT_AIVDefinedData	AIVDefinedData	0		8	13:8	14:3			aggregate span 13,piece 35,span 14
-00b47e10	4	data	PTR_00b47e10	pointer	0		0					boundary span 14|span 15
+00b46124	7404	data	DAT_AIVDefinedData	AIVDefinedData	0		8	13:8	14:3	span 14	004eee10	fallback-aggregate
+00b47e10	4	data	PTR_00b47e10	pointer	0		0			span 14	004eee10	fallback-boundary
 00b47e14	4300	data	DAT_OrganismDefinedData	OrganismDefinedData	0		13	14:13	15:12	span 15	004f1be0	own
-00b48ee0	4	data	PTR_00b48ee0	pointer	0		0					boundary span 15|piece 39
+00b48ee0	4	data	PTR_00b48ee0	pointer	0		0			span 15	004f1be0	fallback-boundary
 00b48ee4	108	data	DAT_UIDragDropDefinedData	UIDragDropDefinedData	0		27	2:8,4:1,7:2,9:3,10:1,14:2,15:7,18:3	3:5,6:1,9:2,16:7,19:2	piece 39	004f6210	own
-00b48f50	4	data	PTR_00b48f50	pointer	0		0					boundary piece 39|span 16
+00b48f50	4	data	PTR_00b48f50	pointer	0		0			piece 39	004f6210	fallback-boundary
 00b48f54	14252	data	DAT_TerrainDefinedData	TerrainDefinedData	0		145	2:1,9:68,13:8,15:53,16:1,18:14	2:1,14:2,16:48,18:9,19:4	span 16	004f6c60	own
 00b4c700	4	data	PTR_00b4c700	pointer	0		0			span 16	004f6c60	between
-00b4c704	2540	data	DAT_AttackInfoDefinedData	AttackInfoDefinedData	0		12	2:4,15:3,16:3,17:1,18:1	2:4,17:1,19:1			aggregate span 16,piece 41
+00b4c704	2540	data	DAT_AttackInfoDefinedData	AttackInfoDefinedData	0		12	2:4,15:3,16:3,17:1,18:1	2:4,17:1,19:1	piece 41	0051b710	fallback-aggregate
 00b4d0f0	36	data	INT_ARRAY_00b4d0f0	int[9]	0		1	15:1		piece 41	0051b710	own
-00b4d138	4	data	PTR_00b4d138	pointer	0		0					boundary piece 41|piece 45
+00b4d138	4	data	PTR_00b4d138	pointer	0		0			piece 41	0051b710	fallback-boundary
 00b4d13c	3588	data	DAT_UnitSelectionDefinedData	UnitSelectionDefinedData	0		8	17:8		piece 45	00522410	own
 00b4df40	4	data	PTR_00b4df40	pointer	0		0			piece 45	00522410	between
-00b4df48	4	data	PTR_00b4df48	pointer	0		0					boundary piece 45|span 19
+00b4df48	4	data	PTR_00b4df48	pointer	0		0			piece 45	00522410	fallback-boundary
 00b4df4c	74348	data	DAT_UnitPropertiesDefinedData	UnitPropertiesDefinedData	0		93	6:2,13:1,15:1,18:89	8:2,13:1,16:1,19:85	span 19	0052f070	own
-00b601b8	4	data	PTR_00b601b8	pointer	0		0					boundary span 19|piece 49
+00b601b8	4	data	PTR_00b601b8	pointer	0		0			span 19	0052f070	fallback-boundary
 00b601bc	208972	data	DAT_MapDefinedData	MapDefinedData	0		23	2:11,8:1,9:2,10:3,11:2,13:1,14:1,18:2	3:6,10:1,13:1	piece 49	0057be10	own
-00b941c0	8	data	DOUBLE_00b941c0	double	0		1	1:1	1:1			outlier
-00b94220	4	data	MSVC_SecurityCookie	undefined4	0		149	2:16,3:7,5:3,6:1,7:48,8:35,9:7,10:6,11:8,12:3,13:8,15:2,17:3,18:2	3:5,4:5,5:1,7:3,9:48,10:24,11:3,12:1,13:1,16:1,19:1			boundary piece 49|-
-00b94224	4	data	MSVC_SecurityCookie_Inverse	undefined4	0		0					boundary piece 49|-
-00b95780	4	bss	DAT_CurrentEntityID	int	0		35	1:35	1:8	piece 0	00401ba0	own
+00b941c0	8	data	DOUBLE_00b941c0	double	0		1	1:1	1:1	piece 49	0057be10	fallback-outlier
+00b94220	4	data	MSVC_SecurityCookie	undefined4	0		149	2:16,3:7,5:3,6:1,7:48,8:35,9:7,10:6,11:8,12:3,13:8,15:2,17:3,18:2	3:5,4:5,5:1,7:3,9:48,10:24,11:3,12:1,13:1,16:1,19:1	piece 49	0057be10	fallback-boundary
+00b94224	4	data	MSVC_SecurityCookie_Inverse	undefined4	0		0			piece 49	0057be10	fallback-boundary
+00b95780	4	bss	DAT_CurrentEntityID	int	0		35	1:35	1:8	piece 0	00402660	own
 00b95788	4	bss	DAT_CurrentBuildingID	int	0		81	2:81	2:76	span 2	00409370	own
 00b9578c	444	bss	UNK_Unused_00b9578c	byte[444]	0		0			span 2	00409370	between
 00b95948	4	bss	DAT_SFX_Interval_Campfire	undefined4	0		1	2:1	2:1	span 2	00409370	own
@@ -356,8 +356,8 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00b98704	4	bss	FLOAT_00b98704	float	0		1	3:1		piece 9	0044bce0	own
 00b98708	4	bss	FLOAT_00b98708	float	0		1	3:1		piece 9	0044bce0	own
 00b9870c	4	bss	BOOLEnum_00b9870c	BOOLEnum	0		1	3:1		piece 9	0044bce0	own
-00b98710	128	bss	PTR_ARRAY_Unknown_UnitGMHeights	pointer[32]	0		9	1:1,2:1,3:3,6:1,11:3	5:2			boundary piece 9|span 5
-00b98790	1056000	bss	DAT_GMImageHeaders	ImageHeaders	0		129	2:32,3:9,5:3,6:7,7:6,8:7,9:13,10:17,11:22,12:1,13:9,14:2,18:1	3:4,5:3,7:2,8:3,9:4,10:1,11:10,12:1,13:3			boundary piece 9|span 5
+00b98710	128	bss	PTR_ARRAY_Unknown_UnitGMHeights	pointer[32]	0		9	1:1,2:1,3:3,6:1,11:3	5:2	piece 9	0044bce0	fallback-boundary
+00b98790	1056000	bss	DAT_GMImageHeaders	ImageHeaders	0		129	2:32,3:9,5:3,6:7,7:6,8:7,9:13,10:17,11:22,12:1,13:9,14:2,18:1	3:4,5:3,7:2,8:3,9:4,10:1,11:10,12:1,13:3	piece 9	0044bce0	fallback-boundary
 00c9a490	128	bss	PTR_ARRAY_00c9a490	pointer[32]	0		2	3:2	5:2	span 5	0044cae0	own
 00c9a510	128	bss	TGX_RepeatRunHandlers	pointer[32]	0		2	3:2	5:2	span 5	0044cae0	own
 00c9a590	464000	bss	DAT_GMImageSizes	int[116000]	0		113	2:22,3:5,5:2,6:2,7:1,8:10,9:14,10:20,11:24,13:12,14:1	3:1,5:3,7:2,8:2,9:1,10:2,11:3,13:2	span 5	0044cae0	between
@@ -368,12 +368,12 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00d7d2d8	16896	bss	DAT_BlendFilterArrays	short[33][64][4]	0		7	3:7	5:7	span 5	0044cae0	own
 00d814d8	464000	bss	DAT_PictureNumToGmIDArray_UNUSED	int[116000]	0		3	3:2,18:1	5:1	span 5	0044cae0	between
 00df2958	4	bss	TIME_LastVisualLoadingBarUpdate	dword	0		1	3:1		span 5	0044cae0	own-unit
-00df295c	4	bss	DAT_RotateMapOrPullDownTerrain	undefined4	0		2	4:1,15:1	16:1			boundary span 5|span 6
+00df295c	4	bss	DAT_RotateMapOrPullDownTerrain	undefined4	0		2	4:1,15:1	16:1	span 6	00458940	fallback-boundary
 00df2960	4	bss	DAT_CounterFoodWarningInterval	int	0		1	4:1	6:1	span 6	00458940	own
-00df2964	4	bss	DAT_00df2964	undefined4	0		6	4:1,5:5	7:5			boundary span 6|piece 14
-00df2968	4	bss	INT_00df2968	int	0		6	4:1,5:5	7:5			boundary span 6|piece 14
-00df296c	4	bss	DAT_00df296c	undefined4	0		6	4:1,5:5	7:5			boundary span 6|piece 14
-00df2970	4	bss	INT_00df2970	int	0		6	4:1,5:5	7:5			boundary span 6|piece 14
+00df2964	4	bss	DAT_00df2964	undefined4	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df2968	4	bss	INT_00df2968	int	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df296c	4	bss	DAT_00df296c	undefined4	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df2970	4	bss	INT_00df2970	int	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
 00df2978	512	bss	HLP_WCHAR_Buffer	wchar_t[256]	0		1	4:1		piece 14	0045d200	own
 00df2b78	2000	bss	DAT_ARRAY_00df2b78	wchar_t[1000]	0		1	4:1		piece 14	0045d200	own
 00df3348	4	bss	DAT_00df3348	undefined4	0		1	5:1	7:1	span 7	0045da20	own
@@ -400,7 +400,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00df339c	2	bss	COL_BLUE	ColorUnion	0		7	2:1,6:1,10:1,11:3,17:1	11:1	span 9	0046a850	between
 00df33a0	2	bss	COL_MAGENTA	ColorUnion	0		17	2:5,3:5,6:2,7:2,10:1,13:2	3:1,5:4,8:1,9:2,11:1,13:2	span 9	0046a850	between
 00df33a4	2	bss	COL_VIVID_BLUE	ColorUnion	0		3	6:1,10:1,17:1	11:1	span 9	0046a850	between
-00df33a8	2	bss	COL_DARK_GRAYISH_GREEN	ColorUnion	0		1	6:1				outlier
+00df33a8	2	bss	COL_DARK_GRAYISH_GREEN	ColorUnion	0		1	6:1		span 9	0046a850	fallback-outlier
 00df33ac	4	bss	DAT_00df33ac	undefined4	0		1	7:1	9:1	span 9	0046a850	own
 00df33b0	2	bss	COL_DARK_CYAN_GREY	ColorUnion	0		4	4:1,6:1,10:1,17:1	11:1	span 9	0046a850	between
 00df33b4	2	bss	COL_VERY_SOFT_YELLOW	ColorUnion	0		22	2:5,5:1,6:1,8:2,9:4,10:4,11:1,13:4	7:1,11:1	span 9	0046a850	between
@@ -416,14 +416,14 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00df33dc	2	bss	COL_VERY_DARK_GREY	ColorUnion	0		4	4:1,6:1,10:1,17:1	11:1	span 9	0046a850	between
 00df33e0	2	bss	COL_DARK_GREEN	ColorUnion	0		2	6:1,17:1		span 9	0046a850	between
 00df33e8	8	bss	DAT_PerformanceCounterFrequency	_LARGE_INTEGER	0		2	7:2	9:2	span 9	0046a850	own
-00df33f0	2	bss	COL_LIGHT_GREY	ColorUnion	0		1	6:1				outlier
+00df33f0	2	bss	COL_LIGHT_GREY	ColorUnion	0		1	6:1		span 9	0046a850	fallback-outlier
 00df33f8	1000	bss	DAT_CurrentResourceCoreName	char[1000]	0		1	7:1	9:1	span 9	0046a850	own
 00df37e0	4	bss	LIB_00df37e0	undefined4	0		5	7:5	9:5	span 9	0046a850	own
 00df37e4	4	bss	LIB_00df37e4	undefined4	0		1	7:1	9:1	span 9	0046a850	own
 00df37e8	4	bss	LIB_00df37e8	undefined4	0		1	7:1	9:1	span 9	0046a850	own
 00df37ec	4	bss	LIB_00df37ec	undefined4	0		1	7:1	9:1	span 9	0046a850	own
-00df37f0	136	bss	DAT_SoundEffectsHelperData1	SoundEffectsHelperData1	0		19	7:2,8:16,9:1	9:1			boundary span 9|piece 22
-00df3878	1184	bss	DAT_SkirmishLobbySetupStructureLongMapName	SkirmishLobbySetupStructureLongName	0		2	7:1,8:1	9:1,10:1			boundary span 9|piece 22
+00df37f0	136	bss	DAT_SoundEffectsHelperData1	SoundEffectsHelperData1	0		19	7:2,8:16,9:1	9:1	piece 22	0047d6a0	fallback-boundary
+00df3878	1184	bss	DAT_SkirmishLobbySetupStructureLongMapName	SkirmishLobbySetupStructureLongName	0		2	7:1,8:1	9:1,10:1	span 9	0046a850	fallback-boundary
 00df3d18	4	bss	DPLAY_InterfacePointer	IDirectPlay4*	0		1	8:1		piece 22	0047d6a0	own
 00df3d1c	16	bss	DPLAY_CurrentSessionGUID	_GUID	0		3	8:3		piece 22	0047d6a0	own
 00df3d2c	1004	bss	UNK_Unused_00df3d2c	byte[1004]	0		0			piece 22	0047d6a0	between
@@ -450,7 +450,7 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00df4298	4	bss	DAT_00df4298	undefined4	0		2	10:2		piece 26	004ac7a0	own
 00df429c	4	bss	DAT_AlliesCount	int	0		4	10:4	11:1	piece 26	004ac7a0	own
 00df42a0	4	bss	BOOL_RelatedToInitialGranaryAndKeepPlacement	BOOLEnum	0		2	10:2	11:2	piece 26	004ac7a0	own-unit
-00df42a4	4	bss	DAT_ModalMenuArrayPointerToStackTop	MenuModal*	0		3	9:3				outlier
+00df42a4	4	bss	DAT_ModalMenuArrayPointerToStackTop	MenuModal*	0		3	9:3		piece 26	004ac7a0	fallback-outlier
 00df42a8	4	bss	DAT_LastTeamMemberIndex	undefined4	0		5	10:5	11:3	piece 26	004ac7a0	own
 00df42ac	4	bss	DAT_Time_Allies1	undefined4	0		1	10:1		piece 26	004ac7a0	own
 00df42b0	4	bss	DAT_00df42b0	undefined4	0		2	10:2		piece 26	004ac7a0	own
@@ -599,11 +599,11 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00df564c	4	bss	DWORD_00df564c	DWORD	0		1	11:1		piece 29	004bd1b0	own
 00df5650	4	bss	INT_00df5650	int	0		1	11:1		piece 29	004bd1b0	own
 00df5654	4	bss	INT_00df5654	int	0		1	11:1		piece 29	004bd1b0	own
-00df5658	3056	bss	DAT_SkMasterDataEntry	SkMasterDataEntry	0		3	11:1,12:2	12:1			boundary piece 29|piece 30
-00df6248	764008	bss	DAT_SkMasters2Data	SkMasters2Data	0		8	12:4,13:4				boundary piece 29|piece 30
-00eb0ab0	64	bss	CHAR_ARRAY_00eb0ab0	char[64]	0		2	11:1,13:1				boundary piece 29|piece 30
+00df5658	3056	bss	DAT_SkMasterDataEntry	SkMasterDataEntry	0		3	11:1,12:2	12:1	piece 30	004d0830	fallback-boundary
+00df6248	764008	bss	DAT_SkMasters2Data	SkMasters2Data	0		8	12:4,13:4		piece 30	004d0830	fallback-boundary
+00eb0ab0	64	bss	CHAR_ARRAY_00eb0ab0	char[64]	0		2	11:1,13:1		piece 29	004bd1b0	fallback-boundary
 00eb0af0	36	bss	INT_ARRAY_00eb0af0	int[9]	0		1	12:1		piece 30	004d0830	own
-00eb0b18	4	bss	TIME_LastThanksBikPlaybackTime	DWORD	0		2	2:1,12:1				boundary piece 30|piece 33
+00eb0b18	4	bss	TIME_LastThanksBikPlaybackTime	DWORD	0		2	2:1,12:1		piece 30	004d0830	fallback-boundary
 00eb0b20	4	bss	DAT_00eb0b20	undefined4	0		8	13:8		piece 33	004e0a50	own
 00eb0b24	4	bss	INT_00eb0b24	int	0		3	13:3		piece 33	004e0a50	own
 00eb0b28	768	bss	INT_ARRAY_00eb0b28	int[48][4]	0		1	13:1		piece 33	004e0a50	own
@@ -709,32 +709,32 @@ address	size	section	name	type	constructed	init	users	units	spans	owner	owner_fu
 00ed3160	4	bss	DAT_RenderMap_DrawSomeY	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	between
 00ed3164	4	bss	DAT_RenderMap_YOffset	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	between
 00ed3168	4	bss	DAT_RenderMap_ImageID	int	0		1	13:1	13:1	span 13	004e2600	own
-00ed316c	4	bss	DAT_RenderMap_SecondBlitImageIndex	undefined4	0		3	3:2,13:1	5:2,13:1			boundary span 13|span 15
-00ed3170	4	bss	DAT_RenderMap_RowsLeft	int	0		3	3:2,13:1	5:2,13:1			boundary span 13|span 15
-00ed3174	4	bss	DAT_GmImageAddressToBeRendered	int	0		6	3:4,13:2	5:4,13:2			boundary span 13|span 15
-00ed3178	4	bss	DAT_RenderMap_DrawSomeX	int	0		5	3:4,13:1	5:4,13:1			boundary span 13|span 15
-00ed317c	4	bss	DAT_RenderMap_WhatToDraw	undefined4	0		3	3:2,13:1	5:2,13:1			boundary span 13|span 15
-00ed3180	4	bss	DAT_CurrentlyRenderedSpriteID	int	0		11	2:1,3:2,9:1,13:7	3:1,5:2,13:6			boundary span 13|span 15
+00ed316c	4	bss	DAT_RenderMap_SecondBlitImageIndex	undefined4	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3170	4	bss	DAT_RenderMap_RowsLeft	int	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3174	4	bss	DAT_GmImageAddressToBeRendered	int	0		6	3:4,13:2	5:4,13:2	span 13	004e2600	fallback-boundary
+00ed3178	4	bss	DAT_RenderMap_DrawSomeX	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	fallback-boundary
+00ed317c	4	bss	DAT_RenderMap_WhatToDraw	undefined4	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3180	4	bss	DAT_CurrentlyRenderedSpriteID	int	0		11	2:1,3:2,9:1,13:7	3:1,5:2,13:6	span 13	004e2600	fallback-boundary
 00ed3198	4	bss	DAT_CurrentRockID	int	0		17	14:17	15:17	span 15	004f1be0	own
 00ed319c	4	bss	DAT_CurrentTreeID	int	0		11	14:11	15:10	span 15	004f1be0	own
 00ed31a0	4	bss	DAT_00ed31a0	undefined4	0		2	14:2	15:1	span 15	004f1be0	own
-00ed31a4	4	bss	DAT_MenuView_TriggerPrepare	BOOLEnum	0		6	2:1,5:1,7:1,11:1,13:1,14:1	3:1,7:1,9:1			boundary span 15|piece 39
-00ed31a8	4	bss	DAT_ButtonX	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2			boundary span 15|piece 39
-00ed31ac	4	bss	DAT_ButtonY	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2			boundary span 15|piece 39
-00ed31b0	4	bss	DAT_ButtonW	int	0		76	2:20,5:1,6:7,8:3,9:12,10:7,11:23,13:1,14:2	3:2,7:1,8:6,10:1,11:2			boundary span 15|piece 39
-00ed31b4	4	bss	DAT_ButtonH	int	0		37	2:11,5:2,6:2,8:2,9:4,10:7,11:7,13:1,14:1	7:2,8:2,11:2			boundary span 15|piece 39
-00ed31b8	4	bss	DAT_ButtonCurrentlyInteracting	BOOLEnum	0		121	2:33,5:1,6:24,8:8,9:12,10:11,11:24,13:6,14:2	3:3,7:1,8:22,10:2,11:1			boundary span 15|piece 39
-00ed31bc	4	bss	DAT_CurrentButtonGmDataIndex	undefined4	0		38	2:14,6:19,10:1,13:2,14:2	3:3,8:19			boundary span 15|piece 39
-00ed31c0	4	bss	DAT_CurrentButtonPictureInGm	int	0		30	2:8,6:19,13:1,14:2	8:19			boundary span 15|piece 39
-00ed31c4	4	bss	DAT_ButtonBlendStrength	int	0		6	6:4,13:1,14:1	8:4			boundary span 15|piece 39
-00ed31c8	4	bss	DAT_StopHandlingMenuItems	undefined4	0		11	2:7,11:2,13:1,14:1	3:4			boundary span 15|piece 39
-00ed31cc	4	bss	DAT_ButtonUnknownZero	BOOLEnum	0		44	2:17,6:11,8:2,10:5,11:4,13:4,14:1	3:5,8:11,10:1			boundary span 15|piece 39
-00ed31d0	4	bss	DAT_00ed31d0	undefined4	0		2	2:1,14:1				boundary span 15|piece 39
-00ed31d4	4	bss	BOOL_CurrentMenuClickState	BOOLEnum	0		4	2:2,6:1,14:1				boundary span 15|piece 39
+00ed31a4	4	bss	DAT_MenuView_TriggerPrepare	BOOLEnum	0		6	2:1,5:1,7:1,11:1,13:1,14:1	3:1,7:1,9:1	span 15	004f1be0	fallback-boundary
+00ed31a8	4	bss	DAT_ButtonX	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31ac	4	bss	DAT_ButtonY	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31b0	4	bss	DAT_ButtonW	int	0		76	2:20,5:1,6:7,8:3,9:12,10:7,11:23,13:1,14:2	3:2,7:1,8:6,10:1,11:2	span 15	004f1be0	fallback-boundary
+00ed31b4	4	bss	DAT_ButtonH	int	0		37	2:11,5:2,6:2,8:2,9:4,10:7,11:7,13:1,14:1	7:2,8:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31b8	4	bss	DAT_ButtonCurrentlyInteracting	BOOLEnum	0		121	2:33,5:1,6:24,8:8,9:12,10:11,11:24,13:6,14:2	3:3,7:1,8:22,10:2,11:1	span 15	004f1be0	fallback-boundary
+00ed31bc	4	bss	DAT_CurrentButtonGmDataIndex	undefined4	0		38	2:14,6:19,10:1,13:2,14:2	3:3,8:19	span 15	004f1be0	fallback-boundary
+00ed31c0	4	bss	DAT_CurrentButtonPictureInGm	int	0		30	2:8,6:19,13:1,14:2	8:19	span 15	004f1be0	fallback-boundary
+00ed31c4	4	bss	DAT_ButtonBlendStrength	int	0		6	6:4,13:1,14:1	8:4	span 15	004f1be0	fallback-boundary
+00ed31c8	4	bss	DAT_StopHandlingMenuItems	undefined4	0		11	2:7,11:2,13:1,14:1	3:4	span 15	004f1be0	fallback-boundary
+00ed31cc	4	bss	DAT_ButtonUnknownZero	BOOLEnum	0		44	2:17,6:11,8:2,10:5,11:4,13:4,14:1	3:5,8:11,10:1	span 15	004f1be0	fallback-boundary
+00ed31d0	4	bss	DAT_00ed31d0	undefined4	0		2	2:1,14:1		span 15	004f1be0	fallback-boundary
+00ed31d4	4	bss	BOOL_CurrentMenuClickState	BOOLEnum	0		4	2:2,6:1,14:1		span 15	004f1be0	fallback-boundary
 00ed31d8	4	bss	DAT_MenuViewStackTop	MenuView*	0		3	14:3		piece 39	004f6210	own
 00ed31dc	4	bss	DAT_TextRelatedTime	DWORD	0		1	14:1		piece 39	004f6210	own
 00ed31e0	56784	bss	DAT_BuildingSizeIndexMapping	BuildingSizeIndexMapping[14][169]	0		2	15:2	16:2	span 16	004f6c60	own
-00ee0fb0	4	bss	DAT_CurrentTribeID	int	0		7	16:1,17:6				boundary span 16|piece 45
+00ee0fb0	4	bss	DAT_CurrentTribeID	int	0		7	16:1,17:6		piece 45	00522410	fallback-boundary
 00ee0fb4	4	bss	DAT_00ee0fb4	undefined4	0		1	17:1		piece 45	00522410	own
 00ee0fb8	4	bss	DAT_Tribe_HighestID	int	0		1	17:1		piece 45	00522410	own
 00ee0fbc	4	bss	DAT_UnitHasBecomeIdle	BOOLEnum	0		64	18:64	19:62	span 18	0052c570	own
