@@ -171,7 +171,7 @@ if(NOT (OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Releas
 endif()
 # Every unit wrapper of several files declares the globals its members include before the members, as the
 # original's units presumably did (see cmake/generate-data-visibility.py, `early`).
-option(OPENSHC_DATA_DECLARATIONS_FIRST "Declare a unit's globals before its members, in every unit wrapper" OFF)
+option(OPENSHC_DATA_DECLARATIONS_FIRST "Declare a unit's globals before its members, in every unit wrapper" ON)
 if(OPENSHC_DATA_DECLARATIONS_FIRST)
     list(APPEND VISIBILITY_ARGS --declarations-first)
 endif()

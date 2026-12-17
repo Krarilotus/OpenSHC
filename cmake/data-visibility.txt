@@ -1001,5 +1001,28 @@ OpenSHC::Global::WinMain
     MSVC_SecurityCookie_Inverse
 
 # == necessary (measured: what keeps the match of the struct resolver build; edit here)
+# R = the struct resolver build (27f15887b), T = the plain build with declarations first, N = T with this section.
+# A packed union of short (ColorUnion): an extern one is read with `mov dx` and widened later, a visible
+# definition gives the original's movzx. R 100%, T 87.64%.
+OpenSHC::UI::MenuItems::GameplayOptions::MenuItemRenderFunction_GameplayOptions_SpeedSlider
+    sees COL_GREYISH_YELLOW
+    sees COL_DARK_LIME
+# The same two loads. R 100%, T 87.91%.
+OpenSHC::UI::MenuItems::SoundOptions::MenuItemRenderFunction_SoundOptions_VolumeSlider
+    sees COL_GREYISH_YELLOW
+    sees COL_DARK_LIME
+# The same two loads. R 100%, T 91.20%.
+OpenSHC::UI::MenuItems::NewInvasion::MenuItemRenderFunction_NewInvasion_RepeatSlider
+    sees COL_GREYISH_YELLOW
+    sees COL_DARK_LIME
+# Declaration order: two fields of DAT_MenuTextInputState loaded the other way round. R 100%, T 97.92%.
+OpenSHC::UI::MenuModals::LoadMap::SetupPreviewMinimapDataUnk
+    early FilePackagerObj
+# Declaration order: the register pair of one copy. R 100%, T 99.19%.
+OpenSHC::AI::AICState::planToBuyWhenLowOnResourceAndSnoozeBuildings
+    early DAT_GameState
+# Declaration order in span 4's unit: the order of the history sums. R 99.63%, T 94.44%.
+OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback
+    early DAT_AICState
 
 # == hand-written (overrides the generated sections; edit here)

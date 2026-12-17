@@ -14,6 +14,7 @@ Syntax (one entry per function; `#` starts a comment line; blank lines are ignor
     OpenSHC::Global::WinMain                    a function (fully qualified, as function-visibility.txt names it)
         DAT_GameState                           its unit defines DAT_GameState
         early DAT_MouseState                    its unit declares DAT_MouseState before any of its functions
+        sees COL_DARK_LIME                      its unit holds a definition of COL_DARK_LIME too (selectany)
     const NAME                                  (unindented) a constant whose initializer every user must see
 
 - `NAME` (indented, no keyword): the function sees NAME's definition - its translation unit defines NAME. A global
@@ -26,6 +27,11 @@ Syntax (one entry per function; `#` starts a comment line; blank lines are ignor
 - `early NAME`: the function's unit declares NAME (includes its Globals header) before its members. The position of
   a declaration changes register allocation (data-units probes), so this is what a function lists when it needs the
   declaration earlier than its own includes give it.
+- `sees NAME`: the function's unit holds a definition of NAME as well, so the compiler sees it when it compiles the
+  function; every definition of NAME then becomes a `__declspec(selectany)` (COMDAT) one, which is what the struct
+  resolver's template definition was in every unit that used the global. Measured to matter for the
+  `#pragma pack` union `ColorUnion` (a `short`): an extern one is read with `mov dx, word ptr` and widened later, a
+  visible definition gives the original's single `movzx`.
 - `const NAME`: a constant the original folded; defined in its header, by no unit. The image cannot show one (a
   folded constant has no address), so the generator writes none.
 A function may head several entries (one per section); what they list adds up. A function that needs nothing beyond

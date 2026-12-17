@@ -66,8 +66,9 @@ memory, bound by its EQU line in DATA_ASM.
   wrapped (internal names clash), or any global with --no-groups goes into data_definitions.cpp.
 - The Global/Init files that define globals always leave the source list (they are listed with the members), so a
   global the build does not define has no definition at all.
-- `early NAME` under a function: its unit's wrapper includes NAME's header before the members.
-  --declarations-first does that for every unit of more than one file with every Globals header its members include.
+- `early NAME` under a function: its unit's wrapper includes NAME's header before the members, ahead of everything
+  else, in manifest order. --declarations-first then adds, for every unit of more than one file, every other
+  Globals header its members include, in address order.
 - DATA_ASM is copied to OUT_DIR/data.asm without the PUBLIC and EQU lines of the defined globals (a definition and
   an absolute symbol of the same name would clash at link time); units.cmake sets OPENSHC_DATA_SYMBOLS_FILE to it.
 - Two Globals headers with one address stop the generator. This replaces the run-time check of
@@ -436,11 +437,16 @@ def main(argv):
             print('function-visibility: not grouping %d files, internal names clash: %s' % (len(g), '; '.join(clash)))
             orphans.extend(defined_here)
             continue
-        early = set(n for f in g for n in early_by_file.get(f, ()))
+        # explicit `early` names first, in manifest order; then, with --declarations-first, every other global
+        # the members include, in address order
+        early = []
+        for f in g:
+            early.extend(n for n in early_by_file.get(f, ()) if n not in early)
         if declarations_first and len(g) > 1:
+            rest = set()
             for f in g:
-                early.update(n for n in GLOBALS_INCLUDE.findall(read(os.path.join(root, f))) if n in converted)
-        early = sorted(early, key=lambda n: (converted[n][2], n))
+                rest.update(n for n in GLOBALS_INCLUDE.findall(read(os.path.join(root, f))) if n in converted)
+            early += sorted(rest - set(early), key=lambda n: (converted[n][2], n))
         path = os.path.join(out_dir, 'unit_%03d.cpp' % len(units)).replace(os.sep, '/')
         text = '// Generated from cmake/function-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
         text += declarations_text(early)
