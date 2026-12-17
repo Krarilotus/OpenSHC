@@ -5,7 +5,7 @@
 OpenSHC::IO::DecoderState OpenSHC::DAT_DecoderState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C980
-// `dynamic initializer for 'OpenSHC::DAT_DecoderState''
+// OpenSHC::`dynamic initializer for 'DAT_DecoderState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D610
-// `dynamic atexit destructor for 'OpenSHC::DAT_DecoderState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_DecoderState''

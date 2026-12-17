@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedHelpTextEditor(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedHelpTextEditor);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF40
-// `dynamic initializer for 'OpenSHC::Menu_UnusedHelpTextEditor''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedHelpTextEditor''

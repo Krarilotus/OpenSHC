@@ -5,7 +5,7 @@
 OpenSHC::Map::Entities::EntityState OpenSHC::DAT_EntityState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CB40
-// `dynamic initializer for 'OpenSHC::DAT_EntityState''
+// OpenSHC::`dynamic initializer for 'DAT_EntityState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6F0
-// `dynamic atexit destructor for 'OpenSHC::DAT_EntityState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_EntityState''

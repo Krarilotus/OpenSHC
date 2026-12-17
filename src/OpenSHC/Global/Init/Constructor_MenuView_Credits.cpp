@@ -11,7 +11,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_Credits(
         OpenSHC::UI::MenuViews::Credits_Func::MenuView_Credits_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A7F0
-// `dynamic initializer for 'OpenSHC::MenuView_Credits''
+// OpenSHC::`dynamic initializer for 'MenuView_Credits''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF60
-// `dynamic atexit destructor for 'OpenSHC::MenuView_Credits''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_Credits''

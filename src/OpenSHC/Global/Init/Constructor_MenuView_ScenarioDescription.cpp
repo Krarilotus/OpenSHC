@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_ScenarioDescription(
         OpenSHC::UI::MenuViews::ScenarioDescription_Func::MenuView_ScenarioDescription_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A610
-// `dynamic initializer for 'OpenSHC::MenuView_ScenarioDescription''
+// OpenSHC::`dynamic initializer for 'MenuView_ScenarioDescription''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEC0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_ScenarioDescription''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_ScenarioDescription''

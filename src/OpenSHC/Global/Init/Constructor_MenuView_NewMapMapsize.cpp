@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_NewMapMapsize(
         OpenSHC::UI::MenuViews::NewMapMapsize_Func::MenuView_NewMapMapsize_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A4F0
-// `dynamic initializer for 'OpenSHC::MenuView_NewMapMapsize''
+// OpenSHC::`dynamic initializer for 'MenuView_NewMapMapsize''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE60
-// `dynamic atexit destructor for 'OpenSHC::MenuView_NewMapMapsize''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_NewMapMapsize''

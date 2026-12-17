@@ -15,7 +15,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_ChooseNetworkServiceProvider(
         (&OpenSHC::Menu_ChooseNetworkServiceProvider));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7E0
-// `dynamic initializer for 'OpenSHC::MenuModal_ChooseNetworkServiceProvider''
+// OpenSHC::`dynamic initializer for 'MenuModal_ChooseNetworkServiceProvider''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1E0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_ChooseNetworkServiceProvider''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_ChooseNetworkServiceProvider''

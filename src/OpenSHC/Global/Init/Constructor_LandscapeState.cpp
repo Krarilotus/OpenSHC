@@ -5,7 +5,7 @@
 OpenSHC::Map::LandscapeState OpenSHC::DAT_LandscapeState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC00
-// `dynamic initializer for 'OpenSHC::DAT_LandscapeState''
+// OpenSHC::`dynamic initializer for 'DAT_LandscapeState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D750
-// `dynamic atexit destructor for 'OpenSHC::DAT_LandscapeState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_LandscapeState''

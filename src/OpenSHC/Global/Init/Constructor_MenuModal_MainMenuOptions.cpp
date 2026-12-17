@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_MainMenuOptions(
         (&OpenSHC::Menu_MainMenuOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B5E0
-// `dynamic initializer for 'OpenSHC::MenuModal_MainMenuOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_MainMenuOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D160
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_MainMenuOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_MainMenuOptions''

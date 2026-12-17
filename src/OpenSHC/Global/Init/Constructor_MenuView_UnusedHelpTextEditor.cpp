@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedHelpTextEditor(
         OpenSHC::UI::MenuViews::UnusedHelpTextEditor_Func::MenuView_UnusedHelpTextEditor_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A460
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedHelpTextEditor''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedHelpTextEditor''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE30
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedHelpTextEditor''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedHelpTextEditor''

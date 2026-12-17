@@ -5,7 +5,7 @@
 OpenSHC::IO::LowLevelMemory OpenSHC::DAT_LowLevelMemory;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C880
-// `dynamic initializer for 'OpenSHC::DAT_LowLevelMemory''
+// OpenSHC::`dynamic initializer for 'DAT_LowLevelMemory''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D590
-// `dynamic atexit destructor for 'OpenSHC::DAT_LowLevelMemory''
+// OpenSHC::`dynamic atexit destructor for 'DAT_LowLevelMemory''

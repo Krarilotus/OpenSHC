@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_LobbyMenu(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_LobbyMenu);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB30
-// `dynamic initializer for 'OpenSHC::Menu_LobbyMenu''
+// OpenSHC::`dynamic initializer for 'Menu_LobbyMenu''

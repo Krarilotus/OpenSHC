@@ -5,7 +5,7 @@
 OpenSHC::Input::InsertKeyState OpenSHC::DAT_InsertKeyState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C7C0
-// `dynamic initializer for 'OpenSHC::DAT_InsertKeyState''
+// OpenSHC::`dynamic initializer for 'DAT_InsertKeyState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D530
-// `dynamic atexit destructor for 'OpenSHC::DAT_InsertKeyState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_InsertKeyState''

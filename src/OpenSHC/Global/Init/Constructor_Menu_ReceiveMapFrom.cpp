@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_ReceiveMapFrom(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ReceiveMapFrom);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB70
-// `dynamic initializer for 'OpenSHC::Menu_ReceiveMapFrom''
+// OpenSHC::`dynamic initializer for 'Menu_ReceiveMapFrom''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_CrusadeMap(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_CrusadeMap);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ACE0
-// `dynamic initializer for 'OpenSHC::Menu_CrusadeMap''
+// OpenSHC::`dynamic initializer for 'Menu_CrusadeMap''

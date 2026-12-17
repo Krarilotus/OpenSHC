@@ -5,7 +5,7 @@
 OpenSHC::AI::AICState OpenSHC::DAT_AICState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CBE0
-// `dynamic initializer for 'OpenSHC::DAT_AICState''
+// OpenSHC::`dynamic initializer for 'DAT_AICState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D740
-// `dynamic atexit destructor for 'OpenSHC::DAT_AICState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_AICState''

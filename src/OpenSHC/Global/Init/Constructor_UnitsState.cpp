@@ -5,7 +5,7 @@
 OpenSHC::Map::Units::UnitsState OpenSHC::DAT_UnitsState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CB20
-// `dynamic initializer for 'OpenSHC::DAT_UnitsState''
+// OpenSHC::`dynamic initializer for 'DAT_UnitsState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6E0
-// `dynamic atexit destructor for 'OpenSHC::DAT_UnitsState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_UnitsState''

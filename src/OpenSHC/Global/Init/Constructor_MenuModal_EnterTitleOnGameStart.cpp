@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_EnterTitleOnGameStart(
         (&OpenSHC::Menu_EnterTitleOnGameStart));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B6A0
-// `dynamic initializer for 'OpenSHC::MenuModal_EnterTitleOnGameStart''
+// OpenSHC::`dynamic initializer for 'MenuModal_EnterTitleOnGameStart''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D190
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_EnterTitleOnGameStart''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_EnterTitleOnGameStart''

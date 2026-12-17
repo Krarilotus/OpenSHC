@@ -6,9 +6,9 @@ OpenSHC::UI::MenuModalComposition OpenSHC::DAT_MenuModalComposition3(
         2);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CAA0
-// `dynamic initializer for 'OpenSHC::DAT_MenuModalComposition3''
+// OpenSHC::`dynamic initializer for 'DAT_MenuModalComposition3''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6A0
-// `dynamic atexit destructor for 'OpenSHC::DAT_MenuModalComposition3''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MenuModalComposition3''
 // clang-format on

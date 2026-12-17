@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedSelectRandomNumberOfEnemies(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedSelectRandomNumberOfEnemies);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB80
-// `dynamic initializer for 'OpenSHC::Menu_UnusedSelectRandomNumberOfEnemies''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedSelectRandomNumberOfEnemies''

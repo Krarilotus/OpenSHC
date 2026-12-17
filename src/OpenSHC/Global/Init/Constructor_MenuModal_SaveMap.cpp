@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_SaveMap(
         OpenSHC::UI::MenuModals::SaveMap_Func::MenuModalRenderFunction_SaveMap::get(), (&OpenSHC::Menu_SaveMap));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B4E0
-// `dynamic initializer for 'OpenSHC::MenuModal_SaveMap''
+// OpenSHC::`dynamic initializer for 'MenuModal_SaveMap''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D120
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_SaveMap''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_SaveMap''

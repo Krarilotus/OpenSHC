@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_TacticalPowerBar(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TacticalPowerBar);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE60
-// `dynamic initializer for 'OpenSHC::Menu_TacticalPowerBar''
+// OpenSHC::`dynamic initializer for 'Menu_TacticalPowerBar''

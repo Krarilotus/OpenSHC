@@ -62,7 +62,7 @@ RES = re.compile(r'MACRO_STRUCT_RESOLVER\((.+),\s*(?:true|false),\s*Address::SHC
 PLAIN_MARK = re.compile(r'^// GLOBAL: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// \w+::\w+$', re.M)
 PLAIN_DECL = re.compile(r'^extern (?!__declspec)(.+);$', re.M)
 SYNTH = re.compile(r'// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// `dynamic initializer for .*?,(\d+)>::instance')
-SYNTH_PLAIN = re.compile(r"// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// `dynamic initializer for '\w+::(\w+)''")
+SYNTH_PLAIN = re.compile(r"// SYNTHETIC: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\n// \w+::`dynamic initializer for '(\w+)''")
 
 
 def sections(exe):

@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown26_CampaignRelatedUnk(
         OpenSHC::UI::MenuViews::Unknown26_Func::MenuView_Unknown26_CampaignRelatedUnk_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A5B0
-// `dynamic initializer for 'OpenSHC::MenuView_Unknown26_CampaignRelatedUnk''
+// OpenSHC::`dynamic initializer for 'MenuView_Unknown26_CampaignRelatedUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEA0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_Unknown26_CampaignRelatedUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown26_CampaignRelatedUnk''

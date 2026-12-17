@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_ExtendedAiLordSelect(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ExtendedAiLordSelect);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABC0
-// `dynamic initializer for 'OpenSHC::Menu_ExtendedAiLordSelect''
+// OpenSHC::`dynamic initializer for 'Menu_ExtendedAiLordSelect''

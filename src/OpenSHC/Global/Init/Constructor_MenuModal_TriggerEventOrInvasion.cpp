@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_TriggerEventOrInvasion(
         (&OpenSHC::Menu_TriggerEventOrInvasion));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BFA0
-// `dynamic initializer for 'OpenSHC::MenuModal_TriggerEventOrInvasion''
+// OpenSHC::`dynamic initializer for 'MenuModal_TriggerEventOrInvasion''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3D0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_TriggerEventOrInvasion''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_TriggerEventOrInvasion''

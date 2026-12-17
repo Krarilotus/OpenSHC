@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_EnterTitleOnGameStart(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_EnterTitleOnGameStart);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ADF0
-// `dynamic initializer for 'OpenSHC::Menu_EnterTitleOnGameStart''
+// OpenSHC::`dynamic initializer for 'Menu_EnterTitleOnGameStart''

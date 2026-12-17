@@ -11,7 +11,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_BuildMenu(
         OpenSHC::UI::MenuViews::BuildMenu_Func::MenuView_BuildMenu_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A400
-// `dynamic initializer for 'OpenSHC::MenuView_BuildMenu''
+// OpenSHC::`dynamic initializer for 'MenuView_BuildMenu''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE10
-// `dynamic atexit destructor for 'OpenSHC::MenuView_BuildMenu''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_BuildMenu''

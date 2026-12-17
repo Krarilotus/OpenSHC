@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeEndscreen(
         OpenSHC::UI::MenuViews::CrusadeEndscreen_Func::MenuView_CrusadeEndscreen_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA30
-// `dynamic initializer for 'OpenSHC::MenuView_CrusadeEndscreen''
+// OpenSHC::`dynamic initializer for 'MenuView_CrusadeEndscreen''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D020
-// `dynamic atexit destructor for 'OpenSHC::MenuView_CrusadeEndscreen''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_CrusadeEndscreen''

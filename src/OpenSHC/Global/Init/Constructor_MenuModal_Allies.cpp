@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_Allies(
         OpenSHC::UI::MenuModals::Allies_Func::MenuModalRenderFunction_Allies::get(), (&OpenSHC::Menu_Allies));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C180
-// `dynamic initializer for 'OpenSHC::MenuModal_Allies''
+// OpenSHC::`dynamic initializer for 'MenuModal_Allies''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D440
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_Allies''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_Allies''

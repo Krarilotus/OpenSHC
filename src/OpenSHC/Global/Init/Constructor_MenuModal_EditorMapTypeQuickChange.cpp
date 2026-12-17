@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_EditorMapTypeQuickChange(
         (&OpenSHC::Menu_EditorMapTypeQuickChange));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BDE0
-// `dynamic initializer for 'OpenSHC::MenuModal_EditorMapTypeQuickChange''
+// OpenSHC::`dynamic initializer for 'MenuModal_EditorMapTypeQuickChange''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D360
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_EditorMapTypeQuickChange''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_EditorMapTypeQuickChange''

@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::DebugNumbersDisplayElement(
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C4C0
-// `dynamic initializer for 'OpenSHC::DebugNumbersDisplayElement''
+// OpenSHC::`dynamic initializer for 'DebugNumbersDisplayElement''

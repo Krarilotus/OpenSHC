@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedSomeMissionStartUnk(
         OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoEveryFrame_FirstGfxCentered::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A220
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedSomeMissionStartUnk''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedSomeMissionStartUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD70
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedSomeMissionStartUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedSomeMissionStartUnk''

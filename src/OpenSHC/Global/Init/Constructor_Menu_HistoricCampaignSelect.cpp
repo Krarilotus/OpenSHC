@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_HistoricCampaignSelect(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_HistoricCampaignSelect);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAB0
-// `dynamic initializer for 'OpenSHC::Menu_HistoricCampaignSelect''
+// OpenSHC::`dynamic initializer for 'Menu_HistoricCampaignSelect''

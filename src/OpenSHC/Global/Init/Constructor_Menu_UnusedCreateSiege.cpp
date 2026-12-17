@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedCreateSiege(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedCreateSiege);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC60
-// `dynamic initializer for 'OpenSHC::Menu_UnusedCreateSiege''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedCreateSiege''

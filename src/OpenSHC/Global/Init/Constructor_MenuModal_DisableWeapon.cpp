@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableWeapon(
         (&OpenSHC::Menu_DisableWeapon));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BC60
-// `dynamic initializer for 'OpenSHC::MenuModal_DisableWeapon''
+// OpenSHC::`dynamic initializer for 'MenuModal_DisableWeapon''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D300
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DisableWeapon''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DisableWeapon''

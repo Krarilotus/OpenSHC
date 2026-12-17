@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedCreateSiege(
         OpenSHC::UI::MenuViews::UnusedCreateSiege_Func::MenuView_UnusedCreateSiege_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A580
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedCreateSiege''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedCreateSiege''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE90
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedCreateSiege''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedCreateSiege''

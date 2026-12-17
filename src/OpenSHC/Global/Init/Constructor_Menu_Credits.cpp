@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_Credits(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Credits);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF80
-// `dynamic initializer for 'OpenSHC::Menu_Credits''
+// OpenSHC::`dynamic initializer for 'Menu_Credits''

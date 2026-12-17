@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_IntroVideo(
         OpenSHC::UI::MenuViews::IntroVideo_Func::MenuView_IntroVideo_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A850
-// `dynamic initializer for 'OpenSHC::MenuView_IntroVideo''
+// OpenSHC::`dynamic initializer for 'MenuView_IntroVideo''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF80
-// `dynamic atexit destructor for 'OpenSHC::MenuView_IntroVideo''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_IntroVideo''

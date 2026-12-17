@@ -5,7 +5,7 @@
 OpenSHC::UI::MinimapViewState OpenSHC::DAT_MinimapViewState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CA40
-// `dynamic initializer for 'OpenSHC::DAT_MinimapViewState''
+// OpenSHC::`dynamic initializer for 'DAT_MinimapViewState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D670
-// `dynamic atexit destructor for 'OpenSHC::DAT_MinimapViewState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MinimapViewState''

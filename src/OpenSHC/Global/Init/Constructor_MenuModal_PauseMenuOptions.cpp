@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_PauseMenuOptions(
         (&OpenSHC::Menu_PauseMenuOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B5A0
-// `dynamic initializer for 'OpenSHC::MenuModal_PauseMenuOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_PauseMenuOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D150
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_PauseMenuOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_PauseMenuOptions''

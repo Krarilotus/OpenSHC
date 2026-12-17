@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_CustomScenarios(
         OpenSHC::UI::MenuViews::CustomScenarios_Func::MenuView_CustomScenarios_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A7C0
-// `dynamic initializer for 'OpenSHC::MenuView_CustomScenarios''
+// OpenSHC::`dynamic initializer for 'MenuView_CustomScenarios''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF50
-// `dynamic atexit destructor for 'OpenSHC::MenuView_CustomScenarios''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_CustomScenarios''

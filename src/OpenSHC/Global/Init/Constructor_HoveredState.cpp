@@ -5,4 +5,4 @@
 OpenSHC::UI::HoveredState OpenSHC::DAT_HoveredState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CCA0
-// `dynamic initializer for 'OpenSHC::DAT_HoveredState''
+// OpenSHC::`dynamic initializer for 'DAT_HoveredState''

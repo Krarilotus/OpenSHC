@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_GreatestLord(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_GreatestLord);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AED0
-// `dynamic initializer for 'OpenSHC::Menu_GreatestLord''
+// OpenSHC::`dynamic initializer for 'Menu_GreatestLord''

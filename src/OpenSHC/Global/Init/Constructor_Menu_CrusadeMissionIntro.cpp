@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_CrusadeMissionIntro(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_CrusadeMissionIntro);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ACD0
-// `dynamic initializer for 'OpenSHC::Menu_CrusadeMissionIntro''
+// OpenSHC::`dynamic initializer for 'Menu_CrusadeMissionIntro''

@@ -5,7 +5,7 @@
 OpenSHC::Random::RNG OpenSHC::SEC_RNG;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C860
-// `dynamic initializer for 'OpenSHC::SEC_RNG''
+// OpenSHC::`dynamic initializer for 'SEC_RNG''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D580
-// `dynamic atexit destructor for 'OpenSHC::SEC_RNG''
+// OpenSHC::`dynamic atexit destructor for 'SEC_RNG''

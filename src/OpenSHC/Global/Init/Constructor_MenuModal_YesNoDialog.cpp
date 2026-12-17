@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_YesNoDialog(
         (&OpenSHC::Menu_YesNoDialog));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B520
-// `dynamic initializer for 'OpenSHC::MenuModal_YesNoDialog''
+// OpenSHC::`dynamic initializer for 'MenuModal_YesNoDialog''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D130
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_YesNoDialog''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_YesNoDialog''

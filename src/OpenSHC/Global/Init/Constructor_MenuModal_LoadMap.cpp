@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_LoadMap(
         OpenSHC::UI::MenuModals::LoadMap_Func::MenuModalRenderFunction_LoadMap::get(), (&OpenSHC::Menu_LoadMap));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B4A0
-// `dynamic initializer for 'OpenSHC::MenuModal_LoadMap''
+// OpenSHC::`dynamic initializer for 'MenuModal_LoadMap''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D110
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_LoadMap''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_LoadMap''

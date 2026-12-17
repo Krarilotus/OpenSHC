@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_LoadMap(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_LoadMap);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE10
-// `dynamic initializer for 'OpenSHC::Menu_LoadMap''
+// OpenSHC::`dynamic initializer for 'Menu_LoadMap''

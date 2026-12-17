@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_RankingGames(
         OpenSHC::UI::MenuViews::RankingGames_Func::MenuView_RankingGames_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA00
-// `dynamic initializer for 'OpenSHC::MenuView_RankingGames''
+// OpenSHC::`dynamic initializer for 'MenuView_RankingGames''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D010
-// `dynamic atexit destructor for 'OpenSHC::MenuView_RankingGames''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_RankingGames''

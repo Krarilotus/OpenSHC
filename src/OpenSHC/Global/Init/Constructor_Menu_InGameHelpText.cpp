@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_InGameHelpText(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_InGameHelpText);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF60
-// `dynamic initializer for 'OpenSHC::Menu_InGameHelpText''
+// OpenSHC::`dynamic initializer for 'Menu_InGameHelpText''

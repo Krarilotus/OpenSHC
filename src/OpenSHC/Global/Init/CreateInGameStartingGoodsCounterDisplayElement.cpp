@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::InGameStartingGoodsCounterDisplayElement(
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)5);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C420
-// `dynamic initializer for 'OpenSHC::InGameStartingGoodsCounterDisplayElement''
+// OpenSHC::`dynamic initializer for 'InGameStartingGoodsCounterDisplayElement''

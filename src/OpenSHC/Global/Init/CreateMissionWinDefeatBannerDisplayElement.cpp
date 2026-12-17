@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::MissionWinDefeatBannerDisplayElement(
         OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C560
-// `dynamic initializer for 'OpenSHC::MissionWinDefeatBannerDisplayElement''
+// OpenSHC::`dynamic initializer for 'MissionWinDefeatBannerDisplayElement''

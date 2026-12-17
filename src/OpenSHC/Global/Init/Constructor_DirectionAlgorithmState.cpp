@@ -6,10 +6,10 @@ OpenSHC::Map::Navigation::DirectionAlgorithmState OpenSHC::DAT_DirectionAlgorith
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C900
-// `dynamic initializer for 'OpenSHC::DAT_DirectionAlgorithmState''
+// OpenSHC::`dynamic initializer for 'DAT_DirectionAlgorithmState''
 // clang-format on
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5D0
-// `dynamic atexit destructor for 'OpenSHC::DAT_DirectionAlgorithmState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_DirectionAlgorithmState''
 // clang-format on

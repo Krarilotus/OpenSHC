@@ -14,7 +14,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_HistoricMissionSelect(
         OpenSHC::UI::MenuViews::MissionSelect_Func::MenuView_MissionSelect_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A1C0
-// `dynamic initializer for 'OpenSHC::MenuView_HistoricMissionSelect''
+// OpenSHC::`dynamic initializer for 'MenuView_HistoricMissionSelect''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD50
-// `dynamic atexit destructor for 'OpenSHC::MenuView_HistoricMissionSelect''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_HistoricMissionSelect''

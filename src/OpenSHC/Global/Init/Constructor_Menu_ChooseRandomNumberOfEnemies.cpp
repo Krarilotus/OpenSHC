@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_ChooseRandomNumberOfEnemies(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_ChooseRandomNumberOfEnemies);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB90
-// `dynamic initializer for 'OpenSHC::Menu_ChooseRandomNumberOfEnemies''
+// OpenSHC::`dynamic initializer for 'Menu_ChooseRandomNumberOfEnemies''

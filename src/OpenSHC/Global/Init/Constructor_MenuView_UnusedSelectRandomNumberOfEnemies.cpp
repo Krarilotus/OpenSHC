@@ -14,7 +14,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedSelectRandomNumberOfEnemies(
             MenuView_UnusedSelectRandomNumberOfEnemies_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A940
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedSelectRandomNumberOfEnemies''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedSelectRandomNumberOfEnemies''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFD0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedSelectRandomNumberOfEnemies''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedSelectRandomNumberOfEnemies''

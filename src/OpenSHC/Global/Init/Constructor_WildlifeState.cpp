@@ -5,7 +5,7 @@
 OpenSHC::Map::WildlifeState OpenSHC::DAT_WildlifeState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CAE0
-// `dynamic initializer for 'OpenSHC::DAT_WildlifeState''
+// OpenSHC::`dynamic initializer for 'DAT_WildlifeState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6C0
-// `dynamic atexit destructor for 'OpenSHC::DAT_WildlifeState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_WildlifeState''

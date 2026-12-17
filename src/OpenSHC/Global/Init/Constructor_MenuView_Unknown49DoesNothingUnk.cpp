@@ -10,7 +10,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown49DoesNothingUnk(
         OpenSHC::Global_Func::DoNothing::get(), OpenSHC::Global_Func::DoNothing::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A3A0
-// `dynamic initializer for 'OpenSHC::MenuView_Unknown49DoesNothingUnk''
+// OpenSHC::`dynamic initializer for 'MenuView_Unknown49DoesNothingUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDF0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_Unknown49DoesNothingUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown49DoesNothingUnk''

@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedSetName(
         (&OpenSHC::Menu_UnusedSetName));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B8E0
-// `dynamic initializer for 'OpenSHC::MenuModal_UnusedSetName''
+// OpenSHC::`dynamic initializer for 'MenuModal_UnusedSetName''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D220
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_UnusedSetName''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedSetName''

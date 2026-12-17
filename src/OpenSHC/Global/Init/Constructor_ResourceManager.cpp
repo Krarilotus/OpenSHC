@@ -5,7 +5,7 @@
 OpenSHC::IO::ResourceManager OpenSHC::DAT_ResourceManager;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C8C0
-// `dynamic initializer for 'OpenSHC::DAT_ResourceManager''
+// OpenSHC::`dynamic initializer for 'DAT_ResourceManager''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5B0
-// `dynamic atexit destructor for 'OpenSHC::DAT_ResourceManager''
+// OpenSHC::`dynamic atexit destructor for 'DAT_ResourceManager''

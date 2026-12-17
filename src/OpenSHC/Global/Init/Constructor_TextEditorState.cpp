@@ -5,7 +5,7 @@
 OpenSHC::Text::TextEditorState OpenSHC::DAT_TextEditorState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC60
-// `dynamic initializer for 'OpenSHC::DAT_TextEditorState''
+// OpenSHC::`dynamic initializer for 'DAT_TextEditorState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D780
-// `dynamic atexit destructor for 'OpenSHC::DAT_TextEditorState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TextEditorState''

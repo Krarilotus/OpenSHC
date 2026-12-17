@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_OnlineQuitGame(
         (&OpenSHC::Menu_OnlineQuitGame));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BEA0
-// `dynamic initializer for 'OpenSHC::MenuModal_OnlineQuitGame''
+// OpenSHC::`dynamic initializer for 'MenuModal_OnlineQuitGame''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D390
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_OnlineQuitGame''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_OnlineQuitGame''

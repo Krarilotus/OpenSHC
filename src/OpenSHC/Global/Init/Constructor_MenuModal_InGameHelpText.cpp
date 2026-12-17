@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_InGameHelpText(
         (&OpenSHC::Menu_InGameHelpText));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B760
-// `dynamic initializer for 'OpenSHC::MenuModal_InGameHelpText''
+// OpenSHC::`dynamic initializer for 'MenuModal_InGameHelpText''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1C0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_InGameHelpText''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_InGameHelpText''

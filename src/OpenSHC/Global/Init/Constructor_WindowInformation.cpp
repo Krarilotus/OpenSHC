@@ -5,7 +5,7 @@
 OpenSHC::Rendering::WindowInformation OpenSHC::DAT_WindowInformation;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C740
-// `dynamic initializer for 'OpenSHC::DAT_WindowInformation''
+// OpenSHC::`dynamic initializer for 'DAT_WindowInformation''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4F0
-// `dynamic atexit destructor for 'OpenSHC::DAT_WindowInformation''
+// OpenSHC::`dynamic atexit destructor for 'DAT_WindowInformation''

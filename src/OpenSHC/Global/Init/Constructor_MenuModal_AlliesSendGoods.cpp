@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_AlliesSendGoods(
         (&OpenSHC::Menu_AlliesSendGoods));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C280
-// `dynamic initializer for 'OpenSHC::MenuModal_AlliesSendGoods''
+// OpenSHC::`dynamic initializer for 'MenuModal_AlliesSendGoods''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D480
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_AlliesSendGoods''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_AlliesSendGoods''

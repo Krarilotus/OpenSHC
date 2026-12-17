@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_NewEventCondition(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_NewEventCondition);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B070
-// `dynamic initializer for 'OpenSHC::Menu_NewEventCondition''
+// OpenSHC::`dynamic initializer for 'Menu_NewEventCondition''

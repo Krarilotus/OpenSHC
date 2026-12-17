@@ -5,7 +5,7 @@
 OpenSHC::IO::BitMapState OpenSHC::DAT_BitMapState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C8E0
-// `dynamic initializer for 'OpenSHC::DAT_BitMapState''
+// OpenSHC::`dynamic initializer for 'DAT_BitMapState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5C0
-// `dynamic atexit destructor for 'OpenSHC::DAT_BitMapState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_BitMapState''

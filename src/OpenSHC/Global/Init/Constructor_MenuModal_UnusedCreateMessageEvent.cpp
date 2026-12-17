@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedCreateMessageEvent(
         (&OpenSHC::Menu_UnusedCreateMessageEvent));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BB60
-// `dynamic initializer for 'OpenSHC::MenuModal_UnusedCreateMessageEvent''
+// OpenSHC::`dynamic initializer for 'MenuModal_UnusedCreateMessageEvent''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2C0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_UnusedCreateMessageEvent''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedCreateMessageEvent''

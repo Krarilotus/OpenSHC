@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::PlayerInfoOnHoverDisplayElement(
         OpenSHC::UI::Enums::DEPM_TOWARDS_MID_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5C0
-// `dynamic initializer for 'OpenSHC::PlayerInfoOnHoverDisplayElement''
+// OpenSHC::`dynamic initializer for 'PlayerInfoOnHoverDisplayElement''

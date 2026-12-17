@@ -5,9 +5,9 @@
 OpenSHC::Map::Buildings::BuildingsState OpenSHC::DAT_BuildingsState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CBA0
-// `dynamic initializer for 'OpenSHC::DAT_BuildingsState''
+// OpenSHC::`dynamic initializer for 'DAT_BuildingsState''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D720
-// `dynamic atexit destructor for 'OpenSHC::DAT_BuildingsState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_BuildingsState''
 // clang-format on

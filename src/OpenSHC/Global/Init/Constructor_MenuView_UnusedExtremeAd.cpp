@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedExtremeAd(
         OpenSHC::UI::MenuViews::UnusedExtremeAd_Func::MenuView_UnusedExtremeAd_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A6A0
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedExtremeAd''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedExtremeAd''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEF0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedExtremeAd''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedExtremeAd''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_StartEnterName(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_StartEnterName);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA90
-// `dynamic initializer for 'OpenSHC::Menu_StartEnterName''
+// OpenSHC::`dynamic initializer for 'Menu_StartEnterName''

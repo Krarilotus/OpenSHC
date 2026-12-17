@@ -5,9 +5,9 @@
 OpenSHC::Map::Navigation::PathFindingState OpenSHC::DAT_PathFindingState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CB00
-// `dynamic initializer for 'OpenSHC::DAT_PathFindingState''
+// OpenSHC::`dynamic initializer for 'DAT_PathFindingState''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6D0
-// `dynamic atexit destructor for 'OpenSHC::DAT_PathFindingState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_PathFindingState''
 // clang-format on

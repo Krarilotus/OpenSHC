@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_SingleplayerMapChoice(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SingleplayerMapChoice);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC00
-// `dynamic initializer for 'OpenSHC::Menu_SingleplayerMapChoice''
+// OpenSHC::`dynamic initializer for 'Menu_SingleplayerMapChoice''

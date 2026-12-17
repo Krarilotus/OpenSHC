@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_SkirmishConnectionOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SkirmishConnectionOptions);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB40
-// `dynamic initializer for 'OpenSHC::Menu_SkirmishConnectionOptions''
+// OpenSHC::`dynamic initializer for 'Menu_SkirmishConnectionOptions''

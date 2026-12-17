@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_TutorialBoxWithLeave(
         (&OpenSHC::Menu_TutorialBoxWithLeave));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BCE0
-// `dynamic initializer for 'OpenSHC::MenuModal_TutorialBoxWithLeave''
+// OpenSHC::`dynamic initializer for 'MenuModal_TutorialBoxWithLeave''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D320
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_TutorialBoxWithLeave''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_TutorialBoxWithLeave''

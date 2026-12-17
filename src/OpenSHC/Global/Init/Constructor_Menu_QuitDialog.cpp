@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_QuitDialog(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_QuitDialog);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE40
-// `dynamic initializer for 'OpenSHC::Menu_QuitDialog''
+// OpenSHC::`dynamic initializer for 'Menu_QuitDialog''

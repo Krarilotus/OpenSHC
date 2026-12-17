@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedEconomicGametypeSelect(OpenSHC::UI
     OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoEveryFrame_FirstGfxCentered::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A790
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedEconomicGametypeSelect''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedEconomicGametypeSelect''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF40
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedEconomicGametypeSelect''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedEconomicGametypeSelect''

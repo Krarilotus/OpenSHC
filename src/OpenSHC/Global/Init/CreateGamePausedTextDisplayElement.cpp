@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::GamePausedTextDisplayElement(
         OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C600
-// `dynamic initializer for 'OpenSHC::GamePausedTextDisplayElement''
+// OpenSHC::`dynamic initializer for 'GamePausedTextDisplayElement''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_DisplayScenarioHelpText(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DisplayScenarioHelpText);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF70
-// `dynamic initializer for 'OpenSHC::Menu_DisplayScenarioHelpText''
+// OpenSHC::`dynamic initializer for 'Menu_DisplayScenarioHelpText''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_GameLostUnk(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_GameLostUnk);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD20
-// `dynamic initializer for 'OpenSHC::Menu_GameLostUnk''
+// OpenSHC::`dynamic initializer for 'Menu_GameLostUnk''

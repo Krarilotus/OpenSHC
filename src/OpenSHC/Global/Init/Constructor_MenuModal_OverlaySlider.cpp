@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_OverlaySlider(
         (&OpenSHC::Menu_OverlaySlider));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B120
-// `dynamic initializer for 'OpenSHC::MenuModal_OverlaySlider''
+// OpenSHC::`dynamic initializer for 'MenuModal_OverlaySlider''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D030
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_OverlaySlider''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_OverlaySlider''

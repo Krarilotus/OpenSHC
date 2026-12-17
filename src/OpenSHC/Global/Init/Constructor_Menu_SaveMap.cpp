@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_SaveMap(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SaveMap);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE20
-// `dynamic initializer for 'OpenSHC::Menu_SaveMap''
+// OpenSHC::`dynamic initializer for 'Menu_SaveMap''

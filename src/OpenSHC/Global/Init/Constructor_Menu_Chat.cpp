@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_Chat(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Chat);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE80
-// `dynamic initializer for 'OpenSHC::Menu_Chat''
+// OpenSHC::`dynamic initializer for 'Menu_Chat''

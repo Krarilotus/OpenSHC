@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_HistoricCampaignSelect(
         OpenSHC::UI::MenuViews::HistoricCampaignSelect_Func::MenuView_HistoricCampaignSelect_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A760
-// `dynamic initializer for 'OpenSHC::MenuView_HistoricCampaignSelect''
+// OpenSHC::`dynamic initializer for 'MenuView_HistoricCampaignSelect''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF30
-// `dynamic atexit destructor for 'OpenSHC::MenuView_HistoricCampaignSelect''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_HistoricCampaignSelect''

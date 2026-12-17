@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_EditorMapTypeQuickChange(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_EditorMapTypeQuickChange);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AFB0
-// `dynamic initializer for 'OpenSHC::Menu_EditorMapTypeQuickChange''
+// OpenSHC::`dynamic initializer for 'Menu_EditorMapTypeQuickChange''

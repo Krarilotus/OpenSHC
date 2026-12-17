@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeMap(
         OpenSHC::UI::MenuViews::CrusadeMap_Func::MenuView_CrusadeMap_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A9D0
-// `dynamic initializer for 'OpenSHC::MenuView_CrusadeMap''
+// OpenSHC::`dynamic initializer for 'MenuView_CrusadeMap''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D000
-// `dynamic atexit destructor for 'OpenSHC::MenuView_CrusadeMap''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_CrusadeMap''

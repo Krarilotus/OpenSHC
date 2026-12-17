@@ -228,7 +228,10 @@ def main(argv):
             return '%s::%s' % (items[n]['ns'], n)
         t = INIT_EXPLICIT.sub(lambda mm: '%s %s;' % (mm.group(1), plain_name(mm.group(2))), t)
         t = INIT_CONSTRUCTED.sub(lambda mm: '%s %s(' % (mm.group(1), plain_name(mm.group(2))), t)
-        t = SYNTH_NAME.sub(lambda mm: "`%s'%s''" % (mm.group(1), plain_name('%X' % int(mm.group(2)))), t)
+        # the PDB names it NS::`dynamic initializer for 'NAME'' (the namespace outside the quotes)
+        t = SYNTH_NAME.sub(lambda mm: "%s::`%s'%s''" % tuple(
+            [plain_name('%X' % int(mm.group(2))).split('::')[0], mm.group(1)] +
+            [plain_name('%X' % int(mm.group(2))).split('::')[1]]), t)
         if 'StructResolver' in t:
             sys.exit('convert_globals: %s still names StructResolver after the rewrite' % f)
         if t != n0:

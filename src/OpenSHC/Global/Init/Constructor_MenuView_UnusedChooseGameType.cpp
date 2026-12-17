@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedChooseGameType(
         OpenSHC::UI::MenuViews::UnusedChooseGameType_Func::MenuView_UnusedChooseGameType_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A550
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedChooseGameType''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedChooseGameType''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE80
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedChooseGameType''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedChooseGameType''

@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::PlayerPingUnkDisplayElement22(
         OpenSHC::UI::Enums::DEPM_TOWARDS_MID_X);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5E0
-// `dynamic initializer for 'OpenSHC::PlayerPingUnkDisplayElement22''
+// OpenSHC::`dynamic initializer for 'PlayerPingUnkDisplayElement22''

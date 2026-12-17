@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_Chat(
         OpenSHC::UI::MenuModals::Chat_Func::MenuModalRenderFunction_Chat::get(), (&OpenSHC::Menu_Chat));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BD60
-// `dynamic initializer for 'OpenSHC::MenuModal_Chat''
+// OpenSHC::`dynamic initializer for 'MenuModal_Chat''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D340
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_Chat''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_Chat''

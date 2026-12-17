@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedWinCondition(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedWinCondition);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ABF0
-// `dynamic initializer for 'OpenSHC::Menu_UnusedWinCondition''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedWinCondition''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_Allies(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Allies);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE90
-// `dynamic initializer for 'OpenSHC::Menu_Allies''
+// OpenSHC::`dynamic initializer for 'Menu_Allies''

@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::SomeMultiplayerInfoUnkDisplayElement28(
         OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C6C0
-// `dynamic initializer for 'OpenSHC::SomeMultiplayerInfoUnkDisplayElement28''
+// OpenSHC::`dynamic initializer for 'SomeMultiplayerInfoUnkDisplayElement28''

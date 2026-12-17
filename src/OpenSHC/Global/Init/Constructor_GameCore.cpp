@@ -5,7 +5,7 @@
 OpenSHC::Game::GameCore OpenSHC::DAT_GameCore;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C8A0
-// `dynamic initializer for 'OpenSHC::DAT_GameCore''
+// OpenSHC::`dynamic initializer for 'DAT_GameCore''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5A0
-// `dynamic atexit destructor for 'OpenSHC::DAT_GameCore''
+// OpenSHC::`dynamic atexit destructor for 'DAT_GameCore''

@@ -5,7 +5,7 @@
 OpenSHC::Text::TextManager OpenSHC::DAT_TextManagerObject;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C820
-// `dynamic initializer for 'OpenSHC::DAT_TextManagerObject''
+// OpenSHC::`dynamic initializer for 'DAT_TextManagerObject''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D560
-// `dynamic atexit destructor for 'OpenSHC::DAT_TextManagerObject''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TextManagerObject''

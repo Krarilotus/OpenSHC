@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_VideoOptions(
         (&OpenSHC::Menu_VideoOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B3E0
-// `dynamic initializer for 'OpenSHC::MenuModal_VideoOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_VideoOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D0E0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_VideoOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_VideoOptions''

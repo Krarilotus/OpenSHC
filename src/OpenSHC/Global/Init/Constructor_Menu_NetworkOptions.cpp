@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_NetworkOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_NetworkOptions);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AE00
-// `dynamic initializer for 'OpenSHC::Menu_NetworkOptions''
+// OpenSHC::`dynamic initializer for 'Menu_NetworkOptions''

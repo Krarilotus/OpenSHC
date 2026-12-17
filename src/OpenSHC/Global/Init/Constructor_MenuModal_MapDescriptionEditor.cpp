@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_MapDescriptionEditor(
         (&OpenSHC::Menu_MapDescriptionEditor));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B7A0
-// `dynamic initializer for 'OpenSHC::MenuModal_MapDescriptionEditor''
+// OpenSHC::`dynamic initializer for 'MenuModal_MapDescriptionEditor''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1D0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_MapDescriptionEditor''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_MapDescriptionEditor''

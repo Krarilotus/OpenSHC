@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_DisableWeapon(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DisableWeapon);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B0D0
-// `dynamic initializer for 'OpenSHC::Menu_DisableWeapon''
+// OpenSHC::`dynamic initializer for 'Menu_DisableWeapon''

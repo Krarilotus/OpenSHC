@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedWinCondition(
         (&OpenSHC::Menu_UnusedWinCondition));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B160
-// `dynamic initializer for 'OpenSHC::MenuModal_UnusedWinCondition''
+// OpenSHC::`dynamic initializer for 'MenuModal_UnusedWinCondition''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D040
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_UnusedWinCondition''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedWinCondition''

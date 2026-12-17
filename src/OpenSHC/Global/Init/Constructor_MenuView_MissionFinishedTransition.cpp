@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_MissionFinishedTransition(
         OpenSHC::UI::MenuViews::MissionFinishedTransition_Func::MenuView_MissionFinishedTransition_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A640
-// `dynamic initializer for 'OpenSHC::MenuView_MissionFinishedTransition''
+// OpenSHC::`dynamic initializer for 'MenuView_MissionFinishedTransition''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CED0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_MissionFinishedTransition''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_MissionFinishedTransition''

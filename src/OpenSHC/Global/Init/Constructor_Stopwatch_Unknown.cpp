@@ -5,7 +5,7 @@
 OpenSHC::Util::Timing::Stopwatch OpenSHC::DAT_UnknownStopwatch;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C940
-// `dynamic initializer for 'OpenSHC::DAT_UnknownStopwatch''
+// OpenSHC::`dynamic initializer for 'DAT_UnknownStopwatch''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5F0
-// `dynamic atexit destructor for 'OpenSHC::DAT_UnknownStopwatch''
+// OpenSHC::`dynamic atexit destructor for 'DAT_UnknownStopwatch''

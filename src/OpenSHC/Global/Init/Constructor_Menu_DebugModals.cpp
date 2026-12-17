@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_DebugModals(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DebugModals);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF00
-// `dynamic initializer for 'OpenSHC::Menu_DebugModals''
+// OpenSHC::`dynamic initializer for 'Menu_DebugModals''

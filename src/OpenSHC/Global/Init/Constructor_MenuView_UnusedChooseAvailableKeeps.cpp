@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedChooseAvailableKeeps(OpenSHC::UI::
     OpenSHC::UI::MenuViews::UnusedChooseAvailableKeeps_Func::MenuView_UnusedChooseAvailableKeeps_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A520
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedChooseAvailableKeeps''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedChooseAvailableKeeps''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE70
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedChooseAvailableKeeps''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedChooseAvailableKeeps''

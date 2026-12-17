@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_MissionFinishedTransition(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_MissionFinishedTransition);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD10
-// `dynamic initializer for 'OpenSHC::Menu_MissionFinishedTransition''
+// OpenSHC::`dynamic initializer for 'Menu_MissionFinishedTransition''

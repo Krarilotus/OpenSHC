@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataAivStateUnk(
         (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C380
-// `dynamic initializer for 'OpenSHC::MenuModal_DebugDataAivStateUnk''
+// OpenSHC::`dynamic initializer for 'MenuModal_DebugDataAivStateUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4C0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DebugDataAivStateUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataAivStateUnk''

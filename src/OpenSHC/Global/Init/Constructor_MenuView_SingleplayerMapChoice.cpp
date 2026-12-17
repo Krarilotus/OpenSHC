@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_SingleplayerMapChoice(
         OpenSHC::UI::MenuViews::SingleplayerMapChoice_Func::MenuView_SingleplayerMapChoice_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A370
-// `dynamic initializer for 'OpenSHC::MenuView_SingleplayerMapChoice''
+// OpenSHC::`dynamic initializer for 'MenuView_SingleplayerMapChoice''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDE0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_SingleplayerMapChoice''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_SingleplayerMapChoice''

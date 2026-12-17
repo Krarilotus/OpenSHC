@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_SelectCrusade(
         OpenSHC::UI::MenuViews::SelectCrusade_Func::MenuView_SelectCrusade_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A970
-// `dynamic initializer for 'OpenSHC::MenuView_SelectCrusade''
+// OpenSHC::`dynamic initializer for 'MenuView_SelectCrusade''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFE0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_SelectCrusade''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_SelectCrusade''

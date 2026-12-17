@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisableArabTroops(
         (&OpenSHC::Menu_DisableArabTroops));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BC20
-// `dynamic initializer for 'OpenSHC::MenuModal_DisableArabTroops''
+// OpenSHC::`dynamic initializer for 'MenuModal_DisableArabTroops''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2F0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DisableArabTroops''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DisableArabTroops''

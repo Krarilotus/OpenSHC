@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::NoTreeGrowthTextDisplayElement(
         OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C520
-// `dynamic initializer for 'OpenSHC::NoTreeGrowthTextDisplayElement''
+// OpenSHC::`dynamic initializer for 'NoTreeGrowthTextDisplayElement''

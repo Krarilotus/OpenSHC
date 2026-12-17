@@ -5,7 +5,7 @@
 OpenSHC::UI::MenuHandlerState OpenSHC::DAT_MenuHandlerState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CA10
-// `dynamic initializer for 'OpenSHC::DAT_MenuHandlerState''
+// OpenSHC::`dynamic initializer for 'DAT_MenuHandlerState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D650
-// `dynamic atexit destructor for 'OpenSHC::DAT_MenuHandlerState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MenuHandlerState''

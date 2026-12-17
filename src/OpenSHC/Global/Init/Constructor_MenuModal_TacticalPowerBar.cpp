@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModa_TacticalPowerBar(
         (&OpenSHC::Menu_TacticalPowerBar));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C340
-// `dynamic initializer for 'OpenSHC::MenuModa_TacticalPowerBar''
+// OpenSHC::`dynamic initializer for 'MenuModa_TacticalPowerBar''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4B0
-// `dynamic atexit destructor for 'OpenSHC::MenuModa_TacticalPowerBar''
+// OpenSHC::`dynamic atexit destructor for 'MenuModa_TacticalPowerBar''

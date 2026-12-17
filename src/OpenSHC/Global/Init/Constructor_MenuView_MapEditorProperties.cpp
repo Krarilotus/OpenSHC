@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_MapEditorProperties(
         OpenSHC::UI::MenuViews::MapEditorProperties_Func::MenuView_MapEditorProperties_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A490
-// `dynamic initializer for 'OpenSHC::MenuView_MapEditorProperties''
+// OpenSHC::`dynamic initializer for 'MenuView_MapEditorProperties''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CE40
-// `dynamic atexit destructor for 'OpenSHC::MenuView_MapEditorProperties''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_MapEditorProperties''

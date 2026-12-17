@@ -15,7 +15,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown61ReturnToSkrimishMenuUnk(
             MenuView_Unknown61ReturnToSkrimishMenuUnk_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A340
-// `dynamic initializer for 'OpenSHC::MenuView_Unknown61ReturnToSkrimishMenuUnk''
+// OpenSHC::`dynamic initializer for 'MenuView_Unknown61ReturnToSkrimishMenuUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDD0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_Unknown61ReturnToSkrimishMenuUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown61ReturnToSkrimishMenuUnk''

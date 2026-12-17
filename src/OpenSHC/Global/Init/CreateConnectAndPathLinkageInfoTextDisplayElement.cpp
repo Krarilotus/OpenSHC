@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::ConnectAndPathLinkageInfoTextDisplayElement
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)9);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C440
-// `dynamic initializer for 'OpenSHC::ConnectAndPathLinkageInfoTextDisplayElement''
+// OpenSHC::`dynamic initializer for 'ConnectAndPathLinkageInfoTextDisplayElement''

@@ -5,7 +5,7 @@
 OpenSHC::Map::Units::TribesState OpenSHC::DAT_TribesState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CB60
-// `dynamic initializer for 'OpenSHC::DAT_TribesState''
+// OpenSHC::`dynamic initializer for 'DAT_TribesState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D700
-// `dynamic atexit destructor for 'OpenSHC::DAT_TribesState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TribesState''

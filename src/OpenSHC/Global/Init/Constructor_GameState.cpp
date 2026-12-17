@@ -5,7 +5,7 @@
 OpenSHC::Game::GameStateStructures OpenSHC::DAT_GameState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC20
-// `dynamic initializer for 'OpenSHC::DAT_GameState''
+// OpenSHC::`dynamic initializer for 'DAT_GameState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D760
-// `dynamic atexit destructor for 'OpenSHC::DAT_GameState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_GameState''

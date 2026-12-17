@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_GameStartEnterName(
         OpenSHC::UI::MenuViews::GameStartEnterName_Func::MenuView_GameStartEnterName_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A700
-// `dynamic initializer for 'OpenSHC::MenuView_GameStartEnterName''
+// OpenSHC::`dynamic initializer for 'MenuView_GameStartEnterName''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF10
-// `dynamic atexit destructor for 'OpenSHC::MenuView_GameStartEnterName''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_GameStartEnterName''

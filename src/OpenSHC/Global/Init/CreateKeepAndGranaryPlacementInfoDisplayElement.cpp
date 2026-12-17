@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::KeepAndGranaryPlacementInfoDisplayElement(
         OpenSHC::UI::Enums::DEPM_TOWARDS_MID_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C5A0
-// `dynamic initializer for 'OpenSHC::KeepAndGranaryPlacementInfoDisplayElement''
+// OpenSHC::`dynamic initializer for 'KeepAndGranaryPlacementInfoDisplayElement''

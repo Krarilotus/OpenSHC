@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_MpConnection(
         OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoEveryFrame_FirstGfxCentered::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A280
-// `dynamic initializer for 'OpenSHC::MenuView_MpConnection''
+// OpenSHC::`dynamic initializer for 'MenuView_MpConnection''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD90
-// `dynamic atexit destructor for 'OpenSHC::MenuView_MpConnection''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_MpConnection''

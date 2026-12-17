@@ -5,7 +5,7 @@
 OpenSHC::UI::MenuTextInputState OpenSHC::DAT_MenuTextInputState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC40
-// `dynamic initializer for 'OpenSHC::DAT_MenuTextInputState''
+// OpenSHC::`dynamic initializer for 'DAT_MenuTextInputState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D770
-// `dynamic atexit destructor for 'OpenSHC::DAT_MenuTextInputState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MenuTextInputState''

@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::TimeUntilVictoryDisplayElement(
         OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C660
-// `dynamic initializer for 'OpenSHC::TimeUntilVictoryDisplayElement''
+// OpenSHC::`dynamic initializer for 'TimeUntilVictoryDisplayElement''

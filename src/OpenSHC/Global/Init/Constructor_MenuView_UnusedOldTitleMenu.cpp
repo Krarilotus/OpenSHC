@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedOldTitleMenu(
         OpenSHC::Global_Func::DoNothing::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A250
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedOldTitleMenu''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedOldTitleMenu''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD80
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedOldTitleMenu''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedOldTitleMenu''

@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_Roundtable(
         (&OpenSHC::Menu_Roundtable));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C140
-// `dynamic initializer for 'OpenSHC::MenuModal_Roundtable''
+// OpenSHC::`dynamic initializer for 'MenuModal_Roundtable''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D430
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_Roundtable''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_Roundtable''

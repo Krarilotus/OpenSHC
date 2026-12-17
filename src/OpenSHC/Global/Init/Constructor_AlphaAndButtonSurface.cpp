@@ -5,9 +5,9 @@
 OpenSHC::UI::Drawing::AlphaAndButtonSurface OpenSHC::AlphaAndButtonSurfaceObj;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C9F0
-// `dynamic initializer for 'OpenSHC::AlphaAndButtonSurfaceObj''
+// OpenSHC::`dynamic initializer for 'AlphaAndButtonSurfaceObj''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D640
-// `dynamic atexit destructor for 'OpenSHC::AlphaAndButtonSurfaceObj''
+// OpenSHC::`dynamic atexit destructor for 'AlphaAndButtonSurfaceObj''
 // clang-format on

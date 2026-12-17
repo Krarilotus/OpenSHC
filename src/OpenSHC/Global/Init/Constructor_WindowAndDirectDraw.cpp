@@ -5,9 +5,9 @@
 OpenSHC::UI::Drawing::WindowAndDirectDraw OpenSHC::DAT_WindowAndDirectDraw;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C720
-// `dynamic initializer for 'OpenSHC::DAT_WindowAndDirectDraw''
+// OpenSHC::`dynamic initializer for 'DAT_WindowAndDirectDraw''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4E0
-// `dynamic atexit destructor for 'OpenSHC::DAT_WindowAndDirectDraw''
+// OpenSHC::`dynamic atexit destructor for 'DAT_WindowAndDirectDraw''
 // clang-format on

@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_CampaignUnk(
         OpenSHC::UI::MenuViews::CampaignUnk_Func::MenuView_CampaignUnk_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A5E0
-// `dynamic initializer for 'OpenSHC::MenuView_CampaignUnk''
+// OpenSHC::`dynamic initializer for 'MenuView_CampaignUnk''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEB0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_CampaignUnk''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_CampaignUnk''

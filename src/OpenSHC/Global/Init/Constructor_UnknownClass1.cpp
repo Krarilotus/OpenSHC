@@ -5,7 +5,7 @@
 OpenSHC::Global::UnknownClass1 OpenSHC::UNK_UnknownClassLocation2;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C700
-// `dynamic initializer for 'OpenSHC::UNK_UnknownClassLocation2''
+// OpenSHC::`dynamic initializer for 'UNK_UnknownClassLocation2''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4D0
-// `dynamic atexit destructor for 'OpenSHC::UNK_UnknownClassLocation2''
+// OpenSHC::`dynamic atexit destructor for 'UNK_UnknownClassLocation2''

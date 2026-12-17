@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_CrusadeMissionIntro(
         OpenSHC::UI::MenuViews::CrusadeMissionIntro_Func::MenuView_CrusadeMissionIntro_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A9A0
-// `dynamic initializer for 'OpenSHC::MenuView_CrusadeMissionIntro''
+// OpenSHC::`dynamic initializer for 'MenuView_CrusadeMissionIntro''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFF0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_CrusadeMissionIntro''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_CrusadeMissionIntro''

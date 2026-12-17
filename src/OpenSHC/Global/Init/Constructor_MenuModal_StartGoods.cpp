@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_StartGoods(
         (&OpenSHC::Menu_StartGoods));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B9A0
-// `dynamic initializer for 'OpenSHC::MenuModal_StartGoods''
+// OpenSHC::`dynamic initializer for 'MenuModal_StartGoods''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D250
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_StartGoods''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_StartGoods''

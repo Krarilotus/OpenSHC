@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DeleteGameRecord(
         (&OpenSHC::Menu_DeleteGameRecord));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C300
-// `dynamic initializer for 'OpenSHC::MenuModal_DeleteGameRecord''
+// OpenSHC::`dynamic initializer for 'MenuModal_DeleteGameRecord''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D4A0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DeleteGameRecord''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DeleteGameRecord''

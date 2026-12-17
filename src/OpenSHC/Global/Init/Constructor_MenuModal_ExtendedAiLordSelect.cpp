@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_ExtendedAiLordSelect(
         (&OpenSHC::Menu_ExtendedAiLordSelect));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C0F0
-// `dynamic initializer for 'OpenSHC::MenuModal_ExtendedAiLordSelect''
+// OpenSHC::`dynamic initializer for 'MenuModal_ExtendedAiLordSelect''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D420
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_ExtendedAiLordSelect''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_ExtendedAiLordSelect''

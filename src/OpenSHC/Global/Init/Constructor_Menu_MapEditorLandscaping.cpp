@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_MapEditorLandscaping(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Menu_MapEditorLandscaping);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AFE0
-// `dynamic initializer for 'OpenSHC::Menu_MapEditorLandscaping''
+// OpenSHC::`dynamic initializer for 'Menu_MapEditorLandscaping''

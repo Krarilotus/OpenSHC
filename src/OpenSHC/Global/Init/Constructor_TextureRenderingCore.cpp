@@ -6,10 +6,10 @@ OpenSHC::UI::Drawing::TextureRenderCore OpenSHC::DAT_TextureRenderCoreObject(681
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C9A0
-// `dynamic initializer for 'OpenSHC::DAT_TextureRenderCoreObject''
+// OpenSHC::`dynamic initializer for 'DAT_TextureRenderCoreObject''
 // clang-format on
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D620
-// `dynamic atexit destructor for 'OpenSHC::DAT_TextureRenderCoreObject''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TextureRenderCoreObject''
 // clang-format on

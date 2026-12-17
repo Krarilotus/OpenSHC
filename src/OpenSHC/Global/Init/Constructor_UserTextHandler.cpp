@@ -5,7 +5,7 @@
 OpenSHC::Text::UserTextHandler OpenSHC::DAT_UserTextHandlerState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C800
-// `dynamic initializer for 'OpenSHC::DAT_UserTextHandlerState''
+// OpenSHC::`dynamic initializer for 'DAT_UserTextHandlerState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D550
-// `dynamic atexit destructor for 'OpenSHC::DAT_UserTextHandlerState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_UserTextHandlerState''

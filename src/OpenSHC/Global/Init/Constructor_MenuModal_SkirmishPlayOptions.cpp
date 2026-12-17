@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishPlayOptions(
         (&OpenSHC::Menu_SkirmishPlayOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE60
-// `dynamic initializer for 'OpenSHC::MenuModal_SkirmishPlayOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_SkirmishPlayOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D380
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_SkirmishPlayOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_SkirmishPlayOptions''

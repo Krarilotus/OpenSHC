@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_LobbyMenu(
         OpenSHC::UI::MenuViews::LobbyMenu_Func::MenuView_LobbyMenu_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A2E0
-// `dynamic initializer for 'OpenSHC::MenuView_LobbyMenu''
+// OpenSHC::`dynamic initializer for 'MenuView_LobbyMenu''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDB0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_LobbyMenu''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_LobbyMenu''

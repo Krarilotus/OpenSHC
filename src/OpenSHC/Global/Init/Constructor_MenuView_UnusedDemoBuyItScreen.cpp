@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedDemoBuyItScreen(
         OpenSHC::UI::MenuViews::UnusedDemoBuyItScreen_Func::MenuView_UnusedDemoBuyItScreen_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A820
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedDemoBuyItScreen''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedDemoBuyItScreen''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CF70
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedDemoBuyItScreen''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedDemoBuyItScreen''

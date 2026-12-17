@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_NewMapMaptype(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_NewMapMaptype);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC20
-// `dynamic initializer for 'OpenSHC::Menu_NewMapMaptype''
+// OpenSHC::`dynamic initializer for 'Menu_NewMapMaptype''

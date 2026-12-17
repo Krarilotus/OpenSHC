@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_SoundOptions(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SoundOptions);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059ADD0
-// `dynamic initializer for 'OpenSHC::Menu_SoundOptions''
+// OpenSHC::`dynamic initializer for 'Menu_SoundOptions''

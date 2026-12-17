@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_SendMapTo(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_SendMapTo);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB60
-// `dynamic initializer for 'OpenSHC::Menu_SendMapTo''
+// OpenSHC::`dynamic initializer for 'Menu_SendMapTo''

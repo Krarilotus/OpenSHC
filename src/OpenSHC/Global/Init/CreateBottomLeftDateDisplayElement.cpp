@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::BottomLeftDateDisplayElement(
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C3E0
-// `dynamic initializer for 'OpenSHC::BottomLeftDateDisplayElement''
+// OpenSHC::`dynamic initializer for 'BottomLeftDateDisplayElement''

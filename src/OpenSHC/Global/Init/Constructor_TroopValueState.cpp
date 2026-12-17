@@ -5,7 +5,7 @@
 OpenSHC::Map::Units::TroopValueState OpenSHC::DAT_TroopValueState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CB80
-// `dynamic initializer for 'OpenSHC::DAT_TroopValueState''
+// OpenSHC::`dynamic initializer for 'DAT_TroopValueState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D710
-// `dynamic atexit destructor for 'OpenSHC::DAT_TroopValueState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TroopValueState''

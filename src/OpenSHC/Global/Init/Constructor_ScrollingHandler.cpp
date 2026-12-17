@@ -5,7 +5,7 @@
 OpenSHC::UI::ScrollingHandler OpenSHC::DAT_ScrollingHandler;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C7A0
-// `dynamic initializer for 'OpenSHC::DAT_ScrollingHandler''
+// OpenSHC::`dynamic initializer for 'DAT_ScrollingHandler''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D520
-// `dynamic atexit destructor for 'OpenSHC::DAT_ScrollingHandler''
+// OpenSHC::`dynamic atexit destructor for 'DAT_ScrollingHandler''

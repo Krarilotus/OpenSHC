@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DebugDataAiInfo(
         (&OpenSHC::Menu_DebugModals));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B1E0
-// `dynamic initializer for 'OpenSHC::MenuModal_DebugDataAiInfo''
+// OpenSHC::`dynamic initializer for 'MenuModal_DebugDataAiInfo''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D060
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DebugDataAiInfo''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DebugDataAiInfo''

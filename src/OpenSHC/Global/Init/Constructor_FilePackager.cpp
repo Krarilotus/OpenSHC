@@ -5,7 +5,7 @@
 OpenSHC::IO::FilePackager OpenSHC::FilePackagerObj;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C960
-// `dynamic initializer for 'OpenSHC::FilePackagerObj''
+// OpenSHC::`dynamic initializer for 'FilePackagerObj''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D600
-// `dynamic atexit destructor for 'OpenSHC::FilePackagerObj''
+// OpenSHC::`dynamic atexit destructor for 'FilePackagerObj''

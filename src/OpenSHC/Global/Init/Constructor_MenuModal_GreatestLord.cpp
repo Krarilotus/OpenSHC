@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_GreatestLord(
         (&OpenSHC::Menu_GreatestLord));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C240
-// `dynamic initializer for 'OpenSHC::MenuModal_GreatestLord''
+// OpenSHC::`dynamic initializer for 'MenuModal_GreatestLord''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D470
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_GreatestLord''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_GreatestLord''

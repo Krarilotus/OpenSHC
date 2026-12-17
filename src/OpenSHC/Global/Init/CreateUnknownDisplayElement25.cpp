@@ -11,4 +11,4 @@ OpenSHC::UI::DisplayElement OpenSHC::UnknownDisplayElement25(
         OpenSHC::UI::DisplayElements_Func::RenderUnknownDisplayElement25::get(), OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C640
-// `dynamic initializer for 'OpenSHC::UnknownDisplayElement25''
+// OpenSHC::`dynamic initializer for 'UnknownDisplayElement25''

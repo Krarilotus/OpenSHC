@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_WaitingForHost(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_WaitingForHost);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD50
-// `dynamic initializer for 'OpenSHC::Menu_WaitingForHost''
+// OpenSHC::`dynamic initializer for 'Menu_WaitingForHost''

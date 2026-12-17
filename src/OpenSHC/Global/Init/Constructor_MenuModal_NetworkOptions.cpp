@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_NetworkOptions(
         (&OpenSHC::Menu_NetworkOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B460
-// `dynamic initializer for 'OpenSHC::MenuModal_NetworkOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_NetworkOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D100
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_NetworkOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_NetworkOptions''

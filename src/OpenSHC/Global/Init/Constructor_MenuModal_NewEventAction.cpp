@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_NewEventAction(
         (&OpenSHC::Menu_NewEventAction));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BB20
-// `dynamic initializer for 'OpenSHC::MenuModal_NewEventAction''
+// OpenSHC::`dynamic initializer for 'MenuModal_NewEventAction''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D2B0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_NewEventAction''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_NewEventAction''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_DisableEuroTroops(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_DisableEuroTroops);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B0B0
-// `dynamic initializer for 'OpenSHC::Menu_DisableEuroTroops''
+// OpenSHC::`dynamic initializer for 'Menu_DisableEuroTroops''

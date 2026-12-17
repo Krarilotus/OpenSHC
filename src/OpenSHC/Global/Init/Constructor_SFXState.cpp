@@ -5,7 +5,7 @@
 OpenSHC::Audio::SFX::SFXState OpenSHC::DAT_SFXState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C9D0
-// `dynamic initializer for 'OpenSHC::DAT_SFXState''
+// OpenSHC::`dynamic initializer for 'DAT_SFXState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D630
-// `dynamic atexit destructor for 'OpenSHC::DAT_SFXState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_SFXState''

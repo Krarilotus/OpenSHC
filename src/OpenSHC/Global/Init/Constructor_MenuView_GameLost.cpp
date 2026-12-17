@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_GameLost(
         OpenSHC::UI::MenuViews::GameLost_Func::MenuView_GameLost_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A670
-// `dynamic initializer for 'OpenSHC::MenuView_GameLost''
+// OpenSHC::`dynamic initializer for 'MenuView_GameLost''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CEE0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_GameLost''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_GameLost''

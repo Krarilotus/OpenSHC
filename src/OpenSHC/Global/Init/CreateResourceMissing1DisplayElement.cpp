@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::ResourceMissing1DisplayElement(
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C480
-// `dynamic initializer for 'OpenSHC::ResourceMissing1DisplayElement''
+// OpenSHC::`dynamic initializer for 'ResourceMissing1DisplayElement''

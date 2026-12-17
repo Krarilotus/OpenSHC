@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_StartGoods(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_StartGoods);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B020
-// `dynamic initializer for 'OpenSHC::Menu_StartGoods''
+// OpenSHC::`dynamic initializer for 'Menu_StartGoods''

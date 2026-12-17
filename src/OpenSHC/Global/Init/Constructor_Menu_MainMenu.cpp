@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_MainMenu(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_MainMenu);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAA0
-// `dynamic initializer for 'OpenSHC::Menu_MainMenu''
+// OpenSHC::`dynamic initializer for 'Menu_MainMenu''

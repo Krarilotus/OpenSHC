@@ -14,7 +14,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_UnusedEconomicMissionSelect(
         OpenSHC::UI::MenuViews::MissionSelect_Func::MenuView_MissionSelect_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A1F0
-// `dynamic initializer for 'OpenSHC::MenuView_UnusedEconomicMissionSelect''
+// OpenSHC::`dynamic initializer for 'MenuView_UnusedEconomicMissionSelect''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD60
-// `dynamic atexit destructor for 'OpenSHC::MenuView_UnusedEconomicMissionSelect''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_UnusedEconomicMissionSelect''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_Empty11(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Empty11);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AFD0
-// `dynamic initializer for 'OpenSHC::Menu_Empty11''
+// OpenSHC::`dynamic initializer for 'Menu_Empty11''

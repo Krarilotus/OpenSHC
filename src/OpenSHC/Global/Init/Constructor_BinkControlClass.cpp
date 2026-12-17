@@ -5,9 +5,9 @@
 OpenSHC::Rendering::Bink::BinkControlClass OpenSHC::DAT_BinkControlState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC80
-// `dynamic initializer for 'OpenSHC::DAT_BinkControlState''
+// OpenSHC::`dynamic initializer for 'DAT_BinkControlState''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D790
-// `dynamic atexit destructor for 'OpenSHC::DAT_BinkControlState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_BinkControlState''
 // clang-format on

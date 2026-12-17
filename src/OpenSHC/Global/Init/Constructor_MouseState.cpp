@@ -5,7 +5,7 @@
 OpenSHC::Input::MouseState OpenSHC::DAT_MouseState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C760
-// `dynamic initializer for 'OpenSHC::DAT_MouseState''
+// OpenSHC::`dynamic initializer for 'DAT_MouseState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D500
-// `dynamic atexit destructor for 'OpenSHC::DAT_MouseState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MouseState''

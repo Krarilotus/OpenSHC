@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_UnusedChooseMessageBox(
         (&OpenSHC::Menu_UnusedChooseMessageBox));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B920
-// `dynamic initializer for 'OpenSHC::MenuModal_UnusedChooseMessageBox''
+// OpenSHC::`dynamic initializer for 'MenuModal_UnusedChooseMessageBox''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D230
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_UnusedChooseMessageBox''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_UnusedChooseMessageBox''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedOldTitleMenu(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedOldTitleMenu);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AB20
-// `dynamic initializer for 'OpenSHC::Menu_UnusedOldTitleMenu''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedOldTitleMenu''

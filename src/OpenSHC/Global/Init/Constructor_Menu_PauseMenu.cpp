@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_PauseMenu(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_PauseMenu);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AD80
-// `dynamic initializer for 'OpenSHC::Menu_PauseMenu''
+// OpenSHC::`dynamic initializer for 'Menu_PauseMenu''

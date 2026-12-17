@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_DisplayScenarioHelpText(
         (&OpenSHC::Menu_DisplayScenarioHelpText));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BD20
-// `dynamic initializer for 'OpenSHC::MenuModal_DisplayScenarioHelpText''
+// OpenSHC::`dynamic initializer for 'MenuModal_DisplayScenarioHelpText''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D330
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_DisplayScenarioHelpText''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_DisplayScenarioHelpText''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_TutorialBoxWithLeave(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TutorialBoxWithLeave);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AF30
-// `dynamic initializer for 'OpenSHC::Menu_TutorialBoxWithLeave''
+// OpenSHC::`dynamic initializer for 'Menu_TutorialBoxWithLeave''

@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_TraderSettings(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_TraderSettings);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B010
-// `dynamic initializer for 'OpenSHC::Menu_TraderSettings''
+// OpenSHC::`dynamic initializer for 'Menu_TraderSettings''

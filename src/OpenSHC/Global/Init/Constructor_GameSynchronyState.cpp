@@ -5,7 +5,7 @@
 OpenSHC::Synchrony::GameSynchronyState OpenSHC::DAT_GameSynchronyState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CCD0
-// `dynamic initializer for 'OpenSHC::DAT_GameSynchronyState''
+// OpenSHC::`dynamic initializer for 'DAT_GameSynchronyState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D7C0
-// `dynamic atexit destructor for 'OpenSHC::DAT_GameSynchronyState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_GameSynchronyState''

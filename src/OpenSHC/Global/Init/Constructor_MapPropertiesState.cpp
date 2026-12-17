@@ -5,7 +5,7 @@
 OpenSHC::Map::MapPropertiesState OpenSHC::DAT_MapPropertiesState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CCB0
-// `dynamic initializer for 'OpenSHC::DAT_MapPropertiesState''
+// OpenSHC::`dynamic initializer for 'DAT_MapPropertiesState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D7B0
-// `dynamic atexit destructor for 'OpenSHC::DAT_MapPropertiesState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_MapPropertiesState''

@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_IntroLogos(
         OpenSHC::UI::MenuViews::IntroLogos_Func::MenuView_IntroLogos_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A190
-// `dynamic initializer for 'OpenSHC::MenuView_IntroLogos''
+// OpenSHC::`dynamic initializer for 'MenuView_IntroLogos''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD40
-// `dynamic atexit destructor for 'OpenSHC::MenuView_IntroLogos''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_IntroLogos''

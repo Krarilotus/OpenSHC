@@ -5,7 +5,7 @@
 OpenSHC::Audio::MSS::SoundSystem OpenSHC::DAT_SoundSystemState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CC90
-// `dynamic initializer for 'OpenSHC::DAT_SoundSystemState''
+// OpenSHC::`dynamic initializer for 'DAT_SoundSystemState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D7A0
-// `dynamic atexit destructor for 'OpenSHC::DAT_SoundSystemState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_SoundSystemState''

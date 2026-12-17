@@ -13,7 +13,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_HistoricMissionIntro(
         OpenSHC::UI::MenuViews::HistoricMissionIntro_Func::MenuView_HistoricMissionIntro_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A8B0
-// `dynamic initializer for 'OpenSHC::MenuView_HistoricMissionIntro''
+// OpenSHC::`dynamic initializer for 'MenuView_HistoricMissionIntro''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CFA0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_HistoricMissionIntro''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_HistoricMissionIntro''

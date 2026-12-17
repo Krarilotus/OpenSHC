@@ -5,9 +5,9 @@
 OpenSHC::Rendering::ViewportRenderState OpenSHC::DAT_ViewportRenderState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CA20
-// `dynamic initializer for 'OpenSHC::DAT_ViewportRenderState''
+// OpenSHC::`dynamic initializer for 'DAT_ViewportRenderState''
 
 // clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D660
-// `dynamic atexit destructor for 'OpenSHC::DAT_ViewportRenderState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_ViewportRenderState''
 // clang-format on

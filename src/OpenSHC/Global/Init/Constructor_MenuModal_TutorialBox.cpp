@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_TutorialBox(
         OpenSHC::UI::Tutorial_Func::MenuModalRenderFunction_TutorialBox_Thunk::get(), (&OpenSHC::Menu_TutorialBox));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BCA0
-// `dynamic initializer for 'OpenSHC::MenuModal_TutorialBox''
+// OpenSHC::`dynamic initializer for 'MenuModal_TutorialBox''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D310
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_TutorialBox''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_TutorialBox''

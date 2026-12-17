@@ -5,7 +5,7 @@
 OpenSHC::Map::TileMapState OpenSHC::DAT_TileMapState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CAC0
-// `dynamic initializer for 'OpenSHC::DAT_TileMapState''
+// OpenSHC::`dynamic initializer for 'DAT_TileMapState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D6B0
-// `dynamic atexit destructor for 'OpenSHC::DAT_TileMapState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_TileMapState''

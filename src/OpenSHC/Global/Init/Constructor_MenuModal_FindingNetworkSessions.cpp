@@ -14,7 +14,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_FindingNetworkSessions(
         (&OpenSHC::Menu_FindingNetworkSessions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B820
-// `dynamic initializer for 'OpenSHC::MenuModal_FindingNetworkSessions''
+// OpenSHC::`dynamic initializer for 'MenuModal_FindingNetworkSessions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D1F0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_FindingNetworkSessions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_FindingNetworkSessions''

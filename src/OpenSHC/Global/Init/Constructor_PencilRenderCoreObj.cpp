@@ -5,7 +5,7 @@
 OpenSHC::UI::Drawing::PencilRenderCore OpenSHC::DAT_PencilRenderCore;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C7E0
-// `dynamic initializer for 'OpenSHC::DAT_PencilRenderCore''
+// OpenSHC::`dynamic initializer for 'DAT_PencilRenderCore''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D540
-// `dynamic atexit destructor for 'OpenSHC::DAT_PencilRenderCore''
+// OpenSHC::`dynamic atexit destructor for 'DAT_PencilRenderCore''

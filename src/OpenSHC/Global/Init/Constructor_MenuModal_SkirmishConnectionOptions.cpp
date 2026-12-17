@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_SkirmishConnectionOptions(OpenSHC::UI:
     (&OpenSHC::Menu_SkirmishConnectionOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BE20
-// `dynamic initializer for 'OpenSHC::MenuModal_SkirmishConnectionOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_SkirmishConnectionOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D370
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_SkirmishConnectionOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_SkirmishConnectionOptions''

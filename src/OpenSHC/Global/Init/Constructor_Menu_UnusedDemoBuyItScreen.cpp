@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_UnusedDemoBuyItScreen(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_UnusedDemoBuyItScreen);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AFA0
-// `dynamic initializer for 'OpenSHC::Menu_UnusedDemoBuyItScreen''
+// OpenSHC::`dynamic initializer for 'Menu_UnusedDemoBuyItScreen''

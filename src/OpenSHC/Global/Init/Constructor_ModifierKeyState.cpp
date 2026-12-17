@@ -5,7 +5,7 @@
 OpenSHC::Input::ModifierKeyState OpenSHC::DAT_ModifierKeyState;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C780
-// `dynamic initializer for 'OpenSHC::DAT_ModifierKeyState''
+// OpenSHC::`dynamic initializer for 'DAT_ModifierKeyState''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D510
-// `dynamic atexit destructor for 'OpenSHC::DAT_ModifierKeyState''
+// OpenSHC::`dynamic atexit destructor for 'DAT_ModifierKeyState''

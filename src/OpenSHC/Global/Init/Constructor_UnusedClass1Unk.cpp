@@ -5,7 +5,7 @@
 OpenSHC::Global::UnusedClass1 OpenSHC::UNK_UnusedClass1Location;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C840
-// `dynamic initializer for 'OpenSHC::UNK_UnusedClass1Location''
+// OpenSHC::`dynamic initializer for 'UNK_UnusedClass1Location''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D570
-// `dynamic atexit destructor for 'OpenSHC::UNK_UnusedClass1Location''
+// OpenSHC::`dynamic atexit destructor for 'UNK_UnusedClass1Location''

@@ -13,7 +13,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_GameplayOptions(
         (&OpenSHC::Menu_GameplayOptions));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B620
-// `dynamic initializer for 'OpenSHC::MenuModal_GameplayOptions''
+// OpenSHC::`dynamic initializer for 'MenuModal_GameplayOptions''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D170
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_GameplayOptions''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_GameplayOptions''

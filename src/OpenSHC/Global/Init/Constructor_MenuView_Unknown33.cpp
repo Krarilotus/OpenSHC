@@ -12,7 +12,7 @@ OpenSHC::UI::MenuView OpenSHC::MenuView_Unknown33(
         OpenSHC::UI::MenuViews::Unknown33_Func::MenuView_Unknown33_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A310
-// `dynamic initializer for 'OpenSHC::MenuView_Unknown33''
+// OpenSHC::`dynamic initializer for 'MenuView_Unknown33''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CDC0
-// `dynamic atexit destructor for 'OpenSHC::MenuView_Unknown33''
+// OpenSHC::`dynamic atexit destructor for 'MenuView_Unknown33''

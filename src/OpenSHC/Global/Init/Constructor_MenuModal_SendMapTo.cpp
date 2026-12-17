@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_SendMapTo(
         (&OpenSHC::Menu_SendMapTo));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C020
-// `dynamic initializer for 'OpenSHC::MenuModal_SendMapTo''
+// OpenSHC::`dynamic initializer for 'MenuModal_SendMapTo''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D3F0
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_SendMapTo''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_SendMapTo''

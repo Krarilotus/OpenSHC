@@ -5,7 +5,7 @@
 OpenSHC::Util::Timing::Stopwatch OpenSHC::DAT_GameLoopStopwatch;
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C920
-// `dynamic initializer for 'OpenSHC::DAT_GameLoopStopwatch''
+// OpenSHC::`dynamic initializer for 'DAT_GameLoopStopwatch''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D5E0
-// `dynamic atexit destructor for 'OpenSHC::DAT_GameLoopStopwatch''
+// OpenSHC::`dynamic atexit destructor for 'DAT_GameLoopStopwatch''

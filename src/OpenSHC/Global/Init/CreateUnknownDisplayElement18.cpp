@@ -12,4 +12,4 @@ OpenSHC::UI::DisplayElement OpenSHC::UnknownDisplayElement18(
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)5);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C400
-// `dynamic initializer for 'OpenSHC::UnknownDisplayElement18''
+// OpenSHC::`dynamic initializer for 'UnknownDisplayElement18''

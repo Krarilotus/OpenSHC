@@ -7,4 +7,4 @@ OpenSHC::UI::Menu OpenSHC::Menu_Unknown27CampaignUnk(
     OpenSHC::DAT_RenderingDefinedData.MenuItems_Unknown27CampaignUnk);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AC80
-// `dynamic initializer for 'OpenSHC::Menu_Unknown27CampaignUnk''
+// OpenSHC::`dynamic initializer for 'Menu_Unknown27CampaignUnk''

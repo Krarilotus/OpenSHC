@@ -8,7 +8,7 @@ OpenSHC::UI::MenuView OpenSHC::DAT_00b974bc(
         OpenSHC::UI::Enums::MVT_NO_VIEW);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A170
-// `dynamic initializer for 'OpenSHC::DAT_00b974bc''
+// OpenSHC::`dynamic initializer for 'DAT_00b974bc''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CD30
-// `dynamic atexit destructor for 'OpenSHC::DAT_00b974bc''
+// OpenSHC::`dynamic atexit destructor for 'DAT_00b974bc''

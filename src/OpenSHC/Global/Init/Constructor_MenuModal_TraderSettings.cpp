@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal OpenSHC::MenuModal_TraderSettings(
         (&OpenSHC::Menu_TraderSettings));
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059B960
-// `dynamic initializer for 'OpenSHC::MenuModal_TraderSettings''
+// OpenSHC::`dynamic initializer for 'MenuModal_TraderSettings''
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D240
-// `dynamic atexit destructor for 'OpenSHC::MenuModal_TraderSettings''
+// OpenSHC::`dynamic atexit destructor for 'MenuModal_TraderSettings''
