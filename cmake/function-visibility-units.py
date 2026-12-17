@@ -372,11 +372,11 @@ def main(argv):
             orphans.append(n)
     # `sees NAME`: the function's unit holds a definition of NAME too; then every definition of NAME is a selectany
     # (COMDAT) one, as the struct resolver's template definition was in every unit that used it.
-    seen = set(n for names in data_sees.values() for n in names if n in defined)
+    seen_globals = set(n for names in data_sees.values() for n in names if n in defined)
     sees_by_file = {}
     for function, names in data_sees.items():
         if function in where and not no_groups and where[function] not in header_files:
-            sees_by_file.setdefault(where[function], []).extend(n for n in names if n in seen)
+            sees_by_file.setdefault(where[function], []).extend(n for n in names if n in seen_globals)
     early_by_file = {}
     for function, names in data_early.items():
         if function in where and not no_groups and where[function] not in header_files:
@@ -459,12 +459,12 @@ def main(argv):
             text += '// Members:\n'
         text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
         if defined_here:
-            text += definitions_text(defined_here, converted, init_file, root, seen)
+            text += definitions_text(defined_here, converted, init_file, root, seen_globals)
             with_defs += 1
         seen_here = sorted(set(n for f in g for n in sees_by_file.get(f, ())) - set(defined_here),
                            key=lambda n: (rank.get(n, len(rank)), n))
         if seen_here:
-            text += definitions_text(seen_here, converted, init_file, root, seen, 'this unit sees (selectany)')
+            text += definitions_text(seen_here, converted, init_file, root, seen_globals, 'this unit sees (selectany)')
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
@@ -473,7 +473,7 @@ def main(argv):
     if orphans:
         path = os.path.join(out_dir, 'data_definitions.cpp').replace(os.sep, '/')
         text = '// Generated from cmake/data-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
-        text += definitions_text(orphans, converted, init_file, root, seen)
+        text += definitions_text(orphans, converted, init_file, root, seen_globals)
         if not os.path.exists(path) or read(path) != text:
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         data_files.append(path)
